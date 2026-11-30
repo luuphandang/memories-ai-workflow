@@ -1,0 +1,49 @@
+{
+  "task_id": "MEMORIES-0010",
+  "review_cycle": 24,
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "reviewed_revisions": {
+    "frontend": {
+      "head": "e92e8feb77f223a041b13395f76bc5d3ee059499",
+      "dirty_snapshot_sha256": "7a545c69bd1556f2aa5a7cd504a0d2407574c39784a1d1ffeb9bce68c6cb88b5"
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/use-card-editor.ts:major:coalescing-retains-redo",
+      "severity": "major",
+      "title": "A rapid edit after undo can retain and replay a stale redo branch",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/use-card-editor.ts"
+    },
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/editor-view.tsx:major:replacement-loses-intervening-edits",
+      "severity": "major",
+      "title": "Pending image replacement can overwrite edits made while the file is being read",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/editor-view.tsx"
+    },
+    {
+      "finding_id": "frontend:apps/public-web/lib/editor/export-image.ts:major:decoration-geometry-diverges",
+      "severity": "major",
+      "title": "Export stretches resized decorations and drops rounded/dashed primitive styles",
+      "repo": "frontend",
+      "file": "apps/public-web/lib/editor/export-image.ts"
+    },
+    {
+      "finding_id": "frontend:apps/public-web/lib/editor/export-image.ts:major:event-font-and-wrapping-diverge",
+      "severity": "major",
+      "title": "Event export uses a different font and compresses text that wraps on the live card",
+      "repo": "frontend",
+      "file": "apps/public-web/lib/editor/export-image.ts"
+    },
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/editor-view.tsx:major:unwaived-canvas-composition",
+      "severity": "major",
+      "title": "Unwaived desktop and tablet canvases remain materially smaller and misplaced",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/editor-view.tsx"
+    }
+  ]
+}

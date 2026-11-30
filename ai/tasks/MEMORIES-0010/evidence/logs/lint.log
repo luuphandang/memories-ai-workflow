@@ -1,3 +1,23 @@
-npm notice run @memories/public-web@0.1.0 lint
+npm notice run @memories/frontend@0.1.0 lint
+npm notice run npm run lint --workspaces --if-present
+npm notice run @memories/admin-web@0.1.0 lint
 npm notice run next lint --max-warnings 0
 ✔ No ESLint warnings or errors
+npm notice run @memories/public-web@0.1.0 lint
+✔ No ESLint warnings or errors
+npm notice run @memories/analytics@0.1.0 lint
+npm notice run eslint src --max-warnings 0
+npm notice run @memories/api-client@0.1.0 lint
+npm notice run @memories/auth@0.1.0 lint
+npm notice run @memories/config@0.1.0 lint
+npm notice run @memories/design-system@0.1.0 lint
+npm notice run @memories/editor-core@0.1.0 lint
+npm notice run @memories/forms@0.1.0 lint
+npm notice run @memories/i18n@0.1.0 lint
+npm notice run @memories/observability@0.1.0 lint
+npm notice run @memories/query@0.1.0 lint
+npm notice run @memories/seo@0.1.0 lint
+npm notice run @memories/types@0.1.0 lint
+npm notice run @memories/ui@0.1.0 lint
+npm notice run @memories/utilities@0.1.0 lint
+npm notice run @memories/validation@0.1.0 lint

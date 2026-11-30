@@ -1,0 +1,154 @@
+{
+  "task_id": "MEMORIES-0010",
+  "review_cycle": 29,
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "reviewed_revisions": {
+    "frontend": {
+      "head": "e92e8feb77f223a041b13395f76bc5d3ee059499",
+      "dirty_snapshot_sha256": "546e6658bd3414d75e661163015f52c69a4e4d47e037f7880dd9502364d1555b"
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/editor-page-manager.tsx:major:page-menus-offscreen",
+      "severity": "major",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/editor-page-manager.tsx",
+      "line": 192,
+      "title": "Page action menus open outside the viewport",
+      "evidence": "Fresh Playwright at 375x812 showed the page-action menu at x=-53,y=769,size=180x234 and the add-page menu at x=-5,y=769,size=180x234, leaving nearly all actions below the 812px viewport. At 1440x727, the add-page menu was y=684..918. Focus initialization also scrolled the overflow-hidden page strip, moving the page card above its manager. Both call sites at lines 192 and 299 use Popover's default side=\"bottom\" despite being anchored in the bottom page manager. This blocks add/rename/duplicate/reorder/delete actions and fails AC5, AC10, and AC11.",
+      "expected_fix": "Keep both page menus fully inside the viewport and preserve page-strip containment at mobile and short desktop sizes.",
+      "implementation_guidance": {
+        "approach": "Place bottom-bar page popovers upward or add collision-aware placement, and prevent initial menu focus from scrolling the page strip vertically. Reuse the existing Popover side API unless collision detection is implemented compatibly for all callers.",
+        "code_locations": [
+          "apps/public-web/components/editor/editor-page-manager.tsx: PageCard menu",
+          "apps/public-web/components/editor/editor-page-manager.tsx: AddPageMenu",
+          "packages/ui/src/components/popover.tsx only if a shared collision-aware behavior is chosen"
+        ],
+        "tests": [
+          "Add a real-browser 375x812 test for page-action and add-page menus with full bounding-box containment.",
+          "Add a 1440x727 short-desktop test for both menus.",
+          "Exercise Tab, Shift+Tab, Escape, rename, duplicate, add, reorder, and delete; assert focus restoration and no page-strip/document overflow."
+        ],
+        "done_when": [
+          "Every menu edge is within the viewport at 375x812, 768x1024, and 1440x727.",
+          "Every menu item is pointer- and keyboard-reachable.",
+          "Opening/focusing a menu does not move the page card or name outside the page-manager bounds.",
+          "Escape and action completion restore focus to the correct trigger."
+        ]
+      }
+    },
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/editor-element.tsx:major:keyboard-transform-controls-missing",
+      "severity": "major",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/editor-element.tsx",
+      "line": 339,
+      "title": "Resize and rotate are unavailable to keyboard users",
+      "evidence": "All eight resize handles are non-focusable spans with role=\"presentation\" and the rotate handle is role=\"presentation\" plus aria-hidden. The properties panel exposes no width, height, or rotation controls. In the live accessibility snapshot, a selected element exposed only the element button and text-formatting toolbar; no resize or rotate operation was reachable. Pointer tests exist, but no keyboard transform test exists. This violates the explicit keyboard-operability requirement and AC3, AC6, AC10, and AC11.",
+      "expected_fix": "Provide keyboard-operable, announced resize and rotation operations with the same locking, bounds, zoom, history, and undo semantics as pointer transforms.",
+      "implementation_guidance": {
+        "approach": "Expose focused transform handles with meaningful labels and keyboard increments, or add typed width/height/rotation controls to the properties panel. Use the existing updateElement gesture/history path, honor locked state and bounds, and avoid conflicting with text/form shortcuts.",
+        "code_locations": [
+          "apps/public-web/components/editor/editor-element.tsx: selected transform handles",
+          "apps/public-web/components/editor/editor-properties-panel.tsx: object geometry controls if used",
+          "apps/public-web/components/editor/use-card-editor.ts: existing geometry/history command path"
+        ],
+        "tests": [
+          "Component tests for keyboard resize and rotate, including Shift increments and locked elements.",
+          "Integration test proving Tab reaches each transform operation and an aria label/value describes it.",
+          "Regression tests for bounds, undo/redo, zoom, and text-input shortcut isolation."
+        ],
+        "done_when": [
+          "A keyboard-only user can resize and rotate every supported unlocked element.",
+          "Operations are announced with accessible names/current values and show focus-visible.",
+          "Locked elements cannot transform; bounds and history behavior match pointer interactions.",
+          "Automated keyboard and live-browser accessibility tests pass."
+        ]
+      }
+    },
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/editor-finish-dialog.tsx:minor:finish-name-limit-bypass",
+      "severity": "minor",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/editor-finish-dialog.tsx",
+      "line": 226,
+      "title": "The finish flow bypasses the card-name length limit",
+      "evidence": "The top-bar name field enforces CARD_NAME_MAX_LENGTH=60, but the finish dialog's Tên thiệp Input has no maxLength and writes its arbitrary value through setCardName. Live Playwright evaluation returned maxLength=-1 and no maxlength attribute. This bypasses the task's required reasonable design-name limit.",
+      "expected_fix": "Enforce one shared card-name limit in every edit path, including the finish dialog and state command.",
+      "implementation_guidance": {
+        "approach": "Export/reuse a single card-name limit and validate or clamp at the state command boundary as defense in depth, while showing an inline error if input exceeds it.",
+        "code_locations": [
+          "apps/public-web/components/editor/editor-finish-dialog.tsx: finish-name input",
+          "apps/public-web/components/editor/editor-top-bar.tsx: CARD_NAME_MAX_LENGTH",
+          "apps/public-web/components/editor/use-card-editor.ts: setCardName"
+        ],
+        "tests": [
+          "Assert the finish name input has the shared maxlength.",
+          "Test paste/programmatic over-limit input cannot persist an over-limit card name.",
+          "Verify valid 1-60 character names still advance and save."
+        ],
+        "done_when": [
+          "No UI or command path can persist a name longer than the shared limit.",
+          "Finish and top-bar fields enforce identical behavior and feedback.",
+          "Boundary tests for 60 and 61 characters pass."
+        ]
+      }
+    },
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/editor-share-dialog.tsx:minor:stale-share-status",
+      "severity": "minor",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/editor-share-dialog.tsx",
+      "line": 40,
+      "title": "Share feedback persists across close and reopen",
+      "evidence": "EditorShareDialog remains mounted in EditorView while open toggles. Its status state is initialized once and never cleared when open becomes false or a newly generated mock URL appears. After copying or selecting a simulated social action, closing and reopening can immediately announce stale success for the new dialog session. Existing tests cover copy success/failure but not close/reopen.",
+      "expected_fix": "Reset share feedback whenever the dialog closes or begins a new open session/link.",
+      "implementation_guidance": {
+        "approach": "Clear status in an effect keyed to open and/or URL transition, following the reset pattern already used by EditorDownloadDialog.",
+        "code_locations": [
+          "apps/public-web/components/editor/editor-share-dialog.tsx: status/open lifecycle",
+          "apps/public-web/test/editor-share-download-dialogs.spec.tsx"
+        ],
+        "tests": [
+          "Copy successfully, close, reopen, and assert the status region is empty.",
+          "Repeat after social simulation and after recipient/card-name changes generate a new URL.",
+          "Verify copy failure still exposes the current URL."
+        ],
+        "done_when": [
+          "Every newly opened share dialog starts without stale feedback.",
+          "Status always corresponds to the currently displayed link/session.",
+          "Close/reopen regression tests pass."
+        ]
+      }
+    },
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/use-tool-mode.ts:minor:storage-errors-crash-editor",
+      "severity": "minor",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/use-tool-mode.ts",
+      "line": 18,
+      "title": "Tool-mode persistence can crash when localStorage is unavailable",
+      "evidence": "Both the mount effect's localStorage.getItem and the toggle callback's setItem are unguarded. Browsers can throw SecurityError or quota/storage-policy errors. Unlike draft persistence, this preference path converts a nonessential storage failure into an uncaught editor error. No storage-denial test covers useToolMode.",
+      "expected_fix": "Keep the editor and in-memory tool-mode toggle usable when preference storage reads or writes fail.",
+      "implementation_guidance": {
+        "approach": "Wrap preference reads/writes in try/catch. Default to advanced on read failure and retain the requested in-memory mode on write failure; optionally report a nonblocking honest notice.",
+        "code_locations": [
+          "apps/public-web/components/editor/use-tool-mode.ts",
+          "apps/public-web/test/editor-view.spec.tsx or a dedicated use-tool-mode.spec.tsx"
+        ],
+        "tests": [
+          "Mock localStorage.getItem throwing during mount and assert the editor still renders in advanced mode.",
+          "Mock setItem throwing and assert the visible mode still changes without an uncaught error.",
+          "Verify valid persisted basic/advanced values still restore and invalid values safely default."
+        ],
+        "done_when": [
+          "Storage-denied environments do not crash mount or toggle actions.",
+          "Tool mode remains usable in memory and valid persistence behavior is unchanged.",
+          "Read/write failure regression tests pass."
+        ]
+      }
+    }
+  ]
+}

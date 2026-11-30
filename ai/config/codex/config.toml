@@ -9,3 +9,8 @@ trust_level = "trusted"
 
 [tui.model_availability_nux]
 "gpt-5.6-sol" = 4
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest"]
+default_tools_approval_mode = "approve"

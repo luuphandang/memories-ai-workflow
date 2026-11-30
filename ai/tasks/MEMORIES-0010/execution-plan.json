@@ -2,12 +2,16 @@
   "task_id": "MEMORIES-0010",
   "implementation_cycle": 1,
   "change_cycle": 0,
+  "plan_version": 1,
+  "applied_patches": [],
   "status": "ready",
   "slices": [
     {
       "id": "khung-editor-v-thanh-c-ng-c-tr-n-c-ng",
       "title": "Khung editor và thanh công cụ trên cùng",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Khung editor và thanh công cụ trên cùng"
       ],
@@ -37,6 +41,8 @@
       "id": "ch-n-i-m-b-t-u-v-m-u-thi-p",
       "title": "Chọn điểm bắt đầu và mẫu thiệp",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Chọn điểm bắt đầu và mẫu thiệp"
       ],
@@ -64,6 +70,8 @@
       "id": "canvas-v-thao-t-c-ph-n-t",
       "title": "Canvas và thao tác phần tử",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Canvas và thao tác phần tử"
       ],
@@ -93,6 +101,8 @@
       "id": "c-ng-c-v-n-b-n",
       "title": "Công cụ văn bản",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Công cụ văn bản"
       ],
@@ -120,6 +130,8 @@
       "id": "nh-khung-nh-v-trang-tr",
       "title": "Ảnh, khung ảnh và trang trí",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Ảnh, khung ảnh và trang trí"
       ],
@@ -148,6 +160,8 @@
       "id": "n-n-v-b-ng-m-u",
       "title": "Nền và bảng màu",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Nền và bảng màu"
       ],
@@ -174,6 +188,8 @@
       "id": "c-ng-c-n-ng-cao",
       "title": "Công cụ nâng cao",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Công cụ nâng cao"
       ],
@@ -201,6 +217,8 @@
       "id": "qu-n-l-trang-thi-p",
       "title": "Quản lý trang thiệp",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Quản lý trang thiệp"
       ],
@@ -228,6 +246,8 @@
       "id": "l-u-nh-p-history-v-b-o-v-d-li-u",
       "title": "Lưu nháp, history và bảo vệ dữ liệu",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Lưu nháp, history và bảo vệ dữ liệu"
       ],
@@ -256,6 +276,8 @@
       "id": "xem-tr-c",
       "title": "Xem trước",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Xem trước"
       ],
@@ -283,6 +305,8 @@
       "id": "lu-ng-ho-n-t-t-chia-s-v-t-i-xu-ng",
       "title": "Luồng hoàn tất, chia sẻ và tải xuống",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Luồng hoàn tất, chia sẻ và tải xuống"
       ],
@@ -312,6 +336,8 @@
       "id": "responsive-accessibility-v-ch-t-l-ng-ui",
       "title": "Responsive, accessibility và chất lượng UI",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Responsive, accessibility và chất lượng UI"
       ],
@@ -342,6 +368,8 @@
       "id": "tests-v-t-i-li-u",
       "title": "Tests và tài liệu",
       "depends_on": [],
+      "external_dependencies": [],
+      "resource_accesses": [],
       "acceptance_criteria": [
         "Tests và tài liệu"
       ],

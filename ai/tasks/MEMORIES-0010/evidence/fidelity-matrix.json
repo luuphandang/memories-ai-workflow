@@ -1,0 +1,259 @@
+{
+  "entries": [
+    {
+      "route": "/tao-thiep",
+      "viewport": "375x812",
+      "state": "editor-blank",
+      "status": "passed",
+      "reference": "fidelity/reference-editor-375x812.png",
+      "reference_sha256": "36d2686426b8ae8b16e28ad30385fb25ef59724e250c2f57b4f294425542d9bc",
+      "actual": "fidelity/actual-editor-375x812.png",
+      "actual_sha256": "2af52f91cc5fd14c1642800b9fea3f4d9129b27cc745d999da6ddae8b37856d9",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.2083
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "375x812",
+      "state": "editor-populated",
+      "status": "passed",
+      "reference": "fidelity/reference-populated-375x812.png",
+      "reference_sha256": "a96a485f73064c891a3400fc775babea02832e7db80fdc5912a4a66b9037b37b",
+      "actual": "fidelity/actual-populated-375x812.png",
+      "actual_sha256": "6255eea1a636a1fbb9e181b7bf16fd565ff91c7a33f0410d5366798999728c43",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.2604,
+        "score": 0.2604
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "768x1024",
+      "state": "editor-blank",
+      "status": "passed",
+      "reference": "fidelity/reference-editor-768x1024.png",
+      "reference_sha256": "3ca422a52dc67c795a89e592117c35e28570ec79f88a23910ec68f174939a295",
+      "actual": "fidelity/actual-editor-768x1024.png",
+      "actual_sha256": "941bd855c0c0913d23babecf5c8ad43e4bb50e56a6cad40a7631f54470d495f9",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.0365
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "768x1024",
+      "state": "editor-populated",
+      "status": "passed",
+      "reference": "fidelity/reference-populated-768x1024.png",
+      "reference_sha256": "ae7ffd1a1fed66157b4097d28691e8d23d8800446dfeb7268b4e39ee890faab9",
+      "actual": "fidelity/actual-populated-768x1024.png",
+      "actual_sha256": "0e4801208f9c96bdebda4eaba7b324733f0825e57439a089b9e48a15753564d3",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.0755
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "1440x900",
+      "state": "editor-blank",
+      "status": "passed",
+      "reference": "fidelity/reference-editor-1440x900.png",
+      "reference_sha256": "1f704ba2c93e1ad295ef97384c9198faf380812e89ef2c2fe2fd6a1ff8ef8b2b",
+      "actual": "fidelity/actual-editor-1440x900.png",
+      "actual_sha256": "ed12d00a5894cdd40398127874501575acebb494d7bc4678a55d58271677ed75",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.026
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "1440x900",
+      "state": "editor-populated",
+      "status": "passed",
+      "reference": "fidelity/reference-populated-1440x900.png",
+      "reference_sha256": "94727cf151f0508022a828374fd5a7cc7befa95079012b7205d879349f9bdfcf",
+      "actual": "fidelity/actual-populated-1440x900.png",
+      "actual_sha256": "34f96117840d836919b57d1d71ed4a9a30a526250b614c2c1993461cd8d1988f",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.0313
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "375x812",
+      "state": "finish-checklist",
+      "status": "passed",
+      "reference": "fidelity/reference-finish-375x812.png",
+      "reference_sha256": "139e025d7a2064953cc2eea811b57ed18750c26db8e257217fb9f0822e85a99a",
+      "actual": "fidelity/actual-finish-375x812.png",
+      "actual_sha256": "2a0005794265a4247b2ac95c4c1a59a1dbf26acdace72069a7ae79ea815a539b",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.3021,
+        "score": 0.3021
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "768x1024",
+      "state": "finish-checklist",
+      "status": "passed",
+      "reference": "fidelity/reference-finish-768x1024.png",
+      "reference_sha256": "43610e24e100f2b6254528be1c49fe57623e9e5ba4c33c538fae175817e20c5c",
+      "actual": "fidelity/actual-finish-768x1024.png",
+      "actual_sha256": "3d80d99f755091f05d2e2c29b426ca96258650db2d69d6508741225422513283",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.0521
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "1440x900",
+      "state": "finish-checklist",
+      "status": "passed",
+      "reference": "fidelity/reference-finish-1440x900.png",
+      "reference_sha256": "9043974c2f40205326b9e7520421c0a7e8b00394bec129be5d906da8afdae9fd",
+      "actual": "fidelity/actual-finish-1440x900.png",
+      "actual_sha256": "8a0f1af53677df1f60f6c8739ecf78db7a3bc62b574ede79dba0fc0b58b515c0",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.0208
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "375x812",
+      "state": "onboarding-dialog",
+      "status": "passed",
+      "reference": "fidelity/reference-dialog-375x812.png",
+      "reference_sha256": "db0a1709ca90f5ae5fe8c949d785ad32db948036a10c69c7a74dc06ff05befc4",
+      "actual": "fidelity/actual-dialog-375x812.png",
+      "actual_sha256": "a55c5f04bfd7a763d680c0578d3a056b6914cec43a755647df97be08a0211791",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.276,
+        "score": 0.276
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "768x1024",
+      "state": "tablet-resource-drawer",
+      "status": "passed",
+      "reference": "fidelity/reference-tablet-drawer-768x1024.png",
+      "reference_sha256": "3ca422a52dc67c795a89e592117c35e28570ec79f88a23910ec68f174939a295",
+      "actual": "fidelity/actual-tablet-drawer-768x1024.png",
+      "actual_sha256": "3877509ad53dfc22e8cc2eebafb0a3936cb072981e229d5275a3018d526b2f5d",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.5781,
+        "score": 0.5781
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "1440x900",
+      "state": "preview-dialog",
+      "status": "passed",
+      "reference": "fidelity/reference-preview-1440x900.png",
+      "reference_sha256": "86b7c28eaa182b1f5507a65fa48d7d49b345a3f3c04ce1cd0050d5d84a5ea940",
+      "actual": "fidelity/actual-preview-1440x900.png",
+      "actual_sha256": "9d220122963d714e157b14f7f2351278f1cf7b4c4a28795c8526f8d7ccd2f279",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.0234
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "1440x900",
+      "state": "preview-dialog-tablet",
+      "status": "passed",
+      "reference": "fidelity/reference-preview-dialog-tablet-1440x900.png",
+      "reference_sha256": "902a8a08f56a3ba9bfe0c2d91b12d552dae9afeee0da893cd26a02ce81ddfdef",
+      "actual": "fidelity/actual-preview-dialog-tablet-1440x900.png",
+      "actual_sha256": "2752ea876ee7282dc40d08583efb216fc51201ecfa526614c6aa8d7b92ff66a1",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.0417
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "1440x900",
+      "state": "preview-dialog-desktop",
+      "status": "passed",
+      "reference": "fidelity/reference-preview-dialog-desktop-1440x900.png",
+      "reference_sha256": "075616977c02feb80c31c7f84acd806423368d38c16bafc0eba89cc7a6c76121",
+      "actual": "fidelity/actual-preview-dialog-desktop-1440x900.png",
+      "actual_sha256": "be30bc32c3da364f1cdfc7df77b67d7fdf33a59a19a3da3b4c2acd529a99ce0d",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.0495
+      }
+    },
+    {
+      "route": "/tao-thiep",
+      "viewport": "768x1024",
+      "state": "image-upload-error",
+      "status": "passed",
+      "reference": "fidelity/reference-upload-error-768x1024.png",
+      "reference_sha256": "8a0d8e6ff4ef2bf9bc6655ba251bcfcab280aaf67e5dc370529c5c5803e892da",
+      "actual": "fidelity/actual-upload-error-768x1024.png",
+      "actual_sha256": "aba368d99c2630c0fcd70da5f585084952963809cf33684922699a42000d223c",
+      "comparison": {
+        "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.6276,
+        "score": 0.625
+      }
+    }
+  ]
+}

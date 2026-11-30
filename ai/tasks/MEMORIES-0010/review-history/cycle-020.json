@@ -1,0 +1,33 @@
+{
+  "task_id": "MEMORIES-0010",
+  "review_cycle": 20,
+  "reviewed_revisions": {
+    "frontend": {
+      "head": "e92e8feb77f223a041b13395f76bc5d3ee059499",
+      "dirty_snapshot_sha256": "18658882fe77ae03ff9f3845fb04b8696d9ade88c6235fd72ffaad7e8f190aaf"
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/editor-floating-text-toolbar.tsx:major:invalid-font-size-draft",
+      "severity": "major",
+      "title": "Clearing font size saves a draft that cannot be restored",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/editor-floating-text-toolbar.tsx"
+    },
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/editor-preview-dialog.tsx:major:portal-stage-never-measured",
+      "severity": "major",
+      "title": "Preview sizing runs before its portaled stage exists",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/editor-preview-dialog.tsx"
+    },
+    {
+      "finding_id": "frontend:.ai/validation/capture-fidelity.mjs:major:invalid-fidelity-evidence",
+      "severity": "major",
+      "title": "Generated fidelity evidence fails the locked checker",
+      "repo": "frontend",
+      "file": ".ai/validation/capture-fidelity.mjs"
+    }
+  ]
+}

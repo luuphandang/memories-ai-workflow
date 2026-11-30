@@ -17,3 +17,47 @@ Trang login thật, hoạt động đầy đủ ở cả 2 app (`app/(auth)/logi
 - `admin-web`/`public-web` chỉ giao tiếp qua `packages/*` dùng chung, không import chéo source nội bộ của nhau.
 - Component UI dùng chung đặt tại `packages/ui`, style/token dùng chung đặt tại `packages/design-system` — không tự ý tạo token màu/spacing riêng trong từng app.
 - Type/contract gọi API lấy từ `packages/api-client/src/generated/schema.d.ts` (sinh tự động từ `openapi-typescript` đọc `openapi.json` của backend) — không tự khai type response tay khi đã có type generated tương ứng.
+
+## Ghi chú: timeline undo/redo của editor (snapshot array, functional update)
+
+`apps/public-web/components/editor/use-card-editor.ts` (MEMORIES-0010) giữ toàn bộ lịch sử trong MỘT state `HistoryTimeline = { entries: State[]; index: number; coalesce }` và chỉ cập nhật qua functional `setTimeline(current => ...)`.
+
+1. **Mọi lệnh tính trên state mới nhất.** Không đọc `history`/`historyIndex` từ closure lúc render: một callback async (vd. FileReader khi thay ảnh) hoặc hai lệnh trong cùng batch sẽ ghi đè các chỉnh sửa xen giữa. Lệnh async nhắm theo id ổn định (`replaceElementContent(pageId, elementId, …)`) và từ chối khi đích đã bị xóa.
+2. **Selection/trang đang xem không tạo history entry.** `selectElement`/`setActivePageIndex` thay `entries[index]` tại chỗ.
+3. **Lệnh bị từ chối hoặc không đổi gì là no-op thật.** Updater trả về đúng `current` (phần tử khóa, id không tồn tại, patch không đổi, z-order ở biên) thì timeline giữ nguyên, nhánh redo còn nguyên.
+4. **Gộp cử chỉ bằng lineage token, không bằng số index.** `coalesce = {id, group, time}` chỉ được đặt bởi `updateElement` vừa push entry đỉnh; undo/redo và mọi commit khác xóa nó. So khớp theo `historyIndex` là sai: sau undo, index có thể trùng lại và lần sửa nhanh kế tiếp sẽ ghi vào entry cũ, giữ và phát lại nhánh redo đã bỏ.
+5. **`unsaved`/autosave theo dõi đúng field nội dung** (`cardName`/`pages`/`music`) bằng `useEffect`, không gắn vào commit.
+
+Kiểm thử phần phụ thuộc thời gian bằng `renderHook`/`act` + `vi.useFakeTimers()` — xem `apps/public-web/test/use-card-editor.spec.ts`.
+
+## Ghi chú: effect reset-step trong dialog nhiều bước (wizard)
+
+Một dialog nhiều bước thường có effect `if (open) { setStep(1); ... }` để reset về bước 1 mỗi khi dialog mở lại. NẾU effect đó phụ thuộc (dependency array) vào một prop mà chính bước sau của wizard ghi ngược lại (vd. bước xác nhận tên gọi `onConfirmName(name)` rồi prop `cardName` của component cha đổi), thì effect sẽ chạy LẠI ngay sau khi xác nhận — reset `step` về 1 — khiến người dùng không bao giờ rời được bước đó (apps/public-web/components/editor/editor-finish-dialog.tsx, MEMORIES-0010, bắt được nhờ test tích hợp đi hết 4 bước).
+
+Khắc phục: effect reset chỉ nên phụ thuộc vào tín hiệu đóng/mở thật sự (`open`), không phụ thuộc dữ liệu mà chính wizard có thể ghi ngược lại giữa chừng. Đọc giá trị khởi tạo (vd. tên hiện tại) qua một `ref` cập nhật mỗi render thay vì đưa thẳng vào dependency array:
+
+```ts
+const cardNameRef = React.useRef(cardName);
+cardNameRef.current = cardName;
+React.useEffect(() => {
+  if (open) { setStep(1); setData(d => ({...d, name: cardNameRef.current})); }
+}, [open]); // không phụ thuộc cardName
+```
+
+### `card-document.ts`'s `shape`/color/URL catalogs must be updated in two places
+
+`packages/editor-core/src/card-document.ts`'s `isCanonicalCardDocument` is the single source of truth for whether an untrusted persisted (or otherwise externally-sourced) `CanonicalCardDocument` is safe to cast into live renderer state (consumed by `apps/public-web/lib/editor/draft-storage.ts`'s `loadCardDraft`). Beyond primitive-type/enum checks, it also enforces: renderer-safe numeric ranges for every geometry/style field (positive width/height/fontSize/lineHeight; bounded x/y/rotation/letterSpacing/borderRadius — generous ceilings, not tight product limits, just enough to stop NaN-adjacent-but-technically-finite or astronomically large values from reaching layout/canvas-export math); a per-element-type `shape` enum (`SHAPE_IDS_BY_TYPE`) — only `shape`/`frame`/`event` elements may set `shape`, each validated against its own catalog (`SHAPE_DECORATION_IDS`, `FRAME_SHAPE_IDS`, `EVENT_SHAPE_IDS`); and safe-URL (`data:`/`blob:`/`http(s):`/relative-path only) plus safe-color (`hex`/`rgb()`/`hsl()`/short-keyword) patterns for `content` (image/frame/qr) and `background.src`/`color`/`color2`.
+
+The 3 shape catalogs are a deliberate, hardcoded duplication of `apps/public-web/lib/editor/decorations.ts` (`SHAPE_GLYPHS`, `FRAME_PRESETS`) and `apps/public-web/lib/editor/event-block.ts` (`EVENT_LAYOUT_PRESETS`) — `packages/editor-core` has zero dependency on `apps/public-web` today (it is meant to stay a standalone, renderer-agnostic contract package), so importing the app's real catalogs was rejected in favor of documenting the duplication instead. Adding a new decoration shape, frame preset, or event layout in the app *must* also add its id to the matching catalog in `card-document.ts`, or a document using it will be rejected by `isCanonicalCardDocument` as unsupported (a real, non-obvious source of a future 'my new shape got silently dropped from a restored draft' bug if missed).
+
+## Ghi chú: chỉ lưu bản nháp khi nó khôi phục được
+
+`apps/public-web/lib/editor/draft-storage.ts` (MEMORIES-0010): `persistCardDraft` chạy `isCanonicalCardDocument(JSON.parse(serialized))`, đúng validator mà `loadCardDraft` dùng, trước `localStorage.setItem`. Nếu không hợp lệ thì ném `DraftValidationError`, không ghi gì, nên bản nháp bền vững trước đó còn nguyên và UI báo `error` thay vì `saved`. Như vậy trạng thái `saved` luôn có nghĩa là bản vừa ghi khôi phục được.
+
+Input số (vd. cỡ chữ) không bind thẳng `Number(event.target.value)` vào document: ô trống thành `0`. Giữ text tạm trong state cục bộ, chỉ commit giá trị hữu hạn trong khoảng hỗ trợ, và trả về giá trị document khi blur.
+
+## Ghi chú: export canvas phải dùng chung spec render với DOM và tải font theo ký tự
+
+- `FontFaceSet.load(font)` không truyền text chỉ tải face có `unicode-range` chứa dấu cách. `next/font` tách mỗi family thành nhiều face (latin, vietnamese…), nên chữ có dấu tiếng Việt vẫn có thể vẽ bằng font fallback. Luôn gọi `load(font, text)` và `check(font, text)` với đúng các ký tự sẽ vẽ (`exportFontSpecs` trong `apps/public-web/lib/editor/export-image.ts`), cho cả text, khối sự kiện, placeholder và watermark.
+- Không hard-code tên font trần (`"Be Vietnam Pro"`) trong canvas: dùng family sinh bởi next/font (`cardFontFamily`).
+- Thông số hiển thị dùng chung một nguồn: `lib/editor/decorations.ts` (`shapeGlyphPlacement` = SVG `xMidYMid meet`, stroke, dash) và `lib/editor/event-block.ts` (font, cỡ chữ, line-height, padding, border). Canvas phải mô phỏng `white-space: pre-line` (ngắt theo từ, không dùng `fillText` maxWidth để ép chữ) và baseline theo half-leading của CSS.

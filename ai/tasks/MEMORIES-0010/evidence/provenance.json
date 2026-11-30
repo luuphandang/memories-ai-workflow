@@ -2,11 +2,11 @@
   "task_id": "MEMORIES-0010",
   "implementation_cycle": 1,
   "change_cycle": 0,
-  "generated_at": "2026-09-06T22:36:26+07:00",
-  "command": "Regenerate acceptance evidence before MEMORIES-0010 full review",
+  "generated_at": "2026-11-30T11:42:01+07:00",
+  "command": "Attempt 78 (fix-request-review-029): npm run lint/typecheck/test/build exit 0 (public-web 404/404 in 32 files, editor-core 68/68); next start -p 3100 + headless Chrome: page-menu-transform (new), layout-reachability, high-zoom, preview-viewport, browser-navigation, font-export-delay, export-geometry-parity, export-browser smokes PASSED; capture-fidelity.mjs 15/15, publish-fidelity-evidence.mjs PASSED; build_evidence_matrix.py missing []; freshness gate PASSED",
   "preconditions": [
     {
-      "name": "Full validation passed and source is unchanged",
+      "name": "next start -p 3100 serving the review-029 production build; headless Chrome --remote-debugging-port=9222",
       "passed": true
     }
   ],
@@ -21,7 +21,7 @@
     },
     {
       "path": "../task.yaml",
-      "sha256": "24d302da4af8a0596c82584b8a5a1d42297654b389d35418f18d7adc060e2748"
+      "sha256": "ddbc176b1a37cfe04e8117f3cb82a3171bcbe2fc1b2c0aabab15760d2891c5f3"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/app/globals.css",
@@ -45,11 +45,11 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-download-dialog.tsx",
-      "sha256": "f0ed02e3d3bed5460a0f19def1c65cfd04cb88035615204e770dec9333980dc5"
+      "sha256": "d621bfed6cf8c5e07435f1f346e0f01627b39d19e1c562db29753e2afeeea7f3"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-element.tsx",
-      "sha256": "ecd2d00d4f26bca112f4a5971914b8975a61bdb8a86da864789b007de4b5730c"
+      "sha256": "059541e24746b1684b30373567abfe5aee6ffae430acbd4fa286458fa7ace4ac"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-event-panel.tsx",
@@ -57,11 +57,11 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-finish-dialog.tsx",
-      "sha256": "05451b3f56096248bf509c9a444e85f1d822cfcc7181a8123ed711858804007d"
+      "sha256": "2074db336e37886256912b5c97a08c6f7d1b2ec5e011168d89285c478aba36ac"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-floating-text-toolbar.tsx",
-      "sha256": "bd58feb6c8c5bc712f43a2ac1b3449453da37a9156ca77466af4e6aaafae46a3"
+      "sha256": "d0338471953184744d7bfd8325f95075f92f5d742b1af86381e4a5ce55949222"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-frame-panel.tsx",
@@ -101,7 +101,7 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-page-manager.tsx",
-      "sha256": "57323a0ef58bf2c98832b962b8131bb2db1cc8e2d511ba850aaf36c1c2083b9d"
+      "sha256": "18b6391085b5dafc5ff57eee5504535c36f0798766416d7feb7c50e9f43557f3"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-page-thumbnail.tsx",
@@ -109,11 +109,11 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-preview-dialog.tsx",
-      "sha256": "065c7b7ce10f51ef1ea3720fcdfb15cb0a69ec0f12fc242c79946b5da523e3c4"
+      "sha256": "589e7d3e82ea4d9afe583520dd553cd8c57325ddb1f58d4b13a1c0fb1fa91891"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-properties-panel.tsx",
-      "sha256": "88a99aebf6ca25a102171fcb656975942bf31aa5c034fd1f977c9b82d264d214"
+      "sha256": "ae7f97ffa7b444df97695eeee28bdf60ba30f6537d10d21c9fa65d4cf41de6f7"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-qr-panel.tsx",
@@ -129,7 +129,7 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-share-dialog.tsx",
-      "sha256": "774a0504a2da04e853c16f7b6be15d4af2d976f83a7346202a80e19ba9d4224f"
+      "sha256": "a4e4b82ca72b34556a00a6bd152c6ce38f56c6c1dd1faaae05b26d02d9b356b0"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-template-confirm-dialog.tsx",
@@ -149,7 +149,7 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-tool-rail.tsx",
-      "sha256": "9510acbc4cdef028122bc59864275703623b66743ebd60a5be630a8e6993e1e0"
+      "sha256": "87a4eb1fe66c9a1579c42c64ad041505c870f4386051537f402de72c309a99c3"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-tools.ts",
@@ -157,7 +157,7 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-top-bar.tsx",
-      "sha256": "2c128c66f58bf4705366d6dc9934246a047c53715375c565a6a9a2ef14886d1c"
+      "sha256": "44c6054b6e5998f282947364c3dab7e2c3ff7c1d357b90d381fb3d50129c7fb7"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-video-panel.tsx",
@@ -165,7 +165,7 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-view.tsx",
-      "sha256": "b3117bfe260818378f5714181e9a6e3f58cc90ba414145c12b4c53f82adb4304"
+      "sha256": "271f934ff3a051c77aaee0221994d8cf75d13a005e48e2bb12f38513ad17f019"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-zoom-control.tsx",
@@ -181,11 +181,11 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/use-card-editor.ts",
-      "sha256": "0b31fffcc179011dcdb8a26325ff68d1f272287516bf2f5c2b1ce3bd0190a0aa"
+      "sha256": "ab76ed4aadd189bd317a87d74a7a4cb8c6539544e89c4a7211457602bd86358c"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/use-tool-mode.ts",
-      "sha256": "5ed2afa681e7a95c187b628ec0791fd988e1bfdad87ff1bfdd490df7aa3c023e"
+      "sha256": "bfe4af2589d37e625629d2edaf241c31d2b6a72740b30be87b6a27bdd852659e"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/use-viewport-tier.ts",
@@ -205,7 +205,7 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/lib/editor/canvas-geometry.ts",
-      "sha256": "b749b5b9df947e2ac06c54bde75d4de9bd97c43e98e3d77a09e80738cf99c04f"
+      "sha256": "88fd946bf96c6fd736fc1ee1ec80b94e46734648821cf88e374df3b2e4560e25"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/lib/editor/create-id.ts",
@@ -213,11 +213,11 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/lib/editor/decorations.ts",
-      "sha256": "60d8e8b9d5d8d06658051327a897081239fb93e4e66e899be0678536f235fa6c"
+      "sha256": "b6b256a958f5eae15170a826478febd0f897f0d874c5a3f211d892532e969d68"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/lib/editor/draft-storage.ts",
-      "sha256": "234e29e013a914cf0fd09bbe8c7fceb8cb9fb2d5de99346ef6f846ccd76dd53b"
+      "sha256": "618a566efd09d1086cbf19a6a3ed1d373fe96eb4115e498b24f598aff929a9cb"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/lib/editor/element-defaults.ts",
@@ -225,11 +225,11 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/lib/editor/event-block.ts",
-      "sha256": "23b4435ef33a71f84dfad99cc18dbc531bfc9f9da8ed5346b11802f30bfed1fa"
+      "sha256": "07296a52dbb8e845374cb42c53ea68a58b03416c18267243931e95bb681c5080"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/lib/editor/export-image.ts",
-      "sha256": "9ae6964c3d576e4b5bd29ceba9e7dfc16393566514a5ae567fe6ce3107b0c915"
+      "sha256": "42a72da4ffed95b94799392143dbb15081b3a70355ead129e5b9bc29e5eacb1e"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/lib/editor/finish-checklist.ts",
@@ -273,7 +273,7 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/lib/mock/swatches.ts",
-      "sha256": "8836de8a02a01c4b6c684b3b8ef4e09d62cf882c505561a8c8a58a6160b4bdb9"
+      "sha256": "cbbfb3c69722ae16cadbda7c7a573ad370b6db1966c4ae99c4fd80f0ed0e8f77"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/lib/mock/wishes.ts",
@@ -285,11 +285,11 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/canvas-geometry.spec.ts",
-      "sha256": "2b029b8f8e16caaee111f6b3a40bcb0972830221abe2f2f40ce84a298866efb0"
+      "sha256": "12c3d0c44d8cb68492fc3de13a91d2813672dd19a2ae5b22cb82a00a750d2dbf"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/draft-storage.spec.ts",
-      "sha256": "9141118a21d014fc8a7cc461f42906c93b5ba389fd14cb8a4966cdee6af8e54e"
+      "sha256": "a3f50680b3f219e9eae2c21d7b9eb59b2f12c671f41dff09b7000052cf1f3858"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/editor-advanced-tools.spec.ts",
@@ -297,15 +297,15 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/editor-element.spec.tsx",
-      "sha256": "f0c759b790c2c926745141866eeae0773bd6cf017fb927dc0660cb3d384e25f1"
+      "sha256": "036e25b5c5a4e7eb7978626e7d7f2e100ba1103ff5b72731ba6b125e3a3e1849"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/editor-view.spec.tsx",
-      "sha256": "3bc69c2b558d93e7e94fb06c38ebc9b915856c55d304a6b9f0829a2364ecb499"
+      "sha256": "3581251eddff40f4c489fa23878e181cfa785a18fb9f640a3518312a1bce3c3f"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/export-image.spec.ts",
-      "sha256": "51e87994c559404f6938c705769a8a4208422d8a45c47bab794b77dac391f637"
+      "sha256": "829e73a3682b21e43b41ab73164f8fa1b543f81034f834e5379ae560b1edf1db"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/finish-checklist.spec.ts",
@@ -325,7 +325,7 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/use-card-editor.spec.ts",
-      "sha256": "a701f16d4bc9ba7e3a83a414843f98710a66f8c73addcd69f7debfbead543d5d"
+      "sha256": "87088c1172079de819bea494d5b852cf1a61ac7da35ff75848168d9929041e14"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/element-and-page-operations.spec.ts",
@@ -341,99 +341,11 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/capture-fidelity.mjs",
-      "sha256": "b8ac826061516b22ba1015a376b761b252806861a5ac2b8834da69314efc3510"
+      "sha256": "f8eeae1433da0a2ae613a2d712c34d980d7262fcc2f69e90f41c815a7e85a353"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/export-browser-smoke.mjs",
-      "sha256": "b21143000938f43046b786f27b452b0530bbd14e6c5e9a15a378ee7bf558ff6d"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/export-browser-smoke.json",
-      "sha256": "ce72f0255c0827f503938ea2d897a0c130f868f17e42196f45134266ab275d65"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity-matrix.json",
-      "sha256": "3ce694f2867e564a9562d5922510adb1285fb3f33c593679a199209d619d0a5f"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-dialog-375x812.png",
-      "sha256": "55167b2df09ed802b5a2072a8206fee36b08c90dde8e7fe242aa084df2be775c"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-editor-1440x900.png",
-      "sha256": "25464a7d5f3dc1cd2fe41a79562ba9785b375b72381253a90cdc348d411bae4e"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-editor-375x812.png",
-      "sha256": "f7631efaba1d9cc8e44bd1f4d95719fc4b4e188f7d703ab2b3e884f218e99c0f"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-editor-768x1024.png",
-      "sha256": "6b31bc2c2ee16596d626a27442abee6d1bf081467fd230666bc579c44d4dc7cb"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-finish-1440x900.png",
-      "sha256": "61c94093749e255a1f0d85e2042db58859506812ea260661ddfdf0c07fa0324c"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-finish-375x812.png",
-      "sha256": "3d50699382d35102078b6a781b38b0384de934e880d737ac1c30abbde93ddd00"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-populated-1440x900.png",
-      "sha256": "deb96c3fb48355e9444782904fcc70551b9956f3837649677c3a8453111c6869"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-populated-375x812.png",
-      "sha256": "7bd25c331809e863bec0dbc632e2c3d03dbe9a20d5835cd2bbbbc55c54b98a50"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-populated-768x1024.png",
-      "sha256": "949822adc69e7814d4d989fcb7d2e89497ae872d75c2cc5b22fb01203dcb7073"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-preview-1440x900.png",
-      "sha256": "b5ec88ba088cbe631f3e44d1e7a3872227237a5a5cb2934a87410c1594f2374b"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-tablet-drawer-768x1024.png",
-      "sha256": "b7534400cca3c484e43d9cf57e3e28ee04cb538d016f83e953976ecc38991d9d"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-dialog-375x812.png",
-      "sha256": "f00e5726a9d068564be18d08fddc742a6a41cfc28eb3ef2f19cefb3695e4d0a7"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-editor-1440x900.png",
-      "sha256": "d5573bc0504f783d0fac53d1fddcdf5f06854586e5fd9c220b1bdb019f11942a"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-editor-375x812.png",
-      "sha256": "016d3f0939936806fc5a5b7798fc00be079e49c4371173ee97e910b5db48d197"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-editor-768x1024.png",
-      "sha256": "76bdc452d2c56aeb1020f0ede909262dbc698304c180900b7259fd599379c52a"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-finish-1440x900.png",
-      "sha256": "da7844ccabbb0acf21b6591ad33bbd4cf27c72484f46404326ef1621213f3c11"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-finish-375x812.png",
-      "sha256": "235cfb791a7c29d3a38a7501026cad1c551f2c77b5e288fd9ba7300b03283326"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-populated-1440x900.png",
-      "sha256": "68609d5d2cbf3d008c67fa10ddf5b01f5fec98150096ad2d150623c30c20fee3"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-populated-375x812.png",
-      "sha256": "f930620d2e9ef862c8242cfef638aad9e72ed0c11e7f36c6abaaa837750488d3"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-populated-768x1024.png",
-      "sha256": "5dd50fd29f6b28975d7df7dae2aa1f1804ff4c37a8534bc4c3635ee7406dcdf2"
+      "sha256": "0c17ecf4ff80fa872d9f302e5bacc1c5b94d4cec6e40a1e212b094643cf49c7d"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/package.json",
@@ -448,14 +360,6 @@
       "sha256": "9dd91c32db8b70494c9526ce8e9fc75c0a356dd032625bf1e95aa5c4cb8c1181"
     },
     {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-preview-1440x900.png",
-      "sha256": "158e96db4286b01236d88c8914f1f2a60e70a555a986ab4634b862876c61cb32"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-tablet-drawer-768x1024.png",
-      "sha256": "76bdc452d2c56aeb1020f0ede909262dbc698304c180900b7259fd599379c52a"
-    },
-    {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-leave-confirm-dialog.tsx",
       "sha256": "2df71d7ade012ecbc96b1fb6fa27dd6b480f1933be50169bc1b901285ba21a0b"
     },
@@ -464,12 +368,8 @@
       "sha256": "32f21be1ca637e65dc7c6640139d6e41232cf766bad7b37b619ff8919c242145"
     },
     {
-      "path": "../../../../worktrees/MEMORIES-0010/.ai/validation/skills/acceptance-evidence.json",
-      "sha256": "2a51b409debe62b1696916d26187c1ec7bc608f94e5ff528714f22852d122218"
-    },
-    {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/packages/ui/src/components/drawer.tsx",
-      "sha256": "2ac0ceb4ac39008ce64cd138fbdb633488a0dc00a44ff1e835198ac5a480c145"
+      "sha256": "c9932776c2a831ec86cb7151d0b37ae0396527c49f19c4c87ac20c87f4155a93"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/packages/ui/test/drawer.spec.tsx",
@@ -481,85 +381,161 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/lib/image-diff.mjs",
-      "sha256": "8f96fdc5c88d280f89ced3c99a8f27a31e737364f6b2ae0f073f428bf3d0855e"
+      "sha256": "5b1976ade0db6ac89df117ca78d67529701d2eba76491a3cae43cb10fbcc0341"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/high-zoom-smoke.mjs",
-      "sha256": "b079664980ae5ff10d940c6ca920494d9afd641769ff8caa652cd31d4a971c79"
+      "sha256": "01bb3b7f1a4899673e057223a8b85af25a0c0c86d4c24f9e5ab61cccbf9364d8"
     },
     {
-      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/high-zoom-smoke.json",
-      "sha256": "f8314660c5aef0dd82e0c603183d5858de487323db78dfa223b53b65b0819880"
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/browser-navigation-smoke.mjs",
+      "sha256": "6a666d2915b68bffbbd343aa37158135c9db72f09ddbd586d9c981491853360b"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/font-export-delay-smoke.mjs",
+      "sha256": "ba81c3b634613308db2c59c7067cca0c5be53732763851dc15248d73ae26ab92"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/lib/cdp.mjs",
+      "sha256": "1f247ca66963e8a8019e35c51aa4f71b2b65474261760e61503c42bd99fcce31"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/app/providers.tsx",
+      "sha256": "2c486343eef6c134a774faff5c1692eff3d7baa55475a5e97a6872f4d74fa321"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/lib/editor/traversal-guard.ts",
+      "sha256": "3151014588e6cd16436b3ab70165ad88af8645198a2ea4305e1e1a62341a5343"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/traversal-guard.spec.ts",
+      "sha256": "e1519112395860cef9f8d359e717cf0fd90e8dfcdad50795ddc808068a0e0d09"
+    },
+    {
+      "path": "../execution-plan.json",
+      "sha256": "a83458c186a18ef825561ef8db035a0a4fb1c9d12cec245ba25640320e3d8023"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/editor-preview-dialog.spec.tsx",
+      "sha256": "fd2237874ca0e019cfd595cf3f9519f963e0b3b71006c73e8fba32ab26b2775f"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/editor-share-download-dialogs.spec.tsx",
+      "sha256": "11d3e9d06c8b21806bc62800494265583cdc872d0bfa03a180a0567481dbee77"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/packages/ui/src/components/dialog.tsx",
+      "sha256": "004fbf4886c450b3fd089858fc35d9e2ac1f7ab5bf51987cd10b6341eb2a7ef5"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/publish-fidelity-evidence.mjs",
+      "sha256": "e9780481ee805233b3fbb7ca9bbed4149d2194f96cddaf609f3006c0d04850c8"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity-checker-negatives.mjs",
+      "sha256": "cafb129ef08ea49e43b3de28882f9b10ca4a456b58d4a3e206559ccb309238bd"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/preview-viewport-smoke.mjs",
+      "sha256": "9d52ba0caceaa266fa37da31a4768980740c963e19045b0534988e9e4c5667e1"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/export-geometry-parity-smoke.mjs",
+      "sha256": "7d38a17ba2a077ab8cad3c5eaba344b5928e81f1494e6a9b0bdd68cbc21ad6d3"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/lib/canvas-composition.mjs",
+      "sha256": "d9494843efd1c1f49eb0e730f2824cc66836349331a1eb95c1acd385533cfc72"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/packages/ui/src/components/popover.tsx",
+      "sha256": "9b48fea5bf196d63850b5b478194b6789b59c561089561f336bd08a7c6fca9f5"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/packages/ui/src/hooks/use-dismissable-layer.ts",
+      "sha256": "d05a629283e40fed011b49c3f815411502359a662db03bf210aa9326c077f937"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/packages/ui/test/popover.spec.tsx",
+      "sha256": "ebe404c3264c90e2019cf3861a29284cf93cbc0f91f478a4af1336e3a36926bf"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/lib/editor/card-name.ts",
+      "sha256": "d3164aa4017da18f8343c7c216c195af693bf159413f0dbeda261dd27694c125"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/apps/public-web/test/use-tool-mode.spec.ts",
+      "sha256": "14f56e2f30e5ae367cdc92694d0dddf1780c9bb2ad4ff4534ea711d21b4292e9"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/page-menu-transform-smoke.mjs",
+      "sha256": "ab47226ee962440d0a3d7269af565320f9e8b6abc5dbefbe1551c200e07af0e8"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/layout-reachability-smoke.mjs",
+      "sha256": "6fa24c6fad67049ced947d5041c25542aa1b87e23b4a1bdd13126b17032a1afc"
     }
   ],
   "artifacts": [
     {
       "path": "logs/lint.log",
-      "sha256": "6448c0f5dcdda21bd68bbe4515d9ee94de33ae2cf17903fc387dbaccae786aab"
+      "sha256": "7d2a3d138a5a576c7bca4cd78646d6e4bafbb47efc15e0022b92a7f8552e76b1"
     },
     {
       "path": "logs/typecheck.log",
-      "sha256": "930874a63892d5a8444adfb8d7e88db4b3f73569e70baa31dcb0f8ee81123048"
+      "sha256": "a2dd7c31da7924377284d6c6e08286d46a7bea2202f60ca607154aa159b4892e"
     },
     {
       "path": "logs/test.log",
-      "sha256": "024f689d219e9d0bd59dbec171abb0d436a419e6ee12c6ffc93b2bdac479401c"
+      "sha256": "d2f1905e81fb35be3efe01863e9c0c463535eafa554d94b020c698b44de1216e"
     },
     {
       "path": "logs/build.log",
-      "sha256": "c03d6035f59e363e6a96c4c353cfd01a2605394928834c48a4c0b43a8347a119"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/.ai/validation/frontend.json",
-      "sha256": "62414322288c958f32747250c020f8812a60beee146cbb883d4d5fca8d4e6483"
-    },
-    {
-      "path": "../../../../worktrees/MEMORIES-0010/.ai/validation/summary.json",
-      "sha256": "88995e721bda67f589c4959d8d172b755e843059217c2f9e463b49feed776261"
+      "sha256": "14574f93107c26243d3f66b713eeaa7a804e0ee54371947b79e197c0ca7ed70a"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/export-browser-smoke.json",
-      "sha256": "ce72f0255c0827f503938ea2d897a0c130f868f17e42196f45134266ab275d65"
+      "sha256": "d419c7dd63f2f689b7ce0366265460ca25440478ffb138cf6f9b4c05d94fb0c7"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity-matrix.json",
-      "sha256": "3ce694f2867e564a9562d5922510adb1285fb3f33c593679a199209d619d0a5f"
+      "sha256": "9f136fbfea935276ad882dfd4b2cbc7868b1f24d7741c7b18dfe72a8efb345a7"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-editor-375x812.png",
-      "sha256": "016d3f0939936806fc5a5b7798fc00be079e49c4371173ee97e910b5db48d197"
+      "sha256": "36d2686426b8ae8b16e28ad30385fb25ef59724e250c2f57b4f294425542d9bc"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-editor-375x812.png",
-      "sha256": "f7631efaba1d9cc8e44bd1f4d95719fc4b4e188f7d703ab2b3e884f218e99c0f"
+      "sha256": "2af52f91cc5fd14c1642800b9fea3f4d9129b27cc745d999da6ddae8b37856d9"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-editor-768x1024.png",
-      "sha256": "76bdc452d2c56aeb1020f0ede909262dbc698304c180900b7259fd599379c52a"
+      "sha256": "3ca422a52dc67c795a89e592117c35e28570ec79f88a23910ec68f174939a295"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-editor-768x1024.png",
-      "sha256": "6b31bc2c2ee16596d626a27442abee6d1bf081467fd230666bc579c44d4dc7cb"
+      "sha256": "941bd855c0c0913d23babecf5c8ad43e4bb50e56a6cad40a7631f54470d495f9"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-editor-1440x900.png",
-      "sha256": "d5573bc0504f783d0fac53d1fddcdf5f06854586e5fd9c220b1bdb019f11942a"
+      "sha256": "1f704ba2c93e1ad295ef97384c9198faf380812e89ef2c2fe2fd6a1ff8ef8b2b"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-editor-1440x900.png",
-      "sha256": "25464a7d5f3dc1cd2fe41a79562ba9785b375b72381253a90cdc348d411bae4e"
+      "sha256": "ed12d00a5894cdd40398127874501575acebb494d7bc4678a55d58271677ed75"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-dialog-375x812.png",
-      "sha256": "f00e5726a9d068564be18d08fddc742a6a41cfc28eb3ef2f19cefb3695e4d0a7"
+      "sha256": "db0a1709ca90f5ae5fe8c949d785ad32db948036a10c69c7a74dc06ff05befc4"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-dialog-375x812.png",
-      "sha256": "55167b2df09ed802b5a2072a8206fee36b08c90dde8e7fe242aa084df2be775c"
+      "sha256": "a55c5f04bfd7a763d680c0578d3a056b6914cec43a755647df97be08a0211791"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/.ai/validation/skills/design-system-usage.log",
-      "sha256": "bb165ee3e743378ec351eb0b53e96a2432022a7e2015f17bfe467325aa1e02f8"
+      "sha256": "f10e08d8664bd658de8798a7b3488c068984b5e927873e526c92a925f31325b8"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/.ai/validation/skills/prototype-migration.log",
@@ -567,95 +543,331 @@
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-finish-1440x900.png",
-      "sha256": "61c94093749e255a1f0d85e2042db58859506812ea260661ddfdf0c07fa0324c"
+      "sha256": "8a0f1af53677df1f60f6c8739ecf78db7a3bc62b574ede79dba0fc0b58b515c0"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-finish-375x812.png",
-      "sha256": "3d50699382d35102078b6a781b38b0384de934e880d737ac1c30abbde93ddd00"
+      "sha256": "2a0005794265a4247b2ac95c4c1a59a1dbf26acdace72069a7ae79ea815a539b"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-populated-1440x900.png",
-      "sha256": "deb96c3fb48355e9444782904fcc70551b9956f3837649677c3a8453111c6869"
+      "sha256": "34f96117840d836919b57d1d71ed4a9a30a526250b614c2c1993461cd8d1988f"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-populated-375x812.png",
-      "sha256": "7bd25c331809e863bec0dbc632e2c3d03dbe9a20d5835cd2bbbbc55c54b98a50"
+      "sha256": "6255eea1a636a1fbb9e181b7bf16fd565ff91c7a33f0410d5366798999728c43"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-populated-768x1024.png",
-      "sha256": "949822adc69e7814d4d989fcb7d2e89497ae872d75c2cc5b22fb01203dcb7073"
+      "sha256": "0e4801208f9c96bdebda4eaba7b324733f0825e57439a089b9e48a15753564d3"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-preview-1440x900.png",
-      "sha256": "b5ec88ba088cbe631f3e44d1e7a3872227237a5a5cb2934a87410c1594f2374b"
+      "sha256": "9d220122963d714e157b14f7f2351278f1cf7b4c4a28795c8526f8d7ccd2f279"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-tablet-drawer-768x1024.png",
-      "sha256": "b7534400cca3c484e43d9cf57e3e28ee04cb538d016f83e953976ecc38991d9d"
+      "sha256": "3877509ad53dfc22e8cc2eebafb0a3936cb072981e229d5275a3018d526b2f5d"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-finish-1440x900.png",
-      "sha256": "da7844ccabbb0acf21b6591ad33bbd4cf27c72484f46404326ef1621213f3c11"
+      "sha256": "9043974c2f40205326b9e7520421c0a7e8b00394bec129be5d906da8afdae9fd"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-finish-375x812.png",
-      "sha256": "235cfb791a7c29d3a38a7501026cad1c551f2c77b5e288fd9ba7300b03283326"
+      "sha256": "139e025d7a2064953cc2eea811b57ed18750c26db8e257217fb9f0822e85a99a"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-populated-1440x900.png",
-      "sha256": "68609d5d2cbf3d008c67fa10ddf5b01f5fec98150096ad2d150623c30c20fee3"
+      "sha256": "94727cf151f0508022a828374fd5a7cc7befa95079012b7205d879349f9bdfcf"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-populated-375x812.png",
-      "sha256": "f930620d2e9ef862c8242cfef638aad9e72ed0c11e7f36c6abaaa837750488d3"
+      "sha256": "a96a485f73064c891a3400fc775babea02832e7db80fdc5912a4a66b9037b37b"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-populated-768x1024.png",
-      "sha256": "5dd50fd29f6b28975d7df7dae2aa1f1804ff4c37a8534bc4c3635ee7406dcdf2"
+      "sha256": "ae7ffd1a1fed66157b4097d28691e8d23d8800446dfeb7268b4e39ee890faab9"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-preview-1440x900.png",
-      "sha256": "158e96db4286b01236d88c8914f1f2a60e70a555a986ab4634b862876c61cb32"
+      "sha256": "86b7c28eaa182b1f5507a65fa48d7d49b345a3f3c04ce1cd0050d5d84a5ea940"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-tablet-drawer-768x1024.png",
-      "sha256": "76bdc452d2c56aeb1020f0ede909262dbc698304c180900b7259fd599379c52a"
+      "sha256": "3ca422a52dc67c795a89e592117c35e28570ec79f88a23910ec68f174939a295"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-finish-768x1024.png",
-      "sha256": "4e16accda8b65ffeb956b1f3be6515c53622ffbfc1c11b2a1d1c5ada5cda9abb"
+      "sha256": "3d80d99f755091f05d2e2c29b426ca96258650db2d69d6508741225422513283"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-preview-dialog-desktop-1440x900.png",
-      "sha256": "6e8002418f93a1263f051d0baf821d0cdd34ee64a80c87cc3ef9529b853b756f"
+      "sha256": "be30bc32c3da364f1cdfc7df77b67d7fdf33a59a19a3da3b4c2acd529a99ce0d"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-preview-dialog-tablet-1440x900.png",
-      "sha256": "cd94af21e9da3f8cb2eb6a61482ae6a4ceae9793464b5b751232744c8aab7329"
+      "sha256": "2752ea876ee7282dc40d08583efb216fc51201ecfa526614c6aa8d7b92ff66a1"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/actual-upload-error-768x1024.png",
-      "sha256": "bc9639126b166e1f0a356434805bb1c5a6936bcad6f08c8bd780f0ec334f7d51"
+      "sha256": "aba368d99c2630c0fcd70da5f585084952963809cf33684922699a42000d223c"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-finish-768x1024.png",
-      "sha256": "60b52a0eb83ec2a6992c090a25e8d45d1a7929d14315e2bcdbd94dc16dd147d5"
+      "sha256": "43610e24e100f2b6254528be1c49fe57623e9e5ba4c33c538fae175817e20c5c"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-preview-dialog-desktop-1440x900.png",
-      "sha256": "89c601ecc7fb26a48813e6bd7ab6e182837f94d8143f9d1a11a2dec05b2abbb8"
+      "sha256": "075616977c02feb80c31c7f84acd806423368d38c16bafc0eba89cc7a6c76121"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-preview-dialog-tablet-1440x900.png",
-      "sha256": "67080c0a1ae17b695b8009460a263952e8690c1e312be3425bb94c9b05239132"
+      "sha256": "902a8a08f56a3ba9bfe0c2d91b12d552dae9afeee0da893cd26a02ce81ddfdef"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/reference-upload-error-768x1024.png",
-      "sha256": "b2a922820559a8924598238afe451bb098f8da04c34cd9f3f88f696d71f7b211"
+      "sha256": "8a0d8e6ff4ef2bf9bc6655ba251bcfcab280aaf67e5dc370529c5c5803e892da"
     },
     {
       "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/high-zoom-smoke.json",
-      "sha256": "f8314660c5aef0dd82e0c603183d5858de487323db78dfa223b53b65b0819880"
+      "sha256": "784be7be13d1fceb9182e9a0e8de5535d69ef50f3675807297991fa90626fad9"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/browser-navigation-smoke.json",
+      "sha256": "9e77694af78ceed92b3d50580718c93319f749a113e93e02576a7567f6c7c8b7"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity/invalid-upload-fixture.txt",
+      "sha256": "5464533c9647b67eb320c40ccc5959537c09102ae75388f6a7675b433e745c9d"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/font-export-delay-smoke.json",
+      "sha256": "e090d7d405f9395cb3aba408bab9471b57285a86a0fe78ad7bbdd92df3c25e21"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/negative-controls/font-export-delay-without-font-gate.log",
+      "sha256": "240fbf1c297f04cb74fae47179f2d8db079b028d54818fa03c6d7a9e118ba97b"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/.ai/validation/skills/acceptance-evidence.json",
+      "sha256": "812f989e66ca80aa673781fdf49aed6112b84395e34d0690dae53647dd46e0ef"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/.ai/validation/skills/acceptance-evidence-freshness.log",
+      "sha256": "b5b6f1b31c3d5e4d475e054a29ec7b98e71e83e180bf9d178aed65fd778cf9ce"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/slices/qu-n-l-trang-thi-p-tests.log",
+      "sha256": "55140c1ed6e25163ece18668f8f9d9f5c2089f7192419bb86b25b3639e582fae"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/slices/qu-n-l-trang-thi-p-validation.log",
+      "sha256": "04e7a037af481757a2b78442dc2ae52033cdead063a27cedb126b3ff8adcc4ec"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/slices/l-u-nh-p-history-v-b-o-v-d-li-u-tests.log",
+      "sha256": "0a0e0ffed849cad1b5829cff3fc95f24a39f76705e82874a872c620724312832"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/slices/l-u-nh-p-history-v-b-o-v-d-li-u-validation.log",
+      "sha256": "42b2dae1eeb1a4130e628854ba5cf569336d8aa3c3636390a097fe5760d34759"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/slices/xem-tr-c-tests.log",
+      "sha256": "597264e45a4878aef7d03da8565346e4735578c67aeb1548429985bb3579186f"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/slices/xem-tr-c-validation.log",
+      "sha256": "f39cb51e5e9c1c2a994cc2d236ddf511f1999911b20c3a1d8cb66a4bfe62e70f"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/slices/lu-ng-ho-n-t-t-chia-s-v-t-i-xu-ng-tests.log",
+      "sha256": "34f92af45be86b3c4541c6056452d6d73267282f6620801eca358d3c0529f003"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/slices/lu-ng-ho-n-t-t-chia-s-v-t-i-xu-ng-validation.log",
+      "sha256": "b9536a2a2ea714e9e2d482aa34e1fa239a7cd6a8e0ed505cbed4091614454ec2"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/slices/lu-ng-ho-n-t-t-chia-s-v-t-i-xu-ng-editor-core.log",
+      "sha256": "fa806c462cd0cbcded5845fe33c260a2861b82bdf44a00b7ff059f62ac98c3b8"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/slices/responsive-accessibility-v-ch-t-l-ng-ui-tests.log",
+      "sha256": "90c0270babee7379fa3eb901cb0ab850d623ea4e7fa7031e7385c5e738b703aa"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/slices/responsive-accessibility-v-ch-t-l-ng-ui-validation.log",
+      "sha256": "2cd951ac8db93b582bac18052cb356638c7fc2ee6998cc169c784e702b79acb7"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/.ai/validation/frontend.json",
+      "sha256": "5c5ebc45944af1183459a12d4a7380defd25483f0c3784e7af50985763fb23a8"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/.ai/validation/summary.json",
+      "sha256": "2308a493113a44c6fd852d12b685fcb200021866a9a7bfa589ee79b4c80f4de2"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/fidelity-measurements.json",
+      "sha256": "769c6e5f9becabca1e6e7627c4fa600c57eb619e797485524c9eeb8b511e2cd2"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/preview-viewport-smoke.json",
+      "sha256": "017508bb1b24eb0c309281982983a28d270d2bd54df51d0c3b1e005377e1fdd8"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/skills/fidelity-matrix-check.log",
+      "sha256": "79988e7fda456592c4913352b1a84fdcf2ef114e0047537845eb85c4d050bf24"
+    },
+    {
+      "path": "fidelity-matrix.json",
+      "sha256": "a2a3060c01de1ac980b7a0d3333bf4d5f1a2e137ac2a7c2d5cdaa70051ea55f2"
+    },
+    {
+      "path": "fidelity-measurements.json",
+      "sha256": "769c6e5f9becabca1e6e7627c4fa600c57eb619e797485524c9eeb8b511e2cd2"
+    },
+    {
+      "path": "fidelity/actual-dialog-375x812.png",
+      "sha256": "a55c5f04bfd7a763d680c0578d3a056b6914cec43a755647df97be08a0211791"
+    },
+    {
+      "path": "fidelity/actual-editor-1440x900.png",
+      "sha256": "ed12d00a5894cdd40398127874501575acebb494d7bc4678a55d58271677ed75"
+    },
+    {
+      "path": "fidelity/actual-editor-375x812.png",
+      "sha256": "2af52f91cc5fd14c1642800b9fea3f4d9129b27cc745d999da6ddae8b37856d9"
+    },
+    {
+      "path": "fidelity/actual-editor-768x1024.png",
+      "sha256": "941bd855c0c0913d23babecf5c8ad43e4bb50e56a6cad40a7631f54470d495f9"
+    },
+    {
+      "path": "fidelity/actual-finish-1440x900.png",
+      "sha256": "8a0f1af53677df1f60f6c8739ecf78db7a3bc62b574ede79dba0fc0b58b515c0"
+    },
+    {
+      "path": "fidelity/actual-finish-375x812.png",
+      "sha256": "2a0005794265a4247b2ac95c4c1a59a1dbf26acdace72069a7ae79ea815a539b"
+    },
+    {
+      "path": "fidelity/actual-finish-768x1024.png",
+      "sha256": "3d80d99f755091f05d2e2c29b426ca96258650db2d69d6508741225422513283"
+    },
+    {
+      "path": "fidelity/actual-populated-1440x900.png",
+      "sha256": "34f96117840d836919b57d1d71ed4a9a30a526250b614c2c1993461cd8d1988f"
+    },
+    {
+      "path": "fidelity/actual-populated-375x812.png",
+      "sha256": "6255eea1a636a1fbb9e181b7bf16fd565ff91c7a33f0410d5366798999728c43"
+    },
+    {
+      "path": "fidelity/actual-populated-768x1024.png",
+      "sha256": "0e4801208f9c96bdebda4eaba7b324733f0825e57439a089b9e48a15753564d3"
+    },
+    {
+      "path": "fidelity/actual-preview-1440x900.png",
+      "sha256": "9d220122963d714e157b14f7f2351278f1cf7b4c4a28795c8526f8d7ccd2f279"
+    },
+    {
+      "path": "fidelity/actual-preview-dialog-desktop-1440x900.png",
+      "sha256": "be30bc32c3da364f1cdfc7df77b67d7fdf33a59a19a3da3b4c2acd529a99ce0d"
+    },
+    {
+      "path": "fidelity/actual-preview-dialog-tablet-1440x900.png",
+      "sha256": "2752ea876ee7282dc40d08583efb216fc51201ecfa526614c6aa8d7b92ff66a1"
+    },
+    {
+      "path": "fidelity/actual-tablet-drawer-768x1024.png",
+      "sha256": "3877509ad53dfc22e8cc2eebafb0a3936cb072981e229d5275a3018d526b2f5d"
+    },
+    {
+      "path": "fidelity/actual-upload-error-768x1024.png",
+      "sha256": "aba368d99c2630c0fcd70da5f585084952963809cf33684922699a42000d223c"
+    },
+    {
+      "path": "fidelity/reference-dialog-375x812.png",
+      "sha256": "db0a1709ca90f5ae5fe8c949d785ad32db948036a10c69c7a74dc06ff05befc4"
+    },
+    {
+      "path": "fidelity/reference-editor-1440x900.png",
+      "sha256": "1f704ba2c93e1ad295ef97384c9198faf380812e89ef2c2fe2fd6a1ff8ef8b2b"
+    },
+    {
+      "path": "fidelity/reference-editor-375x812.png",
+      "sha256": "36d2686426b8ae8b16e28ad30385fb25ef59724e250c2f57b4f294425542d9bc"
+    },
+    {
+      "path": "fidelity/reference-editor-768x1024.png",
+      "sha256": "3ca422a52dc67c795a89e592117c35e28570ec79f88a23910ec68f174939a295"
+    },
+    {
+      "path": "fidelity/reference-finish-1440x900.png",
+      "sha256": "9043974c2f40205326b9e7520421c0a7e8b00394bec129be5d906da8afdae9fd"
+    },
+    {
+      "path": "fidelity/reference-finish-375x812.png",
+      "sha256": "139e025d7a2064953cc2eea811b57ed18750c26db8e257217fb9f0822e85a99a"
+    },
+    {
+      "path": "fidelity/reference-finish-768x1024.png",
+      "sha256": "43610e24e100f2b6254528be1c49fe57623e9e5ba4c33c538fae175817e20c5c"
+    },
+    {
+      "path": "fidelity/reference-populated-1440x900.png",
+      "sha256": "94727cf151f0508022a828374fd5a7cc7befa95079012b7205d879349f9bdfcf"
+    },
+    {
+      "path": "fidelity/reference-populated-375x812.png",
+      "sha256": "a96a485f73064c891a3400fc775babea02832e7db80fdc5912a4a66b9037b37b"
+    },
+    {
+      "path": "fidelity/reference-populated-768x1024.png",
+      "sha256": "ae7ffd1a1fed66157b4097d28691e8d23d8800446dfeb7268b4e39ee890faab9"
+    },
+    {
+      "path": "fidelity/reference-preview-1440x900.png",
+      "sha256": "86b7c28eaa182b1f5507a65fa48d7d49b345a3f3c04ce1cd0050d5d84a5ea940"
+    },
+    {
+      "path": "fidelity/reference-preview-dialog-desktop-1440x900.png",
+      "sha256": "075616977c02feb80c31c7f84acd806423368d38c16bafc0eba89cc7a6c76121"
+    },
+    {
+      "path": "fidelity/reference-preview-dialog-tablet-1440x900.png",
+      "sha256": "902a8a08f56a3ba9bfe0c2d91b12d552dae9afeee0da893cd26a02ce81ddfdef"
+    },
+    {
+      "path": "fidelity/reference-tablet-drawer-768x1024.png",
+      "sha256": "3ca422a52dc67c795a89e592117c35e28570ec79f88a23910ec68f174939a295"
+    },
+    {
+      "path": "fidelity/reference-upload-error-768x1024.png",
+      "sha256": "8a0d8e6ff4ef2bf9bc6655ba251bcfcab280aaf67e5dc370529c5c5803e892da"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/export-geometry-parity-smoke.json",
+      "sha256": "9d756f74107c4db57adf3c7f5f1a23429d02ddc665b6fdb8f8fd6d8fc49acc91"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/page-menu-transform-smoke.json",
+      "sha256": "855970d3338dadd69f0dd42efddef7216a5f7bbd371d65254769f6b3606decad"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0010/frontend/.ai/validation/layout-reachability-smoke.json",
+      "sha256": "d42f88cba9e564440be0be94f11aa5f3bfa2a97cedcd66cfe42587b74d78d64c"
     }
-  ]
+  ],
+  "validation_artifact_refresh": {
+    "command": "./ai/bin/ai task validate-code MEMORIES-0010 --tier full",
+    "generated_at": "2026-11-30T11:42:01+07:00",
+    "artifacts": [
+      "frontend.json",
+      "summary.json"
+    ]
+  }
 }

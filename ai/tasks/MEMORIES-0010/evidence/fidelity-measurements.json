@@ -1,0 +1,1966 @@
+{
+  "generatedBy": ".ai/validation/capture-fidelity.mjs",
+  "comparison": {
+    "tool": ".ai/validation/lib/image-diff.mjs#compareScreenshots",
+    "tool_version": "1.0.0",
+    "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; score = mismatched blocks / compared blocks (lower is better)"
+  },
+  "materialParityThreshold": 0.75,
+  "defaultMaxMismatchScore": 0.25,
+  "approvedExceptionSource": "ai/tasks/MEMORIES-0010/task.md#user-approved-fidelity-waiver-2026-09-06",
+  "cells": [
+    {
+      "state": "editor-blank",
+      "viewport": "375x812",
+      "status": "passed",
+      "score": 0.2083,
+      "threshold": 0.25,
+      "approvedException": null,
+      "notes": "Automated checks passed: no horizontal overflow at 375x812, and 80/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.2083; threshold 0.25). Coarse region color/layout comparison, not pixel-identical rendering. Known implementation difference: default right panel is \"select an element\" instead of the prototype's always-present page-settings panel, and the top bar carries a required real \"Lưu bản nháp\" button (plus, at 375px, the full required zoom/undo/redo/help/preview/hoàn tất set) the prototype has no equivalent for — see this script's KNOWN_DEVIATIONS doc comment.",
+      "canvasGeometry": {
+        "applied": false,
+        "reference": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 415
+        },
+        "actual": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 414
+        }
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "canvasRect": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 414
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "canvasRect": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 415
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 375,
+          "height": 812
+        },
+        "actualSize": {
+          "width": 375,
+          "height": 812
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 304,
+        "comparedBlocks": 384,
+        "matchRatio": 0.792,
+        "mismatchedBlockCount": 80,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 0,
+            "row": 12,
+            "distance": 184
+          },
+          {
+            "column": 1,
+            "row": 12,
+            "distance": 175
+          },
+          {
+            "column": 2,
+            "row": 12,
+            "distance": 173
+          },
+          {
+            "column": 3,
+            "row": 12,
+            "distance": 166
+          },
+          {
+            "column": 4,
+            "row": 12,
+            "distance": 168
+          },
+          {
+            "column": 5,
+            "row": 12,
+            "distance": 165
+          },
+          {
+            "column": 6,
+            "row": 12,
+            "distance": 131
+          },
+          {
+            "column": 7,
+            "row": 12,
+            "distance": 96
+          },
+          {
+            "column": 8,
+            "row": 12,
+            "distance": 91
+          },
+          {
+            "column": 9,
+            "row": 12,
+            "distance": 94
+          },
+          {
+            "column": 10,
+            "row": 12,
+            "distance": 95
+          },
+          {
+            "column": 11,
+            "row": 12,
+            "distance": 94
+          }
+        ]
+      }
+    },
+    {
+      "state": "editor-populated",
+      "viewport": "375x812",
+      "status": "passed",
+      "score": 0.2604,
+      "threshold": 0.2604,
+      "approvedException": {
+        "source": "ai/tasks/MEMORIES-0010/task.md#user-approved-fidelity-waiver-2026-09-06",
+        "maxScore": 0.2604,
+        "reason": "same default right-panel and top-bar differences as editor-blank — see this script's KNOWN_DEVIATIONS doc comment."
+      },
+      "notes": "Automated checks passed: no horizontal overflow at 375x812, and 100/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.2604; threshold 0.2604, approved-exception tolerance). Coarse region color/layout comparison, not pixel-identical rendering. Approved exception (ai/tasks/MEMORIES-0010/task.md#user-approved-fidelity-waiver-2026-09-06): same default right-panel and top-bar differences as editor-blank — see this script's KNOWN_DEVIATIONS doc comment.",
+      "canvasGeometry": {
+        "applied": false,
+        "reference": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 415
+        },
+        "actual": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 414
+        }
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "canvasRect": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 414
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "canvasRect": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 415
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 375,
+          "height": 812
+        },
+        "actualSize": {
+          "width": 375,
+          "height": 812
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 284,
+        "comparedBlocks": 384,
+        "matchRatio": 0.74,
+        "mismatchedBlockCount": 100,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 6,
+            "row": 6,
+            "distance": 47
+          },
+          {
+            "column": 17,
+            "row": 6,
+            "distance": 57
+          },
+          {
+            "column": 6,
+            "row": 7,
+            "distance": 59
+          },
+          {
+            "column": 17,
+            "row": 7,
+            "distance": 69
+          },
+          {
+            "column": 7,
+            "row": 8,
+            "distance": 66
+          },
+          {
+            "column": 8,
+            "row": 8,
+            "distance": 69
+          },
+          {
+            "column": 9,
+            "row": 8,
+            "distance": 61
+          },
+          {
+            "column": 10,
+            "row": 8,
+            "distance": 65
+          },
+          {
+            "column": 11,
+            "row": 8,
+            "distance": 64
+          },
+          {
+            "column": 12,
+            "row": 8,
+            "distance": 67
+          },
+          {
+            "column": 13,
+            "row": 8,
+            "distance": 67
+          },
+          {
+            "column": 14,
+            "row": 8,
+            "distance": 69
+          }
+        ]
+      }
+    },
+    {
+      "state": "editor-blank",
+      "viewport": "768x1024",
+      "status": "passed",
+      "score": 0.0365,
+      "threshold": 0.25,
+      "approvedException": null,
+      "notes": "Automated checks passed: no horizontal overflow at 768x1024, painted page within 12px of the reference (delta {\"x\":0,\"y\":0,\"width\":0,\"height\":0}), and 14/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.0365; threshold 0.25). Coarse region color/layout comparison, not pixel-identical rendering. Known implementation difference: default right panel is \"select an element\" instead of the prototype's always-present page-settings panel, and the top bar carries a required real \"Lưu bản nháp\" button (plus, at 375px, the full required zoom/undo/redo/help/preview/hoàn tất set) the prototype has no equivalent for — see this script's KNOWN_DEVIATIONS doc comment.",
+      "canvasGeometry": {
+        "applied": true,
+        "reference": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        },
+        "actual": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        },
+        "delta": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "tolerancePx": 12,
+        "passed": true
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "canvasRect": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "canvasRect": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 768,
+          "height": 1024
+        },
+        "actualSize": {
+          "width": 768,
+          "height": 1024
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 370,
+        "comparedBlocks": 384,
+        "matchRatio": 0.964,
+        "mismatchedBlockCount": 14,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 8,
+            "row": 13,
+            "distance": 73
+          },
+          {
+            "column": 9,
+            "row": 13,
+            "distance": 88
+          },
+          {
+            "column": 10,
+            "row": 13,
+            "distance": 86
+          },
+          {
+            "column": 11,
+            "row": 13,
+            "distance": 89
+          },
+          {
+            "column": 12,
+            "row": 13,
+            "distance": 87
+          },
+          {
+            "column": 13,
+            "row": 13,
+            "distance": 86
+          },
+          {
+            "column": 14,
+            "row": 13,
+            "distance": 94
+          },
+          {
+            "column": 15,
+            "row": 13,
+            "distance": 75
+          },
+          {
+            "column": 9,
+            "row": 14,
+            "distance": 43
+          },
+          {
+            "column": 10,
+            "row": 14,
+            "distance": 43
+          },
+          {
+            "column": 11,
+            "row": 14,
+            "distance": 43
+          },
+          {
+            "column": 12,
+            "row": 14,
+            "distance": 43
+          }
+        ]
+      }
+    },
+    {
+      "state": "editor-populated",
+      "viewport": "768x1024",
+      "status": "passed",
+      "score": 0.0755,
+      "threshold": 0.25,
+      "approvedException": null,
+      "notes": "Automated checks passed: no horizontal overflow at 768x1024, painted page within 12px of the reference (delta {\"x\":0,\"y\":0,\"width\":0,\"height\":0}), and 29/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.0755; threshold 0.25). Coarse region color/layout comparison, not pixel-identical rendering. Known implementation difference: same default right-panel and top-bar differences as editor-blank — see this script's KNOWN_DEVIATIONS doc comment.",
+      "canvasGeometry": {
+        "applied": true,
+        "reference": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        },
+        "actual": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        },
+        "delta": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "tolerancePx": 12,
+        "passed": true
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "canvasRect": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "canvasRect": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 768,
+          "height": 1024
+        },
+        "actualSize": {
+          "width": 768,
+          "height": 1024
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 355,
+        "comparedBlocks": 384,
+        "matchRatio": 0.924,
+        "mismatchedBlockCount": 29,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 8,
+            "row": 5,
+            "distance": 57
+          },
+          {
+            "column": 17,
+            "row": 5,
+            "distance": 42
+          },
+          {
+            "column": 18,
+            "row": 5,
+            "distance": 51
+          },
+          {
+            "column": 8,
+            "row": 6,
+            "distance": 47
+          },
+          {
+            "column": 18,
+            "row": 6,
+            "distance": 57
+          },
+          {
+            "column": 8,
+            "row": 7,
+            "distance": 48
+          },
+          {
+            "column": 18,
+            "row": 7,
+            "distance": 58
+          },
+          {
+            "column": 8,
+            "row": 8,
+            "distance": 49
+          },
+          {
+            "column": 18,
+            "row": 8,
+            "distance": 60
+          },
+          {
+            "column": 8,
+            "row": 9,
+            "distance": 51
+          },
+          {
+            "column": 18,
+            "row": 9,
+            "distance": 61
+          },
+          {
+            "column": 8,
+            "row": 11,
+            "distance": 106
+          }
+        ]
+      }
+    },
+    {
+      "state": "editor-blank",
+      "viewport": "1440x900",
+      "status": "passed",
+      "score": 0.026,
+      "threshold": 0.25,
+      "approvedException": null,
+      "notes": "Automated checks passed: no horizontal overflow at 1440x900, painted page within 12px of the reference (delta {\"x\":0,\"y\":0,\"width\":0,\"height\":0}), and 10/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.026; threshold 0.25). Coarse region color/layout comparison, not pixel-identical rendering. Known implementation difference: default right panel is \"select an element\" instead of the prototype's always-present page-settings panel, and the top bar carries a required real \"Lưu bản nháp\" button (plus, at 375px, the full required zoom/undo/redo/help/preview/hoàn tất set) the prototype has no equivalent for — see this script's KNOWN_DEVIATIONS doc comment.",
+      "canvasGeometry": {
+        "applied": true,
+        "reference": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        },
+        "actual": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        },
+        "delta": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "tolerancePx": 12,
+        "passed": true
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "canvasRect": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "canvasRect": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 1440,
+          "height": 900
+        },
+        "actualSize": {
+          "width": 1440,
+          "height": 900
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 374,
+        "comparedBlocks": 384,
+        "matchRatio": 0.974,
+        "mismatchedBlockCount": 10,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 2,
+            "row": 9,
+            "distance": 53
+          },
+          {
+            "column": 4,
+            "row": 9,
+            "distance": 46
+          },
+          {
+            "column": 4,
+            "row": 12,
+            "distance": 101
+          },
+          {
+            "column": 5,
+            "row": 12,
+            "distance": 94
+          },
+          {
+            "column": 4,
+            "row": 13,
+            "distance": 126
+          },
+          {
+            "column": 5,
+            "row": 13,
+            "distance": 108
+          },
+          {
+            "column": 10,
+            "row": 13,
+            "distance": 139
+          },
+          {
+            "column": 11,
+            "row": 13,
+            "distance": 142
+          },
+          {
+            "column": 12,
+            "row": 13,
+            "distance": 140
+          },
+          {
+            "column": 13,
+            "row": 13,
+            "distance": 143
+          }
+        ]
+      }
+    },
+    {
+      "state": "editor-populated",
+      "viewport": "1440x900",
+      "status": "passed",
+      "score": 0.0313,
+      "threshold": 0.25,
+      "approvedException": null,
+      "notes": "Automated checks passed: no horizontal overflow at 1440x900, painted page within 12px of the reference (delta {\"x\":0,\"y\":0,\"width\":0,\"height\":0}), and 12/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.0313; threshold 0.25). Coarse region color/layout comparison, not pixel-identical rendering. Known implementation difference: same default right-panel and top-bar differences as editor-blank — see this script's KNOWN_DEVIATIONS doc comment.",
+      "canvasGeometry": {
+        "applied": true,
+        "reference": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        },
+        "actual": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        },
+        "delta": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "tolerancePx": 12,
+        "passed": true
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "canvasRect": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "canvasRect": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 1440,
+          "height": 900
+        },
+        "actualSize": {
+          "width": 1440,
+          "height": 900
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 372,
+        "comparedBlocks": 384,
+        "matchRatio": 0.969,
+        "mismatchedBlockCount": 12,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 14,
+            "row": 5,
+            "distance": 45
+          },
+          {
+            "column": 10,
+            "row": 10,
+            "distance": 84
+          },
+          {
+            "column": 11,
+            "row": 10,
+            "distance": 80
+          },
+          {
+            "column": 12,
+            "row": 10,
+            "distance": 78
+          },
+          {
+            "column": 13,
+            "row": 10,
+            "distance": 82
+          },
+          {
+            "column": 10,
+            "row": 11,
+            "distance": 123
+          },
+          {
+            "column": 11,
+            "row": 11,
+            "distance": 124
+          },
+          {
+            "column": 12,
+            "row": 11,
+            "distance": 126
+          },
+          {
+            "column": 13,
+            "row": 11,
+            "distance": 123
+          },
+          {
+            "column": 10,
+            "row": 12,
+            "distance": 56
+          },
+          {
+            "column": 13,
+            "row": 12,
+            "distance": 58
+          },
+          {
+            "column": 13,
+            "row": 13,
+            "distance": 43
+          }
+        ]
+      }
+    },
+    {
+      "state": "finish-checklist",
+      "viewport": "375x812",
+      "status": "passed",
+      "score": 0.3021,
+      "threshold": 0.3021,
+      "approvedException": {
+        "source": "ai/tasks/MEMORIES-0010/task.md#user-approved-fidelity-waiver-2026-09-06",
+        "maxScore": 0.3021,
+        "reason": "same top-bar-visible-above-the-dialog difference as editor-blank/editor-populated at small viewports — see this script's KNOWN_DEVIATIONS doc comment."
+      },
+      "notes": "Automated checks passed: no horizontal overflow at 375x812, and 116/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.3021; threshold 0.3021, approved-exception tolerance). Coarse region color/layout comparison, not pixel-identical rendering. Approved exception (ai/tasks/MEMORIES-0010/task.md#user-approved-fidelity-waiver-2026-09-06): same top-bar-visible-above-the-dialog difference as editor-blank/editor-populated at small viewports — see this script's KNOWN_DEVIATIONS doc comment.",
+      "canvasGeometry": {
+        "applied": false,
+        "reference": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 415
+        },
+        "actual": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 414
+        }
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "canvasRect": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 414
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "canvasRect": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 415
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 375,
+          "height": 812
+        },
+        "actualSize": {
+          "width": 375,
+          "height": 812
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 268,
+        "comparedBlocks": 384,
+        "matchRatio": 0.698,
+        "mismatchedBlockCount": 116,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 2,
+            "row": 1,
+            "distance": 64
+          },
+          {
+            "column": 3,
+            "row": 1,
+            "distance": 66
+          },
+          {
+            "column": 4,
+            "row": 1,
+            "distance": 64
+          },
+          {
+            "column": 5,
+            "row": 1,
+            "distance": 61
+          },
+          {
+            "column": 6,
+            "row": 1,
+            "distance": 67
+          },
+          {
+            "column": 7,
+            "row": 1,
+            "distance": 67
+          },
+          {
+            "column": 8,
+            "row": 1,
+            "distance": 67
+          },
+          {
+            "column": 9,
+            "row": 1,
+            "distance": 67
+          },
+          {
+            "column": 10,
+            "row": 1,
+            "distance": 67
+          },
+          {
+            "column": 11,
+            "row": 1,
+            "distance": 65
+          },
+          {
+            "column": 12,
+            "row": 1,
+            "distance": 66
+          },
+          {
+            "column": 13,
+            "row": 1,
+            "distance": 65
+          }
+        ]
+      }
+    },
+    {
+      "state": "finish-checklist",
+      "viewport": "768x1024",
+      "status": "passed",
+      "score": 0.0521,
+      "threshold": 0.25,
+      "approvedException": null,
+      "notes": "Automated checks passed: no horizontal overflow at 768x1024, painted page within 12px of the reference (delta {\"x\":0,\"y\":0,\"width\":0,\"height\":0}), and 20/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.0521; threshold 0.25). Coarse region color/layout comparison, not pixel-identical rendering. Known implementation difference: same top-bar-visible-above-the-dialog difference as editor-blank/editor-populated at small viewports — see this script's KNOWN_DEVIATIONS doc comment.",
+      "canvasGeometry": {
+        "applied": true,
+        "reference": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        },
+        "actual": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        },
+        "delta": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "tolerancePx": 12,
+        "passed": true
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "canvasRect": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "canvasRect": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 768,
+          "height": 1024
+        },
+        "actualSize": {
+          "width": 768,
+          "height": 1024
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 364,
+        "comparedBlocks": 384,
+        "matchRatio": 0.948,
+        "mismatchedBlockCount": 20,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 2,
+            "row": 4,
+            "distance": 41
+          },
+          {
+            "column": 2,
+            "row": 5,
+            "distance": 41
+          },
+          {
+            "column": 2,
+            "row": 6,
+            "distance": 41
+          },
+          {
+            "column": 2,
+            "row": 7,
+            "distance": 41
+          },
+          {
+            "column": 2,
+            "row": 8,
+            "distance": 41
+          },
+          {
+            "column": 2,
+            "row": 9,
+            "distance": 41
+          },
+          {
+            "column": 2,
+            "row": 10,
+            "distance": 41
+          },
+          {
+            "column": 2,
+            "row": 11,
+            "distance": 42
+          },
+          {
+            "column": 17,
+            "row": 11,
+            "distance": 42
+          },
+          {
+            "column": 18,
+            "row": 11,
+            "distance": 94
+          },
+          {
+            "column": 19,
+            "row": 11,
+            "distance": 97
+          },
+          {
+            "column": 3,
+            "row": 12,
+            "distance": 45
+          }
+        ]
+      }
+    },
+    {
+      "state": "finish-checklist",
+      "viewport": "1440x900",
+      "status": "passed",
+      "score": 0.0208,
+      "threshold": 0.25,
+      "approvedException": null,
+      "notes": "Automated checks passed: no horizontal overflow at 1440x900, painted page within 12px of the reference (delta {\"x\":0,\"y\":0,\"width\":0,\"height\":0}), and 8/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.0208; threshold 0.25). Coarse region color/layout comparison, not pixel-identical rendering.",
+      "canvasGeometry": {
+        "applied": true,
+        "reference": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        },
+        "actual": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        },
+        "delta": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "tolerancePx": 12,
+        "passed": true
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "canvasRect": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "canvasRect": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 1440,
+          "height": 900
+        },
+        "actualSize": {
+          "width": 1440,
+          "height": 900
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 376,
+        "comparedBlocks": 384,
+        "matchRatio": 0.979,
+        "mismatchedBlockCount": 8,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 15,
+            "row": 11,
+            "distance": 49
+          },
+          {
+            "column": 7,
+            "row": 12,
+            "distance": 50
+          },
+          {
+            "column": 10,
+            "row": 12,
+            "distance": 112
+          },
+          {
+            "column": 11,
+            "row": 12,
+            "distance": 112
+          },
+          {
+            "column": 12,
+            "row": 12,
+            "distance": 111
+          },
+          {
+            "column": 13,
+            "row": 12,
+            "distance": 116
+          },
+          {
+            "column": 15,
+            "row": 12,
+            "distance": 77
+          },
+          {
+            "column": 16,
+            "row": 12,
+            "distance": 64
+          }
+        ]
+      }
+    },
+    {
+      "state": "onboarding-dialog",
+      "viewport": "375x812",
+      "status": "passed",
+      "score": 0.276,
+      "threshold": 0.276,
+      "approvedException": {
+        "source": "ai/tasks/MEMORIES-0010/task.md#user-approved-fidelity-waiver-2026-09-06",
+        "maxScore": 0.276,
+        "reason": "mobile bottom sheet is a fixed near-fullscreen `Drawer` (already-reviewed, required for focus-trapped mobile presentation) instead of the prototype's single always-centered, 24px-margin modal at any width — see this script's KNOWN_DEVIATIONS doc comment."
+      },
+      "notes": "Automated checks passed: no horizontal overflow at 375x812, and 106/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.276; threshold 0.276, approved-exception tolerance). Coarse region color/layout comparison, not pixel-identical rendering. Approved exception (ai/tasks/MEMORIES-0010/task.md#user-approved-fidelity-waiver-2026-09-06): mobile bottom sheet is a fixed near-fullscreen `Drawer` (already-reviewed, required for focus-trapped mobile presentation) instead of the prototype's single always-centered, 24px-margin modal at any width — see this script's KNOWN_DEVIATIONS doc comment.",
+      "canvasGeometry": {
+        "applied": false,
+        "reference": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 415
+        },
+        "actual": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 414
+        }
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "canvasRect": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 414
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "canvasRect": {
+          "x": 32,
+          "y": 194,
+          "width": 311,
+          "height": 415
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 375,
+          "height": 812
+        },
+        "actualSize": {
+          "width": 375,
+          "height": 812
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 278,
+        "comparedBlocks": 384,
+        "matchRatio": 0.724,
+        "mismatchedBlockCount": 106,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 2,
+            "row": 1,
+            "distance": 97
+          },
+          {
+            "column": 3,
+            "row": 1,
+            "distance": 68
+          },
+          {
+            "column": 4,
+            "row": 1,
+            "distance": 68
+          },
+          {
+            "column": 5,
+            "row": 1,
+            "distance": 70
+          },
+          {
+            "column": 6,
+            "row": 1,
+            "distance": 80
+          },
+          {
+            "column": 7,
+            "row": 1,
+            "distance": 74
+          },
+          {
+            "column": 8,
+            "row": 1,
+            "distance": 72
+          },
+          {
+            "column": 9,
+            "row": 1,
+            "distance": 65
+          },
+          {
+            "column": 10,
+            "row": 1,
+            "distance": 77
+          },
+          {
+            "column": 11,
+            "row": 1,
+            "distance": 67
+          },
+          {
+            "column": 12,
+            "row": 1,
+            "distance": 64
+          },
+          {
+            "column": 13,
+            "row": 1,
+            "distance": 78
+          }
+        ]
+      }
+    },
+    {
+      "state": "tablet-resource-drawer",
+      "viewport": "768x1024",
+      "status": "passed",
+      "score": 0.5781,
+      "threshold": 0.5781,
+      "approvedException": {
+        "source": "ai/tasks/MEMORIES-0010/task.md#user-approved-fidelity-waiver-2026-09-06",
+        "maxScore": 0.5781,
+        "reason": "tablet resource panel is the required focus-trapped drawer overlay (\"Tablet dùng overlay/drawer cho resource/properties panel...\"); the prototype has no reachable equivalent state at 768px, so the reference is a proxy capture."
+      },
+      "notes": "Automated checks passed: no horizontal overflow at 768x1024, painted page within 12px of the reference (delta {\"x\":0,\"y\":0,\"width\":0,\"height\":0}), and 222/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.5781; threshold 0.5781, approved-exception tolerance). Coarse region color/layout comparison, not pixel-identical rendering. Approved exception (ai/tasks/MEMORIES-0010/task.md#user-approved-fidelity-waiver-2026-09-06): tablet resource panel is the required focus-trapped drawer overlay (\"Tablet dùng overlay/drawer cho resource/properties panel...\"); the prototype has no reachable equivalent state at 768px, so the reference is a proxy capture. Reference is a proxy state (no responsive drawer in the prototype; reference is its own blank editor at this viewport), not a 1:1 prototype interaction.",
+      "canvasGeometry": {
+        "applied": true,
+        "reference": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        },
+        "actual": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        },
+        "delta": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "tolerancePx": 12,
+        "passed": true
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "canvasRect": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "canvasRect": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 768,
+          "height": 1024
+        },
+        "actualSize": {
+          "width": 768,
+          "height": 1024
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 162,
+        "comparedBlocks": 384,
+        "matchRatio": 0.422,
+        "mismatchedBlockCount": 222,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 10,
+            "row": 0,
+            "distance": 104
+          },
+          {
+            "column": 11,
+            "row": 0,
+            "distance": 107
+          },
+          {
+            "column": 12,
+            "row": 0,
+            "distance": 104
+          },
+          {
+            "column": 13,
+            "row": 0,
+            "distance": 94
+          },
+          {
+            "column": 14,
+            "row": 0,
+            "distance": 94
+          },
+          {
+            "column": 15,
+            "row": 0,
+            "distance": 87
+          },
+          {
+            "column": 16,
+            "row": 0,
+            "distance": 79
+          },
+          {
+            "column": 17,
+            "row": 0,
+            "distance": 87
+          },
+          {
+            "column": 18,
+            "row": 0,
+            "distance": 94
+          },
+          {
+            "column": 19,
+            "row": 0,
+            "distance": 102
+          },
+          {
+            "column": 20,
+            "row": 0,
+            "distance": 94
+          },
+          {
+            "column": 21,
+            "row": 0,
+            "distance": 102
+          }
+        ]
+      }
+    },
+    {
+      "state": "preview-dialog",
+      "viewport": "1440x900",
+      "status": "passed",
+      "score": 0.0234,
+      "threshold": 0.25,
+      "approvedException": null,
+      "notes": "Automated checks passed: no horizontal overflow at 1440x900, painted page within 12px of the reference (delta {\"x\":0,\"y\":0,\"width\":0,\"height\":0}), and 9/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.0234; threshold 0.25). Coarse region color/layout comparison, not pixel-identical rendering.",
+      "canvasGeometry": {
+        "applied": true,
+        "reference": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        },
+        "actual": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        },
+        "delta": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "tolerancePx": 12,
+        "passed": true
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "canvasRect": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "canvasRect": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 1440,
+          "height": 900
+        },
+        "actualSize": {
+          "width": 1440,
+          "height": 900
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 375,
+        "comparedBlocks": 384,
+        "matchRatio": 0.977,
+        "mismatchedBlockCount": 9,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 19,
+            "row": 0,
+            "distance": 42
+          },
+          {
+            "column": 10,
+            "row": 2,
+            "distance": 50
+          },
+          {
+            "column": 11,
+            "row": 2,
+            "distance": 50
+          },
+          {
+            "column": 12,
+            "row": 2,
+            "distance": 50
+          },
+          {
+            "column": 13,
+            "row": 2,
+            "distance": 50
+          },
+          {
+            "column": 10,
+            "row": 12,
+            "distance": 132
+          },
+          {
+            "column": 11,
+            "row": 12,
+            "distance": 133
+          },
+          {
+            "column": 12,
+            "row": 12,
+            "distance": 132
+          },
+          {
+            "column": 13,
+            "row": 12,
+            "distance": 136
+          }
+        ]
+      }
+    },
+    {
+      "state": "preview-dialog-tablet",
+      "viewport": "1440x900",
+      "status": "passed",
+      "score": 0.0417,
+      "threshold": 0.25,
+      "approvedException": null,
+      "notes": "Automated checks passed: no horizontal overflow at 1440x900, painted page within 12px of the reference (delta {\"x\":0,\"y\":0,\"width\":0,\"height\":0}), and 16/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.0417; threshold 0.25). Coarse region color/layout comparison, not pixel-identical rendering.",
+      "canvasGeometry": {
+        "applied": true,
+        "reference": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        },
+        "actual": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        },
+        "delta": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "tolerancePx": 12,
+        "passed": true
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "canvasRect": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "canvasRect": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 1440,
+          "height": 900
+        },
+        "actualSize": {
+          "width": 1440,
+          "height": 900
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 368,
+        "comparedBlocks": 384,
+        "matchRatio": 0.958,
+        "mismatchedBlockCount": 16,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 8,
+            "row": 1,
+            "distance": 72
+          },
+          {
+            "column": 9,
+            "row": 1,
+            "distance": 72
+          },
+          {
+            "column": 10,
+            "row": 1,
+            "distance": 72
+          },
+          {
+            "column": 11,
+            "row": 1,
+            "distance": 72
+          },
+          {
+            "column": 12,
+            "row": 1,
+            "distance": 72
+          },
+          {
+            "column": 13,
+            "row": 1,
+            "distance": 72
+          },
+          {
+            "column": 14,
+            "row": 1,
+            "distance": 72
+          },
+          {
+            "column": 15,
+            "row": 1,
+            "distance": 72
+          },
+          {
+            "column": 10,
+            "row": 12,
+            "distance": 136
+          },
+          {
+            "column": 11,
+            "row": 12,
+            "distance": 137
+          },
+          {
+            "column": 12,
+            "row": 12,
+            "distance": 136
+          },
+          {
+            "column": 13,
+            "row": 12,
+            "distance": 140
+          }
+        ]
+      }
+    },
+    {
+      "state": "preview-dialog-desktop",
+      "viewport": "1440x900",
+      "status": "passed",
+      "score": 0.0495,
+      "threshold": 0.25,
+      "approvedException": null,
+      "notes": "Automated checks passed: no horizontal overflow at 1440x900, painted page within 12px of the reference (delta {\"x\":0,\"y\":0,\"width\":0,\"height\":0}), and 19/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.0495; threshold 0.25). Coarse region color/layout comparison, not pixel-identical rendering.",
+      "canvasGeometry": {
+        "applied": true,
+        "reference": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        },
+        "actual": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        },
+        "delta": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "tolerancePx": 12,
+        "passed": true
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "canvasRect": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "canvasRect": {
+          "x": 507,
+          "y": 96,
+          "width": 507,
+          "height": 676
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 1440,
+          "height": 900
+        },
+        "actualSize": {
+          "width": 1440,
+          "height": 900
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 365,
+        "comparedBlocks": 384,
+        "matchRatio": 0.951,
+        "mismatchedBlockCount": 19,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 20,
+            "row": 0,
+            "distance": 40
+          },
+          {
+            "column": 5,
+            "row": 3,
+            "distance": 48
+          },
+          {
+            "column": 6,
+            "row": 3,
+            "distance": 48
+          },
+          {
+            "column": 7,
+            "row": 3,
+            "distance": 48
+          },
+          {
+            "column": 8,
+            "row": 3,
+            "distance": 48
+          },
+          {
+            "column": 9,
+            "row": 3,
+            "distance": 48
+          },
+          {
+            "column": 10,
+            "row": 3,
+            "distance": 48
+          },
+          {
+            "column": 11,
+            "row": 3,
+            "distance": 48
+          },
+          {
+            "column": 12,
+            "row": 3,
+            "distance": 48
+          },
+          {
+            "column": 13,
+            "row": 3,
+            "distance": 48
+          },
+          {
+            "column": 14,
+            "row": 3,
+            "distance": 48
+          },
+          {
+            "column": 15,
+            "row": 3,
+            "distance": 45
+          }
+        ]
+      }
+    },
+    {
+      "state": "image-upload-error",
+      "viewport": "768x1024",
+      "status": "passed",
+      "score": 0.625,
+      "threshold": 0.6276,
+      "approvedException": {
+        "source": "ai/tasks/MEMORIES-0010/task.md#user-approved-fidelity-waiver-2026-09-06",
+        "maxScore": 0.6276,
+        "reason": "tablet resource panel renders as the same already-approved drawer-overlay responsive pattern as tablet-resource-drawer — see this script's KNOWN_DEVIATIONS doc comment."
+      },
+      "notes": "Automated checks passed: no horizontal overflow at 768x1024, painted page within 12px of the reference (delta {\"x\":0,\"y\":0,\"width\":0,\"height\":0}), and 240/384 blocks of a 24x16 coarse color-region grid mismatched beyond a 40-per-channel tolerance (score 0.625; threshold 0.6276, approved-exception tolerance). Coarse region color/layout comparison, not pixel-identical rendering. Approved exception (ai/tasks/MEMORIES-0010/task.md#user-approved-fidelity-waiver-2026-09-06): tablet resource panel renders as the same already-approved drawer-overlay responsive pattern as tablet-resource-drawer — see this script's KNOWN_DEVIATIONS doc comment.",
+      "canvasGeometry": {
+        "applied": true,
+        "reference": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        },
+        "actual": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        },
+        "delta": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "tolerancePx": 12,
+        "passed": true
+      },
+      "actualDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "canvasRect": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        }
+      },
+      "referenceDiagnostics": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "canvasRect": {
+          "x": 122,
+          "y": 96,
+          "width": 600,
+          "height": 800
+        }
+      },
+      "diff": {
+        "sameDimensions": true,
+        "referenceSize": {
+          "width": 768,
+          "height": 1024
+        },
+        "actualSize": {
+          "width": 768,
+          "height": 1024
+        },
+        "gridColumns": 24,
+        "gridRows": 16,
+        "channelTolerance": 40,
+        "matchedBlocks": 144,
+        "comparedBlocks": 384,
+        "matchRatio": 0.375,
+        "mismatchedBlockCount": 240,
+        "sampleMismatchedBlocks": [
+          {
+            "column": 10,
+            "row": 0,
+            "distance": 104
+          },
+          {
+            "column": 11,
+            "row": 0,
+            "distance": 107
+          },
+          {
+            "column": 12,
+            "row": 0,
+            "distance": 104
+          },
+          {
+            "column": 13,
+            "row": 0,
+            "distance": 94
+          },
+          {
+            "column": 14,
+            "row": 0,
+            "distance": 94
+          },
+          {
+            "column": 15,
+            "row": 0,
+            "distance": 87
+          },
+          {
+            "column": 16,
+            "row": 0,
+            "distance": 79
+          },
+          {
+            "column": 17,
+            "row": 0,
+            "distance": 87
+          },
+          {
+            "column": 18,
+            "row": 0,
+            "distance": 94
+          },
+          {
+            "column": 19,
+            "row": 0,
+            "distance": 102
+          },
+          {
+            "column": 20,
+            "row": 0,
+            "distance": 94
+          },
+          {
+            "column": 21,
+            "row": 0,
+            "distance": 102
+          }
+        ]
+      }
+    }
+  ]
+}

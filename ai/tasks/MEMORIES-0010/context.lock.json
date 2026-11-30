@@ -1,11 +1,17 @@
 {
-  "generated_at": "2026-09-06T03:14:54+07:00",
+  "generated_at": "2026-11-14T12:35:13+07:00",
   "task_id": "MEMORIES-0010",
   "implementation_cycle": 1,
   "change_cycle": 0,
   "active_change": null,
   "requirement_precedence": "task.md then unconsolidated requirement addenda by ascending cycle (addenda from cycles at or below requirements_consolidated_through_cycle are already folded into task.md and excluded here); newest active unconsolidated addendum wins only for explicit conflicts",
   "files": [
+    {
+      "path": "worktrees/MEMORIES-0010/docs/README.md",
+      "sha256": "6f1131ffb65c5f49f4a3d2a02eb11ad860dcadb5df911bbc91dcd4b9395f5ed1",
+      "load": "initial",
+      "category": "requirement-source"
+    },
     {
       "path": "ai/shared/policies/security.md",
       "sha256": "03b2bc8a21431383667f5d39127d23ce509cb47cdac767344e4f6805e13d2619",
@@ -14,13 +20,13 @@
     },
     {
       "path": "ai/shared/policies/git-policy.md",
-      "sha256": "b2a34262a04fdf1e593db7980edbba4d0480b01d481c760e55e9a3503eaf99d3",
+      "sha256": "9522cf7e2b0b7feecb5cb0d8ab9f03f1977f3aba18232189281aab0084063c71",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "ai/shared/policies/worktree-policy.md",
-      "sha256": "dbf6a2a5a4666e7e7dcf990ec9afc3d29a423ac5332a0f88d927aaa17dc12416",
+      "sha256": "dfb1e3ea9a5f37bace7ad22c8e72830c48af7929f9283452e3289da31f91a9b0",
       "load": "initial",
       "category": "knowledge"
     },
@@ -122,13 +128,13 @@
     },
     {
       "path": "worktrees/MEMORIES-0010/frontend/apps/public-web/app/tao-thiep/layout.tsx",
-      "sha256": "7572ed47070b7d7931d1e5f44b47f44bdcbe8d6ac8a53032b662a92c74e607aa",
+      "sha256": "62f778935ab61bc00eb0f5ec3a94405e6d6f40e90aeacaeb2ef917578a1437c8",
       "load": "on-demand",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/editor-view.tsx",
-      "sha256": "b3117bfe260818378f5714181e9a6e3f58cc90ba414145c12b4c53f82adb4304",
+      "sha256": "4b138d0dd851dc7f69b3dbfc1875111feda5a54a37f72f1494334447f027d384",
       "load": "initial",
       "category": "knowledge"
     },
@@ -140,7 +146,7 @@
     },
     {
       "path": "worktrees/MEMORIES-0010/frontend/apps/public-web/components/editor/use-card-editor.ts",
-      "sha256": "0b31fffcc179011dcdb8a26325ff68d1f272287516bf2f5c2b1ce3bd0190a0aa",
+      "sha256": "382bb1374706acbb1a081b8c98e708fdbdfcc56a3c8f2cb47840c723f2d110f5",
       "load": "initial",
       "category": "knowledge"
     },
@@ -152,13 +158,13 @@
     },
     {
       "path": "worktrees/MEMORIES-0010/frontend/apps/public-web/test/editor-view.spec.tsx",
-      "sha256": "2997c4cd14f657bb8fd8cfdb7e721f92a20a53c1bccf029a8d4b78a99ff7677e",
+      "sha256": "c9a62c8aa761790e746ab85c8716c59b22342c1cc845de3eba51113d120af794",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0010/frontend/packages/editor-core/src/document.ts",
-      "sha256": "493d9500e1d5d60e9d722fcb463017dfdd0c8d15263122555ffa9e1ca03a0e1b",
+      "sha256": "74f7c8658a168ff07488417f1807d456a773d2245baba8221fa182ef5254a384",
       "load": "initial",
       "category": "knowledge"
     },
@@ -175,11 +181,12 @@
   "repositories": {
     "frontend": {
       "path": "worktrees/MEMORIES-0010/frontend",
+      "base_sha": "d0967377d990a5efcbfbd19054ca225d737c97eb",
       "base_ref": "origin/master",
-      "head_sha": "e2252a8a5b93cb66025c5a8ee1c42638f2c6ed77",
+      "head_sha": "e92e8feb77f223a041b13395f76bc5d3ee059499",
       "branch": "feature/MEMORIES-0010-implement-design-card-by-prototype",
       "registered_branch": "feature/MEMORIES-0010-implement-design-card-by-prototype",
-      "status": "M apps/public-web/app/globals.css\n M apps/public-web/components/editor/editor-element.tsx\n M apps/public-web/components/editor/editor-view.tsx\n M apps/public-web/components/editor/use-card-editor.ts\n M apps/public-web/components/icons.tsx\n M apps/public-web/lib/mock/swatches.ts\n M apps/public-web/lib/types/editor.ts\n M apps/public-web/package.json\n M apps/public-web/test/editor-view.spec.tsx\n M apps/public-web/test/setup.ts\n M package-lock.json\n M packages/editor-core/src/index.ts\n M packages/ui/src/components/drawer.tsx\n?? .ai/\n?? apps/public-web/components/editor/editor-background-panel.tsx\n?? apps/public-web/components/editor/editor-color-field.tsx\n?? apps/public-web/components/editor/editor-color-panel.tsx\n?? apps/public-web/components/editor/editor-deco-panel.tsx\n?? apps/public-web/components/editor/editor-download-dialog.tsx\n?? apps/public-web/components/editor/editor-event-panel.tsx\n?? apps/public-web/components/editor/editor-finish-dialog.tsx\n?? apps/public-web/components/editor/editor-floating-text-toolbar.tsx\n?? apps/public-web/components/editor/editor-frame-panel.tsx\n?? apps/public-web/components/editor/editor-gift-dialog.tsx\n?? apps/public-web/components/editor/editor-help-dialog.tsx\n?? apps/public-web/components/editor/editor-image-panel.tsx\n?? apps/public-web/components/editor/editor-layers-panel.tsx\n?? apps/public-web/components/editor/editor-leave-confirm-dialog.tsx\n?? apps/public-web/components/editor/editor-more-sheet.tsx\n?? apps/public-web/components/editor/editor-music-panel.tsx\n?? apps/public-web/components/editor/editor-onboarding-dialog.tsx\n?? apps/public-web/components/editor/editor-page-delete-dialog.tsx\n?? apps/public-web/components/editor/editor-page-manager.tsx\n?? apps/public-web/components/editor/editor-page-thumbnail.tsx\n?? apps/public-web/components/editor/editor-preview-dialog.tsx\n?? apps/public-web/components/editor/editor-properties-panel.tsx\n?? apps/public-web/components/editor/editor-qr-panel.tsx\n?? apps/public-web/components/editor/editor-resource-panel.tsx\n?? apps/public-web/components/editor/editor-schedule-dialog.tsx\n?? apps/public-web/components/editor/editor-share-dialog.tsx\n?? apps/public-web/components/editor/editor-template-confirm-dialog.tsx\n?? apps/public-web/components/editor/editor-template-gallery-dialog.tsx\n?? apps/public-web/components/editor/editor-template-panel.tsx\n?? apps/public-web/components/editor/editor-text-panel.tsx\n?? apps/public-web/components/editor/editor-tool-rail.tsx\n?? apps/public-web/components/editor/editor-tools.ts\n?? apps/public-web/components/editor/editor-top-bar.tsx\n?? apps/public-web/components/editor/editor-video-panel.tsx\n?? apps/public-web/components/editor/editor-zoom-control.tsx\n?? apps/public-web/components/editor/tool-coming-soon.tsx\n?? apps/public-web/components/editor/tool-mode-toggle.tsx\n?? apps/public-web/components/editor/use-tool-mode.ts\n?? apps/public-web/components/editor/use-viewport-tier.ts\n?? apps/public-web/lib/editor/\n?? apps/public-web/lib/mock/wishes.ts\n?? apps/public-web/test/canvas-geometry.spec.ts\n?? apps/public-web/test/draft-storage.spec.ts\n?? apps/public-web/test/editor-advanced-tools.spec.ts\n?? apps/public-web/test/editor-element.spec.tsx\n?? apps/public-web/test/element-and-page-operations.spec.ts\n?? apps/public-web/test/export-image.spec.ts\n?? apps/public-web/test/finish-checklist.spec.ts\n?? apps/public-web/test/privacy.spec.ts\n?? apps/public-web/test/share-link.spec.ts\n?? apps/public-web/test/use-card-editor.spec.ts\n?? packages/editor-core/src/card-document.ts\n?? packages/editor-core/test/card-document.spec.ts"
+      "status": "M apps/public-web/app/globals.css\n M apps/public-web/app/providers.tsx\n M apps/public-web/components/editor/editor-element.tsx\n M apps/public-web/components/editor/editor-view.tsx\n M apps/public-web/components/editor/use-card-editor.ts\n M apps/public-web/components/icons.tsx\n M apps/public-web/lib/mock/swatches.ts\n M apps/public-web/lib/types/editor.ts\n M apps/public-web/package.json\n M apps/public-web/test/editor-view.spec.tsx\n M apps/public-web/test/setup.ts\n M package-lock.json\n M packages/editor-core/src/index.ts\n M packages/ui/src/components/dialog.tsx\n M packages/ui/src/components/drawer.tsx\n?? .ai/\n?? apps/public-web/components/editor/editor-background-panel.tsx\n?? apps/public-web/components/editor/editor-color-field.tsx\n?? apps/public-web/components/editor/editor-color-panel.tsx\n?? apps/public-web/components/editor/editor-deco-panel.tsx\n?? apps/public-web/components/editor/editor-download-dialog.tsx\n?? apps/public-web/components/editor/editor-event-panel.tsx\n?? apps/public-web/components/editor/editor-finish-dialog.tsx\n?? apps/public-web/components/editor/editor-floating-text-toolbar.tsx\n?? apps/public-web/components/editor/editor-frame-panel.tsx\n?? apps/public-web/components/editor/editor-gift-dialog.tsx\n?? apps/public-web/components/editor/editor-help-dialog.tsx\n?? apps/public-web/components/editor/editor-image-panel.tsx\n?? apps/public-web/components/editor/editor-layers-panel.tsx\n?? apps/public-web/components/editor/editor-leave-confirm-dialog.tsx\n?? apps/public-web/components/editor/editor-more-sheet.tsx\n?? apps/public-web/components/editor/editor-music-panel.tsx\n?? apps/public-web/components/editor/editor-onboarding-dialog.tsx\n?? apps/public-web/components/editor/editor-page-delete-dialog.tsx\n?? apps/public-web/components/editor/editor-page-manager.tsx\n?? apps/public-web/components/editor/editor-page-thumbnail.tsx\n?? apps/public-web/components/editor/editor-preview-dialog.tsx\n?? apps/public-web/components/editor/editor-properties-panel.tsx\n?? apps/public-web/components/editor/editor-qr-panel.tsx\n?? apps/public-web/components/editor/editor-resource-panel.tsx\n?? apps/public-web/components/editor/editor-schedule-dialog.tsx\n?? apps/public-web/components/editor/editor-share-dialog.tsx\n?? apps/public-web/components/editor/editor-template-confirm-dialog.tsx\n?? apps/public-web/components/editor/editor-template-gallery-dialog.tsx\n?? apps/public-web/components/editor/editor-template-panel.tsx\n?? apps/public-web/components/editor/editor-text-panel.tsx\n?? apps/public-web/components/editor/editor-tool-rail.tsx\n?? apps/public-web/components/editor/editor-tools.ts\n?? apps/public-web/components/editor/editor-top-bar.tsx\n?? apps/public-web/components/editor/editor-video-panel.tsx\n?? apps/public-web/components/editor/editor-zoom-control.tsx\n?? apps/public-web/components/editor/tool-coming-soon.tsx\n?? apps/public-web/components/editor/tool-mode-toggle.tsx\n?? apps/public-web/components/editor/use-tool-mode.ts\n?? apps/public-web/components/editor/use-viewport-tier.ts\n?? apps/public-web/lib/editor/\n?? apps/public-web/lib/mock/wishes.ts\n?? apps/public-web/test/canvas-geometry.spec.ts\n?? apps/public-web/test/draft-storage.spec.ts\n?? apps/public-web/test/editor-advanced-tools.spec.ts\n?? apps/public-web/test/editor-element.spec.tsx\n?? apps/public-web/test/editor-preview-dialog.spec.tsx\n?? apps/public-web/test/editor-share-download-dialogs.spec.tsx\n?? apps/public-web/test/element-and-page-operations.spec.ts\n?? apps/public-web/test/export-image.spec.ts\n?? apps/public-web/test/finish-checklist.spec.ts\n?? apps/public-web/test/privacy.spec.ts\n?? apps/public-web/test/share-link.spec.ts\n?? apps/public-web/test/traversal-guard.spec.ts\n?? apps/public-web/test/use-card-editor.spec.ts\n?? packages/editor-core/src/card-document.ts\n?? packages/editor-core/test/card-document.spec.ts"
     }
   },
   "codegraph": {
@@ -191,8 +198,8 @@
         "available": true,
         "indexed": true,
         "ready": true,
-        "command": "/Users/cmc/.local/bin/codegraph",
-        "status_text": "CodeGraph Status\n\nProject: /Users/cmc/Documents/Memories/worktrees/MEMORIES-0010/frontend\n\nIndex Statistics:\n  Files:     357\n  Nodes:     2,829\n  Edges:     7,607\n  DB Size:   11.50 MB\n  Backend:   node:sqlite — built-in (full WAL)\n  Journal:   wal\n\nNodes by Kind:\n  import          1,075\n  constant        515\n  function        508\n  file            352\n  interface       173\n  type_alias      80\n  route           42\n  method          31\n  variable        23\n  component       15\n  class           9\n  property        6\n\nFiles by Language:\n  tsx             192\n  typescript      139\n  javascript      21\n  yaml            5\n\n✓ Index is up to date"
+        "command": "/Users/cmc/.nvm/versions/node/v24.18.0/bin/codegraph",
+        "status_text": "CodeGraph Status\n\nProject: /Users/cmc/Documents/Memories/worktrees/MEMORIES-0010/frontend\n\nIndex Statistics:\n  Files:     367\n  Nodes:     3,009\n  Edges:     8,155\n  DB Size:   12.60 MB\n  Backend:   node:sqlite — built-in (full WAL)\n  Journal:   wal\n\nNodes by Kind:\n  import          1,109\n  constant        586\n  function        566\n  file            362\n  interface       173\n  type_alias      81\n  route           42\n  method          33\n  variable        25\n  component       15\n  class           11\n  property        6\n\nFiles by Language:\n  tsx             194\n  typescript      141\n  javascript      27\n  yaml            5\n\n✓ Index is up to date"
       }
     }
   },
@@ -237,11 +244,11 @@
       },
       "establish-frontend-design-system": {
         "path": "ai/skills/establish-frontend-design-system/SKILL.md",
-        "sha256": "55351ecf13ad7f59e5fbb53946b0dcf3c0772cac1349cc97d1d81852b3d171b0",
+        "sha256": "2b59fffaf4de58e982311495fdb0482af0878641abf6be69697ca38e34eccc60",
         "files": [
           {
             "path": "ai/skills/establish-frontend-design-system/SKILL.md",
-            "sha256": "41f878320932fa2579a9ddb697f2a380d59fcb4e75f448ddc42836a30dc2dce2"
+            "sha256": "ada2d3ea88e4308078a3eb3e31e1cec9d77e1bac49e06e2a3eb2005f7df601e0"
           },
           {
             "path": "ai/skills/establish-frontend-design-system/agents/openai.yaml",
@@ -257,17 +264,21 @@
           },
           {
             "path": "ai/skills/establish-frontend-design-system/scripts/check_design_system_usage.py",
-            "sha256": "1bc02c227dcc4365038c79a4cce12562c8a722f521dda7cbb801708fdcbbd3c2"
+            "sha256": "24b3fab78cb6f21eb9b60d61767e20ad375ad90617857485d1eaa41b48aea487"
+          },
+          {
+            "path": "ai/skills/establish-frontend-design-system/scripts/generate_baseline.py",
+            "sha256": "ef3043e0d451d0c293c99038e26f5e74ac25db0773e2cb79a40f0326f4f2cd39"
           }
         ]
       },
       "implement-nextjs-vertical-slice": {
         "path": "ai/skills/implement-nextjs-vertical-slice/SKILL.md",
-        "sha256": "25827b18cf8482619030897189630b1dc404eacf1d974be8a42d14d2b7a70d9b",
+        "sha256": "0a46e8ef31d157fdfad8d302db20054371afdcc98d78ee60af9abbd9905f8bff",
         "files": [
           {
             "path": "ai/skills/implement-nextjs-vertical-slice/SKILL.md",
-            "sha256": "8d8e4e5b620f32e7ff61ede9ef346f954f0f0d6998eb0e0e2a55417effe67eb9"
+            "sha256": "19325fb329fbeda49d4e4ae3f8a3ba69dd2c3fe4a3b33a85d0cf815c90b569b1"
           },
           {
             "path": "ai/skills/implement-nextjs-vertical-slice/agents/openai.yaml",
@@ -293,11 +304,11 @@
       },
       "migrate-prototype-nextjs-page": {
         "path": "ai/skills/migrate-prototype-nextjs-page/SKILL.md",
-        "sha256": "14ee774dd48eb592b3f9d346cf8821db441b754381b00362e0c461cc9653422e",
+        "sha256": "f5bf71761335eb1b5cad9d7c703d866de72f7677d32c93ddde2b7f6bb5f84f61",
         "files": [
           {
             "path": "ai/skills/migrate-prototype-nextjs-page/SKILL.md",
-            "sha256": "f975700f9bf31aee635153c188d7f9dd7f5003bd7c35487c415673bb35e9d8a9"
+            "sha256": "3bc40950bd8c91984d24f819448d582609979a4f1f7331126b5699769c14d046"
           },
           {
             "path": "ai/skills/migrate-prototype-nextjs-page/agents/openai.yaml",
@@ -313,17 +324,17 @@
           },
           {
             "path": "ai/skills/migrate-prototype-nextjs-page/scripts/check_prototype_migration.py",
-            "sha256": "257c3e73a50b6a69981c50c1d8443d49cea9c26951d9b252a8a82048d558e8ea"
+            "sha256": "0817e51bb3e238d12c3bf080ed643fdd87acd287b24a5ac56a370bc414679c0c"
           }
         ]
       },
       "review-code-change": {
         "path": "ai/skills/review-code-change/SKILL.md",
-        "sha256": "194eb62a12b70eb6efd922af05d797d4c0296efc8299ece3b9df5b156e8d6b9a",
+        "sha256": "38948020059ff71ae0e2b476ffce2eea7cb1929f81d0407ab4afb139ded27c72",
         "files": [
           {
             "path": "ai/skills/review-code-change/SKILL.md",
-            "sha256": "f914780e510e59951b32bbd8ec9c87002c27882be553698db38ae456294716b5"
+            "sha256": "32259d4a21603e4be7d538e9d70e6191ea5e7cbf2f9e62b8e04eb9a2a110d170"
           },
           {
             "path": "ai/skills/review-code-change/agents/openai.yaml",
@@ -331,11 +342,11 @@
           },
           {
             "path": "ai/skills/review-code-change/references/findings-and-verdicts.md",
-            "sha256": "92eee3f8b1e985b6797915799e731f2ab6b3475a5619239d33a04eeb23efdd20"
+            "sha256": "1bbb59875a28fed74258913dcf49281369fcd1f2ac6a5c8964cb49a3f4bf2677"
           },
           {
             "path": "ai/skills/review-code-change/references/review-passes.md",
-            "sha256": "32d7a4272ca4b27f6dcf82e610001d2df3da7a178d218feac826e3f6f2ce33c2"
+            "sha256": "7ecad0c461cc959de9fde636fe793d431962e2a689cd3bdd69fc4de0d4c0b65e"
           },
           {
             "path": "ai/skills/review-code-change/references/test-matrix.md",
@@ -343,17 +354,17 @@
           },
           {
             "path": "ai/skills/review-code-change/scripts/validate_review.py",
-            "sha256": "9bc1889616268eaf6c099a3144215ecb31cbe4bc5540d07c658cd1b7c5b9a79d"
+            "sha256": "dd05ec7697f07d4ae1a00969de135a74fd608f1c085182beb911a03c914a4a07"
           }
         ]
       },
       "review-frontend-ui-fidelity": {
         "path": "ai/skills/review-frontend-ui-fidelity/SKILL.md",
-        "sha256": "a08d7ce1e217bc6539ef7cbaf35a1593154d4ab21220d5b6fe0e540947b45dd1",
+        "sha256": "2a3c14f3509a74963117495d9a26605699bc064b3581739c87c53baec29c32f2",
         "files": [
           {
             "path": "ai/skills/review-frontend-ui-fidelity/SKILL.md",
-            "sha256": "d67f329874f15a86002b01e3a45d17ffc4d403d2de82249b2327eba614894d1b"
+            "sha256": "eba9478141f491ab7ed26f791ae3cfdef150842d9ab9494dd83c3caa4b18b3af"
           },
           {
             "path": "ai/skills/review-frontend-ui-fidelity/agents/openai.yaml",
@@ -369,17 +380,17 @@
           },
           {
             "path": "ai/skills/review-frontend-ui-fidelity/scripts/check_fidelity_matrix.py",
-            "sha256": "ba27a082fb3a864ed043c195068d696b1ec8ef73faab68fd57ff25c8d263a9f6"
+            "sha256": "a69e4b0ed00df64f4baaf1b0c35415c8e2a819bda12a5c187a5da15495061298"
           }
         ]
       },
       "review-vertical-slice-completeness": {
         "path": "ai/skills/review-vertical-slice-completeness/SKILL.md",
-        "sha256": "f75956bd734c0cc576d24fffa9f30e209f4c5f3db6ef5b34ae3a9282b4243f52",
+        "sha256": "269ab7146d495a8c21e446592a9eae64c174aab74b86c11923e8b129b7ef6921",
         "files": [
           {
             "path": "ai/skills/review-vertical-slice-completeness/SKILL.md",
-            "sha256": "93eec980619cb1aa3834b189bac7af43abb448231c2339ca598e9a028fe9fead"
+            "sha256": "719c4c9b19935f327211297855d24b0a12a99d5fa6a089c514c3d86022a5581f"
           },
           {
             "path": "ai/skills/review-vertical-slice-completeness/agents/openai.yaml",
@@ -395,7 +406,7 @@
           },
           {
             "path": "ai/skills/review-vertical-slice-completeness/scripts/build_evidence_matrix.py",
-            "sha256": "a5df8b48576b5deb4bdffe981b4fa0e96004e3c2a1e27fd38820106d86f4133f"
+            "sha256": "5cc138b08818c819cb1ab32b16212e52f2d3a898007a6675feaf383de96e5614"
           },
           {
             "path": "ai/skills/review-vertical-slice-completeness/scripts/check_evidence_freshness.py",
@@ -439,7 +450,7 @@
       },
       "verify-implementation-handoff": {
         "path": "ai/skills/verify-implementation-handoff/SKILL.md",
-        "sha256": "570af30068f0ef579bd0538cb88368138530aa99852f3f0d0d531e082ce548a5",
+        "sha256": "9ee249fea0144836793fbf4e6953157ef9538df2bd195ee6bda39360f6cf5de2",
         "files": [
           {
             "path": "ai/skills/verify-implementation-handoff/SKILL.md",
@@ -451,9 +462,34 @@
           },
           {
             "path": "ai/skills/verify-implementation-handoff/scripts/check_handoff.py",
-            "sha256": "acb2f5152715741f18421cb54508b16ddf98c90f5d8566a90ab468664d1430c2"
+            "sha256": "2c3039619cb114ea714f1333e4e13ed2271b6af84e1ab0ed0b62adfbea02bff9"
           }
         ]
+      }
+    },
+    "known_issues": {}
+  },
+  "serena": {
+    "mode": "optional",
+    "repositories": {
+      "frontend": {
+        "mode": "optional",
+        "path": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0010/frontend",
+        "available": true,
+        "configured": true,
+        "ready": true,
+        "home": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0010/.ai/serena/frontend/home",
+        "project_config": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0010/.ai/serena/frontend/project-data/project.yml",
+        "read_only": true,
+        "tools": [
+          "find_declaration",
+          "find_implementations",
+          "find_referencing_symbols",
+          "find_symbol",
+          "get_diagnostics_for_file",
+          "get_symbols_overview"
+        ],
+        "command": "/Users/cmc/.local/bin/serena"
       }
     }
   },

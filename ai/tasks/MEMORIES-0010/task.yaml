@@ -12,6 +12,7 @@ worktrees:
 - repo: frontend
   path: worktrees/MEMORIES-0010/frontend
   base_ref: origin/master
+  target_ref: origin/master
   writable: true
 agents:
   implementer: claude
@@ -31,7 +32,7 @@ skills:
 scope:
   execution_plan_required: true
 review:
-  max_cycles: 10
+  max_cycles: 13
   fail_on:
   - blocker
   - major

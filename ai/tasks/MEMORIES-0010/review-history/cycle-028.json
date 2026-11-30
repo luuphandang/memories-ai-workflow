@@ -1,0 +1,117 @@
+{
+  "task_id": "MEMORIES-0010",
+  "review_cycle": 28,
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "reviewed_revisions": {
+    "frontend": {
+      "head": "e92e8feb77f223a041b13395f76bc5d3ee059499",
+      "dirty_snapshot_sha256": "7a545c69bd1556f2aa5a7cd504a0d2407574c39784a1d1ffeb9bce68c6cb88b5"
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/editor-tool-rail.tsx:major:short-height-tools-unreachable",
+      "severity": "major",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/editor-tool-rail.tsx",
+      "line": 32,
+      "title": "Advanced tools are unreachable on a short desktop viewport",
+      "evidence": "Fresh Playwright at 1440x727 measured the rail clientHeight=663, scrollHeight=811 and computed overflowY='visible'. Sự kiện ends at y=732, Lớp at y=791, and both tool-mode buttons at y=835/875, outside innerHeight=727. The fixed application contributes no document scroll (documentScrollHeight=727), so these required controls cannot be reached by pointer. The rail class has no overflow-y behavior.",
+      "expected_fix": "Keep every tool and the mode switch reachable at supported desktop dimensions, including short-height windows.",
+      "implementation_guidance": {
+        "approach": "Give the rail a bounded internal scrolling or compact responsive layout while retaining visible focus behavior and the prototype hierarchy.",
+        "code_locations": [
+          "apps/public-web/components/editor/editor-tool-rail.tsx#EditorToolRail",
+          "apps/public-web/components/editor/editor-view.tsx#EditorView"
+        ],
+        "tests": [
+          "Add a browser/component layout regression at approximately 1440x727 in advanced mode and verify Sự kiện, Lớp, Cơ bản and Nâng cao can be scrolled/focused and clicked."
+        ],
+        "done_when": [
+          "No required rail button lies outside an unreachable fixed viewport.",
+          "Pointer and keyboard users can reach every advanced tool and the mode switch at short desktop heights.",
+          "The 1440x900 and 768x1024 fidelity cells remain within their existing thresholds."
+        ]
+      }
+    },
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/editor-page-manager.tsx:minor:mobile-page-name-clipped",
+      "severity": "minor",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/editor-page-manager.tsx",
+      "line": 65,
+      "title": "The mobile page name is clipped below the viewport",
+      "evidence": "At the required 375x812 viewport, the live page-manager container occupies y=732..812, but its PageCard occupies y=724..821 and the name '1. Mặt trước' occupies y=806..821. The current screenshot visibly cuts off most of the page name. The mobile manager is h-20 while the thumbnail, gap and label require roughly 97px. The functional page-name requirement is not waived.",
+      "expected_fix": "Show the current page thumbnail and full readable name inside the mobile page-manager viewport.",
+      "implementation_guidance": {
+        "approach": "Use a mobile-specific thumbnail/label size or sufficient manager height without obscuring the canvas or bottom navigation.",
+        "code_locations": [
+          "apps/public-web/components/editor/editor-page-manager.tsx#EditorPageManager",
+          "apps/public-web/components/editor/editor-page-manager.tsx#PageCard",
+          "apps/public-web/components/editor/editor-page-thumbnail.tsx#EditorPageThumbnail"
+        ],
+        "tests": [
+          "At 375x812, assert the selected page card and name bounding boxes remain within the manager and viewport; include a long renamed page."
+        ],
+        "done_when": [
+          "The complete page name is visible at 375x812.",
+          "Thumbnail, page menu and add-page controls remain operable.",
+          "No new horizontal or vertical viewport overflow is introduced."
+        ]
+      }
+    },
+    {
+      "finding_id": "frontend:apps/public-web/components/editor/editor-view.tsx:minor:toast-timeouts-leak",
+      "severity": "minor",
+      "repo": "frontend",
+      "file": "apps/public-web/components/editor/editor-view.tsx",
+      "line": 163,
+      "title": "Toast dismissal timers survive EditorView unmount",
+      "evidence": "announce creates a window.setTimeout for every toast but stores no timer ids and has no unmount cleanup. The task explicitly requires cleanup of timers on unmount. Existing tests do not cover unmount with pending announcements.",
+      "expected_fix": "Cancel all pending toast timers when the editor unmounts and avoid post-unmount state callbacks.",
+      "implementation_guidance": {
+        "approach": "Track toast timer ids in a ref, remove ids when they fire, and clear the set in an unmount effect; preserve independent dismissal behavior.",
+        "code_locations": [
+          "apps/public-web/components/editor/editor-view.tsx#announce",
+          "apps/public-web/components/editor/editor-view.tsx#EditorView"
+        ],
+        "tests": [
+          "Use fake timers: create multiple toasts, unmount EditorView, advance timers, and assert every timeout was cleared and no state callback runs."
+        ],
+        "done_when": [
+          "No toast timeout remains pending after unmount.",
+          "Multiple visible toasts still dismiss independently while mounted."
+        ]
+      }
+    },
+    {
+      "finding_id": "frontend:packages/config/src/env.ts:minor:unrelated-comment-stripping",
+      "severity": "minor",
+      "repo": "frontend",
+      "file": "packages/config/src/env.ts",
+      "line": null,
+      "title": "The task diff strips documentation across unrelated application areas",
+      "evidence": "Against the locked base, git diff --numstat reports 117 pure-deletion paths and 518 deleted lines. The removed text is predominantly contract/rationale documentation in unrelated admin, auth, API-client, query, validation, UI and marketing files—for example Next public-env bundling rules in packages/config/src/env.ts and focus/API contracts in packages/ui. MEMORIES-0010 explicitly excludes unrelated frontend pages and requires preserving unrelated changes.",
+      "expected_fix": "Restore unrelated documentation and leave only changes required by the card-editor implementation.",
+      "implementation_guidance": {
+        "approach": "Revert only the unrelated comment/documentation removals and formatter-only churn while preserving editor changes and genuinely required shared primitive fixes.",
+        "code_locations": [
+          "packages/config/src/env.ts",
+          "packages/ui/src/components/popover.tsx",
+          "packages/ui/src/hooks/use-dismissable-layer.ts",
+          "apps/public-web/components/auth/oauth-redirect-handler.tsx",
+          "all other pure-deletion paths identified by git diff --numstat"
+        ],
+        "tests": [
+          "Re-run lint, typecheck, tests and build after restoring the lines; verify the base diff no longer contains unrelated comment-only deletions."
+        ],
+        "done_when": [
+          "No unrelated route/package documentation is removed by MEMORIES-0010.",
+          "The changed-file inventory is limited to required implementation/evidence changes.",
+          "Configured validation remains green."
+        ]
+      }
+    }
+  ]
+}

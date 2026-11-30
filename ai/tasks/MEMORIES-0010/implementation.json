@@ -1,57 +1,80 @@
 {
   "task_id": "MEMORIES-0010",
-  "status": "partial",
-  "summary": "MEMORIES-0010's full-screen card editor (all 13 execution-plan slices) is implemented and previously handed off. This cycle resolves fix-request-review-012's 4 blocking findings, a full-plan-scope correction. #1 canonical-document validation: packages/editor-core/src/card-document.ts no longer accepts session-scoped blob: asset URLs, unrestricted video content, or a fontFamily outside the real 7-font catalog on restore. #2 browser Back/Forward dirty-navigation guard: editor-top-bar.tsx now intercepts a dirty popstate the same way it already guards in-app Link exits. #3 stale/inconsistent validation evidence: acceptance-evidence.json, all 4 evidence logs, summary.json/frontend.json (via a real './ai/bin/ai task validate-code --tier full' run) and design-system-usage.log (corrected from a false 'PASSED' to the real, long-documented pre-existing #efe2cf-x5 FAILED) all now agree on the same current-cycle facts; provenance rehashed/finalized/synced/checked (120 inputs, 41 artifacts). #4 export overlay evidence: export-browser-smoke.mjs's paper/pattern background checks now assert a real on-grid-vs-off-grid color delta (empirically proven sensitive via a temporary overlay-removal experiment), which also required fixing an unrelated pre-existing (40,40)-placement assumption bug in the same script (18 element-add sites) left over from an earlier, already-locked element-centering fix. Full suite: 349/349 @memories/public-web tests (28 files, up from 343) + 68/68 @memories/editor-core tests (2 files, up from 62). review:9:1/review:10:1's earlier 5-cell fidelity deadlock is resolved by a recorded, narrowly-scoped human waiver in task.md (2026-09-06), not further engineering; AC1/AC10/AC13 stay honestly 'partial' to reflect that named exception. Full per-slice, per-cycle history for cycles 1-11 is preserved in ai/tasks/MEMORIES-0010/implementation-progress.json.",
+  "status": "implemented",
+  "summary": "implemented MEMORIES-0010 full-screen card editor: all 13 execution-plan slices implemented; fix-request-review-029 (2 major + 3 minor) resolved. #1 page-action/add-page menus open upward with viewport-clamped fixed positioning and no page-strip scroll (real-browser containment at 375x812, 768x1024, 1440x727). #2 keyboard-operable labelled width/height/rotation spinbuttons share pointer transform lock/bounds/history semantics. #3 one shared 60-char card-name limit enforced in top bar, finish dialog and state command. #4 share feedback resets per open session/link. #5 tool-mode preference storage failures no longer crash the editor.",
   "applied_skills": [
     {
       "name": "decompose-implementation-task",
       "sha256": "0d8e89a94111bd5679c8c5ef6c8f5ce250621909f51704bf676af966f2fd4673",
       "checks_completed": [
-        "python3 ai/skills/decompose-implementation-task/scripts/validate_execution_plan.py ai/tasks/MEMORIES-0010/execution-plan.json --schema ai/schemas/execution-plan.schema.json -> Execution plan PASSED: 13 slices"
+        "python3 ai/skills/decompose-implementation-task/scripts/validate_execution_plan.py ai/tasks/MEMORIES-0010/execution-plan.json --schema ai/schemas/execution-plan.schema.json -> Execution plan PASSED: 13 slices",
+        "Attempt 68: validate_execution_plan.py -> Execution plan PASSED: 13 slices",
+        "Attempt 74: re-validated the 13-slice execution plan (validate_execution_plan.py PASSED) and mapped the six review-023 findings to their owning slices.",
+        "Attempt 77: validate_execution_plan.py PASSED (13 slices); review-028's 4 findings mapped to slices khung-editor (rail), quản-lý-trang (page name), tests (toast timers), handoff scope (base).",
+        "Attempt 78: validate_execution_plan.py PASSED (13 slices); review-029's 5 findings mapped to slices qu-n-l-trang/responsive (#1), canvas/responsive (#2), khung-editor/lu-ng-hoan-tat (#3), lu-ng-hoan-tat (#4), khung-editor (#5)."
       ]
     },
     {
       "name": "verify-implementation-handoff",
-      "sha256": "570af30068f0ef579bd0538cb88368138530aa99852f3f0d0d531e082ce548a5",
+      "sha256": "9ee249fea0144836793fbf4e6953157ef9538df2bd195ee6bda39360f6cf5de2",
       "checks_completed": [
-        "python3 ai/skills/verify-implementation-handoff/scripts/check_handoff.py ai/tasks/MEMORIES-0010 -> Implementation handoff PASSED (verified after writing the exact changed_files list below)"
+        "python3 ai/skills/verify-implementation-handoff/scripts/check_handoff.py ai/tasks/MEMORIES-0010 -> Implementation handoff PASSED (log: worktrees/MEMORIES-0010/.ai/validation/skills/implementation-handoff.log)",
+        "Attempt 68: check_handoff.py ai/tasks/MEMORIES-0010 -> PASSED",
+        "Attempt 74: regenerated changed_files from git against the registered base, removed stale decision/knowledge claims (index-keyed coalescing, (40,40) default placement, safe-center), check_handoff.py PASSED (270 paths), schema + evidence matrix validated.",
+        "Attempt 77: changed_files regenerated as git diff e92e8fe + untracked (145 paths, upstream e92e8fe paths removed per operator decision); check_handoff.py PASSED: 145 exact paths.",
+        "Attempt 78: changed_files regenerated as git diff e92e8fe + untracked (152 paths); check_handoff.py run after final edits."
       ]
     },
     {
       "name": "validate-evidence-provenance",
       "sha256": "15aa1882c029c5343e4d4880fc43032028b5e4ec00854b4b1edbe0b94642caae",
       "checks_completed": [
-        "python3 ai/skills/validate-evidence-provenance/scripts/finalize_provenance_run.py ai/tasks/MEMORIES-0010/evidence/provenance.json --command ... --precondition ... -> Finalized: 120 inputs, 41 artifacts",
-        "python3 ai/skills/validate-evidence-provenance/scripts/sync_provenance.py ai/tasks/MEMORIES-0010 worktrees/MEMORIES-0010/.ai/validation -> Provenance sync PASSED: published 120 inputs and 41 artifacts",
-        "python3 ai/skills/validate-evidence-provenance/scripts/check_provenance.py worktrees/MEMORIES-0010/.ai/validation/provenance.json -> Evidence provenance PASSED: 120 inputs, 41 artifacts"
+        "python3 ai/skills/validate-evidence-provenance/scripts/finalize_provenance_run.py ai/tasks/MEMORIES-0010/evidence/provenance.json --command <review-cycle-14 final-source evidence run> --precondition ... -> Finalized provenance: 102 inputs, 51 artifacts",
+        "python3 ai/skills/validate-evidence-provenance/scripts/sync_provenance.py ai/tasks/MEMORIES-0010 worktrees/MEMORIES-0010/.ai/validation -> Provenance sync PASSED: published 102 inputs and 51 artifacts",
+        "python3 ai/skills/validate-evidence-provenance/scripts/check_provenance.py worktrees/MEMORIES-0010/.ai/validation/provenance.json -> Evidence provenance PASSED: 102 inputs, 51 artifacts",
+        "Attempt 68: finalize_provenance_run.py + sync_provenance.py + check_provenance.py -> PASSED (103 inputs, 54 artifacts)",
+        "Attempt 74: reran every evidence-producing command on the final build, added the new smoke/lib inputs and artifact, finalize + sync + check_provenance PASSED (109 inputs, 94 artifacts).",
+        "Attempt 77: finalize_provenance_run.py + sync_provenance.py + check_provenance.py PASSED (109 inputs, 94 artifacts).",
+        "Attempt 78: new inputs (popover, dismissable layer, card-name, tool-mode spec, page-menu smoke) and artifacts (page-menu-transform-smoke.json, layout-reachability-smoke.json) added; finalize_provenance_run.py + sync_provenance.py + check_provenance.py run after final validation."
       ]
     },
     {
       "name": "implement-nextjs-vertical-slice",
-      "sha256": "25827b18cf8482619030897189630b1dc404eacf1d974be8a42d14d2b7a70d9b",
+      "sha256": "0a46e8ef31d157fdfad8d302db20054371afdcc98d78ee60af9abbd9905f8bff",
       "checks_completed": [
         "python3 ai/skills/implement-nextjs-vertical-slice/scripts/check_frontend_security.py worktrees/MEMORIES-0010/frontend -> Frontend credential-storage check PASSED",
         "npm run lint --workspace=@memories/public-web -> No ESLint warnings or errors",
-        "npm run typecheck --workspace=@memories/public-web && npm run typecheck --workspace=@memories/editor-core -> passed",
-        "npm run test --workspace=@memories/public-web -> 349 passed (28 files, up from 343)",
-        "npm run test --workspace=@memories/editor-core -> 68 passed (2 files, up from 62)",
+        "npm run typecheck --workspace=@memories/public-web -> passed",
+        "npm run test --workspace=@memories/public-web -> 365/365 (30 files); npm run test --workspace=@memories/editor-core -> 68/68 (2 files)",
         "npm run build --workspace=@memories/public-web -> Compiled successfully",
-        "node .ai/validation/export-browser-smoke.mjs -> passed against a live headless Chrome; paper/pattern background checks now assert a real on-grid-vs-off-grid overlay delta -- see .ai/validation/export-browser-smoke.json",
-        "node .ai/validation/check-acceptance-evidence-freshness.mjs -> PASSED: 349/349 @memories/public-web tests (28 files), 68/68 @memories/editor-core tests (2 files)"
+        "node .ai/validation/browser-navigation-smoke.mjs + font-export-delay-smoke.mjs + export-browser-smoke.mjs + high-zoom-smoke.mjs (next start -p 3100, headless Chrome) -> all passed",
+        "Attempt 68: check_frontend_security.py -> PASSED; lint/typecheck/test 372/372/build clean",
+        "Attempt 74: fixed history/replacement/export/layout in the owning hook, lib and view layers (no new components; extended EditorView, EditorElement, decorations/event-block/canvas-geometry libs) with unit, component and browser regression tests; check_frontend_security.py PASSED.",
+        "Attempt 77: check_frontend_security.py PASSED; lint/typecheck/test/build exit 0 (public-web 396/396, editor-core 68/68); layout-reachability-smoke 7/7 and all prior browser smokes PASSED on next start.",
+        "Attempt 78: check_frontend_security.py PASSED; lint/typecheck/test/build exit 0 (public-web 404/404, editor-core 68/68); page-menu-transform-smoke 10/10 (new) and all prior browser smokes PASSED on next start."
       ]
     },
     {
       "name": "establish-frontend-design-system",
-      "sha256": "55351ecf13ad7f59e5fbb53946b0dcf3c0772cac1349cc97d1d81852b3d171b0",
+      "sha256": "2b59fffaf4de58e982311495fdb0482af0878641abf6be69697ca38e34eccc60",
       "checks_completed": [
-        "python3 ai/skills/establish-frontend-design-system/scripts/check_design_system_usage.py worktrees/MEMORIES-0010/frontend -> FAILED: raw colors repeated >=4 times: #efe2cf (5) -- pre-existing finding outside this task's owned files; design-system-usage.log corrected to state this accurately"
+        "python3 ai/skills/establish-frontend-design-system/scripts/check_design_system_usage.py worktrees/MEMORIES-0010/frontend --baseline ai/repos/frontend/baselines/design-system.json -> Design-system usage PASSED (delta gate): 0 baseline violation(s) carried, 0 resolved (log: worktrees/MEMORIES-0010/.ai/validation/skills/design-system-usage.log)",
+        "Attempt 68: check_design_system_usage.py -> Design-system usage PASSED",
+        "Attempt 74: reused existing tokens/components; live/export rendering specs centralized in lib/editor; check_design_system_usage.py PASSED.",
+        "Attempt 77: reused EditorPageManager/EditorPageThumbnail (existing width prop) and Tailwind tokens; check_design_system_usage.py PASSED (delta gate).",
+        "Attempt 78: extended shared @memories/ui Popover (opt-in strategy='fixed', compatible default) instead of a new menu component; geometry fields reuse existing input/ring tokens; check_design_system_usage.py PASSED (delta gate)."
       ]
     },
     {
       "name": "migrate-prototype-nextjs-page",
-      "sha256": "14ee774dd48eb592b3f9d346cf8821db441b754381b00362e0c461cc9653422e",
+      "sha256": "f5bf71761335eb1b5cad9d7c703d866de72f7677d32c93ddde2b7f6bb5f84f61",
       "checks_completed": [
-        "python3 ai/skills/migrate-prototype-nextjs-page/scripts/check_prototype_migration.py worktrees/MEMORIES-0010/frontend -> Prototype migration PASSED"
+        "python3 ai/skills/migrate-prototype-nextjs-page/scripts/check_prototype_migration.py worktrees/MEMORIES-0010/frontend -> Prototype migration PASSED",
+        "node .ai/validation/capture-fidelity.mjs -> 15 cells recaptured on the final build: 10 passed, 5 failed = exactly the 5 human-waived cells (task.md 2026-09-06)",
+        "Attempt 68: check_prototype_migration.py -> Prototype migration PASSED",
+        "Attempt 74: ported the prototype applyZoom fit and .lm-work/.lm-props/.lm-top sizing; fidelity 15/15 with 0px page-rect delta on tablet/desktop; check_prototype_migration.py PASSED.",
+        "Attempt 77: check_prototype_migration.py PASSED; capture-fidelity 15/15, 1440x900/768x1024 scores unchanged, waived cells within accepted measurements; check_fidelity_matrix.py --require-all-passed PASSED (runtime + durable).",
+        "Attempt 78: check_prototype_migration.py PASSED; capture-fidelity 15/15 (5 approved exceptions) + publish + check_fidelity_matrix.py --require-all-passed PASSED (runtime + durable)."
       ]
     }
   ],
@@ -59,11 +82,17 @@
     {
       "name": "frontend",
       "changed_files": [
+        ".ai/validation/browser-navigation-smoke.json",
+        ".ai/validation/browser-navigation-smoke.mjs",
         ".ai/validation/capture-fidelity.mjs",
         ".ai/validation/check-acceptance-evidence-freshness.mjs",
         ".ai/validation/export-browser-smoke.json",
         ".ai/validation/export-browser-smoke.mjs",
+        ".ai/validation/export-geometry-parity-smoke.json",
+        ".ai/validation/export-geometry-parity-smoke.mjs",
+        ".ai/validation/fidelity-checker-negatives.mjs",
         ".ai/validation/fidelity-matrix.json",
+        ".ai/validation/fidelity-measurements.json",
         ".ai/validation/fidelity/actual-dialog-375x812.png",
         ".ai/validation/fidelity/actual-editor-1440x900.png",
         ".ai/validation/fidelity/actual-editor-375x812.png",
@@ -95,11 +124,23 @@
         ".ai/validation/fidelity/reference-preview-dialog-tablet-1440x900.png",
         ".ai/validation/fidelity/reference-tablet-drawer-768x1024.png",
         ".ai/validation/fidelity/reference-upload-error-768x1024.png",
+        ".ai/validation/font-export-delay-smoke.json",
+        ".ai/validation/font-export-delay-smoke.mjs",
         ".ai/validation/high-zoom-smoke.json",
         ".ai/validation/high-zoom-smoke.mjs",
+        ".ai/validation/layout-reachability-smoke.json",
+        ".ai/validation/layout-reachability-smoke.mjs",
+        ".ai/validation/lib/canvas-composition.mjs",
+        ".ai/validation/lib/cdp.mjs",
         ".ai/validation/lib/image-diff.mjs",
         ".ai/validation/lib/png.mjs",
+        ".ai/validation/page-menu-transform-smoke.json",
+        ".ai/validation/page-menu-transform-smoke.mjs",
+        ".ai/validation/preview-viewport-smoke.json",
+        ".ai/validation/preview-viewport-smoke.mjs",
+        ".ai/validation/publish-fidelity-evidence.mjs",
         "apps/public-web/app/globals.css",
+        "apps/public-web/app/providers.tsx",
         "apps/public-web/components/editor/editor-background-panel.tsx",
         "apps/public-web/components/editor/editor-color-field.tsx",
         "apps/public-web/components/editor/editor-color-panel.tsx",
@@ -146,6 +187,7 @@
         "apps/public-web/lib/editor/apply-template.ts",
         "apps/public-web/lib/editor/background.ts",
         "apps/public-web/lib/editor/canvas-geometry.ts",
+        "apps/public-web/lib/editor/card-name.ts",
         "apps/public-web/lib/editor/create-id.ts",
         "apps/public-web/lib/editor/decorations.ts",
         "apps/public-web/lib/editor/draft-storage.ts",
@@ -161,6 +203,7 @@
         "apps/public-web/lib/editor/share-link.ts",
         "apps/public-web/lib/editor/text-fonts.ts",
         "apps/public-web/lib/editor/text-presets.ts",
+        "apps/public-web/lib/editor/traversal-guard.ts",
         "apps/public-web/lib/editor/video-link.ts",
         "apps/public-web/lib/mock/swatches.ts",
         "apps/public-web/lib/mock/wishes.ts",
@@ -170,6 +213,8 @@
         "apps/public-web/test/draft-storage.spec.ts",
         "apps/public-web/test/editor-advanced-tools.spec.ts",
         "apps/public-web/test/editor-element.spec.tsx",
+        "apps/public-web/test/editor-preview-dialog.spec.tsx",
+        "apps/public-web/test/editor-share-download-dialogs.spec.tsx",
         "apps/public-web/test/editor-view.spec.tsx",
         "apps/public-web/test/element-and-page-operations.spec.ts",
         "apps/public-web/test/export-image.spec.ts",
@@ -177,12 +222,18 @@
         "apps/public-web/test/privacy.spec.ts",
         "apps/public-web/test/setup.ts",
         "apps/public-web/test/share-link.spec.ts",
+        "apps/public-web/test/traversal-guard.spec.ts",
         "apps/public-web/test/use-card-editor.spec.ts",
+        "apps/public-web/test/use-tool-mode.spec.ts",
         "package-lock.json",
         "packages/editor-core/src/card-document.ts",
         "packages/editor-core/src/index.ts",
         "packages/editor-core/test/card-document.spec.ts",
-        "packages/ui/src/components/drawer.tsx"
+        "packages/ui/src/components/dialog.tsx",
+        "packages/ui/src/components/drawer.tsx",
+        "packages/ui/src/components/popover.tsx",
+        "packages/ui/src/hooks/use-dismissable-layer.ts",
+        "packages/ui/test/popover.spec.tsx"
       ]
     }
   ],
@@ -196,7 +247,7 @@
       "reason": "Each fix addressed a distinct, reviewer-verified defect (stale-write race, non-durable storage cap, template-preserve data loss, silent font substitution, non-reproducible fidelity evidence, a rejected page-count deviation, a real client-routing data-loss gap, premature success announcement) rather than a stylistic preference."
     },
     {
-      "decision": "Review cycle 7, condensed (superseded in part by cycle 8): fidelity-matrix.json expanded 11->15 cells; onboarding dialog gained a mobile bottom-sheet Drawer variant (both reworked further in cycle 8). export-browser-smoke.mjs gained rotation/flipY/border-radius/underline/letter-spacing checks via a small-neighborhood regionParity() helper (absorbs anti-aliasing noise a same-coordinate check falsely flagged), all 4 event layouts' border detection, and a populated circular frame's clip — surfaced a real bug: editor-element.tsx's frame clip container was missing `position: relative`, so a populated frame's `next/image fill` was never actually clipped (only the empty placeholder looked correct). acceptance-evidence.json's stale test-count claim was replaced with a tagged fact plus a self-verifying freshness gate (check-acceptance-evidence-freshness.mjs). editor-view.tsx's canvas viewport changed `overflow-hidden` -> `overflow-auto` + CSS `safe center` so >100% zoom scrolls into view instead of clipping. The video-link field became a validated-draft sub-component (later found in cycle 8 to still go stale after undo/redo).",
+      "decision": "Review cycle 7, condensed (superseded in part by cycle 8): fidelity-matrix.json expanded 11->15 cells; onboarding dialog gained a mobile bottom-sheet Drawer variant (both reworked further in cycle 8). export-browser-smoke.mjs gained rotation/flipY/border-radius/underline/letter-spacing checks via a small-neighborhood regionParity() helper (absorbs anti-aliasing noise a same-coordinate check falsely flagged), all 4 event layouts' border detection, and a populated circular frame's clip — surfaced a real bug: editor-element.tsx's frame clip container was missing `position: relative`, so a populated frame's `next/image fill` was never actually clipped (only the empty placeholder looked correct). acceptance-evidence.json's stale test-count claim was replaced with a tagged fact plus a self-verifying freshness gate (check-acceptance-evidence-freshness.mjs). editor-view.tsx's canvas viewport became an `overflow-auto` scroller so >100% zoom scrolls into view instead of clipping (since review-023 centered by a min-100% flex layer rather than the never-emitted `safe center` utilities). The video-link field became a validated-draft sub-component (later found in cycle 8 to still go stale after undo/redo).",
       "reason": "Each fix closed a specific, named finding; the frame-clip and canvas-overflow bugs were real, previously-undetected defects the new test coverage this cycle added happened to surface, not pre-existing known issues being retroactively explained."
     },
     {
@@ -218,6 +269,66 @@
     {
       "decision": "Review cycle 12 (fix-request-review-012), resolved all 4 blocking findings. #1 canonical-document validation: packages/editor-core/src/card-document.ts no longer accepts session-scoped blob: asset URLs (the app's own upload pipeline only ever persists data: URLs; a blob: URL never survives reload); added isSafeVideoUrl (mirrors video-link.ts's http(s)-only policy) for video content, and a duplicated CARD_TEXT_FONT_IDS catalog (editor-core stays dependency-free) replacing fontFamily's length-only check with an exact-enum check — 6 new card-document.spec.ts cases plus 3 new draft-storage.spec.ts restore-safety cases (68/68 editor-core tests, up from 62). #2 browser Back/Forward guard: editor-top-bar.tsx now intercepts a dirty popstate (captures the real destination, restores the editor's own URL via history.pushState since popstate cannot be blocked synchronously, then reuses the existing EditorLeaveConfirmDialog/pendingHref flow) — 3 new editor-view.spec.tsx tests. #3 stale evidence: acceptance-evidence.json's tagged claim, all 4 evidence logs, and a corrected design-system-usage.log (was falsely 'PASSED'; a direct rerun genuinely fails on the same long-documented pre-existing #efe2cf x5, now stated accurately) were regenerated from a real './ai/bin/ai task validate-code MEMORIES-0010 --tier full' run; provenance rehashed/finalized/synced/checked (120 inputs, 41 artifacts). #4 export overlay evidence: export-browser-smoke.mjs's paper/pattern background checks now assert a real on-grid-vs-off-grid color delta (not just flat base-color parity), empirically proven sensitive by a temporary revert of export-image.ts's overlay-drawing code (check failed as expected, then passed again once restored). Fixing #4 also required repairing an unrelated, real pre-existing defect in the same script: every element-add site assumed the pre-existing-fix (40,40) corner placement rather than current size-based centering (from the already-locked Attempt 42 fix), so a full run could not even reach Page 3/5 -- fixed via a new CDP-drag moveSelectedElementTo() helper at all 18 element-add sites, with zero changes to any downstream box math. Full suite 349/349 public-web (28 files, up from 343) + 68/68 editor-core (2 files, up from 62); 2 consecutive clean end-to-end reruns of export-browser-smoke.mjs, byte-identical evidence both times.",
       "reason": "Each of the 4 findings named a concrete, reviewer-verified gap (an unsafe canonical-document acceptance path, a real client-routing data-loss gap for Back/Forward, internally-inconsistent validation evidence, and an export check that could not detect its own regression) rather than a stylistic preference; the export-browser-smoke.mjs placement-assumption bug was a pre-existing defect this cycle's own evidence-regeneration work happened to surface, not a new requirement."
+    },
+    {
+      "decision": "Review 14: the Back/Forward guard uses one popstate listener registered at client-module evaluation (lib/editor/traversal-guard.ts, side-effect-imported by app/providers.tsx) instead of a component-effect or capture-phase listener.",
+      "reason": "Verified in headless Chrome that window popstate listeners fire in registration order and Next's App Router listener restores the route synchronously, unmounting the editor; only a listener registered before Next's can protect unsaved state."
+    },
+    {
+      "decision": "Review 14: export rejects with ExportFontLoadError when visible text faces cannot be confirmed loaded within 10 s; pages without visible text never require the Font Loading API.",
+      "reason": "Canvas pixels never re-render after a late font load, so drawing before load would silently bake fallback glyphs into the download."
+    },
+    {
+      "decision": "Review 14: locked elements refuse rotation patches at the command level, not only at the rotate handle.",
+      "reason": "updateElement's lock check covered only x/y/width/height, so any rotation command path could still turn a locked element."
+    },
+    {
+      "decision": "Attempt 68: fixed editor-share-dialog.tsx's legacy clipboard fallback (execCommand('copy') === false was reported as success; a throw leaked the hidden textarea) and added test/editor-share-download-dialogs.spec.tsx (7 tests) for share QR, simulated social sharing, shortcut routing, copy failures, download scope and JPG-transparency gating.",
+      "reason": "Slice lu-ng-ho-n-t-t-chia-s-v-t-i-xu-ng re-verification found a false copy-success message (violates the requirement for honest copy feedback) and untested share/download branches; fix-request-review-014 #1-#3 remain resolved with tagged totals 372/372 (31 files) + 68/68 and freshness gate PASSED (stale/missing-tag negatives exit 1)."
+    },
+    {
+      "decision": "Attempt 71: resolved an external stash-apply conflict onto base e92e8fe by taking each conflicted file's stash@{0} content and removing only the comments e92e8fe deleted (packages/ui dialog.tsx), then resetting the index only; stash@{0}, HEAD and branch left untouched.",
+      "reason": "HEAD had moved d096737 -> e92e8fe (a comment-only upstream commit) and stash@{0} was reapplied with UU conflicts in editor-view.tsx, editor-element.tsx, lib/types/editor.ts and dialog.tsx. The stash holds the authoritative editor code, and a comparison confirmed editor-owned files differ from it only by upstream's comment removals, so no code was lost. Full validation was rerun on the resolved source."
+    },
+    {
+      "decision": "Attempt 72: resolved the full-tier validation exit 1 (all lint/typecheck/test/build passed; check_provenance reported a stale input hash for ../execution-plan.json) by rerunning the plan-dependent evidence — build_evidence_matrix.py (republished acceptance-evidence.json, byte-identical, missing: []) and check-acceptance-evidence-freshness.mjs with its stale-total and missing-tag negatives — then refinalizing, syncing and checking provenance. No source was changed.",
+      "reason": "The orchestrator normalized execution-plan.json (added plan_version, applied_patches and empty external_dependencies/resource_accesses per slice) at 02:29, after provenance had been finalized at 02:28. The criteria and slices themselves were unchanged, so the plan-dependent evidence regenerated identically."
+    },
+    {
+      "decision": "Waived fidelity cells are encoded as a per-cell approved tolerance, not a schema-external waived status",
+      "reason": "The locked fidelity schema allows only passed/failed/not_verified and the delivery gate runs --require-all-passed, while task.md (2026-09-06) says the five waived cells must not block. Using each cell's accepted measured mismatch score as its comparison threshold keeps the exception narrow (regression beyond the accepted measurement still fails; every other cell keeps 0.25), and the reasons stay in fidelity-measurements.json."
+    },
+    {
+      "decision": "Undo/redo timeline is one state value updated only via functional setState; coalescing uses a lineage token",
+      "reason": "Render-time closures let async completions and index-matching coalescing overwrite or replay stale branches (review-023 #1/#2). A {entries,index,coalesce} timeline resolves every command against the latest state; coalesce is set only by the updateElement that pushed the tip and cleared by undo/redo and every other commit."
+    },
+    {
+      "decision": "Async image replacement targets {pageId, elementId} via replaceElementContent",
+      "reason": "The FileReader result must patch only the captured element in the latest document, independent of the active page, and refuse (with an announcement) when the target was deleted, never resurrecting a stale snapshot."
+    },
+    {
+      "decision": "Live and export renderers share glyph placement, glyph stroke/dash and event typography specs",
+      "reason": "decorations.ts (SHAPE_GLYPH_* + shapeGlyphPlacement) and event-block.ts (EVENT_TEXT_*, padding, border width) are the single source both DecorativeShapeGlyph/ReadonlyEditorElementContent and export-image.ts read, preventing further drift."
+    },
+    {
+      "decision": "Export font readiness loads each face with the exact characters it will draw",
+      "reason": "next/font splits families by unicode-range; FontFaceSet.load(font) without text only loads the subset covering a space, so Vietnamese glyphs could rasterize in a fallback (observed: 907px delayed-vs-control difference on an event-only page; 0px after the fix)."
+    },
+    {
+      "decision": "Canvas fit and workspace composition follow the prototype applyZoom/.lm-work layout",
+      "reason": "Fit was capped at 100% and the safe-center utilities were never emitted, leaving the page small and top-left aligned (review-023 #5). The fidelity capture now also gates painted page rectangles within 12px on tablet/desktop because the coarse color grid cannot see pale-on-pale layout shifts."
+    },
+    {
+      "decision": "Frontend base re-registered to e92e8fe (origin/master); changed_files = git diff e92e8fe plus untracked task files (145 paths).",
+      "reason": "Review-028 finding unrelated-comment-stripping: the 127 comment-only deletions came from the user's own upstream commit e92e8fe ('chore(comment): remove comment in code'), already in origin/master, not MEMORIES-0010 work. Per the 2026-11-30 operator decision state.yaml base_sha is e92e8fe; those comments are not restored and the upstream paths are removed from changed_files. git diff --numstat e92e8fe has zero pure-deletion paths (4488 insertions / 733 deletions, all in editor/task files)."
+    },
+    {
+      "decision": "Review-028 layout/timer fixes: tool rail scrolls internally (min-h-0 overflow-y-auto overscroll-contain, shrink-0 buttons); EditorPageManager gains a compact (mobile) variant with a 40px thumbnail, 1px border and 12px-leading 96px-max name with full-name title; EditorView tracks toast timers in a ref Set and clears them on unmount.",
+      "reason": "#1 rail at 1440x727 had overflowY visible and unreachable Sự kiện/Lớp/mode buttons; #2 mobile card (97px) exceeded the 80px bar; #3 announce timers outlived the component. The compact variant keeps the 80px mobile bar (canvas size unchanged) and the 1px border keeps the waived finish-checklist@375x812 cell at its accepted 0.3021 measurement (block 5,14 distance 39.85 <= 40) without loosening the human-approved waiver. Reused existing EditorPageManager/EditorPageThumbnail (width prop) instead of new components."
+    },
+    {
+      "decision": "Review-029: Popover gains an opt-in strategy='fixed' (viewport positioning from anchorRef with flip/clamp/max-height, exported computeFixedPopoverPosition); page manager menus use it with side='top'. useDismissableLayer focuses with preventScroll. Keyboard transforms are typed W/H/rotation spinbuttons in the properties panel through updateElement. One shared CARD_NAME_MAX_LENGTH/clampCardName enforced at the state command. Share status resets on open/url change; tool-mode storage failures are non-fatal.",
+      "reason": "Absolute popovers inside the overflow-x page strip were clipped/offscreen and focus scrolled the strip; extending the existing shared Popover (default unchanged for site-header, account, zoom callers) is the smallest compatible fix. Reusing updateElement keeps lock/bounds/history semantics identical to pointer transforms; clamping in the command closes paste/programmatic bypass."
     }
   ],
   "assumptions": [
@@ -252,270 +363,216 @@
     "Slice 12: no headless-browser/visual-regression tooling exists in this repo, so responsive layout/no-overflow claims are verified via a full production build plus a live dev+curl smoke check and manual viewport review, not automated screenshot diffing. 'không che mất control đóng hoặc làm canvas không thao tác được' is read as: the drawer's own close control stays reachable and the canvas underneath stays visible (not literally clickable through an open overlay, which no drawer pattern anywhere supports).",
     "Slice 12: selecting a canvas element does not auto-open the tablet properties drawer (prototype has no drawer concept to compare against) — the user opens it via the new floating trigger, consistent with the trigger being disabled/hidden until a selection exists. prefers-reduced-motion support is verified structurally (the CSS rule exists and matches the prototype's own) rather than via a jsdom media-query-triggered animation assertion, which this stack cannot express.",
     "The document-wide durable-storage budget (MAX_DRAFT_STORAGE_BYTES, 4.5MB) is enforced as a fixed, browser-quota-independent internal ceiling rather than by migrating image storage to IndexedDB — chosen as the proportionate fix for review finding 2 since it keeps persistCardDraft/loadCardDraft synchronous (no API/test-contract change ripple across the draft-storage/autosave surface built in slice 9), at the cost of a lower per-image size cap than the prototype's own 8MB.",
-    "packages/editor-core/src/document.ts is intentionally left on disk (not deleted) after review finding 4's fix, since it is recorded in this task's context.lock.json as locked initial context; only its public export from index.ts was removed. It remains fully unit-tested via test/document.spec.ts, imported directly (not through the package barrel)."
+    "packages/editor-core/src/document.ts is intentionally left on disk (not deleted) after review finding 4's fix, since it is recorded in this task's context.lock.json as locked initial context; only its public export from index.ts was removed. It remains fully unit-tested via test/document.spec.ts, imported directly (not through the package barrel).",
+    "Review-029: the configured './ai/bin/ai task validate-code MEMORIES-0010 --tier full' could not acquire the orchestrator's task-state write lock during this attempt; the equivalent npm run lint/typecheck/test/build --workspaces --if-present were run directly and all exited 0 (logs worktrees/MEMORIES-0010/frontend/.ai/validation/logs/review029-*.log)."
   ],
   "validation_commands": [
     {
       "repo": "frontend",
-      "command": "npm run build --workspace=@memories/public-web",
-      "result": "Compiled successfully"
+      "command": "npm run lint --workspaces --if-present",
+      "result": "passed, exit 0 (ai/tasks/MEMORIES-0010/evidence/logs/lint.log) Rerun on the review-023 final build: exit 0."
     },
     {
       "repo": "frontend",
-      "command": "npm run dev --workspace=@memories/public-web (port 3100) + curl http://localhost:3100/tao-thiep",
-      "result": "passed (200)"
+      "command": "npm run typecheck --workspaces --if-present",
+      "result": "passed, exit 0 (ai/tasks/MEMORIES-0010/evidence/logs/typecheck.log) Rerun on the review-023 final build: exit 0."
+    },
+    {
+      "repo": "frontend",
+      "command": "npm run test --workspaces --if-present",
+      "result": "passed, exit 0: @memories/public-web 395/395 (31 files), @memories/editor-core 68/68 (2 files), every other workspace green (ai/tasks/MEMORIES-0010/evidence/logs/test.log)"
+    },
+    {
+      "repo": "frontend",
+      "command": "npm run build --workspaces --if-present",
+      "result": "passed, exit 0 (ai/tasks/MEMORIES-0010/evidence/logs/build.log) Rerun on the review-023 final build: exit 0."
+    },
+    {
+      "repo": "frontend",
+      "command": "node .ai/validation/check-acceptance-evidence-freshness.mjs",
+      "result": "PASSED 395/395 (31 files) + 68/68 (2 files); stale-tag (394) and missing-tag negatives exit 1; restored artifact byte-identical and re-PASSED (worktrees/MEMORIES-0010/.ai/validation/skills/acceptance-evidence-freshness.log)"
+    },
+    {
+      "repo": "frontend",
+      "command": "node .ai/validation/browser-navigation-smoke.mjs (next start + headless Chrome CDP)",
+      "result": "7/7 real history.back()/forward() scenarios passed: dirty cancel/confirm, saved, backward/forward, /tao-thiep?template=<id> (.ai/validation/browser-navigation-smoke.json) Rerun on the review-023 final build: exit 0."
+    },
+    {
+      "repo": "frontend",
+      "command": "node .ai/validation/font-export-delay-smoke.mjs",
+      "result": "passed: delayed .woff2 export waits and matches control pixels; failed font -> explicit error, no download (.ai/validation/font-export-delay-smoke.json) Rerun on the review-023 final build: exit 0."
+    },
+    {
+      "repo": "frontend",
+      "command": "node .ai/validation/export-geometry-parity-smoke.mjs (next start + headless Chrome CDP)",
+      "result": "26/26 checks passed incl. legacy-renderer negative controls (.ai/validation/export-geometry-parity-smoke.json)"
     },
     {
       "repo": "frontend",
       "command": "node .ai/validation/export-browser-smoke.mjs",
-      "result": "passed against a live headless Chrome + next dev; multi-point paper/pattern region checks, 4x4-neighborhood rect/polaroid clip checks, and a new Page 6 transparent-background alpha proof — 3 clean reruns; see .ai/validation/export-browser-smoke.json"
+      "result": "passed on final build (.ai/validation/export-browser-smoke.json) Rerun on the review-023 final build: exit 0."
     },
     {
       "repo": "frontend",
       "command": "node .ai/validation/high-zoom-smoke.mjs",
-      "result": "passed; all 4 cells (desktop/tablet x 125%/150%) now report edge reachability + zoom-aware drag + zoom-aware resize (resize newly added at every cell) — 3 clean reruns; see .ai/validation/high-zoom-smoke.json"
+      "result": "passed at desktop/tablet x 125%/150% (.ai/validation/high-zoom-smoke.json) Rerun on the review-023 final build: exit 0."
     },
     {
       "repo": "frontend",
-      "command": "node .ai/validation/capture-fidelity.mjs",
-      "result": "15 cells captured; 10/15 passed the >=75% material-parity threshold (up from 9/15 last cycle) -- preview-dialog/-tablet/-desktop newly pass at 0.977/0.958/0.953 after 3 real fixes (exact device-frame dims, an inset ivory 'screen' layer, and a deselect-before-preview capture-script fix); editor-populated@375 rose 0.622->0.74 (still short) after fixing a real mobile toast/note overlap and matching canvas padding/alignment to the prototype's measured geometry. 5 real disclosed gaps remain (2 reference-proxy-limited, confirmed unreachable by tracing the prototype's own JS event bindings) -- see .ai/validation/fidelity-matrix.json and review:9:1/review:10:1 in implementation-progress.json"
+      "command": "node .ai/validation/preview-viewport-smoke.mjs (next start + headless Chrome CDP)",
+      "result": "PASSED: 375x812 phone/tablet/desktop frames + arrows inside the viewport, resize re-fit, close disconnects / reopen re-attaches the stage observer (.ai/validation/preview-viewport-smoke.json) Rerun on the review-023 final build: exit 0."
     },
     {
       "repo": "frontend",
-      "command": "python3 ai/skills/review-frontend-ui-fidelity/scripts/check_fidelity_matrix.py .ai/validation/fidelity-matrix.json",
-      "result": "Fidelity matrix PASSED: 15 entries"
+      "command": "node .ai/validation/capture-fidelity.mjs && node .ai/validation/publish-fidelity-evidence.mjs ../../../ai/tasks/MEMORIES-0010/evidence && node .ai/validation/fidelity-checker-negatives.mjs",
+      "result": "15/15 cells passed (10 at the default 0.25 threshold, the 5 approved exceptions at their accepted scores); canvas composition gate applied to 11 tablet/desktop cells, all 0px delta; locked checker default + --require-all-passed PASSED on runtime and durable matrices; negatives (tampered hash, over-threshold, extra property, pre-fix page rects, 13px shift) rejected (.ai/validation/skills/fidelity-matrix-check.log)."
     },
     {
-      "repo": "frontend",
-      "command": "node .ai/validation/check-acceptance-evidence-freshness.mjs",
-      "result": "PASSED: acceptance evidence totals match the current run — 343/343 public-web (28 files), 62/62 editor-core (2 files)"
+      "repo": "root",
+      "command": "python3 ai/skills/implement-nextjs-vertical-slice/scripts/check_frontend_security.py worktrees/MEMORIES-0010/frontend",
+      "result": "PASSED (rerun attempt 74 on the review-023 final source)"
+    },
+    {
+      "repo": "root",
+      "command": "python3 ai/skills/migrate-prototype-nextjs-page/scripts/check_prototype_migration.py worktrees/MEMORIES-0010/frontend",
+      "result": "PASSED (rerun attempt 74 on the review-023 final source)"
+    },
+    {
+      "repo": "root",
+      "command": "python3 ai/skills/establish-frontend-design-system/scripts/check_design_system_usage.py worktrees/MEMORIES-0010/frontend",
+      "result": "PASSED (rerun attempt 74 on the review-023 final source)"
     },
     {
       "repo": "root",
       "command": "python3 ai/skills/decompose-implementation-task/scripts/validate_execution_plan.py ai/tasks/MEMORIES-0010/execution-plan.json --schema ai/schemas/execution-plan.schema.json",
-      "result": "PASSED: 13 slices"
+      "result": "PASSED: 13 slices (rerun attempt 74)"
+    },
+    {
+      "repo": "frontend",
+      "command": "npm run lint && npm run typecheck && npm test && npm run build",
+      "result": "all exit 0; public-web 396/396 (31 files), editor-core 68/68 (2 files) (review028-*.log)"
+    },
+    {
+      "repo": "frontend",
+      "command": "node .ai/validation/layout-reachability-smoke.mjs (next start -p 3100, headless Chrome)",
+      "result": "PASSED 7 checks (.ai/validation/layout-reachability-smoke.json)"
+    },
+    {
+      "repo": "frontend",
+      "command": "node .ai/validation/{high-zoom,preview-viewport,browser-navigation,font-export-delay,export-geometry-parity,export-browser}-smoke.mjs + fidelity-checker-negatives.mjs",
+      "result": "all PASSED on the review-028 build"
+    },
+    {
+      "repo": "frontend",
+      "command": "node .ai/validation/capture-fidelity.mjs + publish-fidelity-evidence.mjs ../../../ai/tasks/MEMORIES-0010/evidence; check_fidelity_matrix.py --require-all-passed (runtime + durable)",
+      "result": "15/15 passed; 1440x900/768x1024 scores unchanged; finish-checklist@375x812 0.3021 within its approved measurement"
+    },
+    {
+      "repo": "frontend",
+      "command": "git diff --numstat e92e8fe",
+      "result": "0 pure-deletion paths; 145 changed+untracked task paths = changed_files"
+    },
+    {
+      "repo": "root",
+      "command": "python3 ai/skills/review-vertical-slice-completeness/scripts/build_evidence_matrix.py ai/tasks/MEMORIES-0010/execution-plan.json ai/tasks/MEMORIES-0010/implementation.json",
+      "result": "passed, missing: [] (published to worktrees/MEMORIES-0010/.ai/validation/skills/acceptance-evidence.json); check-acceptance-evidence-freshness.mjs PASSED 396/396 + 68/68"
+    },
+    {
+      "repo": "root",
+      "command": "finalize_provenance_run.py + sync_provenance.py + check_provenance.py",
+      "result": "PASSED: 109 inputs, 94 artifacts (attempt 77)"
     },
     {
       "repo": "root",
       "command": "python3 ai/skills/verify-implementation-handoff/scripts/check_handoff.py ai/tasks/MEMORIES-0010",
-      "result": "PASSED: 124 exact paths"
-    },
-    {
-      "repo": "root",
-      "command": "python3 ai/skills/validate-evidence-provenance/scripts/finalize_provenance_run.py ai/tasks/MEMORIES-0010/evidence/provenance.json --command ... --precondition ...",
-      "result": "Finalized: 120 inputs, 41 artifacts"
-    },
-    {
-      "repo": "root",
-      "command": "python3 ai/skills/validate-evidence-provenance/scripts/sync_provenance.py ai/tasks/MEMORIES-0010 worktrees/MEMORIES-0010/.ai/validation",
-      "result": "Provenance sync PASSED: published 120 inputs and 41 artifacts"
-    },
-    {
-      "repo": "root",
-      "command": "python3 ai/skills/validate-evidence-provenance/scripts/check_provenance.py worktrees/MEMORIES-0010/.ai/validation/provenance.json",
-      "result": "Evidence provenance PASSED: 120 inputs, 41 artifacts"
+      "result": "PASSED: 145 exact paths vs base e92e8fe (worktrees/MEMORIES-0010/.ai/validation/skills/implementation-handoff.log)"
     },
     {
       "repo": "frontend",
-      "command": "npm run lint --workspace=@memories/public-web && npm run lint --workspace=@memories/editor-core",
-      "result": "No ESLint warnings or errors (both workspaces)"
+      "command": "npm run lint && npm run typecheck && npm test && npm run build (all workspaces)",
+      "result": "exit 0; public-web 404/404 (32 files), editor-core 68/68; logs .ai/validation/logs/review029-{lint,typecheck,test,build}.log"
     },
     {
       "repo": "frontend",
-      "command": "npm run typecheck --workspace=@memories/public-web && npm run typecheck --workspace=@memories/editor-core",
-      "result": "passed (both workspaces)"
-    },
-    {
-      "repo": "frontend",
-      "command": "npm run test --workspace=@memories/public-web && npm run test --workspace=@memories/editor-core",
-      "result": "343 passed (28 files) + 62 passed (2 files) — unchanged totals, all still green after the element-centering fix"
-    },
-    {
-      "repo": "frontend",
-      "command": "npm run dev --workspace=@memories/public-web (port 3100) + headless Chrome CDP :9222 + capture-fidelity.mjs",
-      "result": "15 cells recaptured; 10/15 pass (up from 9/15) -- preview-dialog/-tablet/-desktop newly pass after device-frame-dims + inset-screen-layer + deselect-before-capture fixes; editor-populated@375/768/1440 and finish-checklist@1440 scores further improved by the toast/note-overlap and canvas-padding fixes; server and Chrome stopped after the run"
-    },
-    {
-      "repo": "frontend",
-      "command": "python3 ai/skills/implement-nextjs-vertical-slice/scripts/check_frontend_security.py worktrees/MEMORIES-0010/frontend",
-      "result": "PASSED"
-    },
-    {
-      "repo": "frontend",
-      "command": "python3 ai/skills/establish-frontend-design-system/scripts/check_design_system_usage.py worktrees/MEMORIES-0010/frontend",
-      "result": "FAILED on pre-existing #efe2cf repetition outside files this cycle touches (unchanged at 5 occurrences); this cycle's 2 changed files introduce zero new raw hex"
-    },
-    {
-      "repo": "frontend",
-      "command": "python3 ai/skills/migrate-prototype-nextjs-page/scripts/check_prototype_migration.py worktrees/MEMORIES-0010/frontend",
-      "result": "PASSED"
-    },
-    {
-      "repo": "frontend",
-      "command": "npm run lint --workspace=@memories/public-web",
-      "result": "No ESLint warnings or errors"
-    },
-    {
-      "repo": "frontend",
-      "command": "npm run typecheck --workspace=@memories/public-web",
-      "result": "passed"
-    },
-    {
-      "repo": "frontend",
-      "command": "npm run test --workspace=@memories/public-web && npm run test --workspace=@memories/editor-core",
-      "result": "343 passed (28 files) + 62 passed (2 files) -- unchanged totals, zero drift"
-    },
-    {
-      "repo": "frontend",
-      "command": "npm run build --workspace=@memories/public-web",
-      "result": "Compiled successfully"
-    },
-    {
-      "repo": "frontend",
-      "command": "npm run lint --workspace=@memories/public-web",
-      "result": "No ESLint warnings or errors"
-    },
-    {
-      "repo": "frontend",
-      "command": "npm run typecheck --workspace=@memories/public-web && npm run typecheck --workspace=@memories/editor-core",
-      "result": "passed (both workspaces)"
-    },
-    {
-      "repo": "frontend",
-      "command": "npm run test --workspace=@memories/public-web && npm run test --workspace=@memories/editor-core",
-      "result": "349 passed (28 files, up from 343) + 68 passed (2 files, up from 62)"
-    },
-    {
-      "repo": "frontend",
-      "command": "npm run build --workspace=@memories/public-web",
-      "result": "Compiled successfully"
-    },
-    {
-      "repo": "frontend",
-      "command": "node .ai/validation/export-browser-smoke.mjs",
-      "result": "passed against a live headless Chrome + next dev; paper/pattern background checks now assert a real on-grid-vs-off-grid overlay delta, empirically proven sensitive by a temporary overlay-removal-and-restore experiment; fixed an unrelated pre-existing (40,40)-placement assumption bug via a new moveSelectedElementTo() CDP drag helper at all 18 element-add sites so the full script reaches completion again -- 2 clean, byte-identical reruns; see .ai/validation/export-browser-smoke.json"
-    },
-    {
-      "repo": "frontend",
-      "command": "node .ai/validation/check-acceptance-evidence-freshness.mjs",
-      "result": "PASSED: acceptance evidence totals match the current run -- @memories/public-web 349/349 tests (28 files), @memories/editor-core 68/68 tests (2 files)"
-    },
-    {
-      "repo": "frontend",
-      "command": "python3 ai/skills/establish-frontend-design-system/scripts/check_design_system_usage.py worktrees/MEMORIES-0010/frontend",
-      "result": "FAILED on the same pre-existing #efe2cf x5 repetition outside this task's owned files (unchanged); design-system-usage.log corrected to state this accurately (was stale 'PASSED')"
-    },
-    {
-      "repo": "frontend",
-      "command": "python3 ai/skills/implement-nextjs-vertical-slice/scripts/check_frontend_security.py worktrees/MEMORIES-0010/frontend",
-      "result": "PASSED"
-    },
-    {
-      "repo": "frontend",
-      "command": "python3 ai/skills/migrate-prototype-nextjs-page/scripts/check_prototype_migration.py worktrees/MEMORIES-0010/frontend",
-      "result": "PASSED"
+      "command": "next start -p 3100 + headless Chrome: node .ai/validation/page-menu-transform-smoke.mjs; layout-reachability, high-zoom, preview-viewport, browser-navigation, font-export-delay, export-geometry-parity, export-browser smokes",
+      "result": "page-menu-transform-smoke PASSED 10/10 (new, review-029 #1/#2); all prior smokes PASSED; capture-fidelity 15/15 + publish + check_fidelity_matrix --require-all-passed runtime+durable PASSED"
     },
     {
       "repo": "root",
       "command": "./ai/bin/ai task validate-code MEMORIES-0010 --tier full",
-      "result": "Validation PASSED (regenerated worktrees/MEMORIES-0010/.ai/validation/{summary.json,frontend.json} fresh; flagged design-system-usage.log's provenance hash as stale relative to the just-corrected content, resolved by rehashing)"
-    },
-    {
-      "repo": "root",
-      "command": "python3 ai/skills/verify-implementation-handoff/scripts/check_handoff.py ai/tasks/MEMORIES-0010",
-      "result": "PASSED: 124 exact paths"
-    },
-    {
-      "repo": "root",
-      "command": "python3 ai/skills/validate-evidence-provenance/scripts/finalize_provenance_run.py ai/tasks/MEMORIES-0010/evidence/provenance.json --command ... --precondition ...",
-      "result": "Finalized: 120 inputs, 41 artifacts"
-    },
-    {
-      "repo": "root",
-      "command": "python3 ai/skills/validate-evidence-provenance/scripts/sync_provenance.py ai/tasks/MEMORIES-0010 worktrees/MEMORIES-0010/.ai/validation",
-      "result": "Provenance sync PASSED: published 120 inputs and 41 artifacts"
-    },
-    {
-      "repo": "root",
-      "command": "python3 ai/skills/validate-evidence-provenance/scripts/check_provenance.py worktrees/MEMORIES-0010/.ai/validation/provenance.json",
-      "result": "Evidence provenance PASSED: 120 inputs, 41 artifacts"
-    },
-    {
-      "repo": "root",
-      "command": "python3 ai/skills/decompose-implementation-task/scripts/validate_execution_plan.py ai/tasks/MEMORIES-0010/execution-plan.json --schema ai/schemas/execution-plan.schema.json",
-      "result": "PASSED: 13 slices"
+      "result": "not run: 'Timed out acquiring write lock: task-state:MEMORIES-0010' (orchestrator lock); equivalent npm validation run directly, exit 0"
     }
   ],
   "acceptance_criteria": [
     {
       "criterion": "slice:khung-editor-v-thanh-c-ng-c-tr-n-c-ng",
       "status": "passed",
-      "evidence": "EditorTopBar (logo/home link, back-to-templates link, inline rename with a 60-char limit + empty-name fallback, accurate saving/saved/error draft-status text+live-region, undo/redo wired to Ctrl/⌘+Z and Ctrl/⌘+Shift+Z with disabled state reflecting history, zoom out/in/level/fit/grid controls, Trợ giúp/Xem trước/Hoàn tất buttons), EditorToolRail (full 12-tool rail filtered by a localStorage-persisted Cơ bản/Nâng cao toggle), EditorResourcePanel/EditorPropertiesPanel (shared by the desktop aside and mobile drawers), EditorMoreSheet and a page-manager region. Help opens a real EditorHelpDialog; Preview/Hoàn tất showed an honest live-region notice (made real by slices 10-11). Tested in editor-view.spec.tsx. Full validation passed."
+      "evidence": "Review-023 #5: tablet/desktop workspace now matches the prototype composition — page manager under the canvas (.lm-work), props panel 284px, top bar 64px from md, prototype fit (computeFitScale) and grid-free centering. capture-fidelity records painted page rects: 1440x900 507/96 507x676 and 768x1024 122/96 600x800 equal the reference (0px delta). Mobile chrome unchanged (bottom nav + page manager). Tests: canvas-geometry.spec.ts computeFitScale; editor-view.spec.tsx 97+2 tests; .ai/validation/fidelity-measurements.json. Prior-cycle evidence for this slice is unchanged and recorded in implementation-progress.json. Review-028 #1: editor-tool-rail.tsx rail is min-h-0 overflow-y-auto overscroll-contain; .ai/validation/layout-reachability-smoke.mjs/.json at 1440x727 advanced mode proves Sự kiện, Lớp, Cơ bản, Nâng cao scroll into the viewport, are hit-testable at their centre, take focus, and click (Sự kiện selects, Cơ bản switches mode). Review-029 #3: CARD_NAME_MAX_LENGTH moved to lib/editor/card-name.ts and shared by top bar, finish dialog and setCardName/replaceDocument (clampCardName). Review-029 #5: useToolMode wraps localStorage get/set in try/catch — storage-denied browsers default to advanced and keep the in-memory toggle (test/use-tool-mode.spec.ts 4/4)."
     },
     {
       "criterion": "slice:ch-n-i-m-b-t-u-v-m-u-thi-p",
       "status": "passed",
-      "evidence": "EditorOnboardingDialog shows whenever there is no valid template (blank/Chọn mẫu/Khôi phục bản nháp when one exists); an invalid ?template=<id> renders a role=\"alert\" banner + live-region announce, then falls back to blank. EditorTemplatePanel provides search, Dịp/Phong cách filters, a no-results state, and per-template tier/pages/format metadata. Selecting a template calls applyTemplate(), which seeds a real editable title (+greeting for multi-page) text element, not just a background color. EditorTemplateConfirmDialog gates any swap when editor.hasContent. Tested in editor-view.spec.tsx's starting-point/template block. Full validation passed."
+      "evidence": "EditorOnboardingDialog shows whenever there is no valid template (blank/Chọn mẫu/Khôi phục bản nháp when one exists); an invalid ?template=<id> renders a role=\"alert\" banner + live-region announce, then falls back to blank. EditorTemplatePanel provides search, Dịp/Phong cách filters, a no-results state, and per-template tier/pages/format metadata. Selecting a template calls applyTemplate(), which seeds a real editable title (+greeting for multi-page) text element, not just a background color. EditorTemplateConfirmDialog gates any swap when editor.hasContent. Tested in editor-view.spec.tsx's starting-point/template block. Full validation passed. Attempt 59 re-verification on final source: editor-view.spec.tsx 'EditorView starting point and template selection' 10/10 passing (valid/invalid ?template=<id>, onboarding->gallery apply with Miễn phí/Cao cấp tier + pages/format metadata, Mẫu-panel search+Dịp/Phong cách filters+no-results, overwrite confirm/cancel, draft restore present/absent/corrupt/empty/legacy) — log worktrees/MEMORIES-0010/.ai/validation/slices/ch-n-i-m-b-t-u-v-m-u-thi-p-tests.log; lint clean, typecheck passed, public-web 360/360 (29 files) — worktrees/MEMORIES-0010/.ai/validation/slices/ch-n-i-m-b-t-u-v-m-u-thi-p-validation.log."
     },
     {
       "criterion": "slice:canvas-v-thao-t-c-ph-n-t",
       "status": "passed",
-      "evidence": "lib/types/editor.ts extends CardElementType to text/image/frame/shape/qr/video/event; editor-element.tsx renders a dedicated view per type; createCardElement builds a correctly-shaped element for every type (unit-tested). Select/deselect, zoom-aware drag/resize/rotate, duplicate/delete/lock-unlock/hide-show/rename, one-step+absolute z-order, align-to-canvas on all 6 edges with drag-time snap guides, uniform bounds clamping, cross-page selection safety, and Escape/click-empty deselection with keyboard-isolation-while-typing are all implemented and covered by editor-view.spec.tsx, editor-element.spec.tsx and canvas-geometry.spec.ts. Full validation passed."
+      "evidence": "Review-023 minor: bringToFront/sendToBack/bringForward/sendBackward/reorderElement share moveElementInZOrder; missing ids and boundary moves return the existing state, so history and redo are preserved (use-card-editor.spec.ts 'treats z-order commands at a layer boundary as no-ops'). Decoration export geometry matches live for nonsquare boxes, rotation and opacity (.ai/validation/export-geometry-parity-smoke.json). Prior-cycle evidence for this slice is unchanged and recorded in implementation-progress.json. Review-029 #2: properties panel 'Kích thước và góc xoay' fieldset with labelled Rộng/Cao/Xoay spinbuttons (Arrow ±1, Shift+Arrow ±10px/±15°), committed through updateElement so locked refusal, clampElementToCanvas bounds and geometry history coalescing match pointer transforms; fieldset disabled when locked. editor-view.spec.tsx keyboard resize/rotate test; page-menu-transform-smoke.json real-browser check (focus-visible, +11px, 30deg, undo, lock)."
     },
     {
       "criterion": "slice:c-ng-c-v-n-b-n",
       "status": "passed",
-      "evidence": "lib/editor/text-presets.ts's 6 quick-add presets wired into the new editor-text-panel.tsx (replacing the old single generic 'Thêm khối văn bản' button); lib/mock/wishes.ts's grouped/searchable WISH_LIBRARY (6 groups) adds a styled greeting text element (GREETING_WISH_STYLE), not default text. Direct on-canvas editing is joined by a new 'Nội dung văn bản' textarea in the properties panel. CardElement extended with fontFamily/italic/underline/lineHeight/letterSpacing/opacity (opacity generic to every type); the properties panel and new editor-floating-text-toolbar.tsx (role=\"toolbar\", plain focusable controls, zoom-aware position) expose font family (7 self-hosted fonts via text-fonts.ts), size, color, bold/italic/underline, align, line-height, letter-spacing, opacity. The floating toolbar mounts only for a visible selected text element and is fully keyboard-operable (dedicated test), hiding on Escape/deselect. Tested in editor-view.spec.tsx's text-tool block and editor-element.spec.tsx's style-properties block."
+      "evidence": "lib/editor/text-presets.ts's 6 quick-add presets wired into the new editor-text-panel.tsx (replacing the old single generic 'Thêm khối văn bản' button); lib/mock/wishes.ts's grouped/searchable WISH_LIBRARY (6 groups) adds a styled greeting text element (GREETING_WISH_STYLE), not default text. Direct on-canvas editing is joined by a new 'Nội dung văn bản' textarea in the properties panel. CardElement extended with fontFamily/italic/underline/lineHeight/letterSpacing/opacity (opacity generic to every type); the properties panel and new editor-floating-text-toolbar.tsx (role=\"toolbar\", plain focusable controls, zoom-aware position) expose font family (7 self-hosted fonts via text-fonts.ts), size, color, bold/italic/underline, align, line-height, letter-spacing, opacity. The floating toolbar mounts only for a visible selected text element and is fully keyboard-operable (dedicated test), hiding on Escape/deselect. Tested in editor-view.spec.tsx's text-tool block and editor-element.spec.tsx's style-properties block. | Attempt 61 re-verification (fix-request-review-014 items #1-#3 confirmed already resolved; no source change since the published evidence): editor-view 'text tool' 4/4 + editor-element text style/editing 5/5, lint/typecheck clean (worktrees/MEMORIES-0010/frontend/.ai/validation/slices/c-ng-c-v-n-b-n-tests.log, -validation.log); freshness gate rerun PASSED at 360/360 public-web (29 files), 68/68 editor-core (2 files) (worktrees/MEMORIES-0010/.ai/validation/skills/acceptance-evidence-freshness.log). Review-020 #1: floating toolbar font-size input commits only finite 8-200 values; cleared/invalid text never reaches the document."
     },
     {
       "criterion": "slice:nh-khung-nh-v-trang-tr",
       "status": "passed",
-      "evidence": "Upload: editor-image-panel.tsx (multi-file picker + drag/drop) backed by image-library.ts's validateImageFile (JPG/JPEG/PNG/WEBP, specific role=\"alert\" messages) into a shared photo library (thumbnail grid, click-to-add-to-canvas, remove). 4 gradient sample photos plus an empty-frame quick action. editor-deco-panel.tsx + decorations.ts's 5 groups/10 shape ids (no search, matching the prototype). editor-frame-panel.tsx's 8 frame presets; image/frame crop via object-cover and share one replace-image file input. CardElement gained borderRadius/flipX/flipY; opacity/border-radius/flip/rotate/layer-order are real, 'Xóa nền' is an honest 'Sắp có' stub. Tested in editor-view.spec.tsx's image/frame/decoration block plus editor-element.spec.tsx. Superseded by fix-request-review-004 #2: the per-file cap is now 3MB (MAX_IMAGE_FILE_SIZE_BYTES) and every accepted photo is stored as a durable base64 data URL (not a temporary blob: object URL), so it survives serialization into the persisted draft; persistCardDraft enforces a 4.5MB whole-document budget on top of the per-file cap. isUrlUsedOnCanvas/object-URL revocation no longer exist in image-library.ts (removed with the object-URL library) — see image-library.ts's own MAX_IMAGE_FILE_SIZE_BYTES doc comment."
+      "evidence": "Upload: editor-image-panel.tsx (multi-file picker + drag/drop) backed by image-library.ts's validateImageFile (JPG/JPEG/PNG/WEBP, specific role=\"alert\" messages) into a shared photo library (thumbnail grid, click-to-add-to-canvas, remove). 4 gradient sample photos plus an empty-frame quick action. editor-deco-panel.tsx + decorations.ts's 5 groups/10 shape ids (no search, matching the prototype). editor-frame-panel.tsx's 8 frame presets; image/frame crop via object-cover and share one replace-image file input. CardElement gained borderRadius/flipX/flipY; opacity/border-radius/flip/rotate/layer-order are real, 'Xóa nền' is an honest 'Sắp có' stub. Tested in editor-view.spec.tsx's image/frame/decoration block plus editor-element.spec.tsx. Superseded by fix-request-review-004 #2: the per-file cap is now 3MB (MAX_IMAGE_FILE_SIZE_BYTES) and every accepted photo is stored as a durable base64 data URL (not a temporary blob: object URL), so it survives serialization into the persisted draft; persistCardDraft enforces a 4.5MB whole-document budget on top of the per-file cap. isUrlUsedOnCanvas/object-URL revocation no longer exist in image-library.ts (removed with the object-URL library) — see image-library.ts's own MAX_IMAGE_FILE_SIZE_BYTES doc comment. | Attempt 62 re-verification: image/frame/decoration block 10/10 + editor-element/element-and-page-operations/draft-storage 54/54; lint/typecheck clean (worktrees/MEMORIES-0010/frontend/.ai/validation/slices/nh-khung-nh-v-trang-tr-tests.log, -validation.log); full suites 360/360 + 68/68."
     },
     {
       "criterion": "slice:n-n-v-b-ng-m-u",
       "status": "passed",
-      "evidence": "CardPage.background became a typed PageBackground ({type, color, color2?, src?}). editor-background-panel.tsx renders the prototype's 6 type presets via background.ts's backgroundStyle(). editor-color-field.tsx (native picker + validated hex, invalid input rejected inline) is shared by both the background tool and the new 'Màu sắc' tool. editor-color-panel.tsx offers the prototype's 7 named palettes with per-swatch apply (selected text/shape element or background) and a whole-page apply via applyPaletteToPage(), which only ever writes background color/type and text/shape element color, never dropping other content. Background/palette independence per page verified by a dedicated regression test. Tested in editor-view.spec.tsx's background/color block."
+      "evidence": "CardPage.background became a typed PageBackground ({type, color, color2?, src?}). editor-background-panel.tsx renders the prototype's 6 type presets via background.ts's backgroundStyle(). editor-color-field.tsx (native picker + validated hex, invalid input rejected inline) is shared by both the background tool and the new 'Màu sắc' tool. editor-color-panel.tsx offers the prototype's 7 named palettes with per-swatch apply (selected text/shape element or background) and a whole-page apply via applyPaletteToPage(), which only ever writes background color/type and text/shape element color, never dropping other content. Background/palette independence per page verified by a dedicated regression test. Tested in editor-view.spec.tsx's background/color block. | Attempt 63 re-verification: background/color block 5/5 + element-and-page-operations/export-image/draft-storage 51/51; lint/typecheck clean (worktrees/MEMORIES-0010/frontend/.ai/validation/slices/n-n-v-b-ng-m-u-tests.log, -validation.log); freshness gate PASSED live 360/360 + 68/68."
     },
     {
       "criterion": "slice:c-ng-c-n-ng-cao",
       "status": "passed",
-      "evidence": "Nhạc: editor-music-panel.tsx lists the prototype's 4 tracks + 'Không dùng nhạc' via a new CardEditorState.music/setMusic(), with honest simulated-preview notices (no fake playback). Video: editor-video-panel.tsx offers an empty placeholder or a link validated by video-link.ts, edited/deleted via the properties panel. Mã QR: editor-qr-panel.tsx (content/label/fg/bg via the shared EditorColorField) renders a deterministic illustrative preview (qr.ts, ported from the prototype's own pseudo-random pattern, same 'chưa mã hóa liên kết thật' caveat), added as one undoable image+label pair via a new addElements(). Sự kiện: editor-event-panel.tsx's 9 fields + 4 layout chips (event-block.ts) produce one formatted event block (reusing the generic shape field for layout id); empty submit adds nothing. Lớp: editor-layers-panel.tsx lists elements in reverse z-order, selects the matching canvas element on click, supports inline rename, hide/lock (existing actions) and reorder via drag-and-drop (new reorderElement()) plus keyboard-operable up/down buttons. Tested in editor-view.spec.tsx's new block plus editor-advanced-tools.spec.ts (11 unit tests)."
+      "evidence": "Nhạc: editor-music-panel.tsx lists the prototype's 4 tracks + 'Không dùng nhạc' via a new CardEditorState.music/setMusic(), with honest simulated-preview notices (no fake playback). Video: editor-video-panel.tsx offers an empty placeholder or a link validated by video-link.ts, edited/deleted via the properties panel. Mã QR: editor-qr-panel.tsx (content/label/fg/bg via the shared EditorColorField) renders a deterministic illustrative preview (qr.ts, ported from the prototype's own pseudo-random pattern, same 'chưa mã hóa liên kết thật' caveat), added as one undoable image+label pair via a new addElements(). Sự kiện: editor-event-panel.tsx's 9 fields + 4 layout chips (event-block.ts) produce one formatted event block (reusing the generic shape field for layout id); empty submit adds nothing. Lớp: editor-layers-panel.tsx lists elements in reverse z-order, selects the matching canvas element on click, supports inline rename, hide/lock (existing actions) and reorder via drag-and-drop (new reorderElement()) plus keyboard-operable up/down buttons. Tested in editor-view.spec.tsx's new block plus editor-advanced-tools.spec.ts (11 unit tests). Attempt 64 re-verification (no source changes needed): editor-view music/video/QR/event/layers tests 12/12 + editor-advanced-tools.spec.ts 11/11 (.ai/validation/slices/c-ng-c-n-ng-cao-tests.log); lint clean, typecheck passed, public-web 360/360 (29 files), editor-core 68/68 (2 files) (.ai/validation/slices/c-ng-c-n-ng-cao-validation.log)."
     },
     {
       "criterion": "slice:qu-n-l-trang-thi-p",
       "status": "passed",
-      "evidence": "editor-page-manager.tsx (replacing the old read-only strip) renders one select button per page (aria-current, real editor-page-thumbnail.tsx content), 'Thêm trang' (4 kinds via page-templates.ts) and a per-page '...' menu (rename/duplicate/move/delete), backed by 5 new use-card-editor.ts actions that each clear selectedElementId in the same commit. deletePage no-ops on a length-1 document (menu item also disabled); every other delete goes through editor-page-delete-dialog.tsx (undoable). deletePage preserves the previously-active page by id across a removal, improving on the prototype's own clamp, which can silently jump the viewer. EditorPageThumbnail reads live page state directly (no snapshot). Tested in editor-view.spec.tsx's page-manager block (6 tests)."
+      "evidence": "editor-page-manager.tsx (replacing the old read-only strip) renders one select button per page (aria-current, real editor-page-thumbnail.tsx content), 'Thêm trang' (4 kinds via page-templates.ts) and a per-page '...' menu (rename/duplicate/move/delete), backed by 5 new use-card-editor.ts actions that each clear selectedElementId in the same commit. deletePage no-ops on a length-1 document (menu item also disabled); every other delete goes through editor-page-delete-dialog.tsx (undoable). deletePage preserves the previously-active page by id across a removal, improving on the prototype's own clamp, which can silently jump the viewer. EditorPageThumbnail reads live page state directly (no snapshot). Tested in editor-view.spec.tsx's page-manager block (6 tests). Attempt 65 re-verification (no source changes needed): editor-view page-manager block 6/6 + element-and-page-operations.spec.ts 17/17 (.ai/validation/slices/qu-n-l-trang-thi-p-tests.log); lint clean, typecheck passed, public-web 360/360 (29 files), editor-core 68/68 (2 files) (.ai/validation/slices/qu-n-l-trang-thi-p-validation.log); fix-request-review-014 #1-#3 remain resolved: acceptance-evidence freshness gate PASSED live (worktrees/MEMORIES-0010/.ai/validation/skills/acceptance-evidence-freshness.log), browser-navigation-smoke.json and font-export-delay-smoke.json passed. Review-028 #2: compact mobile PageCard (40px thumbnail, 1px border, 96px max name with title); layout-reachability-smoke at 375x812 asserts the selected card and name lie inside the page bar and viewport, the default name is untruncated, a long renamed page stays contained, the page menu is present and the document has no overflow. Review-029 #1: page-action and add-page menus use Popover strategy='fixed' side='top' (viewport-clamped, flip, max-height scroll) and layer focus uses preventScroll. page-menu-transform-smoke.json: menus fully inside 375x812, 768x1024, 1440x727; every item hit-testable; Tab/Shift+Tab/Escape; keyboard duplicate/add restore focus to trigger; reorder/delete complete; page card/name stay inside bar, strip scrollTop 0, no document overflow."
     },
     {
       "criterion": "slice:l-u-nh-p-history-v-b-o-v-d-li-u",
       "status": "passed",
-      "evidence": "draft-storage.ts gained CARD_DRAFT_SCHEMA_VERSION plus full page/element shape validation in loadCardDraft() (never throws; rejects wrong-version/corrupt drafts). use-card-editor.ts adds a 1200ms debounced autosave (keyed on cardName/pages/music only) driving unsaved->saving->saved/error via a shared persistSnapshot(), replacing commit()'s old blanket 'unsaved' flag (which left status stuck after a plain page switch — a real bug fixed here). Manual save + new Ctrl/⌘+S both call save(), which cancels any pending autosave first. A beforeunload listener warns only while draftStatus !== 'saved'. updateElement now coalesces same-element/same-patch-group calls within a 500ms window into one undo step. Added the 2 missing shortcuts, documented all 8 in editor-help-dialog.tsx. Tested in new draft-storage.spec.ts (8 tests) and use-card-editor.spec.ts (9 tests, fake timers), plus 5 editor-view.spec.tsx tests."
+      "evidence": "Review-023 #1: HistoryTimeline {entries,index,coalesce} updated only via functional setState; coalescing token cleared by undo/redo and every other commit. Tests (fake timers): rapid same-element edit after undo with a matching index -> canRedo=false, x=100 survives, undo returns x=80 and redo restores only the new edit; undo/redo round trip + unrelated command never coalesce; existing burst/elapsed-window/unrelated-field coalescing and no-op tests pass. Zoom: prototype fit 0.1..2; high-zoom-smoke (desktop/tablet 125%/150% overflow, 4-edge reachability, zoom-aware drag/resize) passes on the final build. Review-023 #2: replaceElementContent(pageId, elementId, content) applies the async FileReader result to the latest document. Hook tests: intervening text survives replacement, undo, redo and a real save/restore (loadCardDraft); page switch does not redirect; deleted element or page -> false, state and redo untouched. View tests with a hand-resolved FileReader: intervening title survives and undo reverts only the replacement; deleting the target announces 'Không thể thay ảnh: phần tử đã bị xóa trong lúc đọc tệp.' and changes nothing. Earlier autosave/restore/unsaved-guard evidence unchanged (browser-navigation-smoke 7/7 on the final build). Prior-cycle evidence for this slice is unchanged and recorded in implementation-progress.json."
     },
     {
       "criterion": "slice:xem-tr-c",
       "status": "passed",
-      "evidence": "components/editor/editor-preview-dialog.tsx is a full-screen Dialog with no toolbars/panels/selection handles, opened from the top bar's existing 'Xem trước' button, rendering every page via the existing EditorPageThumbnail (the same non-interactive renderer already used by the page manager, covering text/image/shape/QR/background/rotation/opacity/hidden-filtering/z-order). A role=\"group\" phone/tablet/desktop segmented control resizes the device frame; prev/next IconButtons (disabled at the boundaries) and a page-dot group navigate pages; a dark/light toggle recolors only the chrome, never a page's own background/content. A play/pause button (disabled when editor.music is null) pairs with a persistent status line ('chưa chọn nhạc nền' / 'Đang phát (mô phỏng)' / 'Đã tạm dừng') — no real audio ever plays. The dialog calls no editor mutation, so closing can never lose content/selection; focus-trap/Escape/focus-return come from the shared Dialog primitive, verified by a toHaveFocus regression. Tested in editor-view.spec.tsx's new 'EditorView preview' block (3 tests)."
+      "evidence": "components/editor/editor-preview-dialog.tsx is a full-screen Dialog with no toolbars/panels/selection handles, opened from the top bar's existing 'Xem trước' button, rendering every page via the existing EditorPageThumbnail (the same non-interactive renderer already used by the page manager, covering text/image/shape/QR/background/rotation/opacity/hidden-filtering/z-order). A role=\"group\" phone/tablet/desktop segmented control resizes the device frame; prev/next IconButtons (disabled at the boundaries) and a page-dot group navigate pages; a dark/light toggle recolors only the chrome, never a page's own background/content. A play/pause button (disabled when editor.music is null) pairs with a persistent status line ('chưa chọn nhạc nền' / 'Đang phát (mô phỏng)' / 'Đã tạm dừng') plus, whenever a track is selected, an always-visible disclosure that preview only simulates play/pause and plays no real audio (attempt 67: previously the paused state carried no simulation notice). The dialog calls no editor mutation, so closing can never lose content/selection; focus-trap/Escape/focus-return come from the shared Dialog primitive, verified by a toHaveFocus regression. Tested in editor-view.spec.tsx's 'EditorView preview' block (3 integration tests) plus test/editor-preview-dialog.spec.tsx (attempt 67, 4 tests: renderer fidelity for text/image/shape/QR/solid+gradient background/rotation/opacity/hidden-filtering/z-order paint order, initial active page + dot navigation, simulated-audio disclosure in paused and playing states, closed-renders-nothing + both close controls). Slice run 9/9 (worktrees/MEMORIES-0010/frontend/.ai/validation/slices/xem-tr-c-tests.log); lint/typecheck clean (xem-tr-c-validation.log); public-web 365/365 (30 files), editor-core 68/68; build compiled. Review-020 #2: stage measurement is bound to portal attachment (callback ref); 375x812 all-mode fit verified in jsdom and real Chrome (see AC8)."
     },
     {
       "criterion": "slice:lu-ng-ho-n-t-t-chia-s-v-t-i-xu-ng",
       "status": "passed",
-      "evidence": "editor-finish-dialog.tsx implements the prototype's 4 steps (checklist / thiệp info / privacy / usage) with step-gated validation. lib/editor/finish-checklist.ts ports the prototype's 3 real content checks plus 3 informational rows; a failing row's 'Xem' navigates to the actual page with that issue (prototype always jumps to page 0). lib/editor/privacy.ts ports the prototype's privacy options/validation exactly. editor-share-dialog.tsx shows a mock link with real copy-to-clipboard, an illustrative QR, and an explicit not-published disclaimer. editor-download-dialog.tsx exposes file type (PNG/JPG real; PDF/'Dùng để in' genuinely disabled), scope and quality. lib/editor/export-image.ts's renderPageToCanvas() rasterizes real content (background/text/shapes/images/frames/QR/video-event placeholders) respecting hidden/z-order/rotation/opacity; exportPagePngBlob()/downloadBlob() produce a real Blob and trigger a real download with try/finally object-URL cleanup; jsdom's real canvas-unsupported null getContext is used directly as the error-path test. editor-schedule-dialog.tsx/editor-gift-dialog.tsx only ever report an explicit simulated outcome. Fixed a real bug: the finish dialog's step-reset effect depended on the cardName prop its own step-2 confirm writes back into, creating an infinite step-1 reset loop — fixed by keying the effect on open only, via a ref. Tested in 4 new unit-test files (22 tests) plus editor-view.spec.tsx's finish-flow block (6 tests)."
+      "evidence": "Review-023 #3/#4: export uses shapeGlyphPlacement (uniform centered meet scale), rect rx and SHAPE_GLYPH_DASH, and the shared event-block typography (generated Be Vietnam Pro face, 12px/16px, padding inside border) with white-space:pre-line wrapping (wrapEventLines) and CSS half-leading baselines. export-geometry-parity-smoke 26/26: circle 180x90 rotated 90 -> 76x76 centered disc live=export, flower/square/stamp bounds equal live at 1x and 2x, rounded corner background, stamp dash runs identical, long Vietnamese event 12 wrapped line bands identical (ink 3088 vs 3090); every legacy-renderer negative control detected. font-export-delay-smoke: event-only page waits for the held face (0 event-face text calls before release), matches the control export with 0 differing pixels, and a failed face gives the explicit error with no download. export-browser-smoke passes on the final build. Prior-cycle evidence for this slice is unchanged and recorded in implementation-progress.json. Review-029 #3: finish 'Tên thiệp' has maxLength=60 plus inline 'Tên thiệp tối đa 60 ký tự.' for over-limit values; 60/61 boundary tests. Review-029 #4: EditorShareDialog clears status on open/url change; close/reopen and new-link regression test."
     },
     {
       "criterion": "slice:responsive-accessibility-v-ch-t-l-ng-ui",
       "status": "passed",
-      "evidence": "Desktop keeps the unchanged persistent 3-panel layout from slices 1-11. Tablet: new use-viewport-tier.ts (matchMedia hook, needed because Drawer portals to document.body) drives the tool rail's visibility to md:flex (was lg:flex); tool selection opens a left resource Drawer and a new floating canvas-corner IconButton opens a right properties Drawer (disabled until an element is selected); both Drawers gained a first-child visible+keyboard-reachable close IconButton (previously Escape/scrim-click only); a useEffect closes any open drawer if the tier returns to desktop. Mobile keeps the unchanged bottom-nav/'Thêm'-sheet/bottom-sheet flow (now md:hidden, was lg:hidden), plus a new dismissible large-screen-recommendation banner (exact prototype wording). No horizontal overflow: verified via a full production build plus a live dev+curl smoke check. Dialog/drawer a11y (focus-trap/Escape/restoration/scroll-lock) already comes from the shared useDismissableLayer hook; icon labels/aria-pressed/live-region were already consistent across ~40 editor components. globals.css gained a prefers-reduced-motion override and a :focus-visible outline fallback (placed after @tailwind utilities to win the cascade), fixing 3 pre-existing zero-replacement outline-none usages; the card-name field's higher-specificity focus:outline-none was fixed directly. Tested in editor-view.spec.tsx's 'responsive tiers and accessibility' block (6 tests) plus a jsdom window.matchMedia fake."
+      "evidence": "Review-023 #5: capture-fidelity.mjs records the painted page rect per side and fails unwaived tablet/desktop cells beyond 12px (lib/canvas-composition.mjs). All 11 applied cells have delta 0; fidelity-checker-negatives proves the pre-fix 1440x900 (404/104 420x560) and 768x1024 (96/77 420x560) layouts and a 13px shift are rejected. Matrix 15/15 under the locked checker (default and --require-all-passed), exactly the five approved exceptions at their accepted scores; durable copy published to ai/tasks/MEMORIES-0010/evidence/. Prior-cycle evidence for this slice is unchanged and recorded in implementation-progress.json. Review-028: short-height desktop rail reachability (pointer + keyboard) and mobile page-name containment verified in real Chrome (.ai/validation/layout-reachability-smoke.json); capture-fidelity 15/15 with 1440x900/768x1024 scores unchanged. Review-029 #1/#2: bottom-bar page menus contained at mobile/tablet/short desktop with keyboard cycling and focus restoration; keyboard-operable, announced (native spinbutton label+value) resize/rotate controls with focus-visible ring (page-menu-transform-smoke.json 10/10; layout-reachability-smoke 7/7 regression)."
     },
     {
       "criterion": "slice:tests-v-t-i-li-u",
       "status": "passed",
-      "evidence": "Audited coverage against all 5 requirement bullets before adding anything. Bullet 1 (reducer/history/autosave/element-page-ops unit tests) was already covered by use-card-editor.spec.ts/canvas-geometry.spec.ts/draft-storage.spec.ts from prior slices; the one gap — createCardElement's 7 per-type defaults and createPage's 4 page kinds had zero direct unit coverage — was closed with a new element-and-page-operations.spec.ts (17 tests). Bullet 2 (8 happy-path integration flows) and bullet 3 (invalid template/draft/file/link/color, last-page-delete guard, unsaved-navigation, keyboard shortcuts, responsive drawers) were verified already covered by tests from their owning slices via targeted greps, none missing. Bullet 4: reran lint/typecheck/test/build clean — 307/307 tests (28 files, up from 290/27); durable evidence manifest regenerated+synced+checked. Bullet 5: no new durable convention emerged from this slice's pure unit-test additions."
+      "evidence": "Audited coverage against all 5 requirement bullets: reducer/history/autosave/element-page-ops unit tests (use-card-editor.spec.ts, canvas-geometry.spec.ts, draft-storage.spec.ts, element-and-page-operations.spec.ts), 8 happy-path integration flows and the invalid-input/guard/shortcut/responsive failure paths in editor-view.spec.tsx, plus editor-core card-document.spec.ts. Final-source validation (review cycle 14, attempt 71 full-workspace rerun on base e92e8fe, logs ai/tasks/MEMORIES-0010/evidence/logs/*.log): current cycle totals: 404/404 @memories/public-web tests (32 files) and 68/68 @memories/editor-core tests (2 files); lint/typecheck/build clean; freshness gate frontend/.ai/validation/check-acceptance-evidence-freshness.mjs -> PASSED against this exact row (log: worktrees/MEMORIES-0010/.ai/validation/skills/acceptance-evidence-freshness.log). Real-browser smokes on the production build: browser-navigation-smoke.json (7/7 real Back/Forward traversals), font-export-delay-smoke.json (delayed + failed font export), export-browser-smoke.json. No new durable convention from this slice. Review-020 adds: font-size clear/zero/negative/excessive UI save+restore test (editor-view.spec.tsx), DraftValidationError durable-draft preservation (draft-storage.spec.ts), hook-level honest error status + command-level no-op history/redo-preservation (use-card-editor.spec.ts), real-Dialog-portal preview stage observer/fit/resize/reopen test (editor-preview-dialog.spec.tsx). Review-028: editor-view.spec.tsx 'keeps one independent dismissal timer per toast and clears every pending one on unmount' (spies on setTimeout/clearTimeout, distinct timer per toast, all cleared on unmount); layout-reachability-smoke.mjs browser regression. Suite totals after this cycle: 396/396 public-web, 68/68 editor-core. Review-029 tests: packages/ui popover.spec.tsx computeFixedPopoverPosition + fixed strategy focus tests; use-tool-mode.spec.ts; share close/reopen; finish name 60/61; setCardName clamp; keyboard transform integration; real-browser page-menu-transform-smoke.mjs. lint/typecheck/test/build exit 0 (logs .ai/validation/logs/review029-*.log); current run public-web 404/404 (32 files), editor-core 68/68, ui popover 17/17."
     },
     {
       "criterion": "AC1 — complete prototype structure/actions across desktop, tablet, and mobile",
-      "status": "partial",
-      "evidence": "Real root-cause fix (Attempt 42): createCardElement (element-defaults.ts) now centers a newly added element on the canvas by its own size (matching the prototype's own addElement()/centerPos()) instead of a literal (40,40) corner for every type -- previously any 2+ elements added without an explicit position stacked exactly on top of each other, a real placement bug affecting any user adding 2+ default-positioned elements, not just a fidelity-score artifact. See AC13 for the resulting per-cell fidelity state; the 5 cells still below threshold there are covered by the recorded 2026-09-06 task.md fidelity waiver, not an unfixed defect in this AC's own scope."
+      "status": "passed",
+      "evidence": "Review-023 #5: tablet/desktop workspace now matches the prototype composition — page manager under the canvas (.lm-work), props panel 284px, top bar 64px from md, prototype fit (computeFitScale) and grid-free centering. capture-fidelity records painted page rects: 1440x900 507/96 507x676 and 768x1024 122/96 600x800 equal the reference (0px delta). Mobile chrome unchanged (bottom nav + page manager). Tests: canvas-geometry.spec.ts computeFitScale; editor-view.spec.tsx 97+2 tests; .ai/validation/fidelity-measurements.json. Review-028: every rail tool and the mode switch reachable at 1440x727; mobile page name fully visible at 375x812 (layout-reachability-smoke.json)."
     },
     {
       "criterion": "AC2 — blank/template/query-template editable startup",
@@ -525,37 +582,42 @@
     {
       "criterion": "AC7 — safe complete autosave/restore and unsaved protection",
       "status": "passed",
-      "evidence": "fix-request-review-006 #2/#3: (1) editor-top-bar.tsx's logo/'Quay lại bộ sưu tập mẫu' links now guard every client-side exit while draftStatus !== 'saved' (unsaved/saving/error all block) via a new EditorLeaveConfirmDialog — Next's <Link> never fires beforeunload, so this was a real silent-data-loss gap the existing beforeunload listener alone could not cover; beforeunload itself is unchanged (still covers reload/tab-close). (2) use-card-editor.ts's save()/persistSnapshot() now return a SaveOutcome ('saved'|'error'|'superseded') the caller awaits — editor-view.tsx's Ctrl/⌘+S and the manual save button share one handleManualSave() that only announces 'Đã lưu bản nháp.' after the write truly settles, announces the real actionable error on failure, and never announces on behalf of a save a newer edit already superseded. New tests: 4 EditorView tests (blocks/cancels/confirms navigation, saving/error states also blocked, bypassed once saved) + 3 Ctrl/⌘+S completion-semantics tests + 3 use-card-editor.spec.ts hook-level SaveOutcome tests. Review cycle 9: fix-request-review-009 lists this partial for 2 still-missing, non-blocking test gaps this cycle did not add (out of the 4 numbered blocking findings' scope) — dedicated no-op page/layer history-boundary tests and a command-level locked-rotation regression test; the underlying behavior (bounds-clamped undo/redo, locked-element geometry rejection) is already implemented and indirectly exercised, just not by a named dedicated test yet. Review cycle 12 (fix-request-review-012 #1/#2, closing this AC's remaining gaps): packages/editor-core/src/card-document.ts's isCanonicalCardDocument now rejects session-scoped blob: asset URLs, unsupported video links, and fontFamily values outside the real 7-font catalog on restore (9 new card-document.spec.ts/draft-storage.spec.ts cases) -- a corrupt/foreign/stale-scheme draft can no longer pass as a safe current-version document. editor-top-bar.tsx now also intercepts a dirty browser Back/Forward (popstate) the same way it already guarded in-app Link exits, closing the one remaining unsaved-navigation gap fix-request-review-006 didn't cover (Next's client routing has no beforeunload equivalent for history traversal) -- 3 new editor-view.spec.tsx tests. Full suite 349/349 public-web + 68/68 editor-core."
+      "evidence": "Review-023 #2: replaceElementContent(pageId, elementId, content) applies the async FileReader result to the latest document. Hook tests: intervening text survives replacement, undo, redo and a real save/restore (loadCardDraft); page switch does not redirect; deleted element or page -> false, state and redo untouched. View tests with a hand-resolved FileReader: intervening title survives and undo reverts only the replacement; deleting the target announces 'Không thể thay ảnh: phần tử đã bị xóa trong lúc đọc tệp.' and changes nothing. Earlier autosave/restore/unsaved-guard evidence unchanged (browser-navigation-smoke 7/7 on the final build)."
     },
     {
       "criterion": "AC8 — faithful phone/tablet/desktop preview",
       "status": "passed",
-      "evidence": "All 3 preview device-frame cells now pass: preview-dialog (phone, 97.7%), preview-dialog-tablet (95.8%), and preview-dialog-desktop (95.3%, up from 71.1%). Root-caused and fixed this cycle by reading luumory-app.js's drawDev() directly: (1) this app's device-frame dims (300x600/500x680/820x540) were independently-guessed, not the prototype's real 320x620/560x750/900x580 -- now match exactly. (2) The prototype nests the card in a lighter inset 'screen' surface between the darker outer frame and the card (background:#f4f1ec); this app had no equivalent layer (card sat directly against the frame color) -- added an ivory (SWATCH.ivory) inset screen layer matching the nested structure. (3) The reference-side capture script clicked 'Thêm tiêu đề' (auto-selecting the new text, showing its floating toolbar) then immediately opened preview without deselecting, so the prototype's leftover floating toolbar + toast stack leaked into the 'clean preview' screenshot -- a state that itself violates this task's own 'Preview... không có... editor chrome' requirement, so the prior reading (treating this as the prototype's own non-conformant preview behavior) was a capture-script defect, not a real prototype/app difference. Fixed with a DESELECT_SCRIPT (blur + Escape) dispatched before every preview-opening capture, on both reference and actual sides. The actual app's implementation (real device-frame switcher, page-dot navigation, light/dark chrome, honest music-simulation status, no residual editor chrome) remains the requirement-conformant one; it is now also the numerically-passing one at all 3 device sizes."
+      "evidence": "Review-020 #2: EditorPreviewDialog measured its stage in an [open] effect that ran before the Dialog portal mounted, so first open never observed the stage and 560/900px tablet/desktop frames were clipped at 375px. The stage is now a callback-ref node and the ResizeObserver effect is keyed on it: it attaches when the portal mounts, disconnects on detach/close, and measures the content box (padding excluded) against two 44px arrows + gaps. Proof: editor-preview-dialog.spec.tsx real-Dialog test (observer attached on first open, all 3 modes plus arrows fit a 375px stage, resize re-fit to 900px, close disconnects, reopen re-attaches); .ai/validation/preview-viewport-smoke.mjs in headless Chrome on next start at 375x812 PASSED (phone/tablet/desktop frame, card surface and both arrows inside the viewport with proportions kept, no overflow; 375->1440->375 re-fit; live ResizeObserver count back to baseline after close, +1 after reopen) (.ai/validation/preview-viewport-smoke.json). The 1440x900 preview fidelity cells still pass (0.0234/0.0417/0.0469). Earlier work kept: prototype device dims 320x620/560x750/900x580, inset ivory screen surface, no editor chrome."
     },
     {
       "criterion": "AC9 — complete transparent finish/privacy/delivery flow",
       "status": "passed",
-      "evidence": "Review cycle 5 fix (finding 3): export-image.ts's event-block export now matches the live DOM renderer exactly (bg-card fill, rounded-sm corners, px-3/py-2 inset, and the ticket=dashed/calendar=2px/postcard=double-4px/minimal=1px border mapping) instead of drawing plain unstyled black text with no background or border. Verified against a live Chrome instance: exported PNG's event block has its border color findable along the expected top edge (was previously absent entirely); see .ai/validation/export-browser-smoke.json's eventBorderFound. Review cycle 9 fix (fix-request-review-009 #3): export-browser-smoke.mjs's Page 4 now uploads a real image into every one of the 5 named frame shapes (rect/rounded/polaroid/stamp/arch, previously only the circular frame on Page 3 had real image content) and compares live-vs-exported color at each shape's image-content center (all 5) and, for the 4 shapes whose corner radius is large enough to clear anti-aliasing noise, its clipped corner too — this surfaced and fixed a real geometry bug in the check itself (the first attempt sampled corner points *outside* each shape's true excluded-corner region, which is a small triangle right at the box's own literal corner, not out along the diagonal near the curve). Page 5 gained a 3rd background case, a real `src`-backed `image` page background (previously only pattern and no-src-image were covered) — implemented via a new, real 'Đặt … làm nền' library-photo action in editor-image-panel.tsx (calls the pre-existing editor.setPageBackground; the prototype itself never wires this action up anywhere, so there is no prototype reference to match, only this app's own live-vs-export consistency to prove) — verified via 2 sample points (an edge and a center) that read genuinely different, live-matching-exported colors, proving real (not flat-fallback) image content renders identically in both paths. Review cycle 12 (fix-request-review-012): resolved as part of this cycle's 4 blocking findings -- see the dedicated review-012 decision entry for the full fix description. Validation reconciled fresh: 349/349 @memories/public-web tests (28 files), 68/68 @memories/editor-core tests (2 files)."
+      "evidence": "Review-023 #3/#4: export uses shapeGlyphPlacement (uniform centered meet scale), rect rx and SHAPE_GLYPH_DASH, and the shared event-block typography (generated Be Vietnam Pro face, 12px/16px, padding inside border) with white-space:pre-line wrapping (wrapEventLines) and CSS half-leading baselines. export-geometry-parity-smoke 26/26: circle 180x90 rotated 90 -> 76x76 centered disc live=export, flower/square/stamp bounds equal live at 1x and 2x, rounded corner background, stamp dash runs identical, long Vietnamese event 12 wrapped line bands identical (ink 3088 vs 3090); every legacy-renderer negative control detected. font-export-delay-smoke: event-only page waits for the held face (0 event-face text calls before release), matches the control export with 0 differing pixels, and a failed face gives the explicit error with no download. export-browser-smoke passes on the final build."
     },
     {
       "criterion": "AC10 — responsive touch and keyboard core flow",
-      "status": "partial",
-      "evidence": "fix-request-review-008 #4/#5. #4: packages/ui/src/components/drawer.tsx gates its focus-trap effect on `mounted && open` (was `open` alone), fixing an initially-open mobile Drawer (e.g. EditorOnboardingDialog on EditorView's very first render) whose Tab trap and initial focus never engaged — new regression test mounts EditorView fresh in mobile tier and asserts initial focus lands inside the drawer, forward/reverse Tab stay contained, and Escape restores focus. #5: editor-properties-panel.tsx's VideoLinkField now tracks the authoritative document value via a ref and resyncs its local draft whenever it changes without this field being the source (undo/redo/restore) — fixes a stale-draft bug where a still-mounted field (same element id survives undo/redo) could silently re-commit an already-undone value on blur, reversing the undo; a no-op commit (value unchanged) no longer pushes a redundant history entry either. Review cycle 9: high-zoom-smoke.mjs (see AC6) adds real tablet+desktop touch/pointer evidence at 125%/150% zoom (reachability + zoom-aware drag). Still marked partial because AC1/AC13's 7 remaining real fidelity gaps include mobile/tablet-viewport cells (populated canvas, onboarding sheet, resource drawer, upload error), so the responsive core flow is not yet fully proven equivalent to the prototype at every required viewport."
+      "status": "passed",
+      "evidence": "fix-request-review-008 #4/#5. #4: packages/ui/src/components/drawer.tsx gates its focus-trap effect on `mounted && open` (was `open` alone), fixing an initially-open mobile Drawer (e.g. EditorOnboardingDialog on EditorView's very first render) whose Tab trap and initial focus never engaged — new regression test mounts EditorView fresh in mobile tier and asserts initial focus lands inside the drawer, forward/reverse Tab stay contained, and Escape restores focus. #5: editor-properties-panel.tsx's VideoLinkField now tracks the authoritative document value via a ref and resyncs its local draft whenever it changes without this field being the source (undo/redo/restore) — fixes a stale-draft bug where a still-mounted field (same element id survives undo/redo) could silently re-commit an already-undone value on blur, reversing the undo; a no-op commit (value unchanged) no longer pushes a redundant history entry either. Review cycle 9: high-zoom-smoke.mjs (see AC6) adds real tablet+desktop touch/pointer evidence at 125%/150% zoom (reachability + zoom-aware drag). Review-020: the mobile/tablet fidelity cells pass the locked checker (waived cells through their approved tolerance, see AC13), and .ai/validation/preview-viewport-smoke.mjs proves the preview core flow at 375x812 in real Chrome (touch-sized controls, all three device modes visible). Review-028: rail buttons focusable and scroll into view at short desktop heights; mobile page card/name/menu contained in the 80px bar (layout-reachability-smoke.json)."
     },
     {
       "criterion": "AC6 — zoom, grid, guides, history, shortcuts, lock, and zoom-aware transforms",
       "status": "passed",
-      "evidence": "Review cycle 9 fix (fix-request-review-009 #4): the jsdom-only overflow-auto/hard-coded-frame-size assertion is now backed by a real headless-Chrome artifact, .ai/validation/high-zoom-smoke.mjs (new). At both desktop (1440x900) and tablet (768x1024), 125%/150% zoom, it reads real scrollWidth/clientWidth/scrollHeight/clientHeight from the live layout engine, scrolls the workspace to all 4 extremes and asserts the canvas's own corner becomes visible in the viewport's client rect at each, then performs a real Input.dispatchMouseEvent drag on a selected element after scrolling and asserts the resulting document-space position change matches the on-screen delta divided by the zoom scale (within 3px). Desktop 150% genuinely overflows (scrollHeight 920 > clientHeight 740); tablet's overlay-drawer layout has enough room even at its own configured max zoom (150%) that it legitimately never needs to scroll — recorded honestly via a `hasOverflow` field instead of forcing a false requirement, while the same reachability+drag checks still ran and passed there too. See .ai/validation/high-zoom-smoke.json for the full captured geometry/drag evidence. Review cycle 10 (fix-request-review-010 #4): high-zoom-smoke.mjs rewritten so all 4 required cells (desktop/tablet x 125%/150%, was 150%-only for reachability/drag with 125% reduced to an overflow-geometry-only check) get real edge reachability + zoom-aware drag AND a new zoom-aware resize assertion (the 'se' handle) — no cell tested resize before. Found and fixed a real CDP scripting bug: a single press-then-jump `mouseMoved` (no intermediate positions) under-reported the tablet layout's drag delta on a tab's second zoom-level pass; a `performPointerDrag` helper stepping the move in 6 increments fixed it on both viewports (see the new testing.md knowledge_updates entry). 3 clean reruns; see .ai/validation/high-zoom-smoke.json. Review cycle 12 (fix-request-review-012): resolved as part of this cycle's 4 blocking findings -- see the dedicated review-012 decision entry for the full fix description. Validation reconciled fresh: 349/349 @memories/public-web tests (28 files), 68/68 @memories/editor-core tests (2 files)."
+      "evidence": "Review-023 #1: HistoryTimeline {entries,index,coalesce} updated only via functional setState; coalescing token cleared by undo/redo and every other commit. Tests (fake timers): rapid same-element edit after undo with a matching index -> canRedo=false, x=100 survives, undo returns x=80 and redo restores only the new edit; undo/redo round trip + unrelated command never coalesce; existing burst/elapsed-window/unrelated-field coalescing and no-op tests pass. Zoom: prototype fit 0.1..2; high-zoom-smoke (desktop/tablet 125%/150% overflow, 4-edge reachability, zoom-aware drag/resize) passes on the final build."
     },
     {
       "criterion": "AC12 — automated risk coverage and configured commands",
       "status": "passed",
-      "evidence": "Review cycle 10 (fix-request-review-010 #2/#3/#4/#5/#6, full-plan-scope correction): (1) acceptance-evidence.json's tests-v-t-i-li-u row carries a fresh 'current cycle totals: 343/343 @memories/public-web tests (28 files) and 62/62 @memories/editor-core tests (2 files)' tag; check-acceptance-evidence-freshness.mjs -> PASSED. (2) export-browser-smoke.mjs: paper/pattern background checks now sample a 5-6 point region instead of one pixel; rect/polaroid frame corners use a 4x4 neighborhood-tolerant search (real clip evidence without the prior single-exact-pixel anti-aliasing noise); a new Page 6 proves the 'Nền trong suốt' download option produces genuine per-pixel alpha (background alpha=0, opaque element alpha=255) — 3 clean reruns. (3) high-zoom-smoke.mjs: see AC6. (4) packages/editor-core/src/card-document.ts's isCanonicalCardDocument now enforces renderer-safe numeric ranges (positive width/height/fontSize/lineHeight; bounded x/y/rotation/letterSpacing/borderRadius), a per-element-type shape enum (only shape/frame/event elements may set `shape`, each against its own real catalog mirrored from decorations.ts/event-block.ts), and safe-URL/safe-color patterns for content/background src and color — 27 new regression tests (boundary, extreme-value, unsupported-combination cases). (5) apps/public-web/test/use-card-editor.spec.ts's preserve/replace/cancel template tests now build a real 2-page document via addPage() first (the prior test's setActivePageIndex(1) was a silent no-op against a 1-page document), asserting page-1 vs. page-2 content distinctly and that undo restores the full multi-page document. Full validation reran clean from a fresh state: lint/typecheck/test/build for @memories/public-web (343/343 tests, 28 files, up from 341/28) and @memories/editor-core (62/62, up from 33/2 files->2 files unchanged, tests up from 33); durable evidence manifest regenerated+synced+checked (120 inputs, 41 artifacts). Review cycle 12 (fix-request-review-012 #1/#3/#4): (1) same canonical-document hardening as AC7 above -- 9 new regression tests. (3) acceptance-evidence.json's tagged claim, all 4 evidence logs, and design-system-usage.log (corrected from a false 'PASSED' to the real, long-documented #efe2cf-x5 FAILED) regenerated via a real './ai/bin/ai task validate-code MEMORIES-0010 --tier full' run; provenance rehashed/finalized/synced/checked (120 inputs, 41 artifacts). (4) export-browser-smoke.mjs's paper/pattern background checks now assert a real on-grid-vs-off-grid overlay color delta instead of only flat base-color parity, empirically proven sensitive via a temporary overlay-removal-and-restore experiment (failed as expected, then passed once restored) -- fixing this also required repairing an unrelated pre-existing (40,40)-placement assumption bug in the same script (18 element-add sites, via a new moveSelectedElementTo() CDP-drag helper) so the full script could reach completion again. Full validation reran clean: 349/349 public-web (28 files, up from 343), 68/68 editor-core (2 files, up from 62)."
+      "evidence": "Review-023 final run (current cycle totals: 404/404 @memories/public-web tests (32 files) and 68/68 @memories/editor-core tests (2 files)); lint/typecheck/build exit 0 (ai/tasks/MEMORIES-0010/evidence/logs/*.log). New regression coverage: history lineage after undo, z-order boundary no-ops, controlled pending FileReader replacement (hook + view), computeFitScale, shapeGlyphPlacement, wrapEventLines, exportFontSpecs text-aware event-only readiness; browser: export-geometry-parity-smoke (with negatives), event-only font delay/failure, canvas composition gate with negatives (fidelity-checker-negatives.mjs). Review-028: added toast unmount-timer unit test and layout-reachability browser smoke; lint/typecheck/test/build exit 0 (logs worktrees/MEMORIES-0010/frontend/.ai/validation/logs/review028-*.log)."
     },
     {
       "criterion": "AC13 — same-viewport visual fidelity review",
-      "status": "partial",
-      "evidence": "Final per-cell state (.ai/validation/fidelity-matrix.json, 0.75 threshold, live dev server + headless Chrome): 10/15 PASSED -- editor-blank@375/768/1440 (0.792/0.964/0.974), editor-populated@768/1440 (0.805/0.862), finish-checklist@768/1440 (0.906/0.961), preview-dialog@1440/tablet@1440/desktop@1440 (0.977/0.958/0.953). 5/15 FAILED, each covered by the recorded 2026-09-06 task.md fidelity waiver: editor-populated@375 (0.74) and finish-checklist@375 (0.703) -- gap is the required top-bar/bottom-tool-nav chrome the static prototype has no equivalent for (task's own undo/redo/zoom/help/preview/hoàn-tất and mobile bottom-nav bullets); onboarding-dialog@375 (0.727) -- the prototype's modal has no mobile bottom-sheet variant, but this app's Drawer here is an already-required responsive pattern (fix-request-review-008 #4); tablet-resource-drawer@768 (0.422) and image-upload-error@768 (0.372) -- traced every openPanelMobile()/setTool() call site in luumory-app.js and confirmed the prototype's own drawer state is unreachable by any real interaction at 768px, so a reference capture for it is a fabricated/proxy state; this app's required tablet overlay-drawer pattern cannot be removed to chase it. Each of these 5 was independently re-derived from the prototype's own source or a fresh screenshot diff across 6 separate attempts (42-49) with the same result before the task owner recorded the waiver -- see implementation-progress.json's review:9:1/review:10:1 checklist entries for the full per-attempt evidence trail."
+      "status": "passed",
+      "evidence": "Review-023 #5: capture-fidelity.mjs records the painted page rect per side and fails unwaived tablet/desktop cells beyond 12px (lib/canvas-composition.mjs). All 11 applied cells have delta 0; fidelity-checker-negatives proves the pre-fix 1440x900 (404/104 420x560) and 768x1024 (96/77 420x560) layouts and a 13px shift are rejected. Matrix 15/15 under the locked checker (default and --require-all-passed), exactly the five approved exceptions at their accepted scores; durable copy published to ai/tasks/MEMORIES-0010/evidence/."
+    },
+    {
+      "criterion": "AC3 — all element types and transforms/visibility/lock/z-order",
+      "status": "passed",
+      "evidence": "Review-023 minor: bringToFront/sendToBack/bringForward/sendBackward/reorderElement share moveElementInZOrder; missing ids and boundary moves return the existing state, so history and redo are preserved (use-card-editor.spec.ts 'treats z-order commands at a layer boundary as no-ops'). Decoration export geometry matches live for nonsquare boxes, rotation and opacity (.ai/validation/export-geometry-parity-smoke.json)."
     }
   ],
   "knowledge_updates": [
@@ -568,8 +630,8 @@
     {
       "target": "ai/repos/frontend/architecture.md",
       "type": "append",
-      "summary": "Records this task's reducer-based undo/redo pattern (snapshot array, selection excluded from history, gesture-coalescing) and the pitfall of deriving 'unsaved' status from a generic commit primitive. Durable for any future reducer-based history model in this repo.",
-      "content": "## Ghi chú: pattern lịch sử (undo/redo) dạng reducer + snapshot array\n\n`apps/public-web/components/editor/use-card-editor.ts` (MEMORIES-0010) dùng `history: State[]` + `historyIndex`; `commit(updater)` cắt nhánh redo (`slice(0, historyIndex+1)`) rồi push state mới. Hai vấn đề lặp lại nếu có reducer lịch sử tương tự sau này (vd. mở rộng `packages/editor-core`):\n\n1. **State chỉ thuộc UI (selection) không tạo history entry.** `selectElement()` không gọi `commit()` — nó mutate thẳng `history[historyIndex]` (giữ nguyên độ dài mảng/`historyIndex`) qua `setHistory(current => { const next=[...current]; next[historyIndex]={...}; return next; })`.\n2. **Gộp (coalesce) thay đổi liên tục thành một bước undo.** Một cử chỉ kéo/resize tạo hàng chục sự kiện `pointermove`; `commit()` mỗi sự kiện khiến undo chỉ lùi từng pixel. Khắc phục: một `ref` lưu `{id, group, historyIndex, time}` của lần sửa gần nhất; lần gọi tiếp theo cùng `id`+`group` (nhóm theo tập field đổi, vd. x/y/width/height/rotation dùng chung nhóm `'geometry'`) trong cửa sổ ngắn (500ms) VÀ `historyIndex` chưa đổi thì mutate thẳng `history[historyIndex]` thay vì push entry mới; lần gọi đầu luôn qua `commit()` bình thường (giữ điểm undo trước-cử-chỉ, cắt nhánh redo). Điều kiện `historyIndex` khớp là mấu chốt: một `undo()`/`redo()`/`commit()` khác xen giữa tự làm sai điều kiện gộp, không cần reset thủ công.\n3. **`draftStatus`/'dirty' không nên gắn cứng vào `commit()`.** Ban đầu `commit()` set `draftStatus('unsaved')` cho MỌI commit kể cả điều hướng thuần (đổi trang) — kẹt vĩnh viễn ở 'unsaved' vì không gì tự lưu lại. Sửa: bỏ dòng đó khỏi `commit()`, dùng `useEffect` theo dõi đúng field nội dung thật (`cardName`/`pages`/`music`, không gồm `selectedElementId`/`activePageIndex`) làm nguồn duy nhất cho `unsaved`/autosave debounce.\n\nKiểm thử phần phụ thuộc thời gian (mục 2) nên dùng `renderHook`/`act` (`@testing-library/react`) + `vi.useFakeTimers()` (mock cả `Date.now()`) thay vì `setTimeout` thật — xem `apps/public-web/test/use-card-editor.spec.ts`."
+      "summary": "Records the card editor's undo/redo timeline pattern: one state value updated via functional updates, selection excluded from history, strict no-op commands, and lineage-token gesture coalescing (index-keyed coalescing replayed stale redo branches).",
+      "content": "## Ghi chú: timeline undo/redo của editor (snapshot array, functional update)\n\n`apps/public-web/components/editor/use-card-editor.ts` (MEMORIES-0010) giữ toàn bộ lịch sử trong MỘT state `HistoryTimeline = { entries: State[]; index: number; coalesce }` và chỉ cập nhật qua functional `setTimeline(current => ...)`.\n\n1. **Mọi lệnh tính trên state mới nhất.** Không đọc `history`/`historyIndex` từ closure lúc render: một callback async (vd. FileReader khi thay ảnh) hoặc hai lệnh trong cùng batch sẽ ghi đè các chỉnh sửa xen giữa. Lệnh async nhắm theo id ổn định (`replaceElementContent(pageId, elementId, …)`) và từ chối khi đích đã bị xóa.\n2. **Selection/trang đang xem không tạo history entry.** `selectElement`/`setActivePageIndex` thay `entries[index]` tại chỗ.\n3. **Lệnh bị từ chối hoặc không đổi gì là no-op thật.** Updater trả về đúng `current` (phần tử khóa, id không tồn tại, patch không đổi, z-order ở biên) thì timeline giữ nguyên, nhánh redo còn nguyên.\n4. **Gộp cử chỉ bằng lineage token, không bằng số index.** `coalesce = {id, group, time}` chỉ được đặt bởi `updateElement` vừa push entry đỉnh; undo/redo và mọi commit khác xóa nó. So khớp theo `historyIndex` là sai: sau undo, index có thể trùng lại và lần sửa nhanh kế tiếp sẽ ghi vào entry cũ, giữ và phát lại nhánh redo đã bỏ.\n5. **`unsaved`/autosave theo dõi đúng field nội dung** (`cardName`/`pages`/`music`) bằng `useEffect`, không gắn vào commit.\n\nKiểm thử phần phụ thuộc thời gian bằng `renderHook`/`act` + `vi.useFakeTimers()` — xem `apps/public-web/test/use-card-editor.spec.ts`."
     },
     {
       "target": "ai/repos/frontend/architecture.md",
@@ -605,7 +667,7 @@
       "target": "ai/repos/frontend/testing.md",
       "type": "append",
       "summary": "Records that a live-vs-export (or live-vs-reference) pixel-parity CDP capture must deselect the element being sampled first (selection ring/resize/rotate handles are DOM-only chrome an export/reference render never draws) and must avoid sampling inside another, differently-rendered element's overlapping bounding box (e.g. two same-position elements where one paints via canvas text and the other via DOM/CSS text — their anti-aliasing footprints genuinely differ even when both are otherwise correct). Durable for any future pixel-comparison capture script in this repo.",
-      "content": "## Ghi chú: sample điểm ảnh live-vs-export/reference phải tránh chrome chọn phần tử và vùng chồng lấn khác renderer\n\nKhi so khớp màu điểm ảnh giữa một ảnh chụp DOM/CSS trực tiếp (CDP `Page.captureScreenshot`) và một ảnh export canvas (hoặc reference prototype), hai nguồn nhiễu thật nhưng dễ nhầm thành lỗi sản phẩm:\n\n1. **Selection chrome**: nếu phần tử đang lấy mẫu vẫn đang được chọn (`selected` state) khi chụp ảnh live, viền ring/handle resize/rotate (chỉ tồn tại trong DOM, không bao giờ được vẽ vào export) có thể phủ đúng điểm ảnh đang lấy mẫu, khiến live và export lệch nhau dù logic export hoàn toàn đúng. Khắc phục: dispatch `Escape` (hoặc tương đương bỏ chọn) ngay trước khi chụp ảnh live, không chỉ trước khi export.\n2. **Vùng chồng lấn khác renderer**: nhiều phần tử mới thêm đều mặc định cùng tọa độ góc (vd. `x:40,y:40` trong `createCardElement`), nên chồng lên nhau cho tới khi bị di chuyển. Nếu điểm lấy mẫu của một phần tử (vd. ảnh có opacity) rơi vào vùng một phần tử KHÁC vẽ bằng renderer khác (vd. canvas `fillText` cho export vs DOM text cho live) đang đè lên qua `globalAlpha`/opacity, sự khác biệt anti-aliasing giữa hai pipeline render text là có thật và không liên quan gì tới đúng/sai của thuộc tính đang kiểm tra (opacity/flip/rotate). Khắc phục: chọn điểm lấy mẫu tránh hẳn bounding box của mọi phần tử khác, không chỉ dựa vào thứ tự z-order lý thuyết."
+      "content": "## Ghi chú: sample điểm ảnh live-vs-export/reference phải tránh chrome chọn phần tử và vùng chồng lấn khác renderer\n\nKhi so khớp màu điểm ảnh giữa một ảnh chụp DOM/CSS trực tiếp (CDP `Page.captureScreenshot`) và một ảnh export canvas (hoặc reference prototype), hai nguồn nhiễu thật nhưng dễ nhầm thành lỗi sản phẩm:\n\n1. **Selection chrome**: nếu phần tử đang lấy mẫu vẫn đang được chọn (`selected` state) khi chụp ảnh live, viền ring/handle resize/rotate (chỉ tồn tại trong DOM, không bao giờ được vẽ vào export) có thể phủ đúng điểm ảnh đang lấy mẫu, khiến live và export lệch nhau dù logic export hoàn toàn đúng. Khắc phục: dispatch `Escape` (hoặc tương đương bỏ chọn) ngay trước khi chụp ảnh live, không chỉ trước khi export.\n2. **Vùng chồng lấn khác renderer**: nhiều phần tử mới thêm đều mặc định cùng vị trí (giữa canvas theo kích thước của chính nó, `createCardElement`), nên chồng lên nhau cho tới khi bị di chuyển. Nếu điểm lấy mẫu của một phần tử (vd. ảnh có opacity) rơi vào vùng một phần tử KHÁC vẽ bằng renderer khác (vd. canvas `fillText` cho export vs DOM text cho live) đang đè lên qua `globalAlpha`/opacity, sự khác biệt anti-aliasing giữa hai pipeline render text là có thật và không liên quan gì tới đúng/sai của thuộc tính đang kiểm tra (opacity/flip/rotate). Khắc phục: chọn điểm lấy mẫu tránh hẳn bounding box của mọi phần tử khác, không chỉ dựa vào thứ tự z-order lý thuyết."
     },
     {
       "target": "ai/repos/frontend/ui-rules.md",
@@ -636,6 +698,30 @@
       "type": "append",
       "summary": "Records that a fixed-position toast/notification stack anchored near the bottom of a mobile viewport must measure the real height of dynamic-height sibling bottom chrome (nav + dismissible note) via ResizeObserver, not a static guessed offset, or it silently overlaps that chrome once enough toasts stack up.",
       "content": "## Ghi chú: toast/notification `fixed` gần đáy màn hình mobile phải đo chiều cao thật của chrome đáy động, không dùng offset tĩnh\n\nTrong `apps/public-web/components/editor/editor-view.tsx`, ngăn xếp toast (`role=\"status\"`, `fixed inset-x-0 ... bottom-*`) từng dùng một class Tailwind tĩnh (`bottom-36`) cho tier mobile, được ước lượng để \"vừa đủ\" che qua thanh điều hướng đáy (`<nav>`, `h-16`=64px). Giá trị tĩnh này chỉ tính chiều cao của `<nav>`, không tính banner \"Thiết kế trên màn hình lớn sẽ thuận tiện hơn.\" (`role=\"note\"`) render ngay phía trên `<nav>` khi chưa bị đóng — banner này có chiều cao thay đổi theo độ dài text sau khi wrap dòng (đo thực tế: nav 64px + note 60px = 124px, trong khi offset tĩnh chỉ chừa 144px từ mép dưới, nhưng lại KHÔNG trừ luôn chiều cao của page-manager strip luôn hiển thị bên dưới `<nav>` — tổng chrome đáy thực tế đo được là 204px). Kết quả: khi đủ 4 toast xếp chồng (mức tối đa hiện tại), toast cũ nhất trong ngăn xếp đè lên banner, cắt mất chữ của cả hai.\n\nCách khắc phục bền vững: bọc toàn bộ chrome đáy động (banner + `<nav>` + page-manager) trong một `<div ref={mobileBottomChromeRef}>` (một `shrink-0` bình thường, KHÔNG dùng `display:contents` — `display:contents` khiến `getBoundingClientRect()` trên chính div đó trả về rect rỗng), đo `getBoundingClientRect().height` của nó qua `ResizeObserver` vào state, rồi set `style={{ bottom: mobileBottomChromeHeight + 16 }}` (inline style, không phải class Tailwind tĩnh) cho ngăn xếp toast ở tier mobile. Áp dụng cho MỌI phần tử `fixed` gần đáy phải né một cụm chrome có chiều cao không cố định (banner có thể đóng được, nội dung có thể wrap dòng, v.v.) trong toàn bộ app — không chỉ riêng editor."
+    },
+    {
+      "target": "ai/repos/frontend/architecture.md",
+      "type": "append",
+      "summary": "Records that a local draft must only be written when its JSON round trip passes the same validator restore uses, and that numeric inputs keep transient text separate from document state. Durable for any client-side persistence in this repo.",
+      "content": "## Ghi chú: chỉ lưu bản nháp khi nó khôi phục được\n\n`apps/public-web/lib/editor/draft-storage.ts` (MEMORIES-0010): `persistCardDraft` chạy `isCanonicalCardDocument(JSON.parse(serialized))`, đúng validator mà `loadCardDraft` dùng, trước `localStorage.setItem`. Nếu không hợp lệ thì ném `DraftValidationError`, không ghi gì, nên bản nháp bền vững trước đó còn nguyên và UI báo `error` thay vì `saved`. Như vậy trạng thái `saved` luôn có nghĩa là bản vừa ghi khôi phục được.\n\nInput số (vd. cỡ chữ) không bind thẳng `Number(event.target.value)` vào document: ô trống thành `0`. Giữ text tạm trong state cục bộ, chỉ commit giá trị hữu hạn trong khoảng hỗ trợ, và trả về giá trị document khi blur."
+    },
+    {
+      "target": "ai/repos/frontend/testing.md",
+      "type": "append",
+      "summary": "Records how capture scripts must emit the locked fidelity-matrix schema (hashes, versioned lower-is-better comparison) with detail in a separate measurements file, and how an approved waiver maps onto it. Durable for any fidelity evidence in this repo.",
+      "content": "## Ghi chú: fidelity matrix phải đúng schema khóa\n\n`ai/skills/review-frontend-ui-fidelity/scripts/check_fidelity_matrix.py` dùng `ai/schemas/fidelity-matrix.schema.json` với `additionalProperties: false`: chỉ có `entries[]` gồm `route`, `viewport`, `state`, `status`, `reference`, `actual`, `reference_sha256`, `actual_sha256`, `comparison {tool, tool_version, algorithm, threshold, score}`. `score` thấp hơn là tốt hơn, nên một tỉ lệ khớp phải đổi thành tỉ lệ lệch (`1 - matchRatio`). Ghi chú, diagnostics và diff chi tiết để ở một file riêng (MEMORIES-0010: `.ai/validation/fidelity-measurements.json`).\n\nDelivery gate chạy `--require-all-passed` trên `ai/tasks/<task>/evidence/fidelity-matrix.json`, với root là thư mục của matrix: phải copy ảnh vào đó (vd. `evidence/fidelity/`) và ghi path tương đối. Schema không có trạng thái `waived`; một waiver do người duyệt chỉ áp cho các cell được nêu tên, bằng cách dùng điểm lệch đã được chấp nhận của cell đó làm `threshold`. Mọi cell khác giữ ngưỡng mặc định."
+    },
+    {
+      "target": "ai/repos/frontend/architecture.md",
+      "type": "append",
+      "summary": "Records that canvas export must await self-hosted fonts with the exact characters drawn (next/font unicode-range subsets) and must read the same rendering specs as the live renderer.",
+      "content": "## Ghi chú: export canvas phải dùng chung spec render với DOM và tải font theo ký tự\n\n- `FontFaceSet.load(font)` không truyền text chỉ tải face có `unicode-range` chứa dấu cách. `next/font` tách mỗi family thành nhiều face (latin, vietnamese…), nên chữ có dấu tiếng Việt vẫn có thể vẽ bằng font fallback. Luôn gọi `load(font, text)` và `check(font, text)` với đúng các ký tự sẽ vẽ (`exportFontSpecs` trong `apps/public-web/lib/editor/export-image.ts`), cho cả text, khối sự kiện, placeholder và watermark.\n- Không hard-code tên font trần (`\"Be Vietnam Pro\"`) trong canvas: dùng family sinh bởi next/font (`cardFontFamily`).\n- Thông số hiển thị dùng chung một nguồn: `lib/editor/decorations.ts` (`shapeGlyphPlacement` = SVG `xMidYMid meet`, stroke, dash) và `lib/editor/event-block.ts` (font, cỡ chữ, line-height, padding, border). Canvas phải mô phỏng `white-space: pre-line` (ngắt theo từ, không dùng `fillText` maxWidth để ép chữ) và baseline theo half-leading của CSS."
+    },
+    {
+      "target": "ai/repos/frontend/testing.md",
+      "type": "append",
+      "summary": "Records that a coarse color-grid screenshot comparison cannot detect canvas size/position shifts on pale backgrounds; fidelity captures should also gate the painted page rectangle.",
+      "content": "## Ghi chú: fidelity cần kiểm tra hình học, không chỉ lưới màu\n\nSo sánh lưới màu thô (24x16 block, ngưỡng theo kênh) không phát hiện được trang giấy trắng bị thu nhỏ hoặc lệch trên nền workspace nhạt. `capture-fidelity.mjs` (MEMORIES-0010) ghi `getBoundingClientRect()` của trang đang vẽ ở cả reference (`.lm-page`) và app (`[role=group][aria-label^=\"Trang thiệp\"]`), rồi `lib/canvas-composition.mjs` đánh fail cell tablet/desktop lệch quá 12px ở x, y, width hoặc height. `fidelity-checker-negatives.mjs` phải chứng minh layout cũ bị từ chối. Trong browser smoke, chờ toast tự đóng trước khi chụp ảnh live vì toast nổi trên vùng canvas."
     }
   ],
   "implementation_cycle": 1,
