@@ -2,51 +2,111 @@
   "task_id": "MEMORIES-0011",
   "implementation_cycle": 1,
   "change_cycle": 0,
-  "updated_at": "2026-08-31T02:23:08+07:00",
-  "completed_criteria": [],
-  "changed_files": [],
-  "decisions": [],
-  "validation": [],
+  "updated_at": "2026-11-30T21:50:00+07:00",
+  "completed_criteria": [
+    "slice:ngu-n-d-li-u-v-contract-truy-v-n",
+    "slice:tr-ng-th-i-ui-v-d-li-u-t-y-ch-n",
+    "slice:interaction-v-kh-ng-regression-homepage",
+    "slice:tests-v-handoff"
+  ],
+  "changed_files": [
+    "apps/public-web/components/common/catalog-skeleton-grid.tsx",
+    "apps/public-web/components/common/error-state.tsx",
+    "apps/public-web/components/home/gifts-teaser.tsx",
+    "apps/public-web/components/home/templates-teaser.tsx",
+    "apps/public-web/lib/store/shop-store.tsx",
+    "apps/public-web/test/home-page.spec.tsx",
+    "apps/public-web/test/utils/render-with-providers.tsx"
+  ],
+  "decisions": [
+    "Reuse useCardTemplates/useProducts with module-level constant params {sortBy:'popular',page:1,pageSize:6} and map via mapCardTemplate/mapProduct inside useMemo",
+    "Defensively slice API items to 6 before mapping",
+    "GiftsTeaser no longer filters out products without variant/price",
+    "Homepage tests use a spec-local 7-item fetch fixture through renderWithProviders; afterEach only unstubs globals",
+    "Template price assertions replaced by access-tier label assertions (Miễn phí/Cao cấp, no ₫)",
+    "Extended shared CatalogSkeletonGrid with optional label/gridClassName/mediaClassName props (defaults unchanged)",
+    "Reused ErrorState and EmptyState as-is; catalog CTA stays outside the state branch instead of EmptyState actions",
+    "ErrorState shown whenever the query is in error (also after a failed background refetch)",
+    "Background refetch feedback uses aria-busy + opacity cue + sr-only polite status rather than visible text",
+    "Gift teaser keeps its own card composition; reused ProductCard no-image/out-of-stock patterns inline instead of switching to ProductCard",
+    "ShopProvider.addProductToCart rejects products with !inStock or price null",
+    "renderWithProviders now also returns its queryClient",
+    "Style tabs derived from distinct mapped styles of rendered API items; removed selection reset to 'Tất cả' during render",
+    "Final slice made no source changes; full workspace validation passed on slice-3 source",
+    "Review-002: hasItems derives from mapped cached data (not isSuccess); block ErrorState only for isError without data, else grid + inline refresh-error notice",
+    "Extended shared ErrorState with optional variant ('block' default | 'inline') and className instead of creating a new component; existing callers unchanged",
+    "Review-005: teasers separate hasData (query.data !== undefined) from item count; block ErrorState only without data; inline refresh error + updating status compose with cached grid or cached EmptyState"
+  ],
+  "validation": [
+    "npm run lint/typecheck/test/build --workspaces: passed (public-web 432/432, home-page 44/44)",
+    "check_frontend_security.py: passed",
+    "finalize/sync/check_provenance: passed (19 inputs, 7 artifacts)",
+    "check_handoff.py: passed (7 paths); evidence matrix missing []"
+  ],
   "current_slice": null,
-  "current_step": "Inspect requirements and existing worktree changes",
+  "current_step": "Attempt 7: review-005 empty-cache refetch fix implemented and fully validated",
   "remaining_steps": [],
-  "notes": [],
+  "notes": [
+    "Attempt 3: slice 2 implemented; slice1 evidence logs superseded by slice2 logs (full revalidation on current source)",
+    "Attempt 4: slice 3 implemented; slice2 evidence logs superseded by slice3 logs (39 homepage, 427 public-web tests)",
+    "Attempt 5: final slice; slice3 logs superseded by final-{lint,typecheck,test,build,frontend-security}.log; provenance 19 inputs/5 artifacts",
+    "Attempt 6: review-002 refetch-error fix; validate-code blocked by orchestrator task-state lock, its artifacts excluded from manifest",
+    "Attempt 7: review-005 fix; final-*.log regenerated on corrected source"
+  ],
   "checklist": [
     {
       "id": "slice:ngu-n-d-li-u-v-contract-truy-v-n",
       "source": "execution_plan",
       "source_ref": "ngu-n-d-li-u-v-contract-truy-v-n",
       "description": "Implement and provide evidence for slice Nguồn dữ liệu và contract truy vấn",
-      "status": "pending",
-      "evidence": "",
-      "updated_at": "2026-08-31T02:23:08+07:00"
+      "status": "completed",
+      "evidence": "Teasers use useCardTemplates/useProducts (popular,1,6)+mappers, mock imports removed; home-page.spec 20/20, public-web 408/408, lint/typecheck pass; evidence/provenance.json synced",
+      "updated_at": "2026-11-30T15:59:53+07:00"
     },
     {
       "id": "slice:tr-ng-th-i-ui-v-d-li-u-t-y-ch-n",
       "source": "execution_plan",
       "source_ref": "tr-ng-th-i-ui-v-d-li-u-t-y-ch-n",
       "description": "Implement and provide evidence for slice Trạng thái UI và dữ liệu tùy chọn",
-      "status": "pending",
-      "evidence": "",
-      "updated_at": "2026-08-31T02:23:08+07:00"
+      "status": "completed",
+      "evidence": "Per-teaser skeleton/error+retry/empty/refetch aria-busy states, nullable gift rendering + disabled add-to-cart + ShopProvider guard; home-page.spec 29/29, public-web 417/417, lint/typecheck/security pass; evidence/provenance.json synced and checked",
+      "updated_at": "2026-11-30T16:10:27+07:00"
     },
     {
       "id": "slice:interaction-v-kh-ng-regression-homepage",
       "source": "execution_plan",
       "source_ref": "interaction-v-kh-ng-regression-homepage",
       "description": "Implement and provide evidence for slice Interaction và không regression homepage",
-      "status": "pending",
-      "evidence": "",
-      "updated_at": "2026-08-31T02:23:08+07:00"
+      "status": "completed",
+      "evidence": "Response-derived style tabs + stale selection reset in templates-teaser.tsx; AC3 interaction tests (dynamic tabs, aria-pressed, stale reset, preview canonical id, favorite/cart canonical ids + badges) and AC6 regression tests (sections/headings/CTA routes in 4 query states, grids, keyboard); home-page.spec 39/39, public-web 427/427, lint/typecheck/security pass; provenance synced and checked",
+      "updated_at": "2026-11-30T16:15:49+07:00"
     },
     {
       "id": "slice:tests-v-handoff",
       "source": "execution_plan",
       "source_ref": "tests-v-handoff",
       "description": "Implement and provide evidence for slice Tests và handoff",
-      "status": "pending",
-      "evidence": "",
-      "updated_at": "2026-08-31T02:23:08+07:00"
+      "status": "completed",
+      "evidence": "Full workspace lint/typecheck/test(public-web 427/427, home-page 39/39)/build pass from final source; AC7 suite provider-backed with only fetch stubbed; check_handoff 6 exact paths; provenance finalized/synced/checked; evidence matrix AC1-AC8 passed, missing []",
+      "updated_at": "2026-11-30T16:21:00+07:00"
+    },
+    {
+      "id": "finding:frontend:apps/public-web/components/home/templates-teaser.tsx:major:cached-data-hidden-after-refetch-error",
+      "source": "review_finding",
+      "source_ref": "frontend:apps/public-web/components/home/templates-teaser.tsx:major:cached-data-hidden-after-refetch-error",
+      "description": "A failed background refetch discards the visible cached grid. Done when: Failed template refetch leaves cached template cards and filters visible and usable.; Failed product refetch leaves cached gift cards visible and usable.; Each affected section exposes accessible retry feedback without disturbing the sibling teaser or static sections.; Provider-backed regressions for failed background refetch and successful recovery pass for both queries.; Full lint, typecheck, test, build, handoff, and provenance validation pass on the corrected source.",
+      "status": "completed",
+      "evidence": "templates-teaser.tsx/gifts-teaser.tsx: hasItems from cached mapped data, block ErrorState only without data, inline ErrorState variant (role=alert, Thử lại) above retained grid; tests for both teasers (cached 6 cards, no skeleton, CTA, sibling intact, only affected endpoint retried, recovery clears alert) + template filter/preview/favorite after failed refresh; home-page 42/42, public-web 430/430, lint/typecheck/build/security, provenance pass",
+      "updated_at": "2026-11-30T16:51:07+07:00"
+    },
+    {
+      "id": "finding:frontend:apps/public-web/components/home/templates-teaser.tsx:minor:empty-cache-refetch-state-lost",
+      "source": "review_finding",
+      "source_ref": "frontend:apps/public-web/components/home/templates-teaser.tsx:minor:empty-cache-refetch-state-lost",
+      "description": "Background refresh loses a successful empty state and gives no updating feedback. Done when: A successful empty template cache remains visible and announces background updating during refetch.; A failed template refetch with cached empty data retains EmptyState and exposes inline retry feedback.; The equivalent product flow behaves identically without disturbing the template teaser or static sections.; Provider-backed regressions cover pending, failed, and recovered empty-cache refetches for both teasers.; Lint, typecheck, full tests, build, handoff, and provenance checks pass on the corrected source.",
+      "status": "completed",
+      "evidence": "templates-teaser.tsx/gifts-teaser.tsx: hasData (query.data defined) separated from item count; cached EmptyState retained with polite 'Đang cập nhật ...' status during refetch and inline 'Không cập nhật được ...' alert + Thử lại after failure (no full error); test 'retains a cached empty $name state through pending, failed and recovered background refetches' for both teasers (EmptyState, CTA, sibling, 11 sections, no skeleton, only affected endpoint called, retry→empty and retry→populated); home-page 44/44, public-web 432/432, lint/typecheck/build/security, handoff, provenance pass",
+      "updated_at": "2026-11-30T21:50:00+07:00"
     }
   ]
 }

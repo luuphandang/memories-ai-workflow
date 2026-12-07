@@ -1,0 +1,44 @@
+{
+  "task_id": "MEMORIES-0011",
+  "review_cycle": 5,
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "reviewed_revisions": {
+    "frontend": {
+      "head": "7bfcdc31edcb83af1bf85a695dacf29095fe9cd5",
+      "dirty_snapshot_sha256": "549c521bfc684efbdf93fa06977a4cb364d8d3ac9a0fdeb7437e4fcd9716aecb"
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "frontend:apps/public-web/components/home/templates-teaser.tsx:minor:empty-cache-refetch-state-lost",
+      "severity": "minor",
+      "repo": "frontend",
+      "file": "apps/public-web/components/home/templates-teaser.tsx",
+      "line": 60,
+      "title": "Background refresh loses a successful empty state and gives no updating feedback",
+      "evidence": "Both teasers equate cached data with non-empty items: TemplatesTeaser uses hasItems at lines 60-62 and 102-103, while GiftsTeaser does the same at lines 35-37 and 48-49. After a successful {items: []} response, a background fetch leaves EmptyState visible but suppresses the required updating status because hasItems is false; if that fetch fails, the isError && !hasItems branch replaces the cached empty state with the initial full ErrorState. In the fresh Playwright session, an empty cached template query undergoing a delayed refetch reported emptyVisible=true, updatingFeedbackCount=0, skeletonCount=0; after failure it reported fullError=1, emptyStateCount=0, inlineRefreshErrorCount=0. No automated test covers this boundary. This violates AC4's requirement to retain the latest cached state and provide background-update feedback.",
+      "expected_fix": "Treat a resolved empty response as cached data: retain its EmptyState during background refresh/failure, announce updating, and show non-destructive retry feedback after failure for both teasers.",
+      "implementation_guidance": {
+        "approach": "Separate data availability from item availability. Use whether query.data is defined to distinguish initial/no-data failure from a background failure, while continuing to use item length for grid versus EmptyState. Compose the inline refresh-error notice with either the cached grid or cached EmptyState, and announce background fetching whenever resolved data exists.",
+        "code_locations": [
+          "apps/public-web/components/home/templates-teaser.tsx#TemplatesTeaser",
+          "apps/public-web/components/home/gifts-teaser.tsx#GiftsTeaser",
+          "apps/public-web/test/home-page.spec.tsx#Homepage teaser query states"
+        ],
+        "tests": [
+          "For each TEASERS entry, begin with a successful empty response, invalidate with a deferred request, and assert EmptyState, CTA, sibling teaser, 11 sections, and accessible updating feedback remain while no skeleton appears.",
+          "Reject that deferred refetch and assert the cached EmptyState remains alongside an inline section-scoped retry alert; assert the initial full-error title does not replace it.",
+          "Retry successfully for both another empty response and a populated response; assert the alert clears, only the affected endpoint is called, and the resulting cached state renders correctly."
+        ],
+        "done_when": [
+          "A successful empty template cache remains visible and announces background updating during refetch.",
+          "A failed template refetch with cached empty data retains EmptyState and exposes inline retry feedback.",
+          "The equivalent product flow behaves identically without disturbing the template teaser or static sections.",
+          "Provider-backed regressions cover pending, failed, and recovered empty-cache refetches for both teasers.",
+          "Lint, typecheck, full tests, build, handoff, and provenance checks pass on the corrected source."
+        ]
+      }
+    }
+  ]
+}

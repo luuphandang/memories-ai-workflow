@@ -1,0 +1,225 @@
+{
+  "task_id": "MEMORIES-0011",
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "created_at": "2026-11-30T16:43:39+07:00",
+  "acceptance_criteria": [
+    "AC1 — Typed card-template query, mapping, and no mock runtime dependency",
+    "AC2 — Typed product query, mapping, and no mock runtime dependency",
+    "AC3 — API order/limit, response-derived filters, and canonical shared-store interactions",
+    "AC4 — Accessible independent loading/refetch/error/retry/empty behavior without mock fallback",
+    "AC5 — Truthful template tier and nullable/unavailable product handling",
+    "AC6 — Homepage composition, CTA, responsive, keyboard, and semantic regression",
+    "AC7 — Automated coverage of all required query states and interactions",
+    "AC8 — Full frontend validation, exact handoff, and current evidence"
+  ],
+  "risk_areas": [
+    {
+      "area": "requirements_provenance",
+      "status": "reviewed",
+      "evidence": "worktrees/MEMORIES-0011/docs/README.md contains no additional user requirement; context.lock.json requirements contains task.md only. task.md, task.yaml, and context.yaml consistently identify frontend, route /, AC1-AC8, required validation, and scope."
+    },
+    {
+      "area": "frontend_architecture",
+      "status": "reviewed",
+      "evidence": "CodeGraph traced HomePage → TemplatesTeaser/GiftsTeaser → typed hooks → API clients and mappers. Root Providers supplies QueryProvider/ApiClientProvider and MarketingLayout supplies ShopProvider; no parallel data layer or dependency-direction violation was introduced."
+    },
+    {
+      "area": "frontend_component_reuse",
+      "status": "reviewed",
+      "evidence": "Searched current common, shop, feature, and packages/ui components. CatalogSkeletonGrid was extended rather than cloned; ErrorState, EmptyState, TemplateCard, TemplatePreviewDialog, Price, typed hooks, mappers, and ShopProvider were reused. ProductCard was appropriately not substituted because its quick-view composition would redesign the homepage card."
+    },
+    {
+      "area": "frontend_component_api",
+      "status": "reviewed",
+      "evidence": "CatalogSkeletonGrid adds only consumer-required typed optional props—label, gridClassName, and mediaClassName—with compatible catalog defaults. Serena references confirmed existing callers require no changes; live loading grids matched homepage layouts."
+    },
+    {
+      "area": "query_state_and_independence",
+      "status": "reviewed",
+      "evidence": "Initial loading/error/retry/empty and sibling independence passed automated and live-browser checks. A failed refetch with cached data remains defective in both teaser branches and is reported."
+    },
+    {
+      "area": "shared_store_contract",
+      "status": "reviewed",
+      "evidence": "CodeGraph found ShopProvider consumers across marketing/cart/header paths. The guard is centralized, preserves available-product behavior, and full workspace tests passed; live favorite/cart badges updated using canonical API identities."
+    },
+    {
+      "area": "responsive_accessibility",
+      "status": "reviewed",
+      "evidence": "Fresh Playwright session verified accessible status/alert names, native keyboard filters, preview Escape close, nullable image names, disabled unavailable cart action, CTA routes, and one-column 375px layouts. Desktop contained 11 sections and six cards per teaser."
+    },
+    {
+      "area": "security_public_api",
+      "status": "reviewed",
+      "evidence": "Public typed GET hooks retain AbortSignal/client handling; no direct fetch, new credential storage, secret, unsafe HTML, or untrusted class injection was added. final-frontend-security.log passed and React renders API text safely."
+    },
+    {
+      "area": "api_contract_compatibility",
+      "status": "reviewed",
+      "evidence": "Generated OpenAPI types remain unchanged. Product variant/image/rating/description nullability and template access tiers are mapped through existing adapters; no fabricated template price or 0₫ unavailable product was observed."
+    },
+    {
+      "area": "concurrency_transaction_persistence",
+      "status": "not_applicable",
+      "evidence": "The diff adds no mutation endpoint, persistence, database, transaction, or user-controlled query-key race. Independent read queries continue using existing TanStack cancellation and cache machinery."
+    },
+    {
+      "area": "workflow_evidence",
+      "status": "reviewed",
+      "evidence": "Current dirty diff hash cad4ce1e0019872da9357a33cb96c3386c99706dec9d8304ab9190a1b50174ea matches provenance. Handoff reports six exact paths; lint, typecheck, 427 public-web tests, build, security, provenance, and skill gates passed for cycle 1."
+    }
+  ],
+  "test_contract": [
+    {
+      "sources": [
+        "requirement: AC1",
+        "diff-impact: apps/public-web/components/home/templates-teaser.tsx#TemplatesTeaser"
+      ],
+      "target": "Template teaser typed query and mapping",
+      "test_level": "integration",
+      "scenario": "The homepage requests popular card templates at page 1/pageSize 6 and receives seven API-ordered items.",
+      "expected_result": "The typed client serializes the required parameters, maps API fields, preserves order, renders only the first six, and never reads production mocks."
+    },
+    {
+      "sources": [
+        "requirement: AC2",
+        "diff-impact: apps/public-web/components/home/gifts-teaser.tsx#GiftsTeaser"
+      ],
+      "target": "Gift teaser typed query and mapping",
+      "test_level": "integration",
+      "scenario": "The homepage requests popular products at page 1/pageSize 6 and receives seven API-ordered items.",
+      "expected_result": "The typed client serializes the required parameters, maps products, preserves order, renders only six, and never reads production mocks."
+    },
+    {
+      "sources": [
+        "requirement: AC4 initial loading",
+        "diff-impact: catalog-skeleton-grid.tsx#CatalogSkeletonGrid"
+      ],
+      "target": "Independent accessible initial loading states",
+      "test_level": "e2e",
+      "scenario": "Both API requests remain pending on desktop/mobile.",
+      "expected_result": "Each section exposes a named six-item skeleton matching its 1/2/3 grid, retains its catalog CTA, and leaves all 11 sections mounted."
+    },
+    {
+      "sources": [
+        "requirement: AC4 error/retry and independence",
+        "diff-impact: gifts-teaser.tsx and templates-teaser.tsx error branches"
+      ],
+      "target": "Initial no-cache failure and retry",
+      "test_level": "e2e",
+      "scenario": "One teaser exhausts automatic retries with 500 responses while its sibling succeeds, then the user clicks Thử lại.",
+      "expected_result": "Only the failed section shows an accessible error with no mock cards, the sibling and static sections remain, and retry restores API cards."
+    },
+    {
+      "sources": [
+        "requirement: AC4 empty state",
+        "diff-impact: both teaser empty branches"
+      ],
+      "target": "Independent empty response handling",
+      "test_level": "e2e",
+      "scenario": "The APIs return successful empty item arrays.",
+      "expected_result": "Each section displays a clear empty state and correct catalog CTA without mock fallback or removing static sections."
+    },
+    {
+      "sources": [
+        "requirement: AC4 background refetch",
+        "diff-impact: useCardTemplates/useProducts keepPreviousData and teaser isUpdating branches"
+      ],
+      "target": "Successful background refresh",
+      "test_level": "integration",
+      "scenario": "Cached data exists and an invalidated query remains pending before succeeding.",
+      "expected_result": "Cached cards remain visible, the grid becomes busy, updating feedback is announced, no skeleton replaces it, and the sibling remains idle."
+    },
+    {
+      "sources": [
+        "requirement: AC4 background refetch plus error/retry",
+        "diff-impact: templates-teaser.tsx:109 and gifts-teaser.tsx:53",
+        "regression: frontend:apps/public-web/components/home/templates-teaser.tsx:major:cached-data-hidden-after-refetch-error"
+      ],
+      "target": "Failed background refresh with cached data",
+      "test_level": "integration",
+      "scenario": "A teaser first succeeds, then its background refetch fails while TanStack Query retains prior data.",
+      "expected_result": "Cached cards and interactions stay visible alongside accessible refresh-error/retry feedback; the sibling remains unaffected."
+    },
+    {
+      "sources": [
+        "requirement: AC5",
+        "diff-impact: map-product.ts and shop-store.tsx#addProductToCart"
+      ],
+      "target": "Nullable product presentation and cart invariant",
+      "test_level": "e2e",
+      "scenario": "A product has null image, rating, description, and variant while another product is available.",
+      "expected_result": "Accessible fallbacks appear, unavailable price is not 0₫, add-to-cart is disabled and store-guarded, while available products still add correctly."
+    },
+    {
+      "sources": [
+        "requirement: AC3 filter behavior",
+        "diff-impact: templates-teaser.tsx#styleFilters/selectedStyle"
+      ],
+      "target": "API-derived style filtering and stale selection",
+      "test_level": "integration",
+      "scenario": "Styles include duplicates, an unstyled item, an item beyond the six-card cap, and a selected style removed by refetch.",
+      "expected_result": "Tabs reflect distinct rendered API styles in order, aria-pressed/filtering work, and removed selection resets to Tất cả without later reactivation."
+    },
+    {
+      "sources": [
+        "requirement: AC3 shared interactions",
+        "diff-impact: TemplateCard/TemplatePreviewDialog/ShopProvider consumers"
+      ],
+      "target": "Canonical mapped identity interactions",
+      "test_level": "e2e",
+      "scenario": "The user previews and favorites a mapped template and adds a mapped product twice.",
+      "expected_result": "Preview/editor route, favorites, cart line identity/quantity, and header badges use canonical API ids through the shared store."
+    },
+    {
+      "sources": [
+        "requirement: AC6",
+        "diff-impact: page.tsx callers and teaser grid classes"
+      ],
+      "target": "Homepage composition, responsive layout, CTA, and keyboard regression",
+      "test_level": "e2e",
+      "scenario": "Success/loading/error/empty states are exercised at 1440px and 375px with keyboard interaction.",
+      "expected_result": "Eleven ordered sections, heading hierarchy, routes, card composition, 1/2/3 grids, and keyboard semantics remain intact."
+    },
+    {
+      "sources": [
+        "diff-impact: catalog-skeleton-grid.tsx public props",
+        "regression: unchanged card/gift catalog callers"
+      ],
+      "target": "Shared skeleton component backward compatibility",
+      "test_level": "static",
+      "scenario": "Existing callers omit all newly introduced optional props.",
+      "expected_result": "They retain the prior loading label, 2/3/4 grid, and square media defaults while homepage consumers can override required presentation."
+    },
+    {
+      "sources": [
+        "requirement: public endpoints and no parallel client",
+        "diff-impact: typed clients/hooks and component rendering"
+      ],
+      "target": "Frontend security and trust boundaries",
+      "test_level": "static",
+      "scenario": "Untrusted API text and nullable URLs flow through the existing public typed client and React presentation.",
+      "expected_result": "No secret/auth bypass, direct fetch lifecycle, unsafe HTML, credential persistence, or generated-contract edit is introduced."
+    },
+    {
+      "sources": [
+        "requirement: AC8",
+        "diff-impact: complete six-file inventory and direct dependencies"
+      ],
+      "target": "Full deterministic validation and provenance",
+      "test_level": "integration",
+      "scenario": "Run required frontend lint, typecheck, tests, build, handoff, skill gates, and evidence-provenance checks on the final dirty source.",
+      "expected_result": "Every command passes and evidence hashes match the reviewed source state."
+    }
+  ],
+  "initial_findings": [
+    {
+      "severity": "major",
+      "repo": "frontend",
+      "file": "apps/public-web/components/home/templates-teaser.tsx",
+      "title": "A failed background refetch discards the visible cached grid",
+      "expected_fix": "Both teasers must preserve usable cached cards and interactions after a failed background refetch while exposing accessible, section-scoped error and retry feedback; only no-data failures should replace the grid."
+    }
+  ]
+}

@@ -1,14 +1,210 @@
 {
   "task_id": "MEMORIES-0011",
-  "status": "not_started",
-  "summary": "",
-  "applied_skills": [],
-  "repositories": [],
-  "decisions": [],
-  "assumptions": [],
-  "validation_commands": [],
-  "acceptance_criteria": [],
-  "knowledge_updates": [],
+  "status": "implemented",
+  "summary": "All four slices done; review-002 and review-005 corrections applied. Homepage TemplatesTeaser/GiftsTeaser load via existing typed query hooks (popular, 1, 6) and mappers, with independent accessible loading/error+retry/empty/refetch states. Teasers distinguish resolved data (query.data defined, including an empty page) from item count: a background refetch keeps the cached grid or cached EmptyState, announces updating, and a failed refresh shows a non-destructive inline ErrorState with retry; the block ErrorState appears only when no data was ever resolved. Full frontend lint, typecheck, test (public-web 432/432 incl. home-page.spec 44/44), build and security pass from final source; provenance regenerated, synced and checked.",
   "implementation_cycle": 1,
-  "change_cycle": 0
+  "change_cycle": 0,
+  "applied_skills": [
+    {
+      "name": "decompose-implementation-task",
+      "sha256": "0d8e89a94111bd5679c8c5ef6c8f5ce250621909f51704bf676af966f2fd4673",
+      "checks_completed": [
+        "Worked only on orchestrator-selected slices in order: ngu-n-d-li-u-v-contract-truy-v-n (AC1/AC2), then tr-ng-th-i-ui-v-d-li-u-t-y-ch-n (AC4/AC5)",
+        "execution-plan.json status fields and current_slice left untouched (orchestrator-owned)",
+        "Worked only on orchestrator-selected slice interaction-v-kh-ng-regression-homepage (AC3/AC6) after its dependency; plan status and current_slice untouched",
+        "Worked only on final orchestrator-selected slice tests-v-handoff (AC7/AC8); plan status and current_slice untouched",
+        "Review-002 full-plan correction: located finding in slice tr-ng-th-i-ui-v-d-li-u-t-y-ch-n (AC4) + AC7 coverage; other slices' evidence preserved; plan status/current_slice untouched"
+      ]
+    },
+    {
+      "name": "implement-nextjs-vertical-slice",
+      "sha256": "0a46e8ef31d157fdfad8d302db20054371afdcc98d78ee60af9abbd9905f8bff",
+      "checks_completed": [
+        "Reused existing typed client, useCardTemplates/useProducts, query-key factory and mappers; no new data layer",
+        "Mapped loading/updating/error/empty/success/nullable states before coding; component reuse candidates recorded in decisions",
+        "Extended CatalogSkeletonGrid via typed optional props with compatible defaults; reused ErrorState/EmptyState",
+        "Client boundary unchanged; accessible status/alert/aria-busy/img names",
+        "check_frontend_security.py PASSED",
+        "Provider-backed tests for params, mapping, order, limit 6, loading, refetch, error/retry, empty, independence, nullable and cart guard",
+        "Slice 3: reuse candidates TemplateCard, TemplatePreviewDialog, ShopProvider checked and reused unchanged; filter group keeps role=group, native button toggles with aria-pressed",
+        "Slice 3: check_frontend_security.py PASSED; full lint/typecheck/public-web suite rerun",
+        "Final slice: check_frontend_security.py PASSED; full lint/typecheck/test/build of all workspaces rerun from final source; no source change required",
+        "Review-002: reuse candidates ErrorState/EmptyState checked; extended ErrorState with typed variant/className (compatible defaults); provider-backed failed-refetch + recovery tests; check_frontend_security.py PASSED"
+      ]
+    },
+    {
+      "name": "verify-implementation-handoff",
+      "sha256": "9ee249fea0144836793fbf4e6953157ef9538df2bd195ee6bda39360f6cf5de2",
+      "checks_completed": [
+        "changed_files regenerated from git status --porcelain of worktrees/MEMORIES-0011/frontend",
+        "check_handoff.py run",
+        "Slice 3: changed_files regenerated from git status --porcelain; obsolete 'STYLE_FILTERS unchanged' decision removed; counts recomputed from slice3 logs",
+        "Slice 3: check_handoff.py run",
+        "Final slice: changed_files regenerated from git status --porcelain (6 files, unchanged); slice3 log references replaced with final logs; check_handoff.py and evidence matrix run",
+        "Review-002: check_handoff.py rerun with error-state.tsx added to exact changed files"
+      ]
+    },
+    {
+      "name": "validate-evidence-provenance",
+      "sha256": "15aa1882c029c5343e4d4880fc43032028b5e4ec00854b4b1edbe0b94642caae",
+      "checks_completed": [
+        "Manifest records command, HEAD, sha256(git diff HEAD --binary), 15 inputs and 5 artifacts",
+        "sync_provenance.py PASSED",
+        "check_provenance.py PASSED",
+        "Slice 3: all validation rerun after final edit, slice2 logs removed and replaced by slice3 logs; finalize_provenance_run.py, sync_provenance.py and check_provenance.py PASSED (18 inputs, 5 artifacts)",
+        "Final slice: all validation rerun, slice3 logs removed, finalize_provenance_run.py + sync_provenance.py + check_provenance.py PASSED (19 inputs incl. package-lock.json, 5 artifacts)",
+        "Review-002: all final-*.log rerun from corrected source; manifest regenerated (19 inputs, 5 artifacts), stale .ai/validation/*.json excluded because validate-code could not acquire orchestrator task-state lock; sync/check PASSED"
+      ]
+    }
+  ],
+  "repositories": [
+    {
+      "name": "frontend",
+      "changed_files": [
+        "apps/public-web/components/common/catalog-skeleton-grid.tsx",
+        "apps/public-web/components/common/error-state.tsx",
+        "apps/public-web/components/home/gifts-teaser.tsx",
+        "apps/public-web/components/home/templates-teaser.tsx",
+        "apps/public-web/lib/store/shop-store.tsx",
+        "apps/public-web/test/home-page.spec.tsx",
+        "apps/public-web/test/utils/render-with-providers.tsx"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Reuse useCardTemplates/useProducts with module-level constant params {sortBy:'popular',page:1,pageSize:6} and map via mapCardTemplate/mapProduct inside useMemo",
+      "reason": "Task technical notes require reusing typed client, hooks, mappers and query keys; constants give a stable query key shared with existing cache policy"
+    },
+    {
+      "decision": "Defensively slice API items to 6 before mapping",
+      "reason": "Requirement 'không render quá 6 item' must hold even if the backend returns more than pageSize"
+    },
+    {
+      "decision": "GiftsTeaser no longer filters out products without variant/price",
+      "reason": "Requirement keeps API order and asks unavailable products to be shown as unavailable (handled by slice tr-ng-th-i-ui-v-d-li-u-t-y-ch-n), not hidden"
+    },
+    {
+      "decision": "Homepage tests use a spec-local 7-item fetch fixture through renderWithProviders; afterEach only unstubs globals",
+      "reason": "Proves params, order and 6-cap through real serialization/mapper/query state; vi.restoreAllMocks would reset setup.ts matchMedia fake used by Reveal"
+    },
+    {
+      "decision": "Template price assertions replaced by access-tier label assertions (Miễn phí/Cao cấp, no ₫)",
+      "reason": "API contract has no numeric template price; mapper leaves price undefined"
+    },
+    {
+      "decision": "Extended shared CatalogSkeletonGrid with optional label/gridClassName/mediaClassName props (defaults unchanged)",
+      "reason": "Candidates checked: CatalogSkeletonGrid, ErrorState, EmptyState (components/common). Skeleton hard-coded the 2/3/4 catalog grid and square media; homepage needs 1/2/3 grid, 4:3 template media and per-section status names. Extending avoids a homepage clone; catalog callers keep defaults."
+    },
+    {
+      "decision": "Reused ErrorState and EmptyState as-is; catalog CTA stays outside the state branch instead of EmptyState actions",
+      "reason": "CTA must remain in success/loading/error/empty; rendering it once below the branch avoids duplicate links"
+    },
+    {
+      "decision": "ErrorState shown whenever the query is in error (also after a failed background refetch)",
+      "reason": "Matches catalog pages and keeps the failure truthful; retry re-runs the same query"
+    },
+    {
+      "decision": "Background refetch feedback uses aria-busy + opacity cue + sr-only polite status rather than visible text",
+      "reason": "Gives visual and announced feedback without replacing the grid or causing layout shift"
+    },
+    {
+      "decision": "Gift teaser keeps its own card composition; reused ProductCard no-image/out-of-stock patterns inline instead of switching to ProductCard",
+      "reason": "ProductCard has quick-view/category composition that would redesign the homepage card (AC6)"
+    },
+    {
+      "decision": "ShopProvider.addProductToCart rejects products with !inStock or price null",
+      "reason": "Store owns the cart invariant; prevents 0₫ lines from any caller, UI also disables the button"
+    },
+    {
+      "decision": "renderWithProviders now also returns its queryClient",
+      "reason": "Needed to trigger background refetch through the real QueryClient in tests; existing callers unaffected"
+    },
+    {
+      "decision": "Style tabs = ['Tất cả', ...distinct non-empty mapped template.style of the rendered (≤6) items in API order]",
+      "reason": "task.md: tabs gồm 'Tất cả' cộng các style thực sự có trong response; filtering only on loaded items. Items without CARD_STYLE map to '' and are excluded; a style named 'Tất cả' is deduplicated."
+    },
+    {
+      "decision": "Stale selection: derive selectedStyle (falls back to 'Tất cả' when no longer offered) and reset activeStyle during render when items are loaded",
+      "reason": "Avoids a stale empty grid immediately without an effect/extra paint; resetting state (not just masking) prevents a removed style from silently re-activating when a later refetch brings it back. Guarded by featured.length>0 so loading/error-without-data does not clear the choice."
+    },
+    {
+      "decision": "No new component; reused TemplateCard, TemplatePreviewDialog and ShopProvider unchanged for AC3 interactions",
+      "reason": "Existing components already pass the mapped CardTemplate object to preview and template.id/product object to the shared store; only the filter source needed to change."
+    },
+    {
+      "decision": "Final slice made no source changes",
+      "reason": "Full workspace lint/typecheck/test/build passed on the slice-3 source state and the AC7 suite already exercises real hooks/serialization/mappers through providers; no regressions found"
+    },
+    {
+      "decision": "hasItems derives from mapped cached data (not isSuccess); block ErrorState only when the query errored without data, otherwise grid plus inline refresh-error notice",
+      "reason": "Review-002 major finding: TanStack retains data after a failed background refetch, so cached cards, filters, preview and favorite must stay usable (AC4)"
+    },
+    {
+      "decision": "Extended shared ErrorState with optional variant ('block' default | 'inline') and className",
+      "reason": "Reuse the existing error component with retry instead of a new one; defaults keep existing catalog callers unchanged"
+    },
+    {
+      "decision": "Review-005 (frontend:apps/public-web/components/home/templates-teaser.tsx:minor:empty-cache-refetch-state-lost): both teasers derive hasData from query.data !== undefined, separate from item count; block ErrorState only when !hasData; inline refresh ErrorState and sr-only updating status compose with either the cached grid or the cached EmptyState",
+      "reason": "A resolved empty page is cached data; AC4 requires retaining the latest cached state with updating feedback and non-destructive retry after a failed background refetch"
+    }
+  ],
+  "assumptions": [
+    "Generated ListCardTemplatesParams/ListProductsParams accept sortBy 'popular' (confirmed by typecheck)"
+  ],
+  "validation_commands": [
+    {
+      "repo": "frontend",
+      "command": "npm run lint --workspaces --if-present",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0011/evidence/final-lint.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "npm run typecheck --workspaces --if-present",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0011/evidence/final-typecheck.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "npm run test --workspaces --if-present",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0011/evidence/final-test.log (public-web 432/432, home-page.spec 44/44; all workspaces pass)"
+    },
+    {
+      "repo": "frontend",
+      "command": "npm run build --workspaces --if-present",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0011/evidence/final-build.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "python3 ai/skills/implement-nextjs-vertical-slice/scripts/check_frontend_security.py worktrees/MEMORIES-0011/frontend",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0011/evidence/final-frontend-security.log"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion": "slice:ngu-n-d-li-u-v-contract-truy-v-n",
+      "status": "passed",
+      "evidence": "TemplatesTeaser: useCardTemplates({sortBy:'popular',page:1,pageSize:6}) + slice(0,6).map(mapCardTemplate) (components/home/templates-teaser.tsx); GiftsTeaser: useProducts({sortBy:'popular',page:1,pageSize:6}) + slice(0,6).map(mapProduct) (components/home/gifts-teaser.tsx); CARD_TEMPLATES/GIFT_PRODUCTS imports removed, no direct fetch, no mock fallback. test/home-page.spec.tsx 'Homepage teaser data source (MEMORIES-0011 AC1/AC2)': provider-backed (QueryClient+ApiClientProvider+ShopProvider, stubbed fetch) asserts exactly one GET /card-templates and one GET /products with query {sortBy:popular,page:1,pageSize:6}; 7-item fixtures render 6 cards in API order (item 7 absent); mapped occasion/style/swatch/template id, mapped price, rating and null-rating fallback; static source assertion forbids lib/mock catalogs, CARD_TEMPLATES/GIFT_PRODUCTS and fetch(. Evidence (revalidated on current source after slice 2; slice1 logs superseded): ai/tasks/MEMORIES-0011/evidence/final-test.log (home-page.spec 39/39, includes all AC1/AC2 tests), final-test.log (public-web 427/427), final-lint.log, final-typecheck.log, final-frontend-security.log; manifest ai/tasks/MEMORIES-0011/evidence/provenance.json synced and checked. Revalidated on current source in slice interaction-v-kh-ng-regression-homepage run (slice2 logs superseded by slice3 logs). Revalidated again in final slice tests-v-handoff (slice3 logs superseded by final-*.log). Revalidated on review-002 corrected source (final-*.log, public-web 430/430)."
+    },
+    {
+      "criterion": "slice:tr-ng-th-i-ui-v-d-li-u-t-y-ch-n",
+      "status": "passed",
+      "evidence": "AC4: components/home/templates-teaser.tsx and gifts-teaser.tsx branch per own query: isPending -> CatalogSkeletonGrid (role=status, names \"Đang tải mẫu thiệp...\"/\"Đang tải quà kỷ niệm...\", 6 items, grid-cols-1/sm:2/lg:3, template media aspect-[4/3]); isError -> ErrorState role=alert with \"Thử lại\" calling that query refetch; success+0 items -> EmptyState; success -> grid with aria-busy and opacity cue plus sr-only polite status \"Đang cập nhật ...\" while background fetching (keepPreviousData data stays). Style filters only shown when loaded items exist; catalog CTA rendered in every state. AC5: template pill = access tier only (mapper sets no price); gift card shows role=img \"<name> — chưa có ảnh\" fallback, \"Chưa có đánh giá\", \"Hết hàng\" overlay, Price \"Đang cập nhật giá\" (no 0₫), add-to-cart disabled when !inStock; lib/store/shop-store.tsx addProductToCart ignores !inStock or price===null. Tests test/home-page.spec.tsx \"Homepage teaser query states (MEMORIES-0011 AC4)\": initial loading skeleton/CTA per teaser then resolve; background refetch per teaser (deferred fetch, invalidateQueries: cards kept, aria-busy true, updating text, no skeleton, sibling not busy); section-scoped 500 + retry per teaser (no cards, sibling 6 cards, 11 sections intact, only failed endpoint re-requested); empty per teaser with CTA and sibling intact. \"Gift teaser nullable and unavailable products (MEMORIES-0011 AC5)\": image/no-image names, null rating, variant null -> Hết hàng/Đang cập nhật giá/no ₫/disabled button, cart badge unchanged; store guard via renderHook. Existing tier-label test (Miễn phí/Cao cấp, no ₫) kept. Evidence: ai/tasks/MEMORIES-0011/evidence/final-test.log (home-page.spec 39/39), final-test.log (public-web 427/427), final-lint.log, final-typecheck.log, final-frontend-security.log; provenance.json synced and checked. Revalidated on current source in slice interaction-v-kh-ng-regression-homepage run (slice2 logs superseded by slice3 logs). Revalidated again in final slice tests-v-handoff (slice3 logs superseded by final-*.log). Review-002 fix (finding frontend:apps/public-web/components/home/templates-teaser.tsx:major:cached-data-hidden-after-refetch-error): both teasers keep cached cards after a failed background refetch with an inline role=alert 'Không cập nhật được …' + 'Thử lại'; tests 'keeps cached $name cards usable after a failed background refetch and recovers on retry' (both TEASERS: 6 cached cards, no skeleton, CTA, sibling untouched, 11 sections, only affected endpoint refetched, success clears alert and shows refreshed data) and 'keeps template filters, preview and favorite usable after a failed background refetch'. Revalidated: final-test.log public-web 430/430, home-page.spec 42/42; lint/typecheck/build/security pass; provenance synced+checked. Review-005 fix: a successful empty response is cached data — during background refetch the EmptyState stays and the polite status announces 'Đang cập nhật ...'; a failed refetch keeps EmptyState plus inline section-scoped retry alert (no full 'Không tải được ...' error); retry with empty or populated pages clears the alert. Test 'retains a cached empty $name state through pending, failed and recovered background refetches' (both teasers) in test/home-page.spec.tsx; home-page.spec 44/44, public-web 432/432 (final-test.log)."
+    },
+    {
+      "criterion": "slice:interaction-v-kh-ng-regression-homepage",
+      "status": "passed",
+      "evidence": "AC3: components/home/templates-teaser.tsx replaces hard-coded STYLE_FILTERS with styleFilters derived from mapped API items (Tất cả + distinct non-empty styles of the ≤6 rendered items, API order) and resets a selection a refetch removed to 'Tất cả'; preview (TemplatePreviewDialog gets the mapped CardTemplate), favorite (template.id / product.id) and cart (addProductToCart(mapped product)) go through ShopProvider. Tests in apps/public-web/test/home-page.spec.tsx 'Templates API-backed filter and shared-store interactions (MEMORIES-0011 AC3)': dynamic tabs exclude unstyled and beyond-cap styles and filter by mapped style with aria-pressed; stale reset after invalidateQueries refetch (tab removed, Tất cả pressed, 6 cards; returning style not reselected — mutation removing the state reset makes this test fail); preview dialog named for API template and 'Dùng mẫu này' href /...?template=api-template-2; ShopProbe proves favorite stored under 'api-template-2' and cart line id 'api-product-3' (quantity merge) with header favorites/cart badges updating; existing filter aria-pressed/count tests now run on response-derived tabs. AC6: 'Homepage composition regression (MEMORIES-0011 AC6)': in success/loading/error/empty states 11 sections in order, teaser h2 headings, CTA routes PUBLIC_ROUTES.cardTemplates/giftProducts and ≤6 cards; gift grid 1/2/3 cols with 'Chi tiết' links; style tabs native type=button toggles operable via Enter/Space. Existing section order/h1-h2/6-card/template grid/card composition/testimonials/custom-order/how-it-works/footer tests unchanged and passing. Evidence: ai/tasks/MEMORIES-0011/evidence/final-test.log (home-page.spec 39/39), final-test.log (public-web 427/427), final-lint.log, final-typecheck.log, final-frontend-security.log; manifest ai/tasks/MEMORIES-0011/evidence/provenance.json finalized, synced to worktrees/MEMORIES-0011/.ai/validation/provenance.json and checked (now 19 inputs, 5 artifacts). Revalidated again in final slice tests-v-handoff (slice3 logs superseded by final-*.log). Revalidated on review-002 corrected source (final-*.log, public-web 430/430)."
+    },
+    {
+      "criterion": "slice:tests-v-handoff",
+      "status": "passed",
+      "evidence": "AC7: test/home-page.spec.tsx (39 tests) renders the real homepage through renderWithProviders (QueryClient + ApiClientProvider + ShopProvider) and stubs only global fetch; useCardTemplates/useProducts, api-client serialization, mapCardTemplate/mapProduct and TanStack query state run unmocked (only next/navigation and @memories/auth are vi.mock'ed). Suite covers query params, mapping, 6-item cap/API order, loading, background refetch, error+retry, empty, nullable gift data, cart guard, response-derived filters, canonical-id preview/favorite/cart and 11-section/CTA/grid/keyboard regression. AC8: from final source state (HEAD 7bfcdc31, dirty diff sha256 cad4ce1e…, unchanged since slice 3 code) npm run lint/typecheck/test/build --workspaces --if-present all exit 0: ai/tasks/MEMORIES-0011/evidence/final-lint.log (0 warnings), ai/tasks/MEMORIES-0011/evidence/final-typecheck.log, ai/tasks/MEMORIES-0011/evidence/final-test.log (all workspaces pass; public-web 32 files/427 tests), ai/tasks/MEMORIES-0011/evidence/final-build.log (public-web and admin-web compiled); check_frontend_security.py PASSED (ai/tasks/MEMORIES-0011/evidence/final-frontend-security.log). changed_files regenerated from git status and check_handoff.py passed; ai/tasks/MEMORIES-0011/evidence/provenance.json finalized (19 inputs, 5 artifacts), sync_provenance.py and check_provenance.py PASSED. AC1-AC6 rows above re-pointed to the final logs. Review-002 fix (finding frontend:apps/public-web/components/home/templates-teaser.tsx:major:cached-data-hidden-after-refetch-error): both teasers keep cached cards after a failed background refetch with an inline role=alert 'Không cập nhật được …' + 'Thử lại'; tests 'keeps cached $name cards usable after a failed background refetch and recovers on retry' (both TEASERS: 6 cached cards, no skeleton, CTA, sibling untouched, 11 sections, only affected endpoint refetched, success clears alert and shows refreshed data) and 'keeps template filters, preview and favorite usable after a failed background refetch'. Revalidated: final-test.log public-web 430/430, home-page.spec 42/42; lint/typecheck/build/security pass; provenance synced+checked. Revalidated on review-005 corrected source: lint/typecheck/test (public-web 432/432, home-page 44/44)/build/security pass (final-*.log); provenance finalized (19 inputs, 7 artifacts), synced and checked."
+    }
+  ],
+  "knowledge_updates": []
 }

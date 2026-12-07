@@ -1,0 +1,137 @@
+{
+  "task_id": "MEMORIES-0011",
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "generated_at": "2026-11-30T21:50:39+07:00",
+  "command": "cd worktrees/MEMORIES-0011/frontend && npm run lint --workspaces --if-present && npm run typecheck --workspaces --if-present && npm run test --workspaces --if-present && npm run build --workspaces --if-present && python3 ai/skills/implement-nextjs-vertical-slice/scripts/check_frontend_security.py .",
+  "worktree_head": "7bfcdc31edcb83af1bf85a695dacf29095fe9cd5",
+  "dirty_diff_sha256": "0db8501bd6e8075b5d09cfa961ca6fc360ca30fa49892ca9c4319c75f8360c8e",
+  "dirty_diff_method": "sha256(git diff HEAD --binary)",
+  "slice": "tests-v-handoff (review-005 correction)",
+  "preconditions": [
+    {
+      "name": "npm ci completed from package-lock.json",
+      "passed": true
+    },
+    {
+      "name": "all validation commands exited 0 after final source edit",
+      "passed": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/components/home/templates-teaser.tsx",
+      "sha256": "a254c5812f232b70650a91cc4ccb08ad5342aac63610b5e8ba2b6b5345411796"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/components/home/gifts-teaser.tsx",
+      "sha256": "1f8af0802ebb97e28e46f8595d163cf9350ee9dc8dd07b65ebb63bfd4d505dfc"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/components/common/catalog-skeleton-grid.tsx",
+      "sha256": "27ea94e793aba38ef08d9546b9be816d73b549ae4364b06d278e8aaff2b73764"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/components/common/error-state.tsx",
+      "sha256": "d217130ba31f55e7f99b08065ceb2c57693e9cb5a5502cb04af73bb155954d0d"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/components/common/empty-state.tsx",
+      "sha256": "7dcbc4eb449712fc928428b2c4bcfeb986a522300db12230942dd83b4a7f3819"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/components/common/price.tsx",
+      "sha256": "4b5bdda8a04de95cb6e042aae8018fd37026af6ce7bfd8a2021e1cc6804845f8"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/components/shop/template-card.tsx",
+      "sha256": "4cf123f5f633ccdeee8c6e9ddde8e200df093c31684a7b99789d3ef656bbca8a"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/lib/store/shop-store.tsx",
+      "sha256": "093df5fe6960acb87afe8b7bcbf649b24a2391fc1e25ff049a271187544d177c"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/test/home-page.spec.tsx",
+      "sha256": "971f0f95cf2d3f47eed6a85316dfe2555d972e83b4dd9cfd32a16e9cabaf9867"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/test/utils/render-with-providers.tsx",
+      "sha256": "c76edcd36635df19b3d77e2f5a5d5a1e2bdd6cb4904ac43da79bf45641530e29"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/test/setup.ts",
+      "sha256": "9d4b2332779fa185f91771917bd96eb5e64ab6e0e03720e26038ca48612f3267"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/lib/queries/use-card-templates.ts",
+      "sha256": "eed9b7b3d5fe1ac7d393bdffc819e05bf9b50c141d0c1b97b1be0d78e975c1d2"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/lib/queries/use-products.ts",
+      "sha256": "a4b7c10294550d03771cd8d5c001bd00eb331797790ea7d732348f334504b767"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/lib/api/map-card-template.ts",
+      "sha256": "6530729b48fcdeb77efdd63e0a44018d840a44b83b8c903de050d66b50246853"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/lib/api/map-product.ts",
+      "sha256": "7ff72d263fa786a9be9930c99d46f4e9bb99f571b826f9dbd5e48916bc35b6cb"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/components/card-templates/template-preview-dialog.tsx",
+      "sha256": "685dbf439ad52191db648480b840a1246679fd4baa0f350858f314e192cf1f6c"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/app/(marketing)/page.tsx",
+      "sha256": "23c43049aa5c77516022e06b1ffb60b7263eea84abd9a016dd8879e681350516"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/apps/public-web/components/site-header.tsx",
+      "sha256": "946b8ec33fa0a983592896dfbc64a6f621eb68e4013fe75ce1384ebdd255d649"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/frontend/package-lock.json",
+      "sha256": "b03724196be9fb0b065a47c0b941dd7aa1e19092aae72920f257bc47591dc956"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "final-lint.log",
+      "sha256": "650a2c2ff4b83029e4337fdfedde419ac998468106d9659ad1b5668d957f0eda"
+    },
+    {
+      "path": "final-typecheck.log",
+      "sha256": "d5083872acdb33bc986711f3dceb33f11f99c97c2526db519b6dee599e82f052"
+    },
+    {
+      "path": "final-test.log",
+      "sha256": "49e5defc6cb5b3227fd2ecfffee44d9cc8a96cb8fd91128a7de3d0ad595abcc7"
+    },
+    {
+      "path": "final-build.log",
+      "sha256": "a56eb9433f7b2eb024f29a1c3e94ed1780f9f9f604945bbb2b5c02b6f02c81a7"
+    },
+    {
+      "path": "final-frontend-security.log",
+      "sha256": "68634a252297122ccc38a2e5f1f451e29e0c94794d10484dfefa1f3ace661af7"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/.ai/validation/frontend.json",
+      "sha256": "ad2bc62b723ee60c7590b51e8715a471d27f2c6974fadb2b13a2644d5d33e40b"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0011/.ai/validation/summary.json",
+      "sha256": "64b32ea06080ad853ca6fd5ae13c61ef91e9a54609864509a31978735c4cee8b"
+    }
+  ],
+  "validation_artifact_refresh": {
+    "command": "./ai/bin/ai task validate-code MEMORIES-0011 --tier full",
+    "generated_at": "2026-11-30T21:50:39+07:00",
+    "artifacts": [
+      "frontend.json",
+      "summary.json"
+    ]
+  }
+}

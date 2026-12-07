@@ -11,7 +11,8 @@ children: []
 worktrees:
 - repo: frontend
   path: worktrees/MEMORIES-0011/frontend
-  base_ref: origin/master
+  base_ref: master
+  target_ref: master
   writable: true
 agents:
   implementer: claude

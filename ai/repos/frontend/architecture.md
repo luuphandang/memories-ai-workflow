@@ -61,3 +61,15 @@ Input số (vd. cỡ chữ) không bind thẳng `Number(event.target.value)` và
 - `FontFaceSet.load(font)` không truyền text chỉ tải face có `unicode-range` chứa dấu cách. `next/font` tách mỗi family thành nhiều face (latin, vietnamese…), nên chữ có dấu tiếng Việt vẫn có thể vẽ bằng font fallback. Luôn gọi `load(font, text)` và `check(font, text)` với đúng các ký tự sẽ vẽ (`exportFontSpecs` trong `apps/public-web/lib/editor/export-image.ts`), cho cả text, khối sự kiện, placeholder và watermark.
 - Không hard-code tên font trần (`"Be Vietnam Pro"`) trong canvas: dùng family sinh bởi next/font (`cardFontFamily`).
 - Thông số hiển thị dùng chung một nguồn: `lib/editor/decorations.ts` (`shapeGlyphPlacement` = SVG `xMidYMid meet`, stroke, dash) và `lib/editor/event-block.ts` (font, cỡ chữ, line-height, padding, border). Canvas phải mô phỏng `white-space: pre-line` (ngắt theo từ, không dùng `fillText` maxWidth để ép chữ) và baseline theo half-leading của CSS.
+
+## Cập nhật (MEMORIES-0011): `public-web` đã có consumer TanStack Query thật
+
+Câu "chưa có page nào thật sự gọi `useQuery`" ở mục State/data fetching (và trong `api-client-rules.md`) đã lỗi thời với `public-web`:
+- Hook query có type nằm ở `apps/public-web/lib/queries/` (`use-card-templates.ts`, `use-products.ts`, `use-catalog-terms.ts`, key ở `query-keys.ts`). Hook lấy `ApiClient` qua `useApiClient()` (`lib/api/api-client-context.tsx`), dựng client có type từ `@memories/api-client` (`createCardTemplateApi`, …), chuẩn hóa params (sort mảng id, `compact`) trước khi làm query key, truyền `signal` để hủy request và dùng `placeholderData: keepPreviousData`.
+- DTO API được map sang type UI bằng `lib/api/map-card-template.ts` / `lib/api/map-product.ts`. Component gọi `.map(mapX)` trên `query.data.items`, không tự đọc field DTO.
+- Consumer hiện có: `components/card-templates/card-catalog.tsx`, `components/gift-products/gift-catalog.tsx`, `components/home/templates-teaser.tsx`, `components/home/gifts-teaser.tsx` (trang chủ gọi `sortBy: 'popular', page: 1, pageSize: 6`).
+- Tính năng mới cần đọc dữ liệu public phải dùng lại các hook/mapper này (hoặc thêm hook cùng pattern vào `lib/queries/`). Không gọi `fetch` trực tiếp trong component, không tạo data layer song song. Mock trong `lib/mock/` chỉ còn dùng cho test/dev, component production không import.
+
+## Ghi chú: `ShopProvider.addProductToCart` chặn sản phẩm không bán được
+
+`mapProduct` trả `price: item.variant?.price ?? null` và `inStock: item.variant !== null`, nên sản phẩm API không có variant sẽ không có giá. `apps/public-web/lib/store/shop-store.tsx`'s `addProductToCart` return sớm khi `!product.inStock || product.price === null`, để mọi consumer (trang chủ, catalog, quick-view) không thể tạo dòng giỏ hàng `0₫`. UI vẫn phải disable nút và hiển thị "Hết hàng"/"Đang cập nhật giá", nhưng invariant nằm ở store và không được gỡ. Định danh trong cart/favorite luôn là id canonical từ API.

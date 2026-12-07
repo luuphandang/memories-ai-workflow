@@ -1,4 +1,33 @@
 {
   "task_id": "MEMORIES-0011",
-  "updates": []
+  "updates": [
+    {
+      "target": "ai/repos/frontend/architecture.md",
+      "type": "append",
+      "approved": true,
+      "summary": "Corrects the stale 'no real useQuery consumer' statement: public-web now has a real typed query layer (lib/queries + lib/api mappers) used by catalog pages and the homepage teasers.",
+      "content": "## Cập nhật (MEMORIES-0011): `public-web` đã có consumer TanStack Query thật\n\nCâu \"chưa có page nào thật sự gọi `useQuery`\" ở mục State/data fetching (và trong `api-client-rules.md`) đã lỗi thời với `public-web`:\n- Hook query có type nằm ở `apps/public-web/lib/queries/` (`use-card-templates.ts`, `use-products.ts`, `use-catalog-terms.ts`, key ở `query-keys.ts`). Hook lấy `ApiClient` qua `useApiClient()` (`lib/api/api-client-context.tsx`), dựng client có type từ `@memories/api-client` (`createCardTemplateApi`, …), chuẩn hóa params (sort mảng id, `compact`) trước khi làm query key, truyền `signal` để hủy request và dùng `placeholderData: keepPreviousData`.\n- DTO API được map sang type UI bằng `lib/api/map-card-template.ts` / `lib/api/map-product.ts`. Component gọi `.map(mapX)` trên `query.data.items`, không tự đọc field DTO.\n- Consumer hiện có: `components/card-templates/card-catalog.tsx`, `components/gift-products/gift-catalog.tsx`, `components/home/templates-teaser.tsx`, `components/home/gifts-teaser.tsx` (trang chủ gọi `sortBy: 'popular', page: 1, pageSize: 6`).\n- Tính năng mới cần đọc dữ liệu public phải dùng lại các hook/mapper này (hoặc thêm hook cùng pattern vào `lib/queries/`). Không gọi `fetch` trực tiếp trong component, không tạo data layer song song. Mock trong `lib/mock/` chỉ còn dùng cho test/dev, component production không import."
+    },
+    {
+      "target": "ai/repos/frontend/ui-rules.md",
+      "type": "append",
+      "approved": true,
+      "summary": "Records the section-level query-state rendering pattern (pending/no-data error/cached refresh failure/updating/empty) and the reusable CatalogSkeletonGrid/ErrorState options that support it.",
+      "content": "## Ghi chú: render trạng thái query theo từng section (MEMORIES-0011)\n\nKhi một section tự load dữ liệu bằng TanStack Query (vd. `TemplatesTeaser`, `GiftsTeaser`), phân nhánh theo **có dữ liệu đã resolve hay chưa**, KHÔNG theo số phần tử:\n- `hasData = query.data !== undefined`, tính cả trang rỗng đã load thành công. `hasItems = mapped.length > 0`.\n- `query.isPending` → `CatalogSkeletonGrid` có `label` riêng (role status), cùng `gridClassName` với grid thật (vd. `grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3`) và `mediaClassName` khớp tỉ lệ ảnh của card (vd. `aspect-[4/3]`).\n- `!hasData` (lỗi khi chưa có cache) → `ErrorState` dạng block (mặc định) kèm `onRetry={() => void query.refetch()}`. Lỗi ở section nào thì chỉ section đó retry, không đụng section khác hay trang.\n- `query.isError && hasData` (background refetch lỗi, TanStack vẫn giữ data cũ) → GIỮ nguyên grid hoặc `EmptyState` đã cache, thêm `ErrorState variant=\"inline\"`. Không được thay nội dung đang dùng được bằng block error.\n- `hasData && query.isFetching` → `<p role=\"status\" aria-live=\"polite\" className=\"sr-only\">` thông báo \"Đang cập nhật…\", grid gắn `aria-busy` và giảm opacity, không quay lại skeleton.\n- Thành công nhưng rỗng → `EmptyState`. Không bao giờ fallback sang dữ liệu mock. CTA và heading của section vẫn hiển thị ở mọi trạng thái.\n\nBộ lọc (tab) lấy từ dữ liệu: tab là `Tất cả` cộng các giá trị riêng biệt có trong item đã render, giữ đúng thứ tự API. Nếu refetch làm mất giá trị đang chọn thì tính `selected` quay về `Tất cả` (đồng bộ lại state) thay vì hiển thị grid rỗng.\n\n`CatalogSkeletonGrid` (`label`, `gridClassName`, `mediaClassName`) và `ErrorState` (`variant: 'block' | 'inline'`, `className`) đều có option tùy chọn với default tương thích caller cũ. Hãy dùng lại thay vì viết skeleton/error riêng."
+    },
+    {
+      "target": "ai/repos/frontend/architecture.md",
+      "type": "append",
+      "approved": true,
+      "summary": "Records the ShopProvider invariant that unavailable/unpriced products are never added to the cart, enforced in the store rather than only by disabled buttons.",
+      "content": "## Ghi chú: `ShopProvider.addProductToCart` chặn sản phẩm không bán được\n\n`mapProduct` trả `price: item.variant?.price ?? null` và `inStock: item.variant !== null`, nên sản phẩm API không có variant sẽ không có giá. `apps/public-web/lib/store/shop-store.tsx`'s `addProductToCart` return sớm khi `!product.inStock || product.price === null`, để mọi consumer (trang chủ, catalog, quick-view) không thể tạo dòng giỏ hàng `0₫`. UI vẫn phải disable nút và hiển thị \"Hết hàng\"/\"Đang cập nhật giá\", nhưng invariant nằm ở store và không được gỡ. Định danh trong cart/favorite luôn là id canonical từ API."
+    },
+    {
+      "target": "ai/repos/frontend/testing.md",
+      "type": "append",
+      "approved": true,
+      "summary": "Records the provider-backed test pattern for query-driven components: renderWithProviders returns its QueryClient, fetch is stubbed per URL, and only fetch is unstubbed afterward.",
+      "content": "## Ghi chú: test component dùng TanStack Query qua provider thật (MEMORIES-0011)\n\n- `apps/public-web/test/utils/render-with-providers.tsx` dựng `QueryClient` (retry false) + `ApiClientProvider` (baseUrl `http://localhost/api/v1/`) + `ShopProvider`, và trả về `{ ...renderResult, queryClient }`. Test refetch nền gọi `queryClient.invalidateQueries({ queryKey })` bằng key từ `lib/queries/query-keys.ts`, không mock hook.\n- Mock mạng bằng `vi.stubGlobal('fetch', vi.fn(...))` có responder theo path (`/card-templates`, `/products`). Assert params thật qua URL của các call (`sortBy`, `page`, `pageSize`) và đếm request theo path để chứng minh retry chỉ gọi đúng endpoint lỗi. Dùng responder kiểu deferred để giữ request ở trạng thái pending (skeleton/updating).\n- Cleanup chỉ `vi.unstubAllGlobals()` (hoặc unstub riêng `fetch`), KHÔNG dùng `vi.restoreAllMocks()`/reset toàn cục, vì như vậy sẽ xóa luôn fake `matchMedia` của `test/setup.ts`.\n- Mỗi chuỗi trạng thái (pending → lỗi → retry rỗng → có dữ liệu) nên viết thành `it.each` chạy cho cả hai teaser để tránh lệch hành vi giữa các section."
+    }
+  ]
 }

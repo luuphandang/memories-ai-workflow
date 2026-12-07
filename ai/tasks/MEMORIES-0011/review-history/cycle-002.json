@@ -1,0 +1,44 @@
+{
+  "task_id": "MEMORIES-0011",
+  "review_cycle": 2,
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "reviewed_revisions": {
+    "frontend": {
+      "head": "7bfcdc31edcb83af1bf85a695dacf29095fe9cd5",
+      "dirty_snapshot_sha256": "6967938d45d2bbc9a139d59ec9e256493b9ccf2909f9a1254815535e390fccb6"
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "frontend:apps/public-web/components/home/templates-teaser.tsx:major:cached-data-hidden-after-refetch-error",
+      "severity": "major",
+      "repo": "frontend",
+      "file": "apps/public-web/components/home/templates-teaser.tsx",
+      "line": 109,
+      "title": "A failed background refetch discards the visible cached grid",
+      "evidence": "templates-teaser.tsx:109 and gifts-teaser.tsx:53 render full ErrorState whenever isError is true, before checking whether mapped cached items exist; hasItems also becomes false because it requires isSuccess. An independent TanStack QueryObserver probe after success then failed refetch produced {isError:true,isSuccess:false,isFetching:false,data:{items:[\"cached\"]}}, so both grids—and template filters—are replaced despite retained data. home-page.spec.tsx tests a successful background refetch and an initial no-cache failure, but not this combined state. This violates AC4 and regresses the prior stable finding.",
+      "expected_fix": "Both teasers must preserve usable cached cards and interactions after a failed background refetch while exposing accessible, section-scoped error and retry feedback; only no-data failures should replace the grid.",
+      "implementation_guidance": {
+        "approach": "Differentiate initial/no-data failure from a refetch failure that still has mapped items. When cached items exist, keep the grid and template filters rendered and add non-destructive accessible refresh-error feedback with retry. Retain the full ErrorState branch for failures without usable data and preserve sibling-query independence.",
+        "code_locations": [
+          "apps/public-web/components/home/templates-teaser.tsx#TemplatesTeaser",
+          "apps/public-web/components/home/gifts-teaser.tsx#GiftsTeaser",
+          "apps/public-web/test/home-page.spec.tsx#Homepage teaser query states"
+        ],
+        "tests": [
+          "For each TEASERS entry, resolve initial success, make the same query fail during invalidateQueries/refetch, and assert six cached cards remain, no skeleton replaces them, accessible error/retry feedback appears, the CTA and sibling teaser remain intact, and only the affected endpoint is retried.",
+          "For templates, assert the selected valid filter, preview, and favorite interactions remain usable after the failed refresh.",
+          "After a successful retry, assert refresh-error feedback clears and refreshed data is shown; retain the existing initial-failure no-card/no-mock assertions."
+        ],
+        "done_when": [
+          "Failed template refetch leaves cached template cards and filters visible and usable.",
+          "Failed product refetch leaves cached gift cards visible and usable.",
+          "Each affected section exposes accessible retry feedback without disturbing the sibling teaser or static sections.",
+          "Provider-backed regressions for failed background refetch and successful recovery pass for both queries.",
+          "Full lint, typecheck, test, build, handoff, and provenance validation pass on the corrected source."
+        ]
+      }
+    }
+  ]
+}

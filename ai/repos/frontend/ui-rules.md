@@ -52,3 +52,17 @@ Sửa: thêm `relative` vào class của chính container `overflow-hidden` đó
 Trong `apps/public-web/components/editor/editor-view.tsx`, ngăn xếp toast (`role="status"`, `fixed inset-x-0 ... bottom-*`) từng dùng một class Tailwind tĩnh (`bottom-36`) cho tier mobile, được ước lượng để "vừa đủ" che qua thanh điều hướng đáy (`<nav>`, `h-16`=64px). Giá trị tĩnh này chỉ tính chiều cao của `<nav>`, không tính banner "Thiết kế trên màn hình lớn sẽ thuận tiện hơn." (`role="note"`) render ngay phía trên `<nav>` khi chưa bị đóng — banner này có chiều cao thay đổi theo độ dài text sau khi wrap dòng (đo thực tế: nav 64px + note 60px = 124px, trong khi offset tĩnh chỉ chừa 144px từ mép dưới, nhưng lại KHÔNG trừ luôn chiều cao của page-manager strip luôn hiển thị bên dưới `<nav>` — tổng chrome đáy thực tế đo được là 204px). Kết quả: khi đủ 4 toast xếp chồng (mức tối đa hiện tại), toast cũ nhất trong ngăn xếp đè lên banner, cắt mất chữ của cả hai.
 
 Cách khắc phục bền vững: bọc toàn bộ chrome đáy động (banner + `<nav>` + page-manager) trong một `<div ref={mobileBottomChromeRef}>` (một `shrink-0` bình thường, KHÔNG dùng `display:contents` — `display:contents` khiến `getBoundingClientRect()` trên chính div đó trả về rect rỗng), đo `getBoundingClientRect().height` của nó qua `ResizeObserver` vào state, rồi set `style={{ bottom: mobileBottomChromeHeight + 16 }}` (inline style, không phải class Tailwind tĩnh) cho ngăn xếp toast ở tier mobile. Áp dụng cho MỌI phần tử `fixed` gần đáy phải né một cụm chrome có chiều cao không cố định (banner có thể đóng được, nội dung có thể wrap dòng, v.v.) trong toàn bộ app — không chỉ riêng editor.
+
+## Ghi chú: render trạng thái query theo từng section (MEMORIES-0011)
+
+Khi một section tự load dữ liệu bằng TanStack Query (vd. `TemplatesTeaser`, `GiftsTeaser`), phân nhánh theo **có dữ liệu đã resolve hay chưa**, KHÔNG theo số phần tử:
+- `hasData = query.data !== undefined`, tính cả trang rỗng đã load thành công. `hasItems = mapped.length > 0`.
+- `query.isPending` → `CatalogSkeletonGrid` có `label` riêng (role status), cùng `gridClassName` với grid thật (vd. `grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3`) và `mediaClassName` khớp tỉ lệ ảnh của card (vd. `aspect-[4/3]`).
+- `!hasData` (lỗi khi chưa có cache) → `ErrorState` dạng block (mặc định) kèm `onRetry={() => void query.refetch()}`. Lỗi ở section nào thì chỉ section đó retry, không đụng section khác hay trang.
+- `query.isError && hasData` (background refetch lỗi, TanStack vẫn giữ data cũ) → GIỮ nguyên grid hoặc `EmptyState` đã cache, thêm `ErrorState variant="inline"`. Không được thay nội dung đang dùng được bằng block error.
+- `hasData && query.isFetching` → `<p role="status" aria-live="polite" className="sr-only">` thông báo "Đang cập nhật…", grid gắn `aria-busy` và giảm opacity, không quay lại skeleton.
+- Thành công nhưng rỗng → `EmptyState`. Không bao giờ fallback sang dữ liệu mock. CTA và heading của section vẫn hiển thị ở mọi trạng thái.
+
+Bộ lọc (tab) lấy từ dữ liệu: tab là `Tất cả` cộng các giá trị riêng biệt có trong item đã render, giữ đúng thứ tự API. Nếu refetch làm mất giá trị đang chọn thì tính `selected` quay về `Tất cả` (đồng bộ lại state) thay vì hiển thị grid rỗng.
+
+`CatalogSkeletonGrid` (`label`, `gridClassName`, `mediaClassName`) và `ErrorState` (`variant: 'block' | 'inline'`, `className`) đều có option tùy chọn với default tương thích caller cũ. Hãy dùng lại thay vì viết skeleton/error riêng.

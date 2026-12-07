@@ -1,11 +1,17 @@
 {
-  "generated_at": "2026-08-31T02:23:12+07:00",
+  "generated_at": "2026-11-30T15:52:28+07:00",
   "task_id": "MEMORIES-0011",
   "implementation_cycle": 1,
   "change_cycle": 0,
   "active_change": null,
   "requirement_precedence": "task.md then unconsolidated requirement addenda by ascending cycle (addenda from cycles at or below requirements_consolidated_through_cycle are already folded into task.md and excluded here); newest active unconsolidated addendum wins only for explicit conflicts",
   "files": [
+    {
+      "path": "worktrees/MEMORIES-0011/docs/README.md",
+      "sha256": "6f1131ffb65c5f49f4a3d2a02eb11ad860dcadb5df911bbc91dcd4b9395f5ed1",
+      "load": "initial",
+      "category": "requirement-source"
+    },
     {
       "path": "ai/shared/policies/security.md",
       "sha256": "03b2bc8a21431383667f5d39127d23ce509cb47cdac767344e4f6805e13d2619",
@@ -14,13 +20,13 @@
     },
     {
       "path": "ai/shared/policies/git-policy.md",
-      "sha256": "b2a34262a04fdf1e593db7980edbba4d0480b01d481c760e55e9a3503eaf99d3",
+      "sha256": "9522cf7e2b0b7feecb5cb0d8ab9f03f1977f3aba18232189281aab0084063c71",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "ai/shared/policies/worktree-policy.md",
-      "sha256": "dbf6a2a5a4666e7e7dcf990ec9afc3d29a423ac5332a0f88d927aaa17dc12416",
+      "sha256": "dfb1e3ea9a5f37bace7ad22c8e72830c48af7929f9283452e3289da31f91a9b0",
       "load": "initial",
       "category": "knowledge"
     },
@@ -50,7 +56,7 @@
     },
     {
       "path": "ai/repos/frontend/architecture.md",
-      "sha256": "90b7bf4135c4f584a0a81c729bd1ddd3219fb938e943089d102f2a85cee902f2",
+      "sha256": "b03a8ee1c47e02600dff3e51efc7056413610bdffa72ca167c689c8e89eb4fa9",
       "load": "on-demand",
       "category": "knowledge"
     },
@@ -62,7 +68,7 @@
     },
     {
       "path": "ai/repos/frontend/testing.md",
-      "sha256": "41868d3fc307e3b53116913b2e41f2489cb14a9f3c5b0712322e1c28640fb546",
+      "sha256": "0155cee284ec4ed6a6c5c6ae23a82ac9b80c53173988647c88bff2e356e30919",
       "load": "initial",
       "category": "knowledge"
     },
@@ -74,7 +80,7 @@
     },
     {
       "path": "ai/repos/frontend/ui-rules.md",
-      "sha256": "3de5da2ec2d59c479ea9c6a72dae899be83cef4e0823bd208bf6a1a85183f388",
+      "sha256": "e2d99d58c057205b0656af3f676e6f95758ae4ab4473fe4214b98d3f189e1f4b",
       "load": "initial",
       "category": "knowledge"
     },
@@ -92,43 +98,43 @@
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/app/(marketing)/page.tsx",
-      "sha256": "6c9265736062032b7399101a0e8a597c23e464576cb03f9328753dab37853a9e",
+      "sha256": "23c43049aa5c77516022e06b1ffb60b7263eea84abd9a016dd8879e681350516",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/app/providers.tsx",
-      "sha256": "80bc8dd15dc4303bbb507e8799b9a4d0275d52ad46c48fa3951fe78acb7d0df2",
+      "sha256": "2c486343eef6c134a774faff5c1692eff3d7baa55475a5e97a6872f4d74fa321",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/app/(marketing)/layout.tsx",
-      "sha256": "dc6e71bc84dfcf1a39985c229d34a2f4654d53a3c0d970e30e5abbe92d6648e4",
+      "sha256": "2656bfaaeb6c4de024af30dc136eeacf481c48540a9e04200c792076c0c31640",
       "load": "on-demand",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/components/home/templates-teaser.tsx",
-      "sha256": "70651552c7d9cb560795c219ebda2e651e59648bbee58546929c6a89995359f8",
+      "sha256": "8203003f8a9bb79b4fe2dc9f35f85ce9a961b33479b0661cb4de6340bffc235b",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/components/home/gifts-teaser.tsx",
-      "sha256": "4f6b04d333679dc3c52254f1164c698eb6a552151efac7bdbf5d0fc2c0261e22",
+      "sha256": "1e81e41c4854f12cb8f1a14182f8ca51f2c8cc94968b4a66ecf345607657399c",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/lib/queries/use-card-templates.ts",
-      "sha256": "02e72e5e7e3771cc1f39dbf97187f8a5e6256c67688c4725db7fb5a9a7352de2",
+      "sha256": "eed9b7b3d5fe1ac7d393bdffc819e05bf9b50c141d0c1b97b1be0d78e975c1d2",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/lib/queries/use-products.ts",
-      "sha256": "efdf94e066d0f1094af33048823aae5e7fdce0864d63f928376bb5598298ac4f",
+      "sha256": "a4b7c10294550d03771cd8d5c001bd00eb331797790ea7d732348f334504b767",
       "load": "initial",
       "category": "knowledge"
     },
@@ -140,25 +146,25 @@
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/lib/api/map-card-template.ts",
-      "sha256": "5625396a430197c858d058dc0f15573957af58dd60d06398a118e5ed97d17cc0",
+      "sha256": "6530729b48fcdeb77efdd63e0a44018d840a44b83b8c903de050d66b50246853",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/lib/api/map-product.ts",
-      "sha256": "c8cd5416e5531f54ebe9b688715f0174997944ca815ef15f0b28ffd3e24533a2",
+      "sha256": "7ff72d263fa786a9be9930c99d46f4e9bb99f571b826f9dbd5e48916bc35b6cb",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/packages/api-client/src/card-template-client.ts",
-      "sha256": "80e3b24649fa35793bb5744ec079caedb14e344bf48bfa673ad700e09ec7907d",
+      "sha256": "902c213aa277e2baf852c364e08798712b3b4379b10426f4a8e7ceb70254c7c9",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/packages/api-client/src/product-client.ts",
-      "sha256": "26826531ca753e49c608a1c92d1ec24317874ff572eeea942c09d2816eecce90",
+      "sha256": "62bb372bffa7b309198ac2cfd626ae8bb44da8c0bbb34010781b971501761b14",
       "load": "initial",
       "category": "knowledge"
     },
@@ -170,7 +176,7 @@
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/components/shop/template-card.tsx",
-      "sha256": "11ed51e4abdac60cdbc0994e4b01307a3875b3b8e9345eb33e1ca76a2a52f952",
+      "sha256": "4cf123f5f633ccdeee8c6e9ddde8e200df093c31684a7b99789d3ef656bbca8a",
       "load": "on-demand",
       "category": "knowledge"
     },
@@ -182,7 +188,7 @@
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/lib/store/shop-store.tsx",
-      "sha256": "d73027733611ffe77d29b3e663b888e140479c70daa1b1f34d45e4016e9aeb99",
+      "sha256": "9a66ef02dcbf1ab6156c193f667f95de81d6eb1213dc39d68acf00f90429da53",
       "load": "on-demand",
       "category": "knowledge"
     },
@@ -206,25 +212,25 @@
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/test/home-page.spec.tsx",
-      "sha256": "7c62a58623ad379e22c5221fabc089e558dd56dbcdb9da45bed02b671d127c43",
+      "sha256": "1891a352f9954e1ef63c98aa7c5ce50a6e072079a8cf4e8aadc523fa5449e9ae",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/test/utils/api-fixtures.ts",
-      "sha256": "19614673faab6eed1622055173009923e862118ff495cac12032accffcc41f6f",
+      "sha256": "c162195d1d65fb3e2a2edc7602543a2c7782f4da93947d382d1aea224aa6cea0",
       "load": "initial",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/lib/mock/card-templates.ts",
-      "sha256": "2c6c054f03fc8813149140406534965d75920488f9a0d26ca29d2b80b0a5e6c4",
+      "sha256": "4d6f59f6a15764bdccd1823619cb224b3e955b840657ad0bdd98ad619bda216d",
       "load": "on-demand",
       "category": "knowledge"
     },
     {
       "path": "worktrees/MEMORIES-0011/frontend/apps/public-web/lib/mock/gift-products.ts",
-      "sha256": "42a0629c2ea7e78356efd0eb5a3b06e49648d80afaabcf264364481c8b6c9e84",
+      "sha256": "b4b16961ff27edaf75a5fb8c7f6c59a6dae612ecb3da854fe8a2d7b3add10c1c",
       "load": "on-demand",
       "category": "knowledge"
     },
@@ -241,8 +247,9 @@
   "repositories": {
     "frontend": {
       "path": "worktrees/MEMORIES-0011/frontend",
-      "base_ref": "origin/master",
-      "head_sha": "e2252a8a5b93cb66025c5a8ee1c42638f2c6ed77",
+      "base_sha": "7bfcdc31edcb83af1bf85a695dacf29095fe9cd5",
+      "base_ref": "master",
+      "head_sha": "7bfcdc31edcb83af1bf85a695dacf29095fe9cd5",
       "branch": "feature/MEMORIES-0011-intergration-api-to-homepage",
       "registered_branch": "feature/MEMORIES-0011-intergration-api-to-homepage",
       "status": ""
@@ -255,10 +262,10 @@
         "mode": "optional",
         "path": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0011/frontend",
         "available": true,
-        "indexed": false,
-        "ready": false,
-        "command": "/Users/cmc/.local/bin/codegraph",
-        "reason": "index is missing; run ai task codegraph <ID> --init"
+        "indexed": true,
+        "ready": true,
+        "command": "/Users/cmc/.nvm/versions/node/v24.18.0/bin/codegraph",
+        "status_text": "CodeGraph Status\n\nProject: /Users/cmc/Documents/Memories/worktrees/MEMORIES-0011/frontend\n\nIndex Statistics:\n  Files:     357\n  Nodes:     2,625\n  Edges:     7,116\n  DB Size:   10.00 MB\n  Backend:   node:sqlite — built-in (full WAL)\n  Journal:   wal\n\nNodes by Kind:\n  import          1,091\n  function        479\n  file            352\n  constant        323\n  interface       176\n  type_alias      82\n  route           42\n  method          35\n  component       15\n  class           12\n  variable        11\n  property        7\n\nFiles by Language:\n  tsx             194\n  typescript      143\n  javascript      15\n  yaml            5\n\n✓ Index is up to date"
       }
     }
   },
@@ -300,11 +307,11 @@
       },
       "implement-nextjs-vertical-slice": {
         "path": "ai/skills/implement-nextjs-vertical-slice/SKILL.md",
-        "sha256": "25827b18cf8482619030897189630b1dc404eacf1d974be8a42d14d2b7a70d9b",
+        "sha256": "0a46e8ef31d157fdfad8d302db20054371afdcc98d78ee60af9abbd9905f8bff",
         "files": [
           {
             "path": "ai/skills/implement-nextjs-vertical-slice/SKILL.md",
-            "sha256": "8d8e4e5b620f32e7ff61ede9ef346f954f0f0d6998eb0e0e2a55417effe67eb9"
+            "sha256": "19325fb329fbeda49d4e4ae3f8a3ba69dd2c3fe4a3b33a85d0cf815c90b569b1"
           },
           {
             "path": "ai/skills/implement-nextjs-vertical-slice/agents/openai.yaml",
@@ -330,11 +337,11 @@
       },
       "review-code-change": {
         "path": "ai/skills/review-code-change/SKILL.md",
-        "sha256": "194eb62a12b70eb6efd922af05d797d4c0296efc8299ece3b9df5b156e8d6b9a",
+        "sha256": "38948020059ff71ae0e2b476ffce2eea7cb1929f81d0407ab4afb139ded27c72",
         "files": [
           {
             "path": "ai/skills/review-code-change/SKILL.md",
-            "sha256": "f914780e510e59951b32bbd8ec9c87002c27882be553698db38ae456294716b5"
+            "sha256": "32259d4a21603e4be7d538e9d70e6191ea5e7cbf2f9e62b8e04eb9a2a110d170"
           },
           {
             "path": "ai/skills/review-code-change/agents/openai.yaml",
@@ -342,11 +349,11 @@
           },
           {
             "path": "ai/skills/review-code-change/references/findings-and-verdicts.md",
-            "sha256": "92eee3f8b1e985b6797915799e731f2ab6b3475a5619239d33a04eeb23efdd20"
+            "sha256": "1bbb59875a28fed74258913dcf49281369fcd1f2ac6a5c8964cb49a3f4bf2677"
           },
           {
             "path": "ai/skills/review-code-change/references/review-passes.md",
-            "sha256": "32d7a4272ca4b27f6dcf82e610001d2df3da7a178d218feac826e3f6f2ce33c2"
+            "sha256": "7ecad0c461cc959de9fde636fe793d431962e2a689cd3bdd69fc4de0d4c0b65e"
           },
           {
             "path": "ai/skills/review-code-change/references/test-matrix.md",
@@ -354,17 +361,17 @@
           },
           {
             "path": "ai/skills/review-code-change/scripts/validate_review.py",
-            "sha256": "9bc1889616268eaf6c099a3144215ecb31cbe4bc5540d07c658cd1b7c5b9a79d"
+            "sha256": "dd05ec7697f07d4ae1a00969de135a74fd608f1c085182beb911a03c914a4a07"
           }
         ]
       },
       "review-vertical-slice-completeness": {
         "path": "ai/skills/review-vertical-slice-completeness/SKILL.md",
-        "sha256": "f75956bd734c0cc576d24fffa9f30e209f4c5f3db6ef5b34ae3a9282b4243f52",
+        "sha256": "269ab7146d495a8c21e446592a9eae64c174aab74b86c11923e8b129b7ef6921",
         "files": [
           {
             "path": "ai/skills/review-vertical-slice-completeness/SKILL.md",
-            "sha256": "93eec980619cb1aa3834b189bac7af43abb448231c2339ca598e9a028fe9fead"
+            "sha256": "719c4c9b19935f327211297855d24b0a12a99d5fa6a089c514c3d86022a5581f"
           },
           {
             "path": "ai/skills/review-vertical-slice-completeness/agents/openai.yaml",
@@ -380,7 +387,7 @@
           },
           {
             "path": "ai/skills/review-vertical-slice-completeness/scripts/build_evidence_matrix.py",
-            "sha256": "a5df8b48576b5deb4bdffe981b4fa0e96004e3c2a1e27fd38820106d86f4133f"
+            "sha256": "5cc138b08818c819cb1ab32b16212e52f2d3a898007a6675feaf383de96e5614"
           },
           {
             "path": "ai/skills/review-vertical-slice-completeness/scripts/check_evidence_freshness.py",
@@ -424,7 +431,7 @@
       },
       "verify-implementation-handoff": {
         "path": "ai/skills/verify-implementation-handoff/SKILL.md",
-        "sha256": "570af30068f0ef579bd0538cb88368138530aa99852f3f0d0d531e082ce548a5",
+        "sha256": "9ee249fea0144836793fbf4e6953157ef9538df2bd195ee6bda39360f6cf5de2",
         "files": [
           {
             "path": "ai/skills/verify-implementation-handoff/SKILL.md",
@@ -436,9 +443,34 @@
           },
           {
             "path": "ai/skills/verify-implementation-handoff/scripts/check_handoff.py",
-            "sha256": "acb2f5152715741f18421cb54508b16ddf98c90f5d8566a90ab468664d1430c2"
+            "sha256": "2c3039619cb114ea714f1333e4e13ed2271b6af84e1ab0ed0b62adfbea02bff9"
           }
         ]
+      }
+    },
+    "known_issues": {}
+  },
+  "serena": {
+    "mode": "optional",
+    "repositories": {
+      "frontend": {
+        "mode": "optional",
+        "path": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0011/frontend",
+        "available": true,
+        "configured": true,
+        "ready": true,
+        "home": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0011/.ai/serena/frontend/home",
+        "project_config": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0011/.ai/serena/frontend/project-data/project.yml",
+        "read_only": true,
+        "tools": [
+          "find_declaration",
+          "find_implementations",
+          "find_referencing_symbols",
+          "find_symbol",
+          "get_diagnostics_for_file",
+          "get_symbols_overview"
+        ],
+        "command": "/Users/cmc/.local/bin/serena"
       }
     }
   },

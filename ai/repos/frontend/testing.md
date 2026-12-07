@@ -98,3 +98,10 @@ Delivery gate chạy `--require-all-passed` trên `ai/tasks/<task>/evidence/fide
 ## Ghi chú: fidelity cần kiểm tra hình học, không chỉ lưới màu
 
 So sánh lưới màu thô (24x16 block, ngưỡng theo kênh) không phát hiện được trang giấy trắng bị thu nhỏ hoặc lệch trên nền workspace nhạt. `capture-fidelity.mjs` (MEMORIES-0010) ghi `getBoundingClientRect()` của trang đang vẽ ở cả reference (`.lm-page`) và app (`[role=group][aria-label^="Trang thiệp"]`), rồi `lib/canvas-composition.mjs` đánh fail cell tablet/desktop lệch quá 12px ở x, y, width hoặc height. `fidelity-checker-negatives.mjs` phải chứng minh layout cũ bị từ chối. Trong browser smoke, chờ toast tự đóng trước khi chụp ảnh live vì toast nổi trên vùng canvas.
+
+## Ghi chú: test component dùng TanStack Query qua provider thật (MEMORIES-0011)
+
+- `apps/public-web/test/utils/render-with-providers.tsx` dựng `QueryClient` (retry false) + `ApiClientProvider` (baseUrl `http://localhost/api/v1/`) + `ShopProvider`, và trả về `{ ...renderResult, queryClient }`. Test refetch nền gọi `queryClient.invalidateQueries({ queryKey })` bằng key từ `lib/queries/query-keys.ts`, không mock hook.
+- Mock mạng bằng `vi.stubGlobal('fetch', vi.fn(...))` có responder theo path (`/card-templates`, `/products`). Assert params thật qua URL của các call (`sortBy`, `page`, `pageSize`) và đếm request theo path để chứng minh retry chỉ gọi đúng endpoint lỗi. Dùng responder kiểu deferred để giữ request ở trạng thái pending (skeleton/updating).
+- Cleanup chỉ `vi.unstubAllGlobals()` (hoặc unstub riêng `fetch`), KHÔNG dùng `vi.restoreAllMocks()`/reset toàn cục, vì như vậy sẽ xóa luôn fake `matchMedia` của `test/setup.ts`.
+- Mỗi chuỗi trạng thái (pending → lỗi → retry rỗng → có dữ liệu) nên viết thành `it.each` chạy cho cả hai teaser để tránh lệch hành vi giữa các section.
