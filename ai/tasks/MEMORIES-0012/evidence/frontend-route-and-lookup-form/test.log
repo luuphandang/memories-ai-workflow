@@ -1,0 +1,283 @@
+npm notice run @memories/admin-web@0.1.0 test
+npm notice run vitest run
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/apps/admin-web
+
+ ✓ test/dashboard-nav.spec.tsx (2 tests) 18ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:30:53
+   Duration  1.00s (transform 61ms, setup 54ms, collect 126ms, tests 18ms, environment 288ms, prepare 46ms)
+
+npm notice run @memories/public-web@0.1.0 test
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/apps/public-web
+
+stderr | test/export-image.spec.ts > renderPageToCanvas / exportPagePngBlob > rejects with a clear message when the browser has no working 2D canvas context
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at Module.renderPageToCanvas (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/apps/public-web/lib/editor/export-image.ts:693:22)
+    at /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/apps/public-web/test/export-image.spec.ts:89:7
+    at file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/@vitest/runner/dist/index.js:146:14
+    at file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/@vitest/runner/dist/index.js:533:11
+    at runWithTimeout (file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/@vitest/runner/dist/index.js:39:7)
+    at runTest (file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/@vitest/runner/dist/index.js:1056:17)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5) undefined
+
+stderr | test/export-image.spec.ts > renderPageToCanvas / exportPagePngBlob > propagates the same failure through exportPagePngBlob
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at renderPageToCanvas (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/apps/public-web/lib/editor/export-image.ts:693:22)
+    at Module.exportPagePngBlob (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/apps/public-web/lib/editor/export-image.ts:765:10)
+    at /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/apps/public-web/test/export-image.spec.ts:95:7
+    at file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/@vitest/runner/dist/index.js:146:14
+    at file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/@vitest/runner/dist/index.js:533:11
+    at runWithTimeout (file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/@vitest/runner/dist/index.js:39:7)
+    at runTest (file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/@vitest/runner/dist/index.js:1056:17) undefined
+
+ ✓ test/export-image.spec.ts (23 tests) 21ms
+ ✓ test/use-card-editor.spec.ts (33 tests) 119ms
+ ✓ test/editor-element.spec.tsx (21 tests) 136ms
+ ✓ test/draft-storage.spec.ts (18 tests) 98ms
+ ✓ test/order-lookup-page.spec.tsx (11 tests) 724ms
+ ✓ test/card-catalog.spec.tsx (13 tests) 1577ms
+   ✓ CardCatalog filter/empty-state/preview (backed by the real API contract) > shows an empty state with a working "clear filters" action when search matches nothing 760ms
+ ✓ test/site-header.spec.tsx (13 tests) 949ms
+ ✓ test/editor-preview-dialog.spec.tsx (5 tests) 440ms
+ ✓ test/gift-catalog.spec.tsx (25 tests) 2292ms
+   ✓ GiftCatalog filter/empty-state (backed by the real API contract) > shows an empty state with a working "clear filters" action when search matches nothing 821ms
+ ✓ test/canvas-geometry.spec.ts (15 tests) 7ms
+ ✓ test/auth-provider.spec.tsx (5 tests) 169ms
+ ✓ test/editor-share-download-dialogs.spec.tsx (8 tests) 433ms
+ ✓ test/auth-modal.spec.tsx (13 tests) 742ms
+ ✓ test/editor-advanced-tools.spec.ts (11 tests) 4ms
+ ✓ test/oauth-redirect-handler.spec.tsx (8 tests) 411ms
+ ✓ test/map-order-lookup.spec.ts (4 tests) 62ms
+ ✓ test/login-form.spec.tsx (5 tests) 748ms
+ ✓ test/element-and-page-operations.spec.ts (17 tests) 6ms
+ ✓ test/register-form.spec.tsx (6 tests) 1358ms
+   ✓ RegisterForm > blocks submit and shows a field error when the confirm-password does not match 328ms
+ ✓ test/user-menu-trigger.spec.tsx (4 tests) 272ms
+ ✓ test/finish-checklist.spec.ts (3 tests) 4ms
+ ✓ test/reveal.spec.tsx (4 tests) 171ms
+ ✓ test/login-page.spec.tsx (4 tests) 601ms
+ ✓ test/routes.spec.tsx (6 tests) 419ms
+ ✓ test/cart-item-personalization.spec.tsx (3 tests) 562ms
+ ✓ test/home-page.spec.tsx (44 tests) 5463ms
+   ✓ Home page section completeness (task.md AC1/AC4/AC5) > renders exactly the 11 prototype sections as landmarks, in prototype order 318ms
+   ✓ Templates API-backed filter and shared-store interactions (MEMORIES-0011 AC3) > stores favorite and cart entries in ShopProvider under the canonical API ids 410ms
+ ✓ test/privacy.spec.ts (4 tests) 5ms
+ ✓ test/traversal-guard.spec.ts (2 tests) 2ms
+ ✓ test/use-tool-mode.spec.ts (4 tests) 12ms
+ ✓ test/share-link.spec.ts (6 tests) 2ms
+ ✓ test/cart-view.spec.tsx (2 tests) 447ms
+ ✓ test/mobile-bottom-nav.spec.tsx (3 tests) 229ms
+ ✓ test/custom-order-form.spec.tsx (2 tests) 457ms
+stderr | test/editor-view.spec.tsx > EditorView finish flow > "Tải PDF để in" opens the download dialog with PNG preselected and PDF/print genuinely disabled, and a failed export shows an honest error
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at renderPageToCanvas (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/apps/public-web/lib/editor/export-image.ts:693:22)
+    at Module.exportPagePngBlob (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/apps/public-web/lib/editor/export-image.ts:765:10)
+    at runExport (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/apps/public-web/components/editor/editor-download-dialog.tsx:95:28)
+    at HTMLUnknownElement.callCallback (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+    at invokeEventListeners (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3) undefined
+
+ ✓ test/editor-view.spec.tsx (102 tests) 20547ms
+   ✓ EditorView editor actions > adds a text block to the canvas, selects it and deletes it via the properties panel 726ms
+   ✓ EditorView top bar and editor frame > shows an accurate draft status via text and a live region, not color alone 516ms
+   ✓ EditorView top bar and editor frame > undoes and redoes via keyboard shortcuts with disabled state reflecting history 364ms
+   ✓ EditorView top bar and editor frame > saves via Ctrl/⌘+S the same real, on-device write as the manual save button 521ms
+   ✓ EditorView top bar and editor frame > duplicates the selected element via Ctrl/⌘+D, and is a no-op with nothing selected 326ms
+   ✓ EditorView top bar and editor frame > warns before leaving with unsaved changes and stops warning after a successful save 651ms
+   ✓ EditorView top bar and editor frame > does not announce success before the Ctrl/⌘+S save actually settles, then announces it once 503ms
+   ✓ EditorView top bar and editor frame > keeps one independent dismissal timer per toast and clears every pending one on unmount 811ms
+   ✓ EditorView top bar and editor frame > announces the real actionable error, not a false success, when the Ctrl/⌘+S write fails 414ms
+   ✓ EditorView top bar and editor frame > never announces a false success for a Ctrl/⌘+S save superseded by a later edit 659ms
+   ✓ EditorView top bar and editor frame > zooms via the zoom controls, supports fit-to-frame and toggles the alignment grid 318ms
+   ✓ EditorView unsaved navigation guard > blocks exit links while a save is still in flight (saving) or failed (error), not only unsaved 395ms
+   ✓ EditorView unsaved navigation guard > lets both exit links navigate immediately, with no dialog, once the draft is saved 399ms
+   ✓ EditorView unsaved navigation guard > does not warn on browser Back/Forward once the draft is saved 388ms
+   ✓ EditorView canvas element interactions > duplicates, renames, locks and hides the selected element from the properties panel 378ms
+   ✓ EditorView canvas element interactions > resizes and rotates the selected element by keyboard with bounds, Shift steps, lock refusal and undo 920ms
+   ✓ EditorView text tool > never commits a cleared/out-of-range font size, so every saved draft still restores 831ms
+   ✓ EditorView video, QR, event and layers tools > rejects an edit to an existing video link that fails the same http(s) policy as add-time validation 386ms
+   ✓ EditorView video, QR, event and layers tools > keeps the video link field in sync with document history after undo and redo, and never lets a stale blur reverse it 319ms
+   ✓ EditorView video, QR, event and layers tools > lists layers in z-order, selects the matching canvas element, renames, hides/locks and reorders 341ms
+
+ Test Files  34 passed (34)
+      Tests  447 passed (447)
+   Start at  14:30:54
+   Duration  22.80s (transform 2.91s, setup 2.06s, collect 9.77s, tests 39.49s, environment 13.07s, prepare 2.06s)
+
+npm notice run @memories/analytics@0.1.0 test
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/analytics
+
+ ✓ test/analytics-client.spec.ts (2 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:31:18
+   Duration  323ms (transform 50ms, setup 0ms, collect 32ms, tests 2ms, environment 0ms, prepare 77ms)
+
+npm notice run @memories/api-client@0.1.0 test
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/api-client
+
+ ✓ test/http-client.spec.ts (3 tests) 5ms
+ ✓ test/query-serialization.spec.ts (4 tests) 4ms
+ ✓ test/media-client.spec.ts (3 tests) 4ms
+ ✓ test/order-client.spec.ts (2 tests) 4ms
+ ✓ test/register-dto-contract.spec.ts (1 test) 1ms
+ ✓ test/catalog-resource-clients.spec.ts (3 tests) 6ms
+
+ Test Files  6 passed (6)
+      Tests  16 passed (16)
+   Start at  14:31:18
+   Duration  410ms (transform 174ms, setup 0ms, collect 264ms, tests 25ms, environment 1ms, prepare 311ms)
+
+npm notice run @memories/auth@0.1.0 test
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/auth
+
+ ✓ test/permissions.spec.ts (4 tests) 1ms
+ ✓ test/token-store.spec.ts (2 tests) 2ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  14:31:19
+   Duration  337ms (transform 41ms, setup 0ms, collect 43ms, tests 3ms, environment 0ms, prepare 85ms)
+
+npm notice run @memories/config@0.1.0 test
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/config
+
+ ✓ test/env.spec.ts (3 tests) 4ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:31:20
+   Duration  386ms (transform 36ms, setup 0ms, collect 35ms, tests 4ms, environment 0ms, prepare 77ms)
+
+npm notice run @memories/editor-core@0.1.0 test
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/editor-core
+
+ ✓ test/document.spec.ts (2 tests) 2ms
+ ✓ test/card-document.spec.ts (66 tests) 6ms
+
+ Test Files  2 passed (2)
+      Tests  68 passed (68)
+   Start at  14:31:21
+   Duration  356ms (transform 82ms, setup 0ms, collect 105ms, tests 8ms, environment 0ms, prepare 100ms)
+
+npm notice run @memories/forms@0.1.0 test
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/forms
+
+ ✓ test/api-error-mapping.spec.ts (3 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:31:22
+   Duration  365ms (transform 47ms, setup 0ms, collect 53ms, tests 2ms, environment 0ms, prepare 38ms)
+
+npm notice run @memories/i18n@0.1.0 test
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/i18n
+
+ ✓ test/translate.spec.ts (2 tests) 1ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:31:23
+   Duration  329ms (transform 40ms, setup 0ms, collect 36ms, tests 1ms, environment 0ms, prepare 48ms)
+
+npm notice run @memories/observability@0.1.0 test
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/observability
+
+ ✓ test/logger.spec.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:31:23
+   Duration  319ms (transform 44ms, setup 0ms, collect 32ms, tests 2ms, environment 0ms, prepare 66ms)
+
+npm notice run @memories/query@0.1.0 test
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/query
+
+ ✓ test/query-key-factory.spec.ts (1 test) 1ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:31:24
+   Duration  340ms (transform 38ms, setup 0ms, collect 33ms, tests 1ms, environment 0ms, prepare 60ms)
+
+npm notice run @memories/seo@0.1.0 test
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/seo
+
+ ✓ test/json-ld.spec.ts (1 test) 1ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:31:25
+   Duration  353ms (transform 29ms, setup 0ms, collect 24ms, tests 1ms, environment 0ms, prepare 42ms)
+
+npm notice run @memories/ui@0.1.0 test
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/ui
+
+ ✓ test/form-field.spec.tsx (2 tests) 70ms
+ ✓ test/drawer.spec.tsx (3 tests) 71ms
+ ✓ test/quantity-input.spec.tsx (3 tests) 118ms
+ ✓ test/tabs.spec.tsx (4 tests) 160ms
+ ✓ test/dialog.spec.tsx (4 tests) 213ms
+ ✓ test/carousel.spec.tsx (3 tests) 272ms
+ ✓ test/popover.spec.tsx (17 tests) 488ms
+ ✓ test/badge.spec.tsx (3 tests) 18ms
+ ✓ test/icon-button.spec.tsx (3 tests) 62ms
+ ✓ test/select.spec.tsx (2 tests) 64ms
+
+ Test Files  10 passed (10)
+      Tests  44 passed (44)
+   Start at  14:31:26
+   Duration  1.84s (transform 227ms, setup 456ms, collect 1.13s, tests 1.53s, environment 4.23s, prepare 594ms)
+
+npm notice run @memories/utilities@0.1.0 test
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/utilities
+
+ ✓ test/cn.spec.ts (2 tests) 3ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:31:28
+   Duration  360ms (transform 34ms, setup 0ms, collect 33ms, tests 3ms, environment 0ms, prepare 56ms)
+
+npm notice run @memories/validation@0.1.0 test
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend/packages/validation
+
+ ✓ test/order-lookup.spec.ts (6 tests) 3ms
+ ✓ test/auth.spec.ts (12 tests) 3ms
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  14:31:29
+   Duration  338ms (transform 64ms, setup 0ms, collect 85ms, tests 6ms, environment 0ms, prepare 118ms)
+

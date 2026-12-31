@@ -1,0 +1,183 @@
+{
+  "invariants": [
+    {
+      "invariant": "Order code unique and canonical (upper-case A-Z0-9, 8-32)",
+      "enforcement": "DB: UQ_orders_orders_code + CK_orders_orders_code_format; domain: Order.create order_code_invalid",
+      "cases": [
+        {
+          "operation": "insert duplicate code (incl. concurrent seed)",
+          "expected": "unique violation UQ_orders_orders_code",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "update to lower-case code",
+          "expected": "CK_orders_orders_code_format",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "domain create with lower-case code",
+          "expected": "order_code_invalid",
+          "test": "libs/modules/orders/test/order.spec.ts"
+        }
+      ]
+    },
+    {
+      "invariant": "Status within OrderStage and equal to current step stage",
+      "enforcement": "DB: CK_orders_orders_status, CK_orders_order_steps_stage; domain: order_status_mismatch",
+      "cases": [
+        {
+          "operation": "update status to unknown value",
+          "expected": "CK_orders_orders_status",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "domain status != current step",
+          "expected": "order_status_mismatch",
+          "test": "libs/modules/orders/test/order.spec.ts"
+        }
+      ]
+    },
+    {
+      "invariant": "Delivered iff delivered_at set",
+      "enforcement": "DB: CK_orders_orders_delivered_at; domain order_delivered_at_*",
+      "cases": [
+        {
+          "operation": "set DELIVERED without delivered_at",
+          "expected": "CK_orders_orders_delivered_at",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "domain deliveredAt on non-delivered",
+          "expected": "order_delivered_at_invalid",
+          "test": "libs/modules/orders/test/order.spec.ts"
+        }
+      ]
+    },
+    {
+      "invariant": "Verification contact present and canonical",
+      "enforcement": "DB: CK_orders_orders_contact_required, contact_phone_format, contact_email_lowercase; domain assertCanonicalContact",
+      "cases": [
+        {
+          "operation": "null both contacts",
+          "expected": "CK_orders_orders_contact_required",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "mixed-case e-mail",
+          "expected": "CK_orders_orders_contact_email_lowercase",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "+84 stored phone in domain",
+          "expected": "order_contact_phone_invalid",
+          "test": "libs/modules/orders/test/order.spec.ts"
+        }
+      ]
+    },
+    {
+      "invariant": "Money is whole VND numeric(14,0), paid <= total, transactions > 0",
+      "enforcement": "DB: numeric(14,0), CK_orders_orders_payment_amounts, CK_orders_order_payment_transactions_amount; domain isWholeVnd",
+      "cases": [
+        {
+          "operation": "paid > total",
+          "expected": "CK_orders_orders_payment_amounts",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "zero transaction amount",
+          "expected": "CK_orders_order_payment_transactions_amount",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "column types numeric scale 0",
+          "expected": "all money columns numeric scale 0",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "fractional unit price in domain",
+          "expected": "order_item_invalid",
+          "test": "libs/modules/orders/test/order.spec.ts"
+        }
+      ]
+    },
+    {
+      "invariant": "Estimated delivery is a complete ordered date range",
+      "enforcement": "DB: CK_orders_orders_estimated_delivery_range; domain order_estimated_delivery_invalid",
+      "cases": [
+        {
+          "operation": "to < from",
+          "expected": "CK_orders_orders_estimated_delivery_range",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "domain from > to",
+          "expected": "order_estimated_delivery_invalid",
+          "test": "libs/modules/orders/test/order.spec.ts"
+        }
+      ]
+    },
+    {
+      "invariant": "Tracking number requires carrier; recipient phone canonical",
+      "enforcement": "DB: CK_orders_orders_tracking_requires_carrier, CK_orders_orders_recipient_phone_format",
+      "cases": [
+        {
+          "operation": "tracking without carrier",
+          "expected": "CK_orders_orders_tracking_requires_carrier",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "recipient phone +84 stored",
+          "expected": "CK_orders_orders_recipient_phone_format",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        }
+      ]
+    },
+    {
+      "invariant": "Child ordering unique per order; children belong to an existing order",
+      "enforcement": "DB: UQ_orders_order_*_position, FK_* ON DELETE CASCADE",
+      "cases": [
+        {
+          "operation": "duplicate step position",
+          "expected": "UQ_orders_order_steps_order_position",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "item for missing order",
+          "expected": "FK_orders_order_items_order_id",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "delete order",
+          "expected": "all child rows and item attributes cascade",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "quantity 0",
+          "expected": "CK_orders_order_items_quantity",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        }
+      ]
+    },
+    {
+      "invariant": "Aggregate replacement is atomic",
+      "enforcement": "OrderRepository.save inside UnitOfWork.withTransaction (seed use case)",
+      "cases": [
+        {
+          "operation": "failure on order row before child delete",
+          "expected": "original aggregate intact",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "failure during child insert after delete",
+          "expected": "original items/updates/photos intact",
+          "test": "apps/api/test/orders-persistence-invariants.e2e-spec.ts"
+        },
+        {
+          "operation": "seed re-run twice",
+          "expected": "row counts and ids unchanged (no duplicates)",
+          "test": "apps/api/test/order-lookup.e2e-spec.ts"
+        }
+      ]
+    }
+  ]
+}

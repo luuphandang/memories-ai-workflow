@@ -35,6 +35,11 @@ from lib.ai_common import (
 )
 from lib.lifecycle_checkpoint import write_checkpoint
 from lib.codegraph import claude_mcp_config, prompt_guidance
+from lib.serena import claude_mcp_config as serena_claude_mcp_config
+from lib.serena import prompt_guidance as serena_prompt_guidance
+from lib.caveman import wrap_agent_command
+from lib.run_provenance import start_run, observe_output, claude_metadata
+from lib.review_obligations import latest_ledger, checklist_errors
 
 
 INTERRUPTION_MARKERS = (
@@ -116,24 +121,7 @@ def classify_termination(output: str) -> tuple[str, str]:
 
 
 def stream_metadata(output: str) -> tuple[str | None, str, dict]:
-    """Extract the persisted Claude session id and final printable response."""
-    session_id = None
-    final_text = ""
-    usage: dict = {}
-    for line in output.splitlines():
-        try:
-            event = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-        if isinstance(event, dict):
-            session_id = event.get("session_id") or session_id
-            if event.get("type") == "result" and isinstance(event.get("result"), str):
-                final_text = event["result"]
-                usage = event.get("usage") or {}
-                for key in ("total_cost_usd", "duration_ms", "duration_api_ms", "num_turns"):
-                    if key in event:
-                        usage[key] = event[key]
-    return session_id, final_text, usage
+    return claude_metadata(output)
 
 
 def git_resume_summary(task: dict) -> str:
@@ -192,6 +180,7 @@ def main() -> None:
     requirements = requirement_documents(args.task_id, include_user_request=True)
     context_lock = read_json(td / "context.lock.json")
     codegraph_guidance = prompt_guidance(ROOT, context_lock)
+    serena_guidance = serena_prompt_guidance(ROOT, context_lock)
     repaired_slices = reconcile_execution_plan_evidence(args.task_id)
     if repaired_slices:
         state["last_plan_reconciliation"] = {
@@ -234,6 +223,11 @@ def main() -> None:
     # agent starts. This keeps old in-flight tasks autonomous and enforceable.
     checkpoint = read_json(checkpoint_path)
     checkpoint.setdefault("checklist", [])
+    required_corrections = latest_ledger(td, state).get("findings", [])
+    for finding in required_corrections:
+        finding_id = finding.get("finding_id")
+        if finding_id and not any(row.get("source") == "review_finding" and row.get("source_ref") == finding_id for row in checkpoint["checklist"]):
+            checkpoint["checklist"].append({"id": "finding:" + finding_id, "source": "review_finding", "source_ref": finding_id, "description": finding.get("title") or finding_id, "status": "pending", "evidence": "", "updated_at": now_iso()})
     # Slice selection is orchestrator-owned. The implementer may update evidence,
     # checklist status and recovery notes, but must not advance workflow state.
     checkpoint["current_slice"] = slice_id
@@ -384,6 +378,7 @@ def main() -> None:
 
 Code intelligence:
 {codegraph_guidance}
+{serena_guidance}
 
 Current implementation cycle: {state.get('implementation_cycle', 1)}
 Current change cycle: {state.get('change_cycle', 0)}
@@ -420,6 +415,14 @@ Execution plan:
 {('- This is an evidence/handoff-only correction. Do not modify implementation source or tests; refresh only the requested proof and machine-readable artifacts.' if source_change_expected is False else '')}
 
 Session execution:
+ - Resolve every reviewer finding, including minor/note. Keep every finding ID in the
+   checklist, with concrete fix/test evidence. Never delete a row to bypass completion.
+ - Backend: inspect owning-module and whole-app architecture before editing. Preserve
+   dependency direction, contracts, DI and transaction ownership; apply SOLID/DRY using
+   existing abstractions without speculative interfaces or unrelated refactors.
+ - Frontend: search existing shared and feature components first; reuse or extend them.
+   Record candidates and why a new component is necessary. New APIs use typed props,
+   variants/composition/tokens for actual required parameters, compatible defaults and tests.
 - Continue until the assigned implementation work is complete; there is no workflow-imposed agent-turn limit.
 - Prefer batched reads/searches and bundled validation commands.
 - Do not repeatedly update todos or narrate individual commands.
@@ -443,8 +446,9 @@ Continuation protocol:
 {f'- Read and resolve the latest fix request: {latest_fix_request}' if latest_fix_request else '- No fix request is pending.'}
 
 The newest requirement addendum wins only for conflicts it explicitly changes.
-Work only in registered worktrees. Do not create worktrees, commit, push,
-change branch, or manage Git worktrees.
+Work in registered worktrees and preserve unrelated changes. Local Git, worktree
+creation and dependency installation are permitted for the task. Keep the registered
+branch identity stable unless re-registered. Never push or mutate Git remotes.
 
 Write the final structured handoff to:
 ai/tasks/{args.task_id}/implementation.json
@@ -478,8 +482,9 @@ Use these exact slice evidence keys for completed execution-plan slices:
 """
     (runtime / "input" / "claude-prompt.md").write_text(invocation_prompt, encoding="utf-8")
 
-    cmd = [command, "-p", "--output-format", "stream-json", "--verbose", "--dangerously-skip-permissions"]
+    agent_arguments = ["-p", "--output-format", "stream-json", "--verbose", "--settings", str(AI_ROOT / "config/claude/settings.json")]
     mcp_config = claude_mcp_config(ROOT, context_lock)
+    mcp_config["mcpServers"].update(serena_claude_mcp_config(ROOT, context_lock)["mcpServers"])
     if mcp_config["mcpServers"]:
         mcp_config_path = runtime / "input" / "codegraph-mcp.json"
         mcp_config_path.write_text(json.dumps(mcp_config, indent=2) + "\n", encoding="utf-8")
@@ -487,12 +492,18 @@ Use these exact slice evidence keys for completed execution-plan slices:
         # separate "--mcp-config", path pair would swallow the trailing
         # invocation_prompt positional as an extra (bogus) config file
         # whenever no --resume flag sits between them; `=` pins it to one value.
-        cmd.append(f"--mcp-config={mcp_config_path}")
+        agent_arguments.append(f"--mcp-config={mcp_config_path}")
     if session_id:
-        cmd.extend(["--resume", str(session_id)])
-    cmd.append(invocation_prompt)
+        agent_arguments.extend(["--resume", str(session_id)])
+    agent_arguments.append(invocation_prompt)
+    cmd, caveman_enabled = wrap_agent_command(
+        command, agent_arguments, agent="claude",
+        workflow=f"memories-{args.task_id.lower()}-implement",
+        command_was_overridden="CLAUDE_COMMAND" in os.environ and command != "claude",
+    )
     if args.print_command or args.dry_run:
         print(" ".join(shlex.quote(value) for value in cmd))
+        print(f"Caveman: {'enabled' if caveman_enabled else 'disabled'}")
         print(f"Timeout: {timeout_seconds} seconds")
         if args.dry_run:
             return
@@ -503,11 +514,13 @@ Use these exact slice evidence keys for completed execution-plan slices:
     write_yaml(td / "state.yaml", state)
 
     log_path = runtime / "exchange" / f"claude-session-attempt-{attempt:03d}.jsonl"
+    start_run(args.task_id, "implement", "claude", command, invocation_prompt, context_lock, caveman_enabled=caveman_enabled)
     started_monotonic = time.monotonic()
     try:
         result = run(cmd, cwd=ROOT, timeout=timeout_seconds)
     except subprocess.TimeoutExpired as exc:
         partial_output = timeout_output(exc)
+        observe_output(partial_output)
         log_path.write_text(partial_output, encoding="utf-8")
         restore_orchestrator_checkpoint_slice(checkpoint_path, slice_id)
         state = read_yaml(td / "state.yaml")
@@ -525,8 +538,11 @@ Use these exact slice evidence keys for completed execution-plan slices:
         write_yaml(td / "state.yaml", state)
         append_agent_metric(args.task_id, {"generated_at": now_iso(), "agent": "claude", "phase": "implement", "attempt": attempt, "implementation_cycle": int(state.get("implementation_cycle", 1)), "change_cycle": int(state.get("change_cycle", 0)), "status": "interrupted", "duration_seconds": round(time.monotonic() - started_monotonic, 2), "resumed": bool(session_id), "session_id": detected_session_id or session_id, "usage": usage})
         raise SystemExit(state["last_error"])
+    except OSError as exc:
+        result = subprocess.CompletedProcess(cmd, 127, "Agent launch failed: " + type(exc).__name__)
 
     log_path.write_text(result.stdout, encoding="utf-8")
+    observe_output(result.stdout)
     restore_orchestrator_checkpoint_slice(checkpoint_path, slice_id)
     state = read_yaml(td / "state.yaml")
     detected_session_id, final_text, usage = stream_metadata(result.stdout)
@@ -564,6 +580,7 @@ Use these exact slice evidence keys for completed execution-plan slices:
         try:
             validate_json(checkpoint_path, AI_ROOT / "schemas" / "implementation-progress.schema.json")
             checkpoint = read_json(checkpoint_path)
+            checker_failures.extend(checklist_errors(checkpoint, required_corrections))
             relevant = [
                 item for item in checkpoint.get("checklist", [])
                 if item.get("source") in {"review_finding", "validation"}

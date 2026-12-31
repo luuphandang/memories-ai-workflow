@@ -6,6 +6,8 @@ import argparse
 import json
 from pathlib import Path
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "bin"))
+from lib.review_obligations import finding_errors, latest_ledger
 
 
 FULL_PASSES = {"requirements", "diff", "architecture", "behavior", "tests", "security", "regression"}
@@ -49,10 +51,16 @@ def main() -> int:
         errors.append("one or more risk areas were not reviewed")
     if any(item.get("status") == "not_verified" for item in coverage.get("prior_findings", [])):
         errors.append("one or more prior findings were not verified")
+    prior_ledger = {}
     if args.history_dir is not None and args.history_dir.is_dir():
         ledgers = sorted(args.history_dir.glob("cycle-*.json"))
         if ledgers:
             prior_ledger = json.loads(ledgers[-1].read_text(encoding="utf-8"))
+            state_path = args.history_dir.parent / "state.yaml"
+            if state_path.is_file():
+                from lib.ai_common import read_yaml
+                state = read_yaml(state_path)
+                prior_ledger = latest_ledger(args.history_dir.parent, state, before_cycle=int(state.get("review_cycle", 0)))
             reported_ids = {
                 item.get("finding_id") for item in coverage.get("prior_findings", []) if item.get("finding_id")
             }
@@ -84,11 +92,12 @@ def main() -> int:
     if unresolved_cases and (review.get("validation_assessment") or {}).get("passed") is True:
         errors.append("validation is marked passed while matrix has failed/missing cases: " + ", ".join(unresolved_cases))
 
-    blocking = [finding for finding in review.get("findings", []) if finding.get("severity") in fail_on]
+    errors.extend(finding_errors(review, prior_ledger))
+    blocking = review.get("findings", [])
     for finding in blocking:
         guidance = finding.get("implementation_guidance") or {}
         if not str(guidance.get("approach", "")).strip() or not guidance.get("code_locations") or not guidance.get("tests") or not guidance.get("done_when"):
-            errors.append(f"blocking finding lacks complete implementation guidance: {finding.get('title', '<untitled>')}")
+            errors.append(f"finding lacks complete implementation guidance: {finding.get('title', '<untitled>')}")
 
     verdict = review.get("verdict")
     if verdict == "pass" and blocking:

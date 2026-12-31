@@ -1,0 +1,7 @@
+$ npm run test:architecture
+npm notice run @memories/backend@0.1.0 test:architecture
+npm notice run depcruise --config .dependency-cruiser.js apps libs
+
+✔ no dependency violations found (534 modules, 2050 dependencies cruised)
+
+exit_code=0

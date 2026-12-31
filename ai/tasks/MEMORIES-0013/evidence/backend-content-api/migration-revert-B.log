@@ -1,0 +1,23 @@
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+[90m[4mquery:[24m[39m [94mSELECT[0m [95mversion[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [95mcurrent_schema[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"information_schema"[0m[37m.[0m[37m"tables"[0m [94mWHERE[0m [37m"table_schema"[0m [37m=[0m [37m'public'[0m [94mAND[0m [37m"table_name"[0m [37m=[0m [37m'migrations'[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"migrations"[0m [37m"migrations"[0m [94mORDER BY[0m [37m"id"[0m [94mDESC[0m
+[4m8 migrations are already loaded in the database.[24m
+[4mCreateContentSchema1798004757261 is the last executed migration. It was executed on Wed Dec 23 2026 12:45:57 GMT+0700 (Indochina Time).[24m
+[4mNow reverting it...[24m
+[90m[4mquery:[24m[39m [37mSTART[0m [37mTRANSACTION[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"search_suggestions"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"guides"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"customer_stories"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"wish_prompts"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"article_needs"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"article_categories"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"articles"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"needs"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"categories"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mSCHEMA[0m [94mIF[0m [94mEXISTS[0m [37m"content"[0m [94mCASCADE[0m
+[90m[4mquery:[24m[39m [94mDELETE[0m [94mFROM[0m [37m"migrations"[0m [94mWHERE[0m [37m"timestamp"[0m [37m=[0m [37m$[0m[32m1[0m [94mAND[0m [37m"name"[0m [37m=[0m [37m$[0m[32m2[0m [90m-- PARAMETERS: [1798004757261,"CreateContentSchema1798004757261"][0m
+[4mMigration CreateContentSchema1798004757261 has been reverted successfully.[24m
+[90m[4mquery:[24m[39m [94mCOMMIT[0m

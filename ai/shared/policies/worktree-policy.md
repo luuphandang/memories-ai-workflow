@@ -5,8 +5,8 @@
 - Tên repo trong worktree phải giữ nguyên tên repo gốc.
 - `ai task create` tạo và đăng ký đồng thời worktree `backend` và `frontend`.
 - Branch có dạng `{{type}}/<TASK-ID>-<title-kebab-case>`.
-- Epic bắt đầu từ `origin/master`; story từ remote branch của epic cha; task từ remote
-  branch của story cha.
+- Epic bắt đầu từ `origin/master`; story từ branch local của epic cha; task từ branch local
+  của story cha. Không yêu cầu push branch cha.
 - Command sao chép `.env` từ `apps/<repo>/.env` sang worktree (giữ bản nguồn cho task sau),
   rồi chạy `npm install` trong từng repo. Không ghi secret vào hồ sơ task hoặc log.
 - Requirement đầu vào của user nằm tại `worktrees/<TASK-ID>/docs/`.

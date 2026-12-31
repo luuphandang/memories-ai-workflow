@@ -7,10 +7,13 @@ from pathlib import Path
 import re
 import shlex
 import sys
+import subprocess
+import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lib.ai_common import (
     ROOT,
+    AI_ROOT,
     change_dirs,
     ensure_task,
     env_timeout_seconds,
@@ -21,7 +24,10 @@ from lib.ai_common import (
     runtime_dir,
     sha256_file,
     write_json,
+    read_json,
+    append_agent_metric,
 )
+from lib.run_provenance import start_run, observe_output, claude_metadata
 
 
 MANIFEST_NAME = "requirements-consolidation-manifest.json"
@@ -131,7 +137,8 @@ Do not modify task.md or any other file. Do not commit, push, or touch Git.
         "--output-format",
         "stream-json",
         "--verbose",
-        "--dangerously-skip-permissions",
+        "--settings",
+        str(AI_ROOT / "config/claude/settings.json"),
         prompt,
     ]
     if args.print_command or args.dry_run:
@@ -166,7 +173,26 @@ Do not modify task.md or any other file. Do not commit, push, or touch Git.
     exchange_dir = runtime_dir(args.task_id) / "exchange"
     exchange_dir.mkdir(parents=True, exist_ok=True)
     log_path = exchange_dir / "consolidate-requirements-session.log"
-    result = run(cmd, cwd=ROOT, timeout=timeout_seconds)
+    context = read_json(td / "context.lock.json") if (td / "context.lock.json").is_file() else {}
+    context = {**context, "requirements": [relative_to_root(task_md_path), *[relative_to_root(path) for path in addenda]]}
+    start_run(args.task_id, "consolidate", "claude", command, prompt, context)
+    started = time.monotonic()
+    try:
+        result = run(cmd, cwd=ROOT, timeout=timeout_seconds)
+    except subprocess.TimeoutExpired as exc:
+        partial = exc.stdout or ""
+        partial = partial.decode(errors="replace") if isinstance(partial, bytes) else partial
+        log_path.write_text(partial, encoding="utf-8")
+        observe_output(partial)
+        _, _, usage = claude_metadata(partial)
+        append_agent_metric(args.task_id, {"generated_at": now_iso(), "phase": "consolidate", "agent": "claude", "status": "interrupted", "duration_seconds": round(time.monotonic() - started, 2), "usage": usage})
+        raise SystemExit("Consolidation timed out; draft is not authorized for application") from exc
+    except OSError as exc:
+        result = subprocess.CompletedProcess(cmd, 127, "Agent launch failed: " + type(exc).__name__)
+    observe_output(result.stdout)
+    _, _, usage = claude_metadata(result.stdout)
+    valid_draft = result.returncode == 0 and draft_path.is_file() and bool(draft_path.read_text(encoding="utf-8").strip())
+    append_agent_metric(args.task_id, {"generated_at": now_iso(), "phase": "consolidate", "agent": "claude", "status": "draft_ready" if valid_draft else "failed", "duration_seconds": round(time.monotonic() - started, 2), "usage": usage})
     log_path.write_text(result.stdout, encoding="utf-8")
     if result.returncode != 0 or not draft_path.is_file() or not draft_path.read_text(encoding="utf-8").strip():
         raise SystemExit(f"Consolidation draft failed or is empty; see {log_path}")

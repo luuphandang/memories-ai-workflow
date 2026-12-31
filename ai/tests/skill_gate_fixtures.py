@@ -102,6 +102,8 @@ def check_handoff_fixture() -> None:
             "worktrees:\n  - repo: backend\n    path: worktrees/TEST-1/backend\n",
             encoding="utf-8",
         )
+        base = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo).decode().strip()
+        (task_dir / "state.yaml").write_text("repositories:\n  backend:\n    base_sha: " + base + "\n")
         handoff = {"repositories": [{"name": "backend", "changed_files": ["tracked.txt", "new.txt"]}]}
         (task_dir / "implementation.json").write_text(json.dumps(handoff), encoding="utf-8")
         result = subprocess.run([sys.executable, str(checker), str(task_dir)], check=False)

@@ -1,0 +1,4 @@
+$ npm run lint
+npm notice run @memories/backend@0.1.0 lint
+npm notice run eslint "{apps,libs}/**/*.ts" ".github/**/*.ts"
+exit_code=0

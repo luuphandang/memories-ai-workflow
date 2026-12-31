@@ -13,3 +13,9 @@ For each relevant row, record a concrete file or `not applicable` with a reason:
 | Verification | Unit tests, adapter integration tests and relevant E2E tests |
 
 Check imports against module boundaries. Other modules must consume public APIs or application contracts, never internal ORM entities or source paths.
+
+Inspect the whole application and owning module before changes. Respect existing dependency
+direction and public contracts; use constructor DI and existing transaction ownership.
+Apply SOLID/DRY to concrete responsibilities and actual duplication. Reuse appropriate
+helpers/adapters instead of copying logic, but do not invent speculative interfaces/services
+or force unrelated code into one abstraction just because it looks similar.

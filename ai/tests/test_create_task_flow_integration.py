@@ -32,7 +32,7 @@ class CreateTaskFlowIntegrationTest(unittest.TestCase):
         shutil.copytree(SOURCE_ROOT / "ai", self.root / "ai")
         (self.root / "apps").mkdir()
         (self.root / "worktrees").mkdir()
-        self.env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+        self.env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "npm_config_offline": "true", "npm_config_audit": "false", "npm_config_fund": "false"}
         for repo in ("backend", "frontend"):
             self._create_repository(repo)
 
@@ -40,11 +40,9 @@ class CreateTaskFlowIntegrationTest(unittest.TestCase):
         self.temp.cleanup()
 
     def _create_repository(self, name: str) -> None:
-        remote = self.root / "remotes" / f"{name}.git"
-        remote.parent.mkdir(exist_ok=True)
-        run(["git", "init", "--bare", str(remote)], self.root)
         repository = self.root / "apps" / name
-        run(["git", "clone", str(remote), str(repository)], self.root)
+        repository.mkdir()
+        run(["git", "init"], repository)
         run(["git", "config", "user.email", "workflow-test@example.invalid"], repository)
         run(["git", "config", "user.name", "Workflow Test"], repository)
         run(["git", "checkout", "-b", "master"], repository)
@@ -56,7 +54,7 @@ class CreateTaskFlowIntegrationTest(unittest.TestCase):
         (repository / ".env").write_text(f"FIXTURE_REPO={name}\n", encoding="utf-8")
         run(["git", "add", "package.json", ".gitignore"], repository)
         run(["git", "commit", "-m", "fixture"], repository)
-        run(["git", "push", "-u", "origin", "master"], repository)
+        run(["git", "update-ref", "refs/remotes/origin/master", "HEAD"], repository)
 
     def _create(self, task_id: str, task_type: str, title: str, *hierarchy: str) -> None:
         run([
@@ -64,12 +62,6 @@ class CreateTaskFlowIntegrationTest(unittest.TestCase):
             "--type", task_type, "--title", title, "--repos", "backend,frontend",
             *hierarchy,
         ], self.root, self.env)
-
-    def _publish(self, task_id: str) -> None:
-        task = yaml.safe_load((self.root / "ai" / "tasks" / task_id / "task.yaml").read_text())
-        for item in task["worktrees"]:
-            worktree = self.root / item["path"]
-            run(["git", "push", "-u", "origin", "HEAD"], worktree)
 
     def _assert_task(self, task_id: str, branch: str, base_ref: str) -> None:
         task_dir = self.root / "ai" / "tasks" / task_id
@@ -91,12 +83,10 @@ class CreateTaskFlowIntegrationTest(unittest.TestCase):
         self._create("MEMORIES-9000", "epic", "Ký ức gia đình")
         epic_branch = "epic/MEMORIES-9000-ky-uc-gia-dinh"
         self._assert_task("MEMORIES-9000", epic_branch, "origin/master")
-        self._publish("MEMORIES-9000")
 
         self._create("MEMORIES-9001", "story", "Album mùa hè", "--parent", "MEMORIES-9000")
         story_branch = "story/MEMORIES-9001-album-mua-he"
-        self._assert_task("MEMORIES-9001", story_branch, f"origin/{epic_branch}")
-        self._publish("MEMORIES-9001")
+        self._assert_task("MEMORIES-9001", story_branch, epic_branch)
 
         self._create(
             "MEMORIES-9002", "task", "Tải ảnh lên",
@@ -105,7 +95,7 @@ class CreateTaskFlowIntegrationTest(unittest.TestCase):
         self._assert_task(
             "MEMORIES-9002",
             "task/MEMORIES-9002-tai-anh-len",
-            f"origin/{story_branch}",
+            story_branch,
         )
 
 

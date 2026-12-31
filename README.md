@@ -2,7 +2,7 @@
 
 Bộ khung điều phối hai AI agent trong một dự án phần mềm:
 
-- **Claude** triển khai yêu cầu trong Git worktree do developer tạo.
+- **Claude** triển khai yêu cầu trong Git worktree do AI/script hoặc developer tạo.
 - **Codex** review độc lập ở chế độ chỉ đọc.
 - **Người dùng** là cổng nghiệm thu cuối cùng.
 - **Script** tạo hồ sơ Jira, khóa context, chạy validation, quản lý change cycle và sinh báo cáo.
@@ -42,4 +42,4 @@ source .env.ai
 
 ## An toàn
 
-Agent không quản lý worktree/branch, không commit/push, không đọc secret. Knowledge base chỉ được áp dụng sau Codex pass **và** người dùng xác nhận task completed. Agent có timeout cấu hình được; dry-run validation không thể vượt qua cổng acceptance.
+Agent được thao tác Git local, tạo worktree và cài dependency; không được ghi Git remote. Không đưa secret vào prompt/log. Knowledge base chỉ được áp dụng sau Codex pass **và** người dùng xác nhận task completed. Agent có timeout cấu hình được; dry-run validation không thể vượt qua cổng acceptance.

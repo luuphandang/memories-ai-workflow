@@ -36,6 +36,8 @@ The newest active unconsolidated addendum wins only for the conflicts it explici
 
 Do not modify source code. Return only JSON matching `ai/schemas/review.schema.json`.
 A review must record applied required skills with their locked hashes.
+The runner supplies an exact Git-derived changed-file inventory in both modes. Record
+every listed path once; unchanged dependencies belong in risk_areas/test_matrix.
 Never stop at the first defect or issue findings incrementally; collect findings across
 every required pass for the current mode, then report once.
 

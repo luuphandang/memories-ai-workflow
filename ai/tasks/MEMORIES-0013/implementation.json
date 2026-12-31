@@ -1,0 +1,645 @@
+{
+  "task_id": "MEMORIES-0013",
+  "status": "implemented",
+  "summary": "All five slices implemented and validated in both repositories. Backend: content module, migration, idempotent seed, overview + article list API. Frontend: route /chuyen-de-nho with every prototype section: hero, featured story, needs, filters/search/list, wishes, customer stories, DIY block, guides, quote, newsletter with an honest 'not available yet' answer, final CTAs; saved articles persist in localStorage with toasts. The final slice changed no source code: it reran the full validation of both repositories and completed the knowledge updates. Correction (validation attempt 3): the test:e2e failure in auth-flow was a port collision in the test setup, not an auth defect; the 13 backend suites that use supertest now listen once on 127.0.0.1. No production code changed. Correction (delivery gates attempt 4): added the machine-checkable current-state facts required by the evidence-freshness gate; no source file or evidence artifact changed and no test was rerun. Correction (review cycle 1, missing-fidelity-matrix): added a measured fidelity matrix (66 entries: 12 sections and 10 states at 375x812, 768x1024 and 1440x900). It exposed two wrong tablet layouts (featured story, DIY block) and two small newsletter/description differences; all are fixed. All frontend validation was rerun; the backend is unchanged.",
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "applied_skills": [
+    {
+      "name": "decompose-implementation-task",
+      "sha256": "0d8e89a94111bd5679c8c5ef6c8f5ce250621909f51704bf676af966f2fd4673",
+      "checks_completed": [
+        "Worked only on slice backend-content-api from execution-plan.json; did not modify plan status or current_slice",
+        "validate_execution_plan.py ai/tasks/MEMORIES-0013/execution-plan.json PASSED (5 slices)",
+        "Worked only on slice frontend-route-shell-and-api; plan status and current_slice untouched",
+        "validate_execution_plan.py PASSED (5 slices)",
+        "Worked only on slice frontend-discovery-and-filters; plan status and current_slice untouched; validate_execution_plan.py PASSED",
+        "Worked only on slice frontend-sections-save-newsletter; plan status and current_slice untouched; validate_execution_plan.py PASSED",
+        "cross-repo-verification: Worked only on this slice; plan status and current_slice untouched; validate_execution_plan.py PASSED (5 slices)",
+        "Validation attempt 3 fix: plan status untouched; validate_execution_plan.py PASSED",
+        "Delivery-gates fix: plan status and current_slice untouched",
+        "Attempt 10: plan status and current_slice untouched; validate_execution_plan.py PASSED"
+      ]
+    },
+    {
+      "name": "verify-implementation-handoff",
+      "sha256": "9ee249fea0144836793fbf4e6953157ef9538df2bd195ee6bda39360f6cf5de2",
+      "checks_completed": [
+        "changed_files generated from git diff --name-only HEAD + untracked (bare paths)",
+        "check_handoff.py ai/tasks/MEMORIES-0013 run after writing handoff",
+        "frontend changed_files generated from git diff --name-only HEAD + untracked; check_handoff.py run after writing",
+        "frontend-discovery-and-filters: changed_files regenerated from git for both repositories; check_handoff.py run after writing",
+        "frontend-sections-save-newsletter: changed_files regenerated from git for both repositories; check_handoff.py run after writing",
+        "cross-repo-verification: changed_files regenerated from git for both repositories; check_handoff.py and build_evidence_matrix.py run after writing; existing knowledge proposals compared with current code",
+        "Validation attempt 3 fix: changed_files regenerated from git; check_handoff.py run after writing",
+        "Delivery-gates fix: check_handoff.py PASSED (exact changed paths unchanged); check_evidence_freshness.py and build_evidence_matrix.py run after writing",
+        "Attempt 10: changed_files regenerated from git; check_handoff.py and build_evidence_matrix.py run after writing"
+      ]
+    },
+    {
+      "name": "validate-evidence-provenance",
+      "sha256": "15aa1882c029c5343e4d4880fc43032028b5e4ec00854b4b1edbe0b94642caae",
+      "checks_completed": [
+        "Canonical manifest ai/tasks/MEMORIES-0013/evidence/provenance.json (41 inputs, 17 artifacts) regenerated after rerunning every evidence command following the final source edit",
+        "sync_provenance.py PASSED -> worktrees/MEMORIES-0013/.ai/validation/provenance.json; check_provenance.py PASSED",
+        "frontend-route-shell-and-api inputs/artifacts added to the manifest after the final source edit; sync_provenance.py + check_provenance.py run",
+        "All frontend evidence rerun after the final source edit; superseded frontend-route-shell-and-api logs removed from the manifest; backend hashes re-verified unchanged; sync_provenance.py + check_provenance.py run",
+        "frontend-sections-save-newsletter: all frontend evidence rerun after the final source edit, superseded logs removed from the manifest, backend hashes re-verified unchanged; sync_provenance.py + check_provenance.py run",
+        "cross-repo-verification: All earlier input/artifact hashes confirmed unchanged; logs and verify.sh of this slice added; manifest synced to runtime and check_provenance.py run",
+        "Validation attempt 3 fix: backend evidence rerun, unchanged frontend inputs verified by hash, manifest synced and checked",
+        "Delivery-gates fix: no source or evidence change; every manifest hash re-verified by check_provenance.py; sync_provenance.py run",
+        "Attempt 10: all frontend evidence rerun after the final source edit, logs older than it removed from the manifest, backend hashes verified unchanged; sync_provenance.py + check_provenance.py run"
+      ]
+    },
+    {
+      "name": "implement-nestjs-vertical-slice",
+      "sha256": "592eb19d83b951ea3d226549dc417d2f73543c6f68a837a9bb9adddee6920f79",
+      "checks_completed": [
+        "Layer matrix: domain (Article, ports, errors, search normalization) / application (3 use cases, UnitOfWork-owned seed transaction) / infrastructure (TypeORM entities grouped per concept, 2 repositories) / presentation (ContentController, query + response DTOs) / wiring (ContentModule providers, export SeedContentUseCase, SeedCommand)",
+        "check_port_bindings.py PASSED (34 tokens); check_module_wiring.py PASSED (43 classes); AppModule booted in content e2e",
+        "No backend change in frontend-discovery-and-filters; check_port_bindings.py and check_module_wiring.py PASSED again",
+        "No backend change in frontend-sections-save-newsletter; check_port_bindings.py and check_module_wiring.py PASSED again",
+        "cross-repo-verification: check_port_bindings.py and check_module_wiring.py PASSED; unit and full e2e suites rerun",
+        "Validation attempt 3 fix: test setup only; check_port_bindings.py and check_module_wiring.py PASSED",
+        "Attempt 10: no backend change; check_port_bindings.py and check_module_wiring.py PASSED"
+      ]
+    },
+    {
+      "name": "create-backend-migration",
+      "sha256": "a08ba955158d37512fa958db730f6c01aa4db29f72fcc454d2b18c8203da78db",
+      "checks_completed": [
+        "Created via `npm run migration:create -- CreateContentSchema` -> libs/platform/database/src/migrations/1798004757261-CreateContentSchema.ts, then edited (hand-written SQL like existing schema migrations: partial unique index, CHECKs, FKs without ORM relations); no soft-delete columns",
+        "Empty-DB lifecycle: revert all 8 -> run -> revert -> run -> seed x2 -> test:e2e 196/196; migration:show 8 applied 0 pending",
+        "No migration change in frontend-discovery-and-filters",
+        "No migration change in frontend-sections-save-newsletter",
+        "cross-repo-verification: No migration edit. Empty-database lifecycle rerun: run, seed, content e2e, revert all, run, seed x2, migration:show, full e2e",
+        "Validation attempt 3 fix: migration unchanged; lifecycle from an empty database rerun twice",
+        "Attempt 10: no migration change"
+      ]
+    },
+    {
+      "name": "design-database-invariants",
+      "sha256": "be72c2b32b011c21030c2c411b780bc3a45c9f47ef52b6f54ec05b0ca5008741",
+      "checks_completed": [
+        "Invariant matrix ai/tasks/MEMORIES-0013/evidence/content-invariant-matrix.json (6 invariants) published to the gate path worktrees/MEMORIES-0013/.ai/validation/database-invariants.json",
+        "Added 21 real-Postgres e2e cases for previously untested rows: link replacement and rollback at each stage, concurrent save, FK restrict/cascade, article CHECK/unique constraints, slug constraints on 5 tables",
+        "check_invariant_matrix.py PASSED on the published file",
+        "Fix request attempt 001: .ai/validation/database-invariants.json present; check_invariant_matrix.py PASSED again (6 invariants)",
+        "Attempt 5: .ai/validation/database-invariants.json present; check_invariant_matrix.py PASSED (6 invariants)",
+        "Attempt 6: .ai/validation/database-invariants.json present; check_invariant_matrix.py PASSED (6 invariants)",
+        "cross-repo-verification: check_invariant_matrix.py PASSED (6 invariants) on .ai/validation/database-invariants.json; its real-Postgres e2e cases rerun",
+        "Validation attempt 3 fix: check_invariant_matrix.py PASSED",
+        "Attempt 10: no change; check_invariant_matrix.py PASSED"
+      ]
+    },
+    {
+      "name": "verify-openapi-contract",
+      "sha256": "4b5c103150744c29734659b1e898f227cc5660828ff1596ce2677866995a6ef0",
+      "checks_completed": [
+        "openapi-contracts.json: GET /api/v1/content/stories/overview [200,429], GET /api/v1/content/articles [200,400,429]; contract test in apps/api/test/openapi-contract.e2e-spec.ts asserts statuses, query params, response schema refs, date format, nullable fields, no id",
+        "npm run export:openapi regenerated openapi.json (gitignored; copy in evidence); check_openapi_contract.py PASSED (6 operations)",
+        "Frontend types generated from the exported openapi.json (additive diff only); check_openapi_contract.py PASSED (6 operations)",
+        "No contract change in frontend-discovery-and-filters; openapi.json identical to the evidence copy; check_openapi_contract.py PASSED",
+        "No contract change in frontend-sections-save-newsletter; check_openapi_contract.py PASSED again",
+        "cross-repo-verification: export:openapi rerun, check_openapi_contract.py PASSED (6 operations); generated frontend types match the exported document",
+        "Validation attempt 3 fix: openapi.json re-exported, identical; check_openapi_contract.py PASSED",
+        "Attempt 10: no contract change; check_openapi_contract.py PASSED; API type drift check passed"
+      ]
+    },
+    {
+      "name": "implement-nextjs-vertical-slice",
+      "sha256": "0a46e8ef31d157fdfad8d302db20054371afdcc98d78ee60af9abbd9905f8bff",
+      "checks_completed": [
+        "Page stays a Server Component; API access only through createContentApi + TanStack Query hooks",
+        "Reused Breadcrumb, (marketing) layout, buildPageMetadata (extended with optional socialDescription), useApiClient, compact, createQueryKeyFactory; no new UI component created",
+        "check_frontend_security.py PASSED",
+        "Loading/empty/error UI states belong to frontend-discovery-and-filters (no data is rendered in this slice)",
+        "Client boundary is StoriesDiscovery only; page and hero stay Server Components; loading/empty/error/success states tested",
+        "frontend-sections-save-newsletter: React Hook Form + Zod newsletter schema in packages/validation; only article slugs in localStorage; reuse candidates recorded in decisions; check_frontend_security.py PASSED",
+        "cross-repo-verification: check_frontend_security.py PASSED; lint, typecheck, test, build rerun for all workspaces",
+        "Attempt 10: existing components adjusted, none added; check_frontend_security.py PASSED; lint, typecheck, test, build rerun"
+      ]
+    },
+    {
+      "name": "migrate-prototype-nextjs-page",
+      "sha256": "f5bf71761335eb1b5cad9d7c703d866de72f7677d32c93ddde2b7f6bb5f84f61",
+      "checks_completed": [
+        "Prototype data constants live in the backend seed; filter semantics preserved server-side",
+        "Prototype header/menu/footer/bottom nav/skip link not migrated; title/description/OG/breadcrumb/hero copy taken from the prototype with BRAND.name",
+        "check_prototype_migration.py PASSED",
+        "DOM lookup replaced by a React ref after the checker flagged it; check_prototype_migration.py PASSED",
+        "Compared visually with the prototype at 1440x900 and captured at 375x812 (ai/tasks/MEMORIES-0013/evidence/frontend-discovery-and-filters/browser)",
+        "frontend-sections-save-newsletter: remaining prototype sections migrated and compared at 1440x900 and 375x812; check_prototype_migration.py PASSED",
+        "cross-repo-verification: check_prototype_migration.py PASSED; browser evidence of earlier slices still valid (inputs unchanged)",
+        "Attempt 10: 12 sections and 10 states measured against the prototype at 3 viewports; check_prototype_migration.py PASSED"
+      ]
+    }
+  ],
+  "repositories": [
+    {
+      "name": "backend",
+      "changed_files": [
+        "apps/api/test/auth-flow.e2e-spec.ts",
+        "apps/api/test/card-templates.e2e-spec.ts",
+        "apps/api/test/catalog-inactive-terms.e2e-spec.ts",
+        "apps/api/test/catalog.e2e-spec.ts",
+        "apps/api/test/content.e2e-spec.ts",
+        "apps/api/test/health.e2e-spec.ts",
+        "apps/api/test/media-upload-flow.e2e-spec.ts",
+        "apps/api/test/oauth-flow.e2e-spec.ts",
+        "apps/api/test/openapi-contract.e2e-spec.ts",
+        "apps/api/test/products.e2e-spec.ts",
+        "apps/api/test/rate-limit.e2e-spec.ts",
+        "apps/api/test/security-headers.e2e-spec.ts",
+        "apps/cli/src/commands/seed.command.ts",
+        "libs/modules/content/src/application/article-output.ts",
+        "libs/modules/content/src/application/seed/content-seed-data.ts",
+        "libs/modules/content/src/application/use-cases/get-stories-overview.use-case.ts",
+        "libs/modules/content/src/application/use-cases/list-articles.use-case.ts",
+        "libs/modules/content/src/application/use-cases/seed-content.use-case.ts",
+        "libs/modules/content/src/content.module.ts",
+        "libs/modules/content/src/domain/article/article.repository.ts",
+        "libs/modules/content/src/domain/article/article.ts",
+        "libs/modules/content/src/domain/catalog/content-catalog.repository.ts",
+        "libs/modules/content/src/domain/content-errors.ts",
+        "libs/modules/content/src/domain/search-text.ts",
+        "libs/modules/content/src/domain/slug.ts",
+        "libs/modules/content/src/infrastructure/persistence/article-category/article-category.orm-entity.ts",
+        "libs/modules/content/src/infrastructure/persistence/article-need/article-need.orm-entity.ts",
+        "libs/modules/content/src/infrastructure/persistence/article/article-row.mapper.ts",
+        "libs/modules/content/src/infrastructure/persistence/article/article.orm-entity.ts",
+        "libs/modules/content/src/infrastructure/persistence/article/typeorm-article.repository.ts",
+        "libs/modules/content/src/infrastructure/persistence/category/category.orm-entity.ts",
+        "libs/modules/content/src/infrastructure/persistence/content-catalog/typeorm-content-catalog.repository.ts",
+        "libs/modules/content/src/infrastructure/persistence/customer-story/customer-story.orm-entity.ts",
+        "libs/modules/content/src/infrastructure/persistence/guide/guide.orm-entity.ts",
+        "libs/modules/content/src/infrastructure/persistence/need/need.orm-entity.ts",
+        "libs/modules/content/src/infrastructure/persistence/search-suggestion/search-suggestion.orm-entity.ts",
+        "libs/modules/content/src/infrastructure/persistence/wish-prompt/wish-prompt.orm-entity.ts",
+        "libs/modules/content/src/presentation/http/content-response.dto.ts",
+        "libs/modules/content/src/presentation/http/content.controller.ts",
+        "libs/modules/content/src/presentation/http/list-articles.dto.ts",
+        "libs/modules/content/src/public-api.ts",
+        "libs/modules/content/test/article.fixture.ts",
+        "libs/modules/content/test/article.spec.ts",
+        "libs/modules/content/test/content-seed-data.spec.ts",
+        "libs/modules/content/test/get-stories-overview.use-case.spec.ts",
+        "libs/modules/content/test/list-articles.dto.spec.ts",
+        "libs/modules/content/test/list-articles.use-case.spec.ts",
+        "libs/modules/content/test/typeorm-article.repository.spec.ts",
+        "libs/platform/context/test/runtime-context.service.spec.ts",
+        "libs/platform/database/src/migrations/1798004757261-CreateContentSchema.ts",
+        "libs/platform/observability/test/logger.module.spec.ts",
+        "libs/platform/security/test/http-context-lifecycle.e2e-spec.ts",
+        "openapi-contracts.json"
+      ]
+    },
+    {
+      "name": "frontend",
+      "changed_files": [
+        "apps/public-web/app/(marketing)/chuyen-de-nho/page.tsx",
+        "apps/public-web/app/providers.tsx",
+        "apps/public-web/app/sitemap.ts",
+        "apps/public-web/components/common/section-heading.tsx",
+        "apps/public-web/components/icons.tsx",
+        "apps/public-web/components/stories/customer-stories.tsx",
+        "apps/public-web/components/stories/featured-story.tsx",
+        "apps/public-web/components/stories/stories-cta.tsx",
+        "apps/public-web/components/stories/stories-discovery.tsx",
+        "apps/public-web/components/stories/stories-hero.tsx",
+        "apps/public-web/components/stories/stories-inspiration.tsx",
+        "apps/public-web/components/stories/story-card.tsx",
+        "apps/public-web/components/stories/story-category-tabs.tsx",
+        "apps/public-web/components/stories/story-diy.tsx",
+        "apps/public-web/components/stories/story-guides.tsx",
+        "apps/public-web/components/stories/story-image.tsx",
+        "apps/public-web/components/stories/story-link.tsx",
+        "apps/public-web/components/stories/story-list.tsx",
+        "apps/public-web/components/stories/story-needs.tsx",
+        "apps/public-web/components/stories/story-newsletter.tsx",
+        "apps/public-web/components/stories/story-quote.tsx",
+        "apps/public-web/components/stories/story-save-button.tsx",
+        "apps/public-web/components/stories/story-search.tsx",
+        "apps/public-web/components/stories/story-topic.tsx",
+        "apps/public-web/components/stories/wish-prompts.tsx",
+        "apps/public-web/components/toaster.tsx",
+        "apps/public-web/lib/api/map-story.ts",
+        "apps/public-web/lib/hooks/use-saved-stories.ts",
+        "apps/public-web/lib/hooks/use-story-filters.ts",
+        "apps/public-web/lib/nav.ts",
+        "apps/public-web/lib/queries/query-keys.ts",
+        "apps/public-web/lib/queries/use-stories-overview.ts",
+        "apps/public-web/lib/queries/use-story-articles.ts",
+        "apps/public-web/lib/routes.ts",
+        "apps/public-web/lib/story-filters.ts",
+        "apps/public-web/lib/types/story.ts",
+        "apps/public-web/test/section-heading.spec.tsx",
+        "apps/public-web/test/stories-discovery.spec.tsx",
+        "apps/public-web/test/stories-page.spec.tsx",
+        "apps/public-web/test/stories-sections.spec.tsx",
+        "apps/public-web/test/utils/story-fixtures.ts",
+        "packages/api-client/src/content-client.ts",
+        "packages/api-client/src/generated/schema.d.ts",
+        "packages/api-client/src/index.ts",
+        "packages/api-client/src/routes.ts",
+        "packages/api-client/test/content-client.spec.ts",
+        "packages/seo/src/build-metadata.ts",
+        "packages/seo/test/build-metadata.spec.ts",
+        "packages/validation/src/index.ts",
+        "packages/validation/src/newsletter.ts",
+        "packages/validation/test/newsletter.spec.ts"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Separate tables in schema `content`: categories, needs, articles, article_categories, article_needs (join tables with position), wish_prompts, customer_stories, guides, search_suggestions.",
+      "reason": "Each collection has its own fields and display order; typed columns + FKs/CHECKs enforce integrity better than one generic block table. Articles reference filter categories/needs through join tables so filters are FK-validated."
+    },
+    {
+      "decision": "Endpoints: GET /api/v1/content/stories/overview (featured|null, categories, needs, wishes, customerStories, guides, searchSuggestions) and GET /api/v1/content/articles?category&need&search&page&pageSize (default pageSize 7, max 50).",
+      "reason": "Names as proposed in task.md; pageSize default matches prototype first page. Frontend can load 7 then +5 by refetching page=1 with pageSize 7+5k (<=50) or by page math; no extra offset param added (not requested)."
+    },
+    {
+      "decision": "Public identifiers are slugs; categories/needs filtered by slug (e.g. goi-y-qua, ky-niem-tinh-yeu); article `categories`/`needs` arrays contain slugs; no internal UUIDs or search_text in responses.",
+      "reason": "Requirement: no internal ids; slugs are stable URL/query-state keys for the frontend."
+    },
+    {
+      "decision": "Search is case- and Vietnamese-accent-insensitive substring over title + excerpt + display topic + need titles, via a stored normalized `search_text` column computed in the domain (normalizeSearchText: NFD strip marks, đ->d, lower-case, collapse whitespace) and the same normalization of the query; matched with strpos.",
+      "reason": "Avoids requiring the `unaccent` extension; identical normalization on both sides; strpos avoids LIKE wildcard escaping. search_text is rebuilt on every article save (need titles resolved in the same transaction)."
+    },
+    {
+      "decision": "publishedOn is a Postgres `date` returned as ISO 8601 `YYYY-MM-DD` (to_char in SQL); readMinutes is an integer; guide `number` is an integer (frontend pads to 01).",
+      "reason": "Avoids timezone shifts of calendar dates; frontend formats `N phút đọc` and dd.MM.yyyy."
+    },
+    {
+      "decision": "Featured article: at most one published featured article enforced by partial unique index; featured excluded from list; only PUBLISHED articles are listed/returned.",
+      "reason": "Prototype shows one featured article not repeated in the list; DB-level guarantee."
+    },
+    {
+      "decision": "400 error codes: malformed query -> `http_exception` (global ValidationPipe); unknown category/need slug -> `content_category_not_found` / `content_need_not_found` (DomainError validation).",
+      "reason": "Stable errorCode per api-rules; documented in Swagger 400 description."
+    },
+    {
+      "decision": "Category label `Hướng dẫn LUUMORY` stored verbatim from prototype.",
+      "reason": "Seed must keep prototype wording; frontend maps slug `huong-dan-luumory` to BRAND.name display per task."
+    },
+    {
+      "decision": "Fixed pre-existing typecheck failure in libs/platform/context/test/runtime-context.service.spec.ts by adding the missing `@ts-expect-error`.",
+      "reason": "Required `typecheck` failed identically on clean HEAD 4a9f897 (verified in a temporary detached worktree); the test intends the forged key to be a type error."
+    },
+    {
+      "decision": "Article/wish/customer-story/guide links all come from storyPath(slug) in lib/routes.ts and resolve to the site's existing not-found page until the detail route ships.",
+      "reason": "One of the two options allowed by the task; URLs stay correct and need no change when the detail route is added. Verified on the production build: 404 with \"Không tìm thấy trang.\" and a home link."
+    },
+    {
+      "decision": "Article list uses useInfiniteQuery: first request page=1&pageSize=10, later requests page=3,4,…&pageSize=5; the hook exposes 7, 12, 17… items.",
+      "reason": "The API has page/pageSize only and offset 7 is not on a 5-item boundary. Reading two 5-item pages first keeps windows aligned (no gaps/overlap, no 50-item cap) without changing the completed backend contract."
+    },
+    {
+      "decision": "Mappers replace the seeded brand name LUUMORY with BRAND.name in every displayed text field; slugs unchanged.",
+      "reason": "Seed keeps the prototype wording while the site must display BRAND."
+    },
+    {
+      "decision": "buildPageMetadata gained optional socialDescription (defaults to description).",
+      "reason": "The prototype uses a different Open Graph description; existing callers are unaffected."
+    },
+    {
+      "decision": "Filter state lives in the URL as ?chu-de=<category slug>&nhu-cau=<need slug>&q=<text> through the existing useUrlFilterState; search is debounced 400 ms, and Enter, a picked suggestion or clear applies at once. Category and need replace each other; search combines with either.",
+      "reason": "Shareable and Back-able per task, reusing the catalog pages' hook; exclusivity matches the prototype's setCat/setNeed. A slug missing from the overview is treated as no filter."
+    },
+    {
+      "decision": "When a filter is replaced, its cached pages are removed (useStoryArticles).",
+      "reason": "Every filter change must restart at the first page. The browser smoke showed that returning to an expanded filter restored all 12 cached articles instead of 7. Leaving the route keeps the cache."
+    },
+    {
+      "decision": "Category filters are buttons with aria-pressed in a labelled group instead of the prototype's role=tab.",
+      "reason": "They filter one shared list and there are no tab panels, so tab semantics would be incorrect."
+    },
+    {
+      "decision": "StoryLink wraps next/link with prefetch disabled for storyPath() links.",
+      "reason": "The detail route does not exist yet; automatic prefetch issued a 404 request for every visible card."
+    },
+    {
+      "decision": "Overview and article list fail and retry independently.",
+      "reason": "The list and URL filters remain usable without the overview; an API error is never shown as an empty result."
+    },
+    {
+      "decision": "New components in components/stories; reused SectionHeading, Reveal, CatalogSkeletonGrid, ErrorState, EmptyState, Button, IconButton and useUrlFilterState.",
+      "reason": "No reused shared component covers the four story-card layouts, search with suggestions or the compact load-more skeleton. StoryCard uses typed variants (lead, portrait, wide, compact) instead of four components."
+    },
+    {
+      "decision": "Topic label colors map from the prototype CAT_COLOR to text-memories-* tokens in story-topic.tsx; unknown topics use the primary color.",
+      "reason": "No hex values in components."
+    },
+    {
+      "decision": "Saved article slugs live in localStorage key `memories-saved-stories`, read after mount; each toggle starts from the stored list and `storage` events sync other tabs.",
+      "reason": "Server and first client render match (no hydration mismatch), and a stale tab cannot overwrite saves made in another one. Malformed content counts as empty."
+    },
+    {
+      "decision": "When storage is blocked or full, saving still works for the visit and the toast adds that the change is kept only until the visitor leaves.",
+      "reason": "A plain success message would be untrue; the required toast titles are unchanged."
+    },
+    {
+      "decision": "A valid newsletter submission sends and stores nothing. The form is replaced by a focused status message saying the feature is unfinished and the email was not registered, with CONTACT mailto/tel links. The button is disabled and reads `Đang xử lý...` while validating.",
+      "reason": "No subscription API exists. An artificial sending delay or the prototype's thank-you text would fake success; replacing the form also prevents repeat submissions."
+    },
+    {
+      "decision": "`Xem tất cả hướng dẫn` links to the list filtered by the guides category instead of the prototype's /huong-dan.",
+      "reason": "/huong-dan does not exist; the filtered list is a real destination."
+    },
+    {
+      "decision": "StoriesInspiration (wishes, customer stories, DIY, guides) shares the overview request with StoriesDiscovery, which owns the single error message and retry. DIY, quote, newsletter and CTA render regardless of the API.",
+      "reason": "One request and one error for one resource; its message now names the affected sections."
+    },
+    {
+      "decision": "SectionHeading gained variant `editorial` (default unchanged), used by every heading on this page.",
+      "reason": "The prototype's headings are larger and lighter (up to 38px, weight 500) than the shared default; extending avoids a cloned heading."
+    },
+    {
+      "decision": "Toaster moved unchanged from app/providers.tsx to components/toaster.tsx; its viewport now sits above the mobile bottom nav.",
+      "reason": "Toasts covered the site's bottom navigation for 5 s on mobile. The move lets tests render the real toaster. Applies to every public-web toast."
+    },
+    {
+      "decision": "New components: StoriesInspiration, WishPrompts, CustomerStories, StoryDiy, StoryGuides, StoryQuote, StoryNewsletter, StoriesCta. Reused Reveal, SectionHeading, CatalogSkeletonGrid, StoryImage, StoryLink, StoryTopic, Button, Input, FormField.",
+      "reason": "Checked home FinalCta (fixed copy, links and decoration), TestimonialsSection (carousel of ratings), BlogTeaser and StoryCard (needs date and save button): none fits this content."
+    },
+    {
+      "decision": "Backend suites that use supertest call `app.listen(0, '127.0.0.1')` instead of `app.init()` (13 files, setup lines only; assertions unchanged).",
+      "reason": "Without a listening app, supertest opens a new port on `::` for every request but connects to 127.0.0.1. On macOS another process already listening on 127.0.0.1 with that port answers instead, e.g. with 401. Holding one 127.0.0.1 port per app removes the race. Rejected: retries, or changing the guard, which behaves correctly."
+    },
+    {
+      "decision": "Tablet layouts follow the prototype: the featured story uses flex bases 420/320px (stacked at 768px) and the DIY block is two columns from md.",
+      "reason": "The fidelity comparison showed both were the other way round at 768px. Earlier visual checks covered only 375 and 1440px."
+    },
+    {
+      "decision": "SectionHeading editorial descriptions use 0.95rem with line height 1.8, and the newsletter panel has a minimum padding of 28px.",
+      "reason": "These are the prototype values; the old ones added a text line at 375px. The default heading variant is unchanged."
+    },
+    {
+      "decision": "Fidelity is measured per area on averaged colours: 24x16 cells with tolerance 12, or 6x4 with tolerance 8 for text-only areas; the area height may differ by at most 20%; one threshold of 0.25 for all entries. A blank area must be rejected too.",
+      "reason": "The comparator of earlier tasks tolerates 40 per channel, more than the distance between this page's own surfaces, so it would accept missing cards. The text profile was chosen after the finer grid could not tell text-only areas from blank ones."
+    },
+    {
+      "decision": "Fidelity areas that differ from a plain section comparison: site header, footer and bottom nav are excluded; empty compares the message and button, not the shared EmptyState frame and illustration; newsletter-submitted ends at the start of the notice; error uses the same state of /mau-thiep as reference; loading-more and all-loaded call the prototype's own loadMore().",
+      "reason": "The task replaces the prototype's chrome, asks for existing primitives and forbids its false confirmation. The prototype has no error state, and its load-more button is not wired to its method."
+    }
+  ],
+  "assumptions": [
+    "Article/catalog content has no audit/soft-delete columns (read-only seeded content; CMS is out of scope).",
+    "openapi.json is gitignored in backend; it was regenerated in the worktree (frontend reads ../../../backend/openapi.json) and a copy is kept in evidence.",
+    "Searching for the displayed brand name (MEMORIES) does not match articles because the API searches the stored text (LUUMORY).",
+    "Hero collage frames are decorative placeholders (aria-hidden) until real photography exists.",
+    "The newsletter opt-in checkbox is checked by default as in the prototype; its value is not used because nothing is submitted.",
+    "The gap between the final CTA and the footer is the site footer's own top margin, shared by every page.",
+    "The page does not list saved articles; the prototype's `Đã lưu` counter belongs to its excluded header.",
+    "The response body of the original failing run was not kept, so which local process answered it is unknown; the same failure was reproduced with listeners placed on 127.0.0.1."
+  ],
+  "validation_commands": [
+    {
+      "repo": "backend",
+      "command": "npm run lint",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/backend-content-api/lint.log"
+    },
+    {
+      "repo": "backend",
+      "command": "npm run typecheck",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/backend-content-api/typecheck.log"
+    },
+    {
+      "repo": "backend",
+      "command": "npm run test",
+      "result": "passed (93 suites, 592 tests)",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/backend-content-api/test.log"
+    },
+    {
+      "repo": "backend",
+      "command": "npm run build",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/backend-content-api/build.log"
+    },
+    {
+      "repo": "backend",
+      "command": "npm run test:architecture",
+      "result": "passed (no dependency violations)",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/backend-content-api/test-architecture.log"
+    },
+    {
+      "repo": "backend",
+      "command": "npm run export:openapi",
+      "result": "passed (content paths present)",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/backend-content-api/export-openapi.log"
+    },
+    {
+      "repo": "backend",
+      "command": "npm run migration:run (empty DB, after reverting all 8)",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/backend-content-api/migration-run-A.log"
+    },
+    {
+      "repo": "backend",
+      "command": "npm run migration:revert",
+      "result": "passed (CreateContentSchema reverted, content schema dropped)",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/backend-content-api/migration-revert-B.log"
+    },
+    {
+      "repo": "backend",
+      "command": "npm run migration:run",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/backend-content-api/migration-run-C.log"
+    },
+    {
+      "repo": "backend",
+      "command": "npm run db:seed (x2)",
+      "result": "passed; counts 13/6/8/13/20/8/3/4/8 unchanged",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/backend-content-api/lifecycle-summary.txt"
+    },
+    {
+      "repo": "backend",
+      "command": "npm run test:e2e",
+      "result": "passed (22 suites, 196 tests)",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/backend-content-api/e2e-full.log"
+    },
+    {
+      "repo": "backend",
+      "command": "skill checkers: check_port_bindings, check_module_wiring, check_openapi_contract, check_invariant_matrix",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/backend-content-api/skill-checks.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "node smoke.mjs of this slice (Playwright, production build, real seeded API; 1440x900, 768x1024, 375x812)",
+      "result": "passed: 77 checks, rerun in attempt 10",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/frontend-sections-save-newsletter/smoke.log, ai/tasks/MEMORIES-0013/evidence/frontend-sections-save-newsletter/browser/"
+    },
+    {
+      "repo": "frontend",
+      "command": "node smoke.mjs of frontend-discovery-and-filters (rerun on current source)",
+      "result": "passed: 54 checks, rerun in attempt 10",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/frontend-discovery-and-filters/smoke.log"
+    },
+    {
+      "repo": "backend",
+      "command": "final slice: npm run lint; typecheck; build; test:architecture; export:openapi",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/summary-backend-static.txt, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/lint-backend.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/typecheck-backend.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/build-backend.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/architecture-backend.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/export-openapi.log"
+    },
+    {
+      "repo": "backend",
+      "command": "final slice: npm run test",
+      "result": "passed (93 suites, 592 tests)",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/test-backend.log"
+    },
+    {
+      "repo": "backend",
+      "command": "final slice: migration lifecycle from an empty database, twice, with db:seed x2 on the second pass",
+      "result": "passed; seed counts 13/6/8/13/20/8/3/4/8 unchanged after reseeding",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/summary-backend-db.txt, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/migration-2-run-empty.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/migration-5-revert-last.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/migration-7-run.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/migration-9-seed-again.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/migration-show.log"
+    },
+    {
+      "repo": "backend",
+      "command": "final slice: npm run test:e2e (content suite after pass 1, full suite after pass 2)",
+      "result": "passed (content 41 tests; full 22 suites, 196 tests)",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/migration-4-content-e2e.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/e2e-full.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "final slice: npm run lint; npm run typecheck (all workspaces, two groups)",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/summary-frontend-static.txt, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/lint-public-web.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/lint-rest.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/typecheck-public-web.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/typecheck-rest.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "final slice: npm run test (all workspaces; public-web as 2 shards)",
+      "result": "passed: 656 tests (public-web 236 + 250, other workspaces 170), rerun in attempt 10. The first run of attempt 10 failed one card-editor test (editor-view.spec.tsx, \"superseded by a later edit\"): it needs a click within a real 250 ms save delay and the host was loaded. This task does not touch that code; the test passed 6/6 alone and the full rerun passed.",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/summary-frontend-test.txt, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/test-public-web-shard1.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/test-public-web-shard2.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/test-rest.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "final slice: npm run build (all workspaces, two groups)",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/summary-frontend-build.txt, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/build-public-web.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/build-rest.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "final slice: regenerate API types from backend/openapi.json, format with Prettier, diff with the schema.d.ts in the worktree",
+      "result": "passed (identical). The first run failed because it compared unformatted output; the check was corrected, not the source.",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/api-types-drift.log"
+    },
+    {
+      "repo": "backend",
+      "command": "final slice: all skill checkers (both repositories)",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/skill-checks.log"
+    },
+    {
+      "repo": "backend",
+      "command": "validation attempt 3 fix: auth-flow e2e with other listeners on 127.0.0.1, original spec (HEAD) then fixed spec",
+      "result": "reproduced and fixed: original spec run from a temporary copy: 4 of 34 failed with an unexpected 401, including the test in the fix request; fixed: all 34 passed (the log also holds 5 oauth-flow tests matched by the name filter), 0 requests answered by another listener",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/port-collision/auth-flow-before.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/port-collision/auth-flow-after.log"
+    },
+    {
+      "repo": "backend",
+      "command": "validation attempt 3 fix: npm run test:e2e, normally and with 59 other listeners on 127.0.0.1",
+      "result": "passed both times (22 suites, 196 tests); 0 requests answered by another listener",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/e2e-full.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/e2e-full-with-decoys.log, ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/port-collision/decoys-e2e-full.txt"
+    },
+    {
+      "repo": "frontend",
+      "command": "next start + curl route smoke",
+      "result": "passed",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/route-smoke.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "node evidence/fidelity/capture.mjs (prototype vs production build on the real API)",
+      "result": "passed: 66/66 entries, threshold 0.25; a blank image of every area and the two old tablet layouts (0.534, 0.458) are rejected",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/fidelity/capture.log, ai/tasks/MEMORIES-0013/evidence/fidelity/measurements.json, ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json"
+    },
+    {
+      "repo": "frontend",
+      "command": "check_fidelity_matrix.py fidelity-matrix.json --root evidence, without and with --require-all-passed",
+      "result": "passed (66 entries, both modes)",
+      "evidence": "ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/skill-checks.log"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion": "slice:backend-content-api",
+      "status": "passed",
+      "evidence": "AC1: migration 1798004757261-CreateContentSchema (schema-prefixed PK/UQ/CK/FK/IDX names, unique slugs, full down) passes empty-DB run/revert/run (migration-run-A, migration-revert-B, migration-run-C logs); seed via SeedContentUseCase registered in apps/cli seed.command.ts creates FEATURED + 12 ARTICLES, 6 CATS, 8 INTENTS, 8 WISHES, 3 STORIES, 4 GUIDES, 8 SUGGESTIONS verbatim (content-seed-data.spec.ts; e2e 'seed converges' asserts counts unchanged after 3 runs). AC2: GET /api/v1/content/stories/overview and GET /api/v1/content/articles public; e2e content.e2e-spec.ts (41 tests, real Postgres) covers overview blocks, default list, pagination, category, need, accent/case-insensitive search, combined filters, empty, 9 invalid inputs with errorCode, drafts/featured exclusion, featured DB invariant, aggregate replacement rollback/concurrency, FK and CHECK constraints (evidence/content-invariant-matrix.json); unit tests in libs/modules/content/test (filters, search normalization, pagination, mapping, SQL predicates); openapi-contract.e2e-spec.ts + check_openapi_contract PASSED; openapi.json exported. Evidence: ai/tasks/MEMORIES-0013/evidence/backend-content-api/, provenance.json."
+    },
+    {
+      "criterion": "slice:frontend-route-shell-and-api",
+      "status": "passed",
+      "evidence": "AC3: app/(marketing)/chuyen-de-nho/page.tsx renders inside the site layout with exactly one header, footer and h1; MAIN_NAV and FOOTER_LINK_GROUPS use PUBLIC_ROUTES.stories without disabled, and the header link has aria-current=\"page\"; branded title/description/canonical/OG and sitemap entry; breadcrumb \"Trang chủ / Chuyện để nhớ\"; no LUUMORY in the HTML (test/stories-page.spec.tsx and production-build route-smoke.log). createContentApi on generated types (content-client.spec.ts: endpoints, query, AbortSignal). useStoriesOverview/useStoryArticles provider-backed tests: endpoint, 7 then +5 without gaps, 7-item boundary, trimmed/blank filters, previous data kept on filter change. Mapper tests: \"6 phút đọc\", \"02.08.2026\", brand replacement, storyPath links. Unbuilt detail links return the site not-found page (route-smoke.log). Logs: ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/ (rerun on current source), provenance.json."
+    },
+    {
+      "criterion": "slice:frontend-discovery-and-filters",
+      "status": "passed",
+      "evidence": "AC4. test/stories-discovery.spec.tsx (23 provider-backed tests, fetch stub with backend filter/page semantics): hero copy and both CTAs; featured story with named placeholder, meta and save toggle; need on/off with aria-pressed, scroll and reduced motion; category tabs; shared URL, Back and unknown slug; debounce to one request and one history entry; suggestions by mouse and keyboard, Escape, outside click, clear; combined filters + chip reset; card rows 2-3-1-rest and card content; load more 7 -> 12 -> 13 with skeleton, hidden when exhausted, focus moved; first page again after returning to an expanded filter; stale load-more dropped; load-more error + retry; first-load skeleton / error / retry / empty kept distinct; background refresh error keeps content; overview failure isolated. smoke.log: 54 checks pass in Chromium at 1440x900 and 375x812 against the real seeded API, including no horizontal overflow, sticky-bar scroll offset, unaccented search, API failure and retry. Screenshots with prototype references: browser/. Loading, empty, error and success states covered; unauthorized does not apply (public endpoints). Current lint/typecheck/test/build logs: ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/. Measured fidelity: ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json. Dir: ai/tasks/MEMORIES-0013/evidence/frontend-discovery-and-filters/, provenance.json."
+    },
+    {
+      "criterion": "slice:frontend-sections-save-newsletter",
+      "status": "passed",
+      "evidence": "AC5: test/stories-sections.spec.tsx (17 provider-backed tests) covers save/unsave with both toasts, restore on the next visit, 3 kinds of corrupt storage, blocked and full storage, other-tab saves, server render unaffected by storage; newsletter rejects 4 invalid inputs with the prototype message, aria-invalid, description and focus; a valid submit disables the button, makes no request and shows the honest notice with CONTACT links. packages/validation/test/newsletter.spec.ts. AC6: all sections in prototype order, 8 wishes / 3 customer stories / 4 guides from the real API, DIY, quote and stamp; CTAs reach /tao-thiep and /qua-ky-niem (HTTP 200); content links use storyPath (site not-found page, as decided). AC7: smoke.log has no horizontal overflow at 375, 768 and 1440px, reduced motion shows everything at once, normal motion reveals every section on scroll, no page or hydration errors, toast clears the bottom nav; measured against the prototype at 375x812, 768x1024 and 1440x900: ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json, 66/66 entries passed, check_fidelity_matrix.py --require-all-passed PASSED. Loading, error, empty and success states tested; unauthorized does not apply (public endpoints). ai/tasks/MEMORIES-0013/evidence/frontend-sections-save-newsletter/, provenance.json."
+    },
+    {
+      "criterion": "slice:cross-repo-verification",
+      "status": "passed",
+      "evidence": "Current-state facts: [implementation-attempt: 10] [implementation-cycle: 1] [change-cycle: 0] [acceptance-state: pending] [integration-state: feature_worktree_only] [head-revision: 4a9f897b9919103fd7f8d456da3e928e4f105b6e] [unit-tests: 93 suites / 592 tests] [provenance-inventory: 115 inputs / 226 artifacts]. Head revision, integration state and unit tests refer to backend. The unit count comes from cross-repo-verification/test-backend.log, recorded in attempt 8; backend source is unchanged since (all backend provenance hashes match). AC8. Frontend provider-backed tests (renderWithProviders + fetch stub) cover each listed behaviour: stories-discovery.spec.tsx - overview render, category filter, need on/off, search + suggestions + clear, combined filters + reset, load more + skeleton + exhausted, empty, API error + retry, URL query and Back; stories-sections.spec.tsx - save/unsave + toast + corrupt/blocked/full localStorage, newsletter validation + honest response, all sections; stories-page.spec.tsx - nav/route constants, metadata, mappers, query hooks. Backend: unit specs in libs/modules/content/test and content.e2e-spec.ts (41 tests, real migrations on isolated Postgres) cover overview, default list, category, need, search, combined, empty, pagination, invalid input and unpublished articles. Rerun on current source in this slice: lint, typecheck, test, build pass in both repositories (backend 592 unit + 196 e2e tests, frontend 656 tests), plus architecture, OpenAPI export, migration lifecycle, seed, API type drift and skill checkers. knowledge_updates holds 8 directly applicable entries. ai/tasks/MEMORIES-0013/evidence/cross-repo-verification/, ai/tasks/MEMORIES-0013/evidence/provenance.json. Validation attempt 3 fix: backend lint, typecheck, 592 unit tests, build, architecture, OpenAPI export, migration/seed lifecycle and e2e 196/196 rerun on the current source. Review finding missing-fidelity-matrix: ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json (66 entries, both checker modes PASSED). It led to frontend fixes in featured-story.tsx, story-diy.tsx, story-newsletter.tsx and section-heading.tsx; frontend lint, typecheck, 656 tests, build, API type drift, route smoke and both browser smokes (77 + 54 checks) were rerun afterwards."
+    }
+  ],
+  "knowledge_updates": [
+    {
+      "target": "ai/repos/backend/api-rules.md",
+      "type": "append",
+      "summary": "Public content API contract for Chuyện để nhớ",
+      "content": "\n## Public content API (`content` module, Chuyện để nhớ)\n\n- `GET /api/v1/content/stories/overview` (public): `{ featured: Article | null, categories[{slug,label}], needs[{slug,title,description}], wishes[{slug,occasion,opener}], customerStories[{slug,occasion,readMinutes,title,body,imageUrl,imageAlt}], guides[{slug,number,title,excerpt,readMinutes}], searchSuggestions: string[] }`, every collection in display order. Statuses 200, 429.\n- `GET /api/v1/content/articles?category&need&search&page&pageSize` (public; `pageSize` default 7, max 50; `search` max 100 chars): published, non-featured articles ordered `publishedOn DESC, slug ASC`; filters combine with AND; search is case- and Vietnamese-accent-insensitive substring over title + excerpt + display topic + need titles. Response `{items, total, page, pageSize, totalPages}` (`totalPages >= 1`). Statuses 200, 400, 429.\n- Article shape: `{slug, topicLabel, title, excerpt, readMinutes, publishedOn (YYYY-MM-DD), imageUrl|null, imageAlt|null, categories: slug[], needs: slug[]}`; only slugs are exposed, never internal ids.\n- 400 `errorCode`: malformed query -> `http_exception`; unknown slug -> `content_category_not_found` / `content_need_not_found`.\n"
+    },
+    {
+      "target": "ai/repos/backend/database-rules.md",
+      "type": "append",
+      "summary": "Schema content ownership and invariants",
+      "content": "\n## Schema `content`\n\n- Module `content` owns schema `content` (migration `CreateContentSchema`): `categories`, `needs`, `articles`, join tables `article_categories`/`article_needs` (composite PK, `UNIQUE (article_id, position)`, FK cascade to article, restrict to category/need), `wish_prompts`, `customer_stories`, `guides` (unique `number`), `search_suggestions` (unique `label`). Every slug is unique and CHECKed kebab-case.\n- At most one published featured article: partial unique index `UQ_content_articles_single_published_featured` on `(is_featured) WHERE is_featured AND status = 'PUBLISHED'`; status is `DRAFT|PUBLISHED`.\n- Accent-insensitive search uses the stored `articles.search_text`, built by the domain `normalizeSearchText` (NFD mark strip, `đ`->`d`, lower-case, collapsed whitespace) on every save; the query term is normalized the same way and matched with `strpos` (no `unaccent` extension).\n- Seed (`SeedContentUseCase`, run by `npm run db:seed`) upserts by natural key with `INSERT ... ON CONFLICT ... DO UPDATE` inside one `UnitOfWork` transaction and replaces article links, so re-runs converge without duplicates. Dates are `date` columns rendered with `to_char(..., 'YYYY-MM-DD')` to avoid node-postgres local-time conversion.\n"
+    },
+    {
+      "target": "ai/repos/frontend/api-client-rules.md",
+      "type": "append",
+      "summary": "Content API client, story hooks and link helper",
+      "content": "\n## Content API (Chuyện để nhớ, route `/chuyen-de-nho`)\n\n- `createContentApi` (`packages/api-client/src/content-client.ts`) wraps `GET /content/stories/overview` and `GET /content/articles`. In `apps/public-web`, use `useStoriesOverview()` and `useStoryArticles({ category, need, search })` from `lib/queries`; both return view models mapped by `lib/api/map-story.ts` (read time `N phút đọc`, date `dd.MM.yyyy`, stored brand name replaced by `BRAND.name`).\n- `useStoryArticles` is an infinite query exposing 7 items, then 5 more per `fetchNextPage()`. Because the API only has `page`/`pageSize`, the first request is `page=1&pageSize=10` and later ones are `page=3,4,…&pageSize=5`; surplus items stay hidden until the next step. Use the hook's `hasNextPage`, not the API `totalPages`.\n- Build every article, wish, customer-story and guide link with `storyPath(slug)` (`lib/routes.ts`). Until the detail route exists these URLs show the site `not-found` page.\n- The list always restarts at the first page when a filter changes: `useStoryArticles` removes the replaced filter's cached pages. An infinite query otherwise restores every page loaded earlier for that filter.\n- The page's filters live in the URL: `?chu-de=<category slug>&nhu-cau=<need slug>&q=<text>` (`lib/story-filters.ts`, `useStoryFilters`). Category and need are mutually exclusive; search combines with either. Link to a preset category with `storyCategoryPath(slug)`.\n- Render `storyPath` links with `components/stories/story-link.tsx` (`StoryLink`), which disables prefetching while the detail route does not exist.\n"
+    },
+    {
+      "target": "ai/repos/frontend/ui-rules.md",
+      "type": "append",
+      "summary": "Device-local saved lists, toaster placement, editorial headings, unfinished features",
+      "content": "\n## Ghi chú: lưu local, toast và tính năng chưa có backend (MEMORIES-0013)\n\n- Bài viết đã lưu nằm trong `localStorage` key `memories-saved-stories` (mảng slug) qua `useSavedStories()` (`apps/public-web/lib/hooks/use-saved-stories.ts`). Quy ước cho danh sách lưu trên thiết bị: đọc trong effect sau khi mount để không gây hydration mismatch; dữ liệu hỏng coi như rỗng; mỗi lần ghi bắt đầu từ giá trị đang có trong storage và lắng nghe event `storage` để tab khác không bị ghi đè; khi storage bị chặn hoặc đầy thì vẫn chạy trong lần truy cập và toast phải nói rõ điều đó.\n- `Toaster` của public-web nằm ở `components/toaster.tsx`; viewport được đặt phía trên `MobileBottomNav` ở dưới breakpoint `lg`. Test cần kiểm tra toast thì render `<Toaster />` thật cạnh component; toast store là global nên toast của test trước có thể còn hiển thị.\n- `SectionHeading` có `variant=\"editorial\"` (tối đa 38px, weight 500; mô tả 0.95rem, line-height 1.8) cho trang kiểu bài viết; mặc định không đổi.\n- Form cho tính năng chưa có backend (ví dụ `StoryNewsletter`) vẫn validate đầy đủ, nhưng không giả lập gửi hay thành công: nói rõ dữ liệu chưa được lưu và đưa kênh liên hệ thật từ `CONTACT`.\n"
+    },
+    {
+      "target": "ai/repos/backend/source-map.md",
+      "type": "append",
+      "summary": "Source map of the content module",
+      "content": "\n## Module `content` (Chuyện để nhớ)\n\n- API: `libs/modules/content/src/presentation/http/content.controller.ts` (`GET /content/stories/overview`, `GET /content/articles`), query DTO `list-articles.dto.ts`, response DTO `content-response.dto.ts`.\n- Use case: `libs/modules/content/src/application/use-cases/{get-stories-overview,list-articles,seed-content}.use-case.ts`; nội dung seed `application/seed/content-seed-data.ts`, chạy qua `npm run db:seed` (`apps/cli/src/commands/seed.command.ts`).\n- Domain: `src/domain/article/` (entity + repository port), `src/domain/catalog/content-catalog.repository.ts` (các danh mục còn lại), `src/domain/search-text.ts` (chuẩn hóa tìm kiếm không dấu), `src/domain/content-errors.ts` (`errorCode`).\n- Persistence: `src/infrastructure/persistence/article/typeorm-article.repository.ts`, `src/infrastructure/persistence/content-catalog/typeorm-content-catalog.repository.ts`; migration `libs/platform/database/src/migrations/1798004757261-CreateContentSchema.ts`.\n- Test: unit `libs/modules/content/test/*.spec.ts`; e2e `apps/api/test/content.e2e-spec.ts`.\n"
+    },
+    {
+      "target": "ai/repos/frontend/source-map.md",
+      "type": "append",
+      "summary": "Source map of the Chuyện để nhớ page",
+      "content": "\n## Chuyện để nhớ (`/chuyen-de-nho`)\n\n- Route: `apps/public-web/app/(marketing)/chuyen-de-nho/page.tsx` (`PUBLIC_ROUTES.stories`). Trang chi tiết `/chuyen-de-nho/<slug>` chưa có; mọi link nội dung đi qua `storyPath(slug)` và hiện dẫn tới trang `not-found` của site.\n- API: `createContentApi` (`packages/api-client/src/content-client.ts`); hook `lib/queries/use-stories-overview.ts`, `lib/queries/use-story-articles.ts`; mapper `lib/api/map-story.ts`; kiểu view model `lib/types/story.ts`.\n- State: bộ lọc trên URL `lib/hooks/use-story-filters.ts` + `lib/story-filters.ts`; bài đã lưu `lib/hooks/use-saved-stories.ts`.\n- UI: `components/stories/`. `StoriesDiscovery` sở hữu bài nổi bật, intent, tìm kiếm, danh sách và thông báo lỗi/thử lại của overview; `StoriesInspiration` (lời chúc, câu chuyện khách hàng, tự làm quà, hướng dẫn) dùng chung request overview đó. `StoriesHero`, `StoryQuote`, `StoryNewsletter`, `StoriesCta` không phụ thuộc API.\n- Test: `apps/public-web/test/stories-{page,discovery,sections}.spec.tsx`, fixture `test/utils/story-fixtures.ts`.\n"
+    },
+    {
+      "target": "ai/repos/backend/testing.md",
+      "type": "append",
+      "summary": "HTTP test suites must hold one 127.0.0.1 port",
+      "content": "\n## Suite HTTP dùng `supertest`\n\nTrong `beforeAll`, gọi `await app.listen(0, '127.0.0.1')` thay cho `await app.init()` (`listen` đã bao gồm `init`), áp dụng cho mọi app được truyền vào `request(app.getHttpServer())`. Nếu app chưa listen, `supertest` mở một cổng mới trên `::` cho từng request nhưng lại kết nối tới `127.0.0.1`; trên macOS, tiến trình khác đang giữ `127.0.0.1` ở đúng cổng đó sẽ trả lời thay và test fail ngẫu nhiên với status lạ (ví dụ 401). App không nhận HTTP request (ví dụ worker) vẫn dùng `app.init()`.\n"
+    },
+    {
+      "target": "ai/repos/frontend/testing.md",
+      "type": "append",
+      "summary": "Fidelity comparison must be able to reject wrong and blank layouts",
+      "content": "\n## Ghi chú: so sánh fidelity phải loại được layout sai và vùng trống (MEMORIES-0013)\n\n- Dung sai 40/kênh của `image-diff.mjs` (MEMORIES-0010/0012) lớn hơn khoảng cách giữa các màu nền của site (page `#F7F1E7`, card `#FFFDFC`, khung ảnh `#EFE2CF`, chênh tối đa 45 ở một kênh), nên có thể bỏ qua card hoặc khung ảnh bị thiếu. Với trang nền sáng dùng `ai/tasks/MEMORIES-0013/evidence/fidelity/tool/section-diff.mjs`: lưới 24x16, dung sai 12; vùng chỉ có chữ dùng lưới 6x4, dung sai 8.\n- So sánh từng section, không so cả trang dài: trên trang cao gần 10.000px một ô lưới che mất cả một hàng nội dung. Giới hạn thêm chênh lệch chiều cao vì lưới tự co theo ảnh.\n- Mỗi vùng cần đối chứng âm: ảnh chỉ có màu nền phải vượt ngưỡng. Nếu không, vùng đó quá thưa để kết luận và phải crop sát nội dung hơn.\n- Luôn đo cả 768px: layout dùng `flex-wrap`/`auto-fit` trong prototype có thể xếp khác breakpoint `lg` của app dù 375px và 1440px đều khớp.\n- Ẩn `nav[aria-label=\"Điều hướng dưới\"]` khi chụp full-page, vì thanh cố định có thể che nội dung.\n"
+    }
+  ]
+}

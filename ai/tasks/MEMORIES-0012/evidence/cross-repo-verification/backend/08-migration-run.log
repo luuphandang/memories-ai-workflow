@@ -1,0 +1,683 @@
+$ npm run migration:run
+npm notice run @memories/backend@0.1.0 migration:run
+npm notice run typeorm-ts-node-commonjs migration:run -d libs/platform/database/src/data-source.ts
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = 'public' AND "table_name" = 'migrations'
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+0 migrations are already loaded in the database.
+8 migrations were found in the source code.
+8 migrations are new migrations must be executed.
+query: START TRANSACTION
+query: CREATE SCHEMA IF NOT EXISTS "media"
+query: 
+      CREATE TYPE "media"."assets_status_enum" AS ENUM ('pending', 'processing', 'ready', 'failed')
+    
+query: 
+      CREATE TABLE "media"."assets" (
+        "id" uuid NOT NULL,
+        "owner_id" uuid NOT NULL,
+        "bucket" character varying NOT NULL,
+        "object_key" character varying NOT NULL,
+        "mime_type" character varying NOT NULL,
+        "size_bytes" bigint NOT NULL,
+        "status" "media"."assets_status_enum" NOT NULL DEFAULT 'pending',
+        "processed_object_key" character varying,
+        "failure_reason" character varying,
+        "current_job_id" character varying,
+        "confirmed_etag" character varying,
+        CONSTRAINT "PK_media_assets_id" PRIMARY KEY ("id")
+      )
+    
+query: 
+      CREATE INDEX "IDX_media_assets_owner_id" ON "media"."assets" ("owner_id")
+    
+query: INSERT INTO "migrations"("timestamp", "name") VALUES ($1, $2) -- PARAMETERS: [1786791535413,"CreateMediaSchema1786791535413"]
+Migration CreateMediaSchema1786791535413 has been executed successfully.
+query: CREATE SCHEMA IF NOT EXISTS "background_jobs"
+query: 
+      CREATE TABLE "background_jobs"."outbox_messages" (
+        "id" uuid NOT NULL,
+        "job_name" character varying NOT NULL,
+        "job_id" character varying NOT NULL,
+        "payload" jsonb NOT NULL,
+        "published_at" timestamptz,
+        "attempts" integer NOT NULL DEFAULT 0,
+        "last_error" character varying,
+        "correlation_id" character varying,
+        "actor_id" character varying,
+        "created_at" timestamptz NOT NULL DEFAULT now(),
+        CONSTRAINT "PK_background_jobs_outbox_messages_id" PRIMARY KEY ("id")
+      )
+    
+query: 
+      CREATE INDEX "IDX_background_jobs_outbox_messages_unpublished" ON "background_jobs"."outbox_messages" ("published_at")
+    
+query: INSERT INTO "migrations"("timestamp", "name") VALUES ($1, $2) -- PARAMETERS: [1786791535414,"CreateBackgroundJobsSchema1786791535414"]
+Migration CreateBackgroundJobsSchema1786791535414 has been executed successfully.
+query: CREATE SCHEMA IF NOT EXISTS "identity"
+query: 
+      CREATE TYPE "identity"."accounts_status_enum" AS ENUM ('ACTIVE', 'INACTIVE', 'LOCKED')
+    
+query: 
+      CREATE TABLE "identity"."accounts" (
+        "id" uuid NOT NULL,
+        "status" "identity"."accounts_status_enum" NOT NULL DEFAULT 'ACTIVE',
+        "token_version" integer NOT NULL DEFAULT 0,
+        "created_by" uuid,
+        "created_at" timestamptz NOT NULL,
+        "updated_by" uuid,
+        "updated_at" timestamptz NOT NULL,
+        "deleted_by" uuid,
+        "deleted_at" timestamptz,
+        CONSTRAINT "PK_identity_accounts_id" PRIMARY KEY ("id")
+      )
+    
+query: CREATE INDEX "IDX_identity_accounts_status" ON "identity"."accounts" ("status")
+query: CREATE INDEX "IDX_identity_accounts_deleted_at" ON "identity"."accounts" ("deleted_at")
+query: 
+      CREATE TYPE "identity"."auth_identities_provider_enum" AS ENUM ('LOCAL', 'GOOGLE', 'APPLE', 'FACEBOOK')
+    
+query: 
+      CREATE TABLE "identity"."auth_identities" (
+        "id" uuid NOT NULL,
+        "account_id" uuid NOT NULL,
+        "provider" "identity"."auth_identities_provider_enum" NOT NULL,
+        "identifier" character varying,
+        "provider_subject" character varying,
+        "password_hash" character varying,
+        "verified_at" timestamptz,
+        "created_by" uuid,
+        "created_at" timestamptz NOT NULL,
+        "updated_by" uuid,
+        "updated_at" timestamptz NOT NULL,
+        "deleted_by" uuid,
+        "deleted_at" timestamptz,
+        CONSTRAINT "PK_identity_auth_identities_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_identity_auth_identities_account_id" FOREIGN KEY ("account_id")
+          REFERENCES "identity"."accounts" ("id") ON DELETE CASCADE
+      )
+    
+query: CREATE INDEX "IDX_identity_auth_identities_account_id" ON "identity"."auth_identities" ("account_id")
+query: CREATE INDEX "IDX_identity_auth_identities_deleted_at" ON "identity"."auth_identities" ("deleted_at")
+query: 
+      CREATE UNIQUE INDEX "UQ_identity_auth_identities_provider_identifier"
+      ON "identity"."auth_identities" ("provider", "identifier")
+      WHERE "deleted_at" IS NULL AND "identifier" IS NOT NULL
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_identity_auth_identities_provider_subject"
+      ON "identity"."auth_identities" ("provider", "provider_subject")
+      WHERE "deleted_at" IS NULL AND "provider_subject" IS NOT NULL
+    
+query: 
+      CREATE TYPE "identity"."refresh_sessions_portal_enum" AS ENUM ('PUBLIC', 'ADMIN')
+    
+query: 
+      CREATE TABLE "identity"."refresh_sessions" (
+        "id" uuid NOT NULL,
+        "account_id" uuid NOT NULL,
+        "portal" "identity"."refresh_sessions_portal_enum" NOT NULL,
+        "auth_provider" character varying NOT NULL,
+        "ip_address" character varying,
+        "user_agent" character varying,
+        "issued_at" timestamptz NOT NULL,
+        "expires_at" timestamptz NOT NULL,
+        "revoked_at" timestamptz,
+        "replaced_by_session_id" uuid,
+        CONSTRAINT "PK_identity_refresh_sessions_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_identity_refresh_sessions_account_id" FOREIGN KEY ("account_id")
+          REFERENCES "identity"."accounts" ("id") ON DELETE CASCADE
+      )
+    
+query: CREATE INDEX "IDX_identity_refresh_sessions_account_id" ON "identity"."refresh_sessions" ("account_id")
+query: 
+      CREATE TABLE "identity"."roles" (
+        "id" uuid NOT NULL,
+        "code" character varying NOT NULL,
+        "name" character varying NOT NULL,
+        "created_by" uuid,
+        "created_at" timestamptz NOT NULL,
+        "updated_by" uuid,
+        "updated_at" timestamptz NOT NULL,
+        "deleted_by" uuid,
+        "deleted_at" timestamptz,
+        CONSTRAINT "PK_identity_roles_id" PRIMARY KEY ("id")
+      )
+    
+query: CREATE UNIQUE INDEX "UQ_identity_roles_code" ON "identity"."roles" ("code")
+query: CREATE INDEX "IDX_identity_roles_deleted_at" ON "identity"."roles" ("deleted_at")
+query: 
+      CREATE TABLE "identity"."permissions" (
+        "id" uuid NOT NULL,
+        "code" character varying NOT NULL,
+        "description" character varying NOT NULL,
+        "created_by" uuid,
+        "created_at" timestamptz NOT NULL,
+        "updated_by" uuid,
+        "updated_at" timestamptz NOT NULL,
+        "deleted_by" uuid,
+        "deleted_at" timestamptz,
+        CONSTRAINT "PK_identity_permissions_id" PRIMARY KEY ("id")
+      )
+    
+query: CREATE UNIQUE INDEX "UQ_identity_permissions_code" ON "identity"."permissions" ("code")
+query: CREATE INDEX "IDX_identity_permissions_deleted_at" ON "identity"."permissions" ("deleted_at")
+query: 
+      CREATE TABLE "identity"."account_roles" (
+        "account_id" uuid NOT NULL,
+        "role_id" uuid NOT NULL,
+        "created_by" uuid,
+        "created_at" timestamptz NOT NULL,
+        CONSTRAINT "PK_identity_account_roles" PRIMARY KEY ("account_id", "role_id"),
+        CONSTRAINT "FK_identity_account_roles_account_id" FOREIGN KEY ("account_id")
+          REFERENCES "identity"."accounts" ("id") ON DELETE CASCADE,
+        CONSTRAINT "FK_identity_account_roles_role_id" FOREIGN KEY ("role_id")
+          REFERENCES "identity"."roles" ("id") ON DELETE CASCADE
+      )
+    
+query: 
+      CREATE TABLE "identity"."role_permissions" (
+        "role_id" uuid NOT NULL,
+        "permission_id" uuid NOT NULL,
+        "created_by" uuid,
+        "created_at" timestamptz NOT NULL,
+        CONSTRAINT "PK_identity_role_permissions" PRIMARY KEY ("role_id", "permission_id"),
+        CONSTRAINT "FK_identity_role_permissions_role_id" FOREIGN KEY ("role_id")
+          REFERENCES "identity"."roles" ("id") ON DELETE CASCADE,
+        CONSTRAINT "FK_identity_role_permissions_permission_id" FOREIGN KEY ("permission_id")
+          REFERENCES "identity"."permissions" ("id") ON DELETE CASCADE
+      )
+    
+query: INSERT INTO "migrations"("timestamp", "name") VALUES ($1, $2) -- PARAMETERS: [1786791535415,"CreateIdentityAccessSchema1786791535415"]
+Migration CreateIdentityAccessSchema1786791535415 has been executed successfully.
+query: CREATE SCHEMA IF NOT EXISTS "profile"
+query: 
+      CREATE TABLE "profile"."user_profiles" (
+        "id" uuid NOT NULL,
+        "account_id" uuid NOT NULL,
+        "full_name" character varying NOT NULL,
+        "email" character varying,
+        "avatar_id" uuid,
+        "date_of_birth" date,
+        "address" character varying,
+        "created_by" uuid,
+        "created_at" timestamptz NOT NULL,
+        "updated_by" uuid,
+        "updated_at" timestamptz NOT NULL,
+        "deleted_by" uuid,
+        "deleted_at" timestamptz,
+        CONSTRAINT "PK_profile_user_profiles_id" PRIMARY KEY ("id")
+      )
+    
+query: CREATE INDEX "IDX_profile_user_profiles_deleted_at" ON "profile"."user_profiles" ("deleted_at")
+query: 
+      CREATE UNIQUE INDEX "UQ_profile_user_profiles_account_id"
+      ON "profile"."user_profiles" ("account_id")
+      WHERE "deleted_at" IS NULL
+    
+query: 
+      CREATE INDEX "IDX_profile_user_profiles_full_name" ON "profile"."user_profiles" ("full_name")
+    
+query: 
+      CREATE INDEX "IDX_profile_user_profiles_email" ON "profile"."user_profiles" ("email")
+    
+query: INSERT INTO "migrations"("timestamp", "name") VALUES ($1, $2) -- PARAMETERS: [1786791535416,"CreateUserProfilesSchema1786791535416"]
+Migration CreateUserProfilesSchema1786791535416 has been executed successfully.
+query: CREATE SCHEMA IF NOT EXISTS "catalog"
+query: 
+      CREATE TABLE "catalog"."catalog_terms" (
+        "id" uuid NOT NULL,
+        "catalog_type" character varying NOT NULL,
+        "code" character varying NOT NULL,
+        "name" character varying NOT NULL,
+        "status" character varying NOT NULL,
+        "sort_order" integer NOT NULL DEFAULT 0,
+        "parent_id" uuid,
+        "swatch_hex" character varying(7),
+        "created_at" timestamptz NOT NULL,
+        "updated_at" timestamptz NOT NULL,
+        CONSTRAINT "PK_catalog_catalog_terms_id" PRIMARY KEY ("id"),
+        CONSTRAINT "CK_catalog_catalog_terms_status" CHECK ("status" IN ('ACTIVE', 'INACTIVE')),
+        CONSTRAINT "CK_catalog_catalog_terms_no_self_parent" CHECK ("parent_id" <> "id"),
+        CONSTRAINT "FK_catalog_catalog_terms_parent_id" FOREIGN KEY ("parent_id")
+          REFERENCES "catalog"."catalog_terms" ("id") ON DELETE RESTRICT
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_catalog_catalog_terms_type_code"
+      ON "catalog"."catalog_terms" ("catalog_type", "code")
+    
+query: 
+      CREATE INDEX "IDX_catalog_catalog_terms_type_status_sort"
+      ON "catalog"."catalog_terms" ("catalog_type", "status", "sort_order")
+    
+query: 
+      CREATE INDEX "IDX_catalog_catalog_terms_parent_id" ON "catalog"."catalog_terms" ("parent_id")
+    
+query: 
+      CREATE OR REPLACE FUNCTION "catalog"."enforce_catalog_terms_hierarchy"()
+      RETURNS trigger AS $$
+      DECLARE
+        parent_type character varying;
+        cursor_id uuid;
+        depth integer := 0;
+        referencing_child_count integer;
+      BEGIN
+        IF TG_OP = 'UPDATE' AND NEW."catalog_type" IS DISTINCT FROM OLD."catalog_type" THEN
+          SELECT count(*) INTO referencing_child_count
+          FROM "catalog"."catalog_terms"
+          WHERE "parent_id" = NEW."id";
+
+          IF referencing_child_count > 0 THEN
+            RAISE EXCEPTION
+              'catalog_terms.catalog_type of % cannot change from % to % while % row(s) reference it via parent_id',
+              NEW."id", OLD."catalog_type", NEW."catalog_type", referencing_child_count;
+          END IF;
+        END IF;
+
+        IF NEW."parent_id" IS NULL THEN
+          RETURN NEW;
+        END IF;
+
+        IF NEW."catalog_type" <> 'PRODUCT_CATEGORY' THEN
+          RAISE EXCEPTION
+            'catalog_terms.parent_id may only be set on PRODUCT_CATEGORY rows; % is catalog_type %',
+            NEW."id", NEW."catalog_type";
+        END IF;
+
+        SELECT "catalog_type" INTO parent_type
+        FROM "catalog"."catalog_terms"
+        WHERE "id" = NEW."parent_id";
+
+        IF parent_type IS NULL THEN
+          RAISE EXCEPTION 'catalog_terms.parent_id % does not reference an existing row', NEW."parent_id";
+        END IF;
+
+        IF parent_type <> NEW."catalog_type" THEN
+          RAISE EXCEPTION
+            'catalog_terms.parent_id % has catalog_type % but row % has catalog_type %',
+            NEW."parent_id", parent_type, NEW."id", NEW."catalog_type";
+        END IF;
+
+        cursor_id := NEW."parent_id";
+        WHILE cursor_id IS NOT NULL LOOP
+          IF cursor_id = NEW."id" THEN
+            RAISE EXCEPTION 'catalog_terms hierarchy cycle detected: % is its own ancestor', NEW."id";
+          END IF;
+          depth := depth + 1;
+          IF depth > 1000 THEN
+            RAISE EXCEPTION
+              'catalog_terms hierarchy exceeds maximum depth (likely a pre-existing cycle) at %', NEW."id";
+          END IF;
+          SELECT "parent_id" INTO cursor_id FROM "catalog"."catalog_terms" WHERE "id" = cursor_id;
+        END LOOP;
+
+        RETURN NEW;
+      END;
+      $$ LANGUAGE plpgsql
+    
+query: 
+      CREATE TRIGGER "TRG_catalog_catalog_terms_hierarchy_guard"
+      BEFORE INSERT OR UPDATE OF "parent_id", "catalog_type" ON "catalog"."catalog_terms"
+      FOR EACH ROW EXECUTE FUNCTION "catalog"."enforce_catalog_terms_hierarchy"()
+    
+query: INSERT INTO "migrations"("timestamp", "name") VALUES ($1, $2) -- PARAMETERS: [1786791535417,"CreateCatalogSchema1786791535417"]
+Migration CreateCatalogSchema1786791535417 has been executed successfully.
+query: CREATE SCHEMA IF NOT EXISTS "card_catalog"
+query: 
+      CREATE TABLE "card_catalog"."card_templates" (
+        "id" uuid NOT NULL,
+        "code" character varying NOT NULL,
+        "name" character varying NOT NULL,
+        "description" character varying,
+        "access_tier" character varying NOT NULL,
+        "pages_count" integer,
+        "is_new" boolean NOT NULL DEFAULT false,
+        "usage_count" integer NOT NULL DEFAULT 0,
+        "like_count" integer NOT NULL DEFAULT 0,
+        "thumbnail_image_url" character varying,
+        "status" character varying NOT NULL,
+        "sort_order" integer NOT NULL DEFAULT 0,
+        "created_by" uuid,
+        "created_at" timestamptz NOT NULL,
+        "updated_by" uuid,
+        "updated_at" timestamptz NOT NULL,
+        "deleted_by" uuid,
+        "deleted_at" timestamptz,
+        CONSTRAINT "PK_card_catalog_card_templates_id" PRIMARY KEY ("id"),
+        CONSTRAINT "CK_card_catalog_card_templates_access_tier" CHECK ("access_tier" IN ('FREE', 'PREMIUM')),
+        CONSTRAINT "CK_card_catalog_card_templates_status" CHECK ("status" IN ('ACTIVE', 'INACTIVE')),
+        CONSTRAINT "CK_card_catalog_card_templates_counts" CHECK ("usage_count" >= 0 AND "like_count" >= 0)
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_card_catalog_card_templates_code"
+      ON "card_catalog"."card_templates" ("code") WHERE "deleted_at" IS NULL
+    
+query: 
+      CREATE INDEX "IDX_card_catalog_card_templates_status" ON "card_catalog"."card_templates" ("status")
+    
+query: 
+      CREATE INDEX "IDX_card_catalog_card_templates_deleted_at" ON "card_catalog"."card_templates" ("deleted_at")
+    
+query: 
+      CREATE TABLE "card_catalog"."card_template_catalog_terms" (
+        "id" uuid NOT NULL,
+        "card_template_id" uuid NOT NULL,
+        "catalog_term_id" uuid NOT NULL,
+        "is_primary" boolean NOT NULL DEFAULT false,
+        "weight" integer,
+        CONSTRAINT "PK_card_catalog_card_template_catalog_terms_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_card_catalog_card_template_catalog_terms_card_template_id"
+          FOREIGN KEY ("card_template_id") REFERENCES "card_catalog"."card_templates" ("id") ON DELETE CASCADE
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_card_catalog_card_template_catalog_terms_template_term"
+      ON "card_catalog"."card_template_catalog_terms" ("card_template_id", "catalog_term_id")
+    
+query: 
+      CREATE INDEX "IDX_card_catalog_card_template_catalog_terms_catalog_term_id"
+      ON "card_catalog"."card_template_catalog_terms" ("catalog_term_id")
+    
+query: INSERT INTO "migrations"("timestamp", "name") VALUES ($1, $2) -- PARAMETERS: [1786791535418,"CreateCardCatalogSchema1786791535418"]
+Migration CreateCardCatalogSchema1786791535418 has been executed successfully.
+query: CREATE SCHEMA IF NOT EXISTS "product_catalog"
+query: 
+      CREATE TABLE "product_catalog"."products" (
+        "id" uuid NOT NULL,
+        "code" character varying NOT NULL,
+        "name" character varying NOT NULL,
+        "description" character varying,
+        "rating_average" numeric(3,2),
+        "rating_count" integer NOT NULL DEFAULT 0,
+        "is_new" boolean NOT NULL DEFAULT false,
+        "image_url" character varying,
+        "status" character varying NOT NULL,
+        "sort_order" integer NOT NULL DEFAULT 0,
+        "created_by" uuid,
+        "created_at" timestamptz NOT NULL,
+        "updated_by" uuid,
+        "updated_at" timestamptz NOT NULL,
+        "deleted_by" uuid,
+        "deleted_at" timestamptz,
+        CONSTRAINT "PK_product_catalog_products_id" PRIMARY KEY ("id"),
+        CONSTRAINT "CK_product_catalog_products_status" CHECK ("status" IN ('ACTIVE', 'INACTIVE')),
+        CONSTRAINT "CK_product_catalog_products_rating_count" CHECK ("rating_count" >= 0),
+        CONSTRAINT "CK_product_catalog_products_rating_average_range"
+          CHECK ("rating_average" IS NULL OR ("rating_average" >= 0 AND "rating_average" <= 5)),
+        CONSTRAINT "CK_product_catalog_products_rating_average_requires_count"
+          CHECK ("rating_count" > 0 OR "rating_average" IS NULL)
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_product_catalog_products_code"
+      ON "product_catalog"."products" ("code") WHERE "deleted_at" IS NULL
+    
+query: 
+      CREATE INDEX "IDX_product_catalog_products_status" ON "product_catalog"."products" ("status")
+    
+query: 
+      CREATE INDEX "IDX_product_catalog_products_deleted_at" ON "product_catalog"."products" ("deleted_at")
+    
+query: 
+      CREATE TABLE "product_catalog"."product_variants" (
+        "id" uuid NOT NULL,
+        "product_id" uuid NOT NULL,
+        "sku" character varying NOT NULL,
+        "price" numeric(12,2) NOT NULL,
+        "compare_at_price" numeric(12,2),
+        "currency" character varying(3) NOT NULL DEFAULT 'VND',
+        "is_default" boolean NOT NULL DEFAULT true,
+        "is_available" boolean NOT NULL DEFAULT true,
+        "prep_min_days" integer NOT NULL,
+        "prep_max_days" integer NOT NULL,
+        "supports_rush" boolean NOT NULL DEFAULT false,
+        "fulfillment_mode" character varying NOT NULL,
+        CONSTRAINT "PK_product_catalog_product_variants_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_product_catalog_product_variants_product_id"
+          FOREIGN KEY ("product_id") REFERENCES "product_catalog"."products" ("id") ON DELETE CASCADE,
+        CONSTRAINT "CK_product_catalog_product_variants_price_positive" CHECK ("price" > 0),
+        CONSTRAINT "CK_product_catalog_product_variants_compare_at_price"
+          CHECK ("compare_at_price" IS NULL OR "compare_at_price" > "price"),
+        CONSTRAINT "CK_product_catalog_product_variants_prep_window"
+          CHECK ("prep_min_days" >= 0 AND "prep_max_days" >= "prep_min_days"),
+        CONSTRAINT "CK_product_catalog_product_variants_fulfillment_mode"
+          CHECK ("fulfillment_mode" IN ('MADE_TO_ORDER', 'IN_STOCK'))
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_product_catalog_product_variants_sku" ON "product_catalog"."product_variants" ("sku")
+    
+query: 
+      CREATE INDEX "IDX_product_catalog_product_variants_product_id" ON "product_catalog"."product_variants" ("product_id")
+    
+query: 
+      CREATE INDEX "IDX_product_catalog_product_variants_price" ON "product_catalog"."product_variants" ("price")
+    
+query: 
+      CREATE TABLE "product_catalog"."product_catalog_terms" (
+        "id" uuid NOT NULL,
+        "product_id" uuid NOT NULL,
+        "catalog_term_id" uuid NOT NULL,
+        "is_primary" boolean NOT NULL DEFAULT false,
+        "weight" integer,
+        CONSTRAINT "PK_product_catalog_product_catalog_terms_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_product_catalog_product_catalog_terms_product_id"
+          FOREIGN KEY ("product_id") REFERENCES "product_catalog"."products" ("id") ON DELETE CASCADE
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_product_catalog_product_catalog_terms_product_term"
+      ON "product_catalog"."product_catalog_terms" ("product_id", "catalog_term_id")
+    
+query: 
+      CREATE INDEX "IDX_product_catalog_product_catalog_terms_catalog_term_id"
+      ON "product_catalog"."product_catalog_terms" ("catalog_term_id")
+    
+query: INSERT INTO "migrations"("timestamp", "name") VALUES ($1, $2) -- PARAMETERS: [1786791535419,"CreateProductCatalogSchema1786791535419"]
+Migration CreateProductCatalogSchema1786791535419 has been executed successfully.
+query: CREATE SCHEMA IF NOT EXISTS "orders"
+query: 
+      CREATE TABLE "orders"."orders" (
+        "id" uuid NOT NULL,
+        "code" character varying(32) NOT NULL,
+        "status" character varying NOT NULL,
+        "current_step_index" integer NOT NULL,
+        "pending_action" character varying,
+        "placed_at" timestamptz NOT NULL,
+        "last_updated_at" timestamptz NOT NULL,
+        "estimated_delivery_from" date,
+        "estimated_delivery_to" date,
+        "delivered_at" timestamptz,
+        "contact_phone" character varying(16),
+        "contact_email" character varying(254),
+        "payment_total" numeric(14,0) NOT NULL,
+        "payment_paid" numeric(14,0) NOT NULL,
+        "payment_status" character varying NOT NULL,
+        "payment_method" character varying NOT NULL,
+        "recipient_name" character varying NOT NULL,
+        "recipient_phone" character varying(16) NOT NULL,
+        "recipient_area" character varying NOT NULL,
+        "recipient_address_line" character varying,
+        "shipping_method" character varying NOT NULL,
+        "carrier_name" character varying,
+        "tracking_number" character varying,
+        "created_at" timestamptz NOT NULL,
+        "updated_at" timestamptz NOT NULL,
+        CONSTRAINT "PK_orders_orders_id" PRIMARY KEY ("id"),
+        CONSTRAINT "CK_orders_orders_code_format" CHECK ("code" ~ '^[A-Z0-9]{8,32}$'),
+        CONSTRAINT "CK_orders_orders_status" CHECK ("status" IN (
+          'RECEIVED', 'CONFIRMED', 'DESIGNING', 'AWAITING_DESIGN_APPROVAL',
+          'IN_PRODUCTION', 'PACKING', 'SHIPPING', 'DELIVERED'
+        )),
+        CONSTRAINT "CK_orders_orders_current_step_index" CHECK ("current_step_index" >= 0),
+        CONSTRAINT "CK_orders_orders_pending_action"
+          CHECK ("pending_action" IS NULL OR "pending_action" IN ('PAYMENT', 'DESIGN_APPROVAL')),
+        CONSTRAINT "CK_orders_orders_estimated_delivery_range" CHECK (
+          ("estimated_delivery_from" IS NULL AND "estimated_delivery_to" IS NULL)
+          OR ("estimated_delivery_from" IS NOT NULL AND "estimated_delivery_to" IS NOT NULL
+              AND "estimated_delivery_from" <= "estimated_delivery_to")
+        ),
+        CONSTRAINT "CK_orders_orders_delivered_at"
+          CHECK (("status" = 'DELIVERED') = ("delivered_at" IS NOT NULL)),
+        CONSTRAINT "CK_orders_orders_contact_required"
+          CHECK ("contact_phone" IS NOT NULL OR "contact_email" IS NOT NULL),
+        CONSTRAINT "CK_orders_orders_contact_phone_format"
+          CHECK ("contact_phone" IS NULL OR "contact_phone" ~ '^0[0-9]{9,10}$'),
+        CONSTRAINT "CK_orders_orders_contact_email_lowercase"
+          CHECK ("contact_email" IS NULL OR "contact_email" = lower("contact_email")),
+        CONSTRAINT "CK_orders_orders_payment_amounts"
+          CHECK ("payment_total" >= 0 AND "payment_paid" >= 0 AND "payment_paid" <= "payment_total"),
+        CONSTRAINT "CK_orders_orders_payment_status"
+          CHECK ("payment_status" IN ('UNPAID', 'DEPOSIT_PAID', 'PAID')),
+        CONSTRAINT "CK_orders_orders_payment_method"
+          CHECK ("payment_method" IN ('BANK_TRANSFER', 'E_WALLET', 'CARD', 'CASH_ON_DELIVERY')),
+        CONSTRAINT "CK_orders_orders_recipient_phone_format"
+          CHECK ("recipient_phone" ~ '^0[0-9]{9,10}$'),
+        CONSTRAINT "CK_orders_orders_shipping_method"
+          CHECK ("shipping_method" IN ('STANDARD', 'EXPRESS')),
+        CONSTRAINT "CK_orders_orders_tracking_requires_carrier"
+          CHECK ("tracking_number" IS NULL OR "carrier_name" IS NOT NULL)
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_orders_orders_code" ON "orders"."orders" ("code")
+    
+query: 
+      CREATE TABLE "orders"."order_items" (
+        "id" uuid NOT NULL,
+        "order_id" uuid NOT NULL,
+        "position" integer NOT NULL,
+        "name" character varying NOT NULL,
+        "item_type" character varying NOT NULL,
+        "quantity" integer NOT NULL,
+        "unit_price" numeric(14,0) NOT NULL,
+        "image_url" character varying,
+        CONSTRAINT "PK_orders_order_items_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_items_order_id"
+          FOREIGN KEY ("order_id") REFERENCES "orders"."orders" ("id") ON DELETE CASCADE,
+        CONSTRAINT "CK_orders_order_items_position" CHECK ("position" >= 0),
+        CONSTRAINT "CK_orders_order_items_item_type"
+          CHECK ("item_type" IN ('CUSTOM_MADE', 'READY_MADE', 'DIGITAL_CARD')),
+        CONSTRAINT "CK_orders_order_items_quantity" CHECK ("quantity" > 0),
+        CONSTRAINT "CK_orders_order_items_unit_price" CHECK ("unit_price" >= 0)
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_orders_order_items_order_position"
+      ON "orders"."order_items" ("order_id", "position")
+    
+query: 
+      CREATE TABLE "orders"."order_item_attributes" (
+        "id" uuid NOT NULL,
+        "order_item_id" uuid NOT NULL,
+        "position" integer NOT NULL,
+        "label" character varying NOT NULL,
+        "value" character varying NOT NULL,
+        CONSTRAINT "PK_orders_order_item_attributes_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_item_attributes_order_item_id"
+          FOREIGN KEY ("order_item_id") REFERENCES "orders"."order_items" ("id") ON DELETE CASCADE,
+        CONSTRAINT "CK_orders_order_item_attributes_position" CHECK ("position" >= 0)
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_orders_order_item_attributes_item_position"
+      ON "orders"."order_item_attributes" ("order_item_id", "position")
+    
+query: 
+      CREATE TABLE "orders"."order_steps" (
+        "id" uuid NOT NULL,
+        "order_id" uuid NOT NULL,
+        "position" integer NOT NULL,
+        "stage" character varying NOT NULL,
+        "completed_at" timestamptz,
+        "cta" character varying,
+        CONSTRAINT "PK_orders_order_steps_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_steps_order_id"
+          FOREIGN KEY ("order_id") REFERENCES "orders"."orders" ("id") ON DELETE CASCADE,
+        CONSTRAINT "CK_orders_order_steps_position" CHECK ("position" >= 0),
+        CONSTRAINT "CK_orders_order_steps_stage" CHECK ("stage" IN (
+          'RECEIVED', 'CONFIRMED', 'DESIGNING', 'AWAITING_DESIGN_APPROVAL',
+          'IN_PRODUCTION', 'PACKING', 'SHIPPING', 'DELIVERED'
+        )),
+        CONSTRAINT "CK_orders_order_steps_cta" CHECK (
+          "cta" IS NULL OR "cta" IN ('DESIGN_REVIEW', 'SHIPMENT_TRACKING', 'CONFIRM_RECEIPT')
+        )
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_orders_order_steps_order_position"
+      ON "orders"."order_steps" ("order_id", "position")
+    
+query: 
+      CREATE TABLE "orders"."order_photos" (
+        "id" uuid NOT NULL,
+        "order_id" uuid NOT NULL,
+        "position" integer NOT NULL,
+        "label" character varying NOT NULL,
+        "caption" character varying NOT NULL,
+        "image_url" character varying,
+        CONSTRAINT "PK_orders_order_photos_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_photos_order_id"
+          FOREIGN KEY ("order_id") REFERENCES "orders"."orders" ("id") ON DELETE CASCADE,
+        CONSTRAINT "CK_orders_order_photos_position" CHECK ("position" >= 0)
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_orders_order_photos_order_position"
+      ON "orders"."order_photos" ("order_id", "position")
+    
+query: 
+      CREATE TABLE "orders"."order_updates" (
+        "id" uuid NOT NULL,
+        "order_id" uuid NOT NULL,
+        "occurred_at" timestamptz NOT NULL,
+        "message" character varying NOT NULL,
+        CONSTRAINT "PK_orders_order_updates_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_updates_order_id"
+          FOREIGN KEY ("order_id") REFERENCES "orders"."orders" ("id") ON DELETE CASCADE
+      )
+    
+query: 
+      CREATE INDEX "IDX_orders_order_updates_order_occurred_at"
+      ON "orders"."order_updates" ("order_id", "occurred_at")
+    
+query: 
+      CREATE TABLE "orders"."order_payment_transactions" (
+        "id" uuid NOT NULL,
+        "order_id" uuid NOT NULL,
+        "kind" character varying NOT NULL,
+        "amount" numeric(14,0) NOT NULL,
+        "occurred_at" timestamptz NOT NULL,
+        CONSTRAINT "PK_orders_order_payment_transactions_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_payment_transactions_order_id"
+          FOREIGN KEY ("order_id") REFERENCES "orders"."orders" ("id") ON DELETE CASCADE,
+        CONSTRAINT "CK_orders_order_payment_transactions_kind"
+          CHECK ("kind" IN ('DEPOSIT', 'FULL_PAYMENT', 'BALANCE')),
+        CONSTRAINT "CK_orders_order_payment_transactions_amount" CHECK ("amount" > 0)
+      )
+    
+query: 
+      CREATE INDEX "IDX_orders_order_payment_transactions_order_id"
+      ON "orders"."order_payment_transactions" ("order_id")
+    
+query: 
+      CREATE TABLE "orders"."order_shipment_events" (
+        "id" uuid NOT NULL,
+        "order_id" uuid NOT NULL,
+        "occurred_at" timestamptz NOT NULL,
+        "description" character varying NOT NULL,
+        CONSTRAINT "PK_orders_order_shipment_events_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_shipment_events_order_id"
+          FOREIGN KEY ("order_id") REFERENCES "orders"."orders" ("id") ON DELETE CASCADE
+      )
+    
+query: 
+      CREATE INDEX "IDX_orders_order_shipment_events_order_occurred_at"
+      ON "orders"."order_shipment_events" ("order_id", "occurred_at")
+    
+query: INSERT INTO "migrations"("timestamp", "name") VALUES ($1, $2) -- PARAMETERS: [1796618131447,"CreateOrdersSchema1796618131447"]
+Migration CreateOrdersSchema1796618131447 has been executed successfully.
+query: COMMIT

@@ -1,0 +1,13 @@
+Fix request: worktrees/MEMORIES-0012/.ai/input/fix-request-validation-attempt-002.md
+Failure: backend npm run test:e2e - apps/api/test/media-upload-flow.e2e-spec.ts listen EADDRINUSE :::9464
+Root cause: the suite boots the worker AppModule, whose WorkerMetricsServer binds the fixed default METRICS_PORT 9464.
+Any other running worker (here an orphaned dist/apps/worker/main, PID 62881, started 2026-12-07) makes the suite fail.
+Fix: the suite sets METRICS_PORT to an OS-assigned free port in beforeAll and restores it in afterAll.
+Env: task infra memories-backend-memories-0012 (postgres :59889, redis :59890, minio :59891); METRICS_PORT unset;
+port 9464 held by a dummy listener during runs 01, 02 and 05.
+
+01 fixed suite, 9464 held: rc=0, Tests 7 passed
+02 original suite from HEAD, 9464 held: rc=1, listen EADDRINUSE :::9464 (negative control)
+03 npm run lint: rc=0
+04 npm run typecheck: rc=0
+05 npm run test:e2e: rc=0, Test Suites 24 passed, Tests 189 passed

@@ -1,0 +1,649 @@
+$ npm run migration:run
+npm notice run @memories/backend@0.1.0 migration:run
+npm notice run typeorm-ts-node-commonjs migration:run -d libs/platform/database/src/data-source.ts
+[90m[4mquery:[24m[39m [94mSELECT[0m [95mversion[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [95mcurrent_schema[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"information_schema"[0m[37m.[0m[37m"tables"[0m [94mWHERE[0m [37m"table_schema"[0m [37m=[0m [37m'public'[0m [94mAND[0m [37m"table_name"[0m [37m=[0m [37m'migrations'[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"migrations"[0m [37m"migrations"[0m [94mORDER BY[0m [37m"id"[0m [94mDESC[0m
+[4m0 migrations are already loaded in the database.[24m
+[4m8 migrations were found in the source code.[24m
+[4m8 migrations are new migrations must be executed.[24m
+[90m[4mquery:[24m[39m [37mSTART[0m [37mTRANSACTION[0m
+[90m[4mquery:[24m[39m [94mCREATE[0m [37mSCHEMA[0m [94mIF[0m [94mNOT[0m [94mEXISTS[0m [37m"media"[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE[0m [37mTYPE[0m [37m"media"[0m[37m.[0m[37m"assets_status_enum"[0m [94mAS[0m [95mENUM[0m [37m([0m[37m'pending'[0m[37m,[0m [37m'processing'[0m[37m,[0m [37m'ready'[0m[37m,[0m [37m'failed'[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"media"[0m[37m.[0m[37m"assets"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"owner_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"bucket"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"object_key"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"mime_type"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"size_bytes"[0m [37mbigint[0m [94mNOT NULL[0m[37m,[0m
+        [37m"status"[0m [37m"media"[0m[37m.[0m[37m"assets_status_enum"[0m [94mNOT NULL[0m [94mDEFAULT[0m [37m'pending'[0m[37m,[0m
+        [37m"processed_object_key"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"failure_reason"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"current_job_id"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"confirmed_etag"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_media_assets_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_media_assets_owner_id"[0m [94mON[0m [37m"media"[0m[37m.[0m[37m"assets"[0m [37m([0m[37m"owner_id"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m [94mINSERT INTO[0m [37m"migrations"[0m[37m([0m[37m"timestamp"[0m[37m,[0m [37m"name"[0m[37m)[0m [94mVALUES[0m [37m([0m[37m$[0m[32m1[0m[37m,[0m [37m$[0m[32m2[0m[37m)[0m [90m-- PARAMETERS: [1786791535413,"CreateMediaSchema1786791535413"][0m
+[4mMigration CreateMediaSchema1786791535413 has been executed successfully.[24m
+[90m[4mquery:[24m[39m [94mCREATE[0m [37mSCHEMA[0m [94mIF[0m [94mNOT[0m [94mEXISTS[0m [37m"background_jobs"[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"background_jobs"[0m[37m.[0m[37m"outbox_messages"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"job_name"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"job_id"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"payload"[0m [37mjsonb[0m [94mNOT NULL[0m[37m,[0m
+        [37m"published_at"[0m [37mtimestamptz[0m[37m,[0m
+        [37m"attempts"[0m [94minteger[0m [94mNOT NULL[0m [94mDEFAULT[0m [32m0[0m[37m,[0m
+        [37m"last_error"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"correlation_id"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"actor_id"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"created_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m [94mDEFAULT[0m [95mnow[0m[37m([0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_background_jobs_outbox_messages_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_background_jobs_outbox_messages_unpublished"[0m [94mON[0m [37m"background_jobs"[0m[37m.[0m[37m"outbox_messages"[0m [37m([0m[37m"published_at"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m [94mINSERT INTO[0m [37m"migrations"[0m[37m([0m[37m"timestamp"[0m[37m,[0m [37m"name"[0m[37m)[0m [94mVALUES[0m [37m([0m[37m$[0m[32m1[0m[37m,[0m [37m$[0m[32m2[0m[37m)[0m [90m-- PARAMETERS: [1786791535414,"CreateBackgroundJobsSchema1786791535414"][0m
+[4mMigration CreateBackgroundJobsSchema1786791535414 has been executed successfully.[24m
+[90m[4mquery:[24m[39m [94mCREATE[0m [37mSCHEMA[0m [94mIF[0m [94mNOT[0m [94mEXISTS[0m [37m"identity"[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE[0m [37mTYPE[0m [37m"identity"[0m[37m.[0m[37m"accounts_status_enum"[0m [94mAS[0m [95mENUM[0m [37m([0m[37m'ACTIVE'[0m[37m,[0m [37m'INACTIVE'[0m[37m,[0m [37m'LOCKED'[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"identity"[0m[37m.[0m[37m"accounts"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"status"[0m [37m"identity"[0m[37m.[0m[37m"accounts_status_enum"[0m [94mNOT NULL[0m [94mDEFAULT[0m [37m'ACTIVE'[0m[37m,[0m
+        [37m"token_version"[0m [94minteger[0m [94mNOT NULL[0m [94mDEFAULT[0m [32m0[0m[37m,[0m
+        [37m"created_by"[0m [37muuid[0m[37m,[0m
+        [37m"created_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"updated_by"[0m [37muuid[0m[37m,[0m
+        [37m"updated_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"deleted_by"[0m [37muuid[0m[37m,[0m
+        [37m"deleted_at"[0m [37mtimestamptz[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_identity_accounts_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m [94mCREATE INDEX[0m [37m"IDX_identity_accounts_status"[0m [94mON[0m [37m"identity"[0m[37m.[0m[37m"accounts"[0m [37m([0m[37m"status"[0m[37m)[0m
+[90m[4mquery:[24m[39m [94mCREATE INDEX[0m [37m"IDX_identity_accounts_deleted_at"[0m [94mON[0m [37m"identity"[0m[37m.[0m[37m"accounts"[0m [37m([0m[37m"deleted_at"[0m[37m)[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE[0m [37mTYPE[0m [37m"identity"[0m[37m.[0m[37m"auth_identities_provider_enum"[0m [94mAS[0m [95mENUM[0m [37m([0m[37m'LOCAL'[0m[37m,[0m [37m'GOOGLE'[0m[37m,[0m [37m'APPLE'[0m[37m,[0m [37m'FACEBOOK'[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"identity"[0m[37m.[0m[37m"auth_identities"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"account_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"provider"[0m [37m"identity"[0m[37m.[0m[37m"auth_identities_provider_enum"[0m [94mNOT NULL[0m[37m,[0m
+        [37m"identifier"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"provider_subject"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"password_hash"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"verified_at"[0m [37mtimestamptz[0m[37m,[0m
+        [37m"created_by"[0m [37muuid[0m[37m,[0m
+        [37m"created_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"updated_by"[0m [37muuid[0m[37m,[0m
+        [37m"updated_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"deleted_by"[0m [37muuid[0m[37m,[0m
+        [37m"deleted_at"[0m [37mtimestamptz[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_identity_auth_identities_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_identity_auth_identities_account_id"[0m [94mFOREIGN KEY[0m [37m([0m[37m"account_id"[0m[37m)[0m
+          [94mREFERENCES[0m [37m"identity"[0m[37m.[0m[37m"accounts"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m [94mCREATE INDEX[0m [37m"IDX_identity_auth_identities_account_id"[0m [94mON[0m [37m"identity"[0m[37m.[0m[37m"auth_identities"[0m [37m([0m[37m"account_id"[0m[37m)[0m
+[90m[4mquery:[24m[39m [94mCREATE INDEX[0m [37m"IDX_identity_auth_identities_deleted_at"[0m [94mON[0m [37m"identity"[0m[37m.[0m[37m"auth_identities"[0m [37m([0m[37m"deleted_at"[0m[37m)[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_identity_auth_identities_provider_identifier"[0m
+      [94mON[0m [37m"identity"[0m[37m.[0m[37m"auth_identities"[0m [37m([0m[37m"provider"[0m[37m,[0m [37m"identifier"[0m[37m)[0m
+      [94mWHERE[0m [37m"deleted_at"[0m [94mIS NULL[0m [94mAND[0m [37m"identifier"[0m [94mIS NOT NULL[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_identity_auth_identities_provider_subject"[0m
+      [94mON[0m [37m"identity"[0m[37m.[0m[37m"auth_identities"[0m [37m([0m[37m"provider"[0m[37m,[0m [37m"provider_subject"[0m[37m)[0m
+      [94mWHERE[0m [37m"deleted_at"[0m [94mIS NULL[0m [94mAND[0m [37m"provider_subject"[0m [94mIS NOT NULL[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE[0m [37mTYPE[0m [37m"identity"[0m[37m.[0m[37m"refresh_sessions_portal_enum"[0m [94mAS[0m [95mENUM[0m [37m([0m[37m'PUBLIC'[0m[37m,[0m [37m'ADMIN'[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"identity"[0m[37m.[0m[37m"refresh_sessions"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"account_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"portal"[0m [37m"identity"[0m[37m.[0m[37m"refresh_sessions_portal_enum"[0m [94mNOT NULL[0m[37m,[0m
+        [37m"auth_provider"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"ip_address"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"user_agent"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"issued_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"expires_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"revoked_at"[0m [37mtimestamptz[0m[37m,[0m
+        [37m"replaced_by_session_id"[0m [37muuid[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_identity_refresh_sessions_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_identity_refresh_sessions_account_id"[0m [94mFOREIGN KEY[0m [37m([0m[37m"account_id"[0m[37m)[0m
+          [94mREFERENCES[0m [37m"identity"[0m[37m.[0m[37m"accounts"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m [94mCREATE INDEX[0m [37m"IDX_identity_refresh_sessions_account_id"[0m [94mON[0m [37m"identity"[0m[37m.[0m[37m"refresh_sessions"[0m [37m([0m[37m"account_id"[0m[37m)[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"identity"[0m[37m.[0m[37m"roles"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"code"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"name"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"created_by"[0m [37muuid[0m[37m,[0m
+        [37m"created_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"updated_by"[0m [37muuid[0m[37m,[0m
+        [37m"updated_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"deleted_by"[0m [37muuid[0m[37m,[0m
+        [37m"deleted_at"[0m [37mtimestamptz[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_identity_roles_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m [94mCREATE UNIQUE INDEX[0m [37m"UQ_identity_roles_code"[0m [94mON[0m [37m"identity"[0m[37m.[0m[37m"roles"[0m [37m([0m[37m"code"[0m[37m)[0m
+[90m[4mquery:[24m[39m [94mCREATE INDEX[0m [37m"IDX_identity_roles_deleted_at"[0m [94mON[0m [37m"identity"[0m[37m.[0m[37m"roles"[0m [37m([0m[37m"deleted_at"[0m[37m)[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"identity"[0m[37m.[0m[37m"permissions"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"code"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"description"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"created_by"[0m [37muuid[0m[37m,[0m
+        [37m"created_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"updated_by"[0m [37muuid[0m[37m,[0m
+        [37m"updated_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"deleted_by"[0m [37muuid[0m[37m,[0m
+        [37m"deleted_at"[0m [37mtimestamptz[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_identity_permissions_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m [94mCREATE UNIQUE INDEX[0m [37m"UQ_identity_permissions_code"[0m [94mON[0m [37m"identity"[0m[37m.[0m[37m"permissions"[0m [37m([0m[37m"code"[0m[37m)[0m
+[90m[4mquery:[24m[39m [94mCREATE INDEX[0m [37m"IDX_identity_permissions_deleted_at"[0m [94mON[0m [37m"identity"[0m[37m.[0m[37m"permissions"[0m [37m([0m[37m"deleted_at"[0m[37m)[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"identity"[0m[37m.[0m[37m"account_roles"[0m [37m([0m
+        [37m"account_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"role_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"created_by"[0m [37muuid[0m[37m,[0m
+        [37m"created_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_identity_account_roles"[0m [94mPRIMARY KEY[0m [37m([0m[37m"account_id"[0m[37m,[0m [37m"role_id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_identity_account_roles_account_id"[0m [94mFOREIGN KEY[0m [37m([0m[37m"account_id"[0m[37m)[0m
+          [94mREFERENCES[0m [37m"identity"[0m[37m.[0m[37m"accounts"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_identity_account_roles_role_id"[0m [94mFOREIGN KEY[0m [37m([0m[37m"role_id"[0m[37m)[0m
+          [94mREFERENCES[0m [37m"identity"[0m[37m.[0m[37m"roles"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"identity"[0m[37m.[0m[37m"role_permissions"[0m [37m([0m
+        [37m"role_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"permission_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"created_by"[0m [37muuid[0m[37m,[0m
+        [37m"created_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_identity_role_permissions"[0m [94mPRIMARY KEY[0m [37m([0m[37m"role_id"[0m[37m,[0m [37m"permission_id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_identity_role_permissions_role_id"[0m [94mFOREIGN KEY[0m [37m([0m[37m"role_id"[0m[37m)[0m
+          [94mREFERENCES[0m [37m"identity"[0m[37m.[0m[37m"roles"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_identity_role_permissions_permission_id"[0m [94mFOREIGN KEY[0m [37m([0m[37m"permission_id"[0m[37m)[0m
+          [94mREFERENCES[0m [37m"identity"[0m[37m.[0m[37m"permissions"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m [94mINSERT INTO[0m [37m"migrations"[0m[37m([0m[37m"timestamp"[0m[37m,[0m [37m"name"[0m[37m)[0m [94mVALUES[0m [37m([0m[37m$[0m[32m1[0m[37m,[0m [37m$[0m[32m2[0m[37m)[0m [90m-- PARAMETERS: [1786791535415,"CreateIdentityAccessSchema1786791535415"][0m
+[4mMigration CreateIdentityAccessSchema1786791535415 has been executed successfully.[24m
+[90m[4mquery:[24m[39m [94mCREATE[0m [37mSCHEMA[0m [94mIF[0m [94mNOT[0m [94mEXISTS[0m [37m"profile"[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"profile"[0m[37m.[0m[37m"user_profiles"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"account_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"full_name"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"email"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"avatar_id"[0m [37muuid[0m[37m,[0m
+        [37m"date_of_birth"[0m [37mdate[0m[37m,[0m
+        [37m"address"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"created_by"[0m [37muuid[0m[37m,[0m
+        [37m"created_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"updated_by"[0m [37muuid[0m[37m,[0m
+        [37m"updated_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"deleted_by"[0m [37muuid[0m[37m,[0m
+        [37m"deleted_at"[0m [37mtimestamptz[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_profile_user_profiles_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m [94mCREATE INDEX[0m [37m"IDX_profile_user_profiles_deleted_at"[0m [94mON[0m [37m"profile"[0m[37m.[0m[37m"user_profiles"[0m [37m([0m[37m"deleted_at"[0m[37m)[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_profile_user_profiles_account_id"[0m
+      [94mON[0m [37m"profile"[0m[37m.[0m[37m"user_profiles"[0m [37m([0m[37m"account_id"[0m[37m)[0m
+      [94mWHERE[0m [37m"deleted_at"[0m [94mIS NULL[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_profile_user_profiles_full_name"[0m [94mON[0m [37m"profile"[0m[37m.[0m[37m"user_profiles"[0m [37m([0m[37m"full_name"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_profile_user_profiles_email"[0m [94mON[0m [37m"profile"[0m[37m.[0m[37m"user_profiles"[0m [37m([0m[37m"email"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m [94mINSERT INTO[0m [37m"migrations"[0m[37m([0m[37m"timestamp"[0m[37m,[0m [37m"name"[0m[37m)[0m [94mVALUES[0m [37m([0m[37m$[0m[32m1[0m[37m,[0m [37m$[0m[32m2[0m[37m)[0m [90m-- PARAMETERS: [1786791535416,"CreateUserProfilesSchema1786791535416"][0m
+[4mMigration CreateUserProfilesSchema1786791535416 has been executed successfully.[24m
+[90m[4mquery:[24m[39m [94mCREATE[0m [37mSCHEMA[0m [94mIF[0m [94mNOT[0m [94mEXISTS[0m [37m"catalog"[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"catalog"[0m[37m.[0m[37m"catalog_terms"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"catalog_type"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"code"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"name"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"status"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m [94mDEFAULT[0m [32m0[0m[37m,[0m
+        [37m"parent_id"[0m [37muuid[0m[37m,[0m
+        [37m"swatch_hex"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m7[0m[37m)[0m[37m,[0m
+        [37m"created_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"updated_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_catalog_catalog_terms_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_catalog_catalog_terms_status"[0m [94mCHECK[0m [37m([0m[37m"status"[0m [94mIN[0m [37m([0m[37m'ACTIVE'[0m[37m,[0m [37m'INACTIVE'[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_catalog_catalog_terms_no_self_parent"[0m [94mCHECK[0m [37m([0m[37m"parent_id"[0m [37m<>[0m [37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_catalog_catalog_terms_parent_id"[0m [94mFOREIGN KEY[0m [37m([0m[37m"parent_id"[0m[37m)[0m
+          [94mREFERENCES[0m [37m"catalog"[0m[37m.[0m[37m"catalog_terms"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [37mRESTRICT[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_catalog_catalog_terms_type_code"[0m
+      [94mON[0m [37m"catalog"[0m[37m.[0m[37m"catalog_terms"[0m [37m([0m[37m"catalog_type"[0m[37m,[0m [37m"code"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_catalog_catalog_terms_type_status_sort"[0m
+      [94mON[0m [37m"catalog"[0m[37m.[0m[37m"catalog_terms"[0m [37m([0m[37m"catalog_type"[0m[37m,[0m [37m"status"[0m[37m,[0m [37m"sort_order"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_catalog_catalog_terms_parent_id"[0m [94mON[0m [37m"catalog"[0m[37m.[0m[37m"catalog_terms"[0m [37m([0m[37m"parent_id"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE[0m [94mOR[0m [94mREPLACE[0m [37mFUNCTION[0m [37m"catalog"[0m[37m.[0m[37m"enforce_catalog_terms_hierarchy"[0m[37m([0m[37m)[0m
+      [37mRETURNS[0m [37mtrigger[0m [94mAS[0m [37m$[0m[37m$[0m
+      [94mDECLARE[0m
+        [37mparent_type[0m [37mcharacter[0m [37mvarying[0m[37m;[0m
+        [37mcursor_id[0m [37muuid[0m[37m;[0m
+        [37mdepth[0m [94minteger[0m [37m:[0m[37m=[0m [32m0[0m[37m;[0m
+        [37mreferencing_child_count[0m [94minteger[0m[37m;[0m
+      [94mBEGIN[0m
+        [94mIF[0m [37mTG_OP[0m [37m=[0m [37m'UPDATE'[0m [94mAND[0m [37mNEW[0m[37m.[0m[37m"catalog_type"[0m [94mIS[0m [94mDISTINCT[0m [94mFROM[0m [37mOLD[0m[37m.[0m[37m"catalog_type"[0m [94mTHEN[0m
+          [94mSELECT[0m [95mcount[0m[37m([0m[37m*[0m[37m)[0m [94mINTO[0m [37mreferencing_child_count[0m
+          [94mFROM[0m [37m"catalog"[0m[37m.[0m[37m"catalog_terms"[0m
+          [94mWHERE[0m [37m"parent_id"[0m [37m=[0m [37mNEW[0m[37m.[0m[37m"id"[0m[37m;[0m
+
+          [94mIF[0m [37mreferencing_child_count[0m [37m>[0m [32m0[0m [94mTHEN[0m
+            [37mRAISE[0m [37mEXCEPTION[0m
+              [37m'catalog_terms.catalog_type of % cannot change from % to % while % row(s) reference it via parent_id'[0m[37m,[0m
+              [37mNEW[0m[37m.[0m[37m"id"[0m[37m,[0m [37mOLD[0m[37m.[0m[37m"catalog_type"[0m[37m,[0m [37mNEW[0m[37m.[0m[37m"catalog_type"[0m[37m,[0m [37mreferencing_child_count[0m[37m;[0m
+          [94mEND[0m [94mIF[0m[37m;[0m
+        [94mEND[0m [94mIF[0m[37m;[0m
+
+        [94mIF[0m [37mNEW[0m[37m.[0m[37m"parent_id"[0m [94mIS NULL[0m [94mTHEN[0m
+          [37mRETURN[0m [37mNEW[0m[37m;[0m
+        [94mEND[0m [94mIF[0m[37m;[0m
+
+        [94mIF[0m [37mNEW[0m[37m.[0m[37m"catalog_type"[0m [37m<>[0m [37m'PRODUCT_CATEGORY'[0m [94mTHEN[0m
+          [37mRAISE[0m [37mEXCEPTION[0m
+            [37m'catalog_terms.parent_id may only be set on PRODUCT_CATEGORY rows; % is catalog_type %'[0m[37m,[0m
+            [37mNEW[0m[37m.[0m[37m"id"[0m[37m,[0m [37mNEW[0m[37m.[0m[37m"catalog_type"[0m[37m;[0m
+        [94mEND[0m [94mIF[0m[37m;[0m
+
+        [94mSELECT[0m [37m"catalog_type"[0m [94mINTO[0m [37mparent_type[0m
+        [94mFROM[0m [37m"catalog"[0m[37m.[0m[37m"catalog_terms"[0m
+        [94mWHERE[0m [37m"id"[0m [37m=[0m [37mNEW[0m[37m.[0m[37m"parent_id"[0m[37m;[0m
+
+        [94mIF[0m [37mparent_type[0m [94mIS NULL[0m [94mTHEN[0m
+          [37mRAISE[0m [37mEXCEPTION[0m [37m'catalog_terms.parent_id % does not reference an existing row'[0m[37m,[0m [37mNEW[0m[37m.[0m[37m"parent_id"[0m[37m;[0m
+        [94mEND[0m [94mIF[0m[37m;[0m
+
+        [94mIF[0m [37mparent_type[0m [37m<>[0m [37mNEW[0m[37m.[0m[37m"catalog_type"[0m [94mTHEN[0m
+          [37mRAISE[0m [37mEXCEPTION[0m
+            [37m'catalog_terms.parent_id % has catalog_type % but row % has catalog_type %'[0m[37m,[0m
+            [37mNEW[0m[37m.[0m[37m"parent_id"[0m[37m,[0m [37mparent_type[0m[37m,[0m [37mNEW[0m[37m.[0m[37m"id"[0m[37m,[0m [37mNEW[0m[37m.[0m[37m"catalog_type"[0m[37m;[0m
+        [94mEND[0m [94mIF[0m[37m;[0m
+
+        [37mcursor_id[0m [37m:[0m[37m=[0m [37mNEW[0m[37m.[0m[37m"parent_id"[0m[37m;[0m
+        [37mWHILE[0m [37mcursor_id[0m [94mIS NOT NULL[0m [37mLOOP[0m
+          [94mIF[0m [37mcursor_id[0m [37m=[0m [37mNEW[0m[37m.[0m[37m"id"[0m [94mTHEN[0m
+            [37mRAISE[0m [37mEXCEPTION[0m [37m'catalog_terms hierarchy cycle detected: % is its own ancestor'[0m[37m,[0m [37mNEW[0m[37m.[0m[37m"id"[0m[37m;[0m
+          [94mEND[0m [94mIF[0m[37m;[0m
+          [37mdepth[0m [37m:[0m[37m=[0m [37mdepth[0m [37m+[0m [32m1[0m[37m;[0m
+          [94mIF[0m [37mdepth[0m [37m>[0m [32m1000[0m [94mTHEN[0m
+            [37mRAISE[0m [37mEXCEPTION[0m
+              [37m'catalog_terms hierarchy exceeds maximum depth (likely a pre-existing cycle) at %'[0m[37m,[0m [37mNEW[0m[37m.[0m[37m"id"[0m[37m;[0m
+          [94mEND[0m [94mIF[0m[37m;[0m
+          [94mSELECT[0m [37m"parent_id"[0m [94mINTO[0m [37mcursor_id[0m [94mFROM[0m [37m"catalog"[0m[37m.[0m[37m"catalog_terms"[0m [94mWHERE[0m [37m"id"[0m [37m=[0m [37mcursor_id[0m[37m;[0m
+        [94mEND[0m [37mLOOP[0m[37m;[0m
+
+        [37mRETURN[0m [37mNEW[0m[37m;[0m
+      [94mEND[0m[37m;[0m
+      [37m$[0m[37m$[0m [37mLANGUAGE[0m [37mplpgsql[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE[0m [37mTRIGGER[0m [37m"TRG_catalog_catalog_terms_hierarchy_guard"[0m
+      [37mBEFORE[0m [94mINSERT[0m [94mOR[0m [94mUPDATE[0m [37mOF[0m [37m"parent_id"[0m[37m,[0m [37m"catalog_type"[0m [94mON[0m [37m"catalog"[0m[37m.[0m[37m"catalog_terms"[0m
+      [94mFOR[0m [94mEACH[0m [37mROW[0m [37mEXECUTE[0m [37mFUNCTION[0m [37m"catalog"[0m[37m.[0m[37m"enforce_catalog_terms_hierarchy"[0m[37m([0m[37m)[0m
+    
+[90m[4mquery:[24m[39m [94mINSERT INTO[0m [37m"migrations"[0m[37m([0m[37m"timestamp"[0m[37m,[0m [37m"name"[0m[37m)[0m [94mVALUES[0m [37m([0m[37m$[0m[32m1[0m[37m,[0m [37m$[0m[32m2[0m[37m)[0m [90m-- PARAMETERS: [1786791535417,"CreateCatalogSchema1786791535417"][0m
+[4mMigration CreateCatalogSchema1786791535417 has been executed successfully.[24m
+[90m[4mquery:[24m[39m [94mCREATE[0m [37mSCHEMA[0m [94mIF[0m [94mNOT[0m [94mEXISTS[0m [37m"card_catalog"[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"card_catalog"[0m[37m.[0m[37m"card_templates"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"code"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"name"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"description"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"access_tier"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"pages_count"[0m [94minteger[0m[37m,[0m
+        [37m"is_new"[0m [37mboolean[0m [94mNOT NULL[0m [94mDEFAULT[0m [94mfalse[0m[37m,[0m
+        [37m"usage_count"[0m [94minteger[0m [94mNOT NULL[0m [94mDEFAULT[0m [32m0[0m[37m,[0m
+        [37m"like_count"[0m [94minteger[0m [94mNOT NULL[0m [94mDEFAULT[0m [32m0[0m[37m,[0m
+        [37m"thumbnail_image_url"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"status"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m [94mDEFAULT[0m [32m0[0m[37m,[0m
+        [37m"created_by"[0m [37muuid[0m[37m,[0m
+        [37m"created_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"updated_by"[0m [37muuid[0m[37m,[0m
+        [37m"updated_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"deleted_by"[0m [37muuid[0m[37m,[0m
+        [37m"deleted_at"[0m [37mtimestamptz[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_card_catalog_card_templates_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_card_catalog_card_templates_access_tier"[0m [94mCHECK[0m [37m([0m[37m"access_tier"[0m [94mIN[0m [37m([0m[37m'FREE'[0m[37m,[0m [37m'PREMIUM'[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_card_catalog_card_templates_status"[0m [94mCHECK[0m [37m([0m[37m"status"[0m [94mIN[0m [37m([0m[37m'ACTIVE'[0m[37m,[0m [37m'INACTIVE'[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_card_catalog_card_templates_counts"[0m [94mCHECK[0m [37m([0m[37m"usage_count"[0m [37m>=[0m [32m0[0m [94mAND[0m [37m"like_count"[0m [37m>=[0m [32m0[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_card_catalog_card_templates_code"[0m
+      [94mON[0m [37m"card_catalog"[0m[37m.[0m[37m"card_templates"[0m [37m([0m[37m"code"[0m[37m)[0m [94mWHERE[0m [37m"deleted_at"[0m [94mIS NULL[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_card_catalog_card_templates_status"[0m [94mON[0m [37m"card_catalog"[0m[37m.[0m[37m"card_templates"[0m [37m([0m[37m"status"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_card_catalog_card_templates_deleted_at"[0m [94mON[0m [37m"card_catalog"[0m[37m.[0m[37m"card_templates"[0m [37m([0m[37m"deleted_at"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"card_catalog"[0m[37m.[0m[37m"card_template_catalog_terms"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"card_template_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"catalog_term_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"is_primary"[0m [37mboolean[0m [94mNOT NULL[0m [94mDEFAULT[0m [94mfalse[0m[37m,[0m
+        [37m"weight"[0m [94minteger[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_card_catalog_card_template_catalog_terms_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_card_catalog_card_template_catalog_terms_card_template_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"card_template_id"[0m[37m)[0m [94mREFERENCES[0m [37m"card_catalog"[0m[37m.[0m[37m"card_templates"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_card_catalog_card_template_catalog_terms_template_term"[0m
+      [94mON[0m [37m"card_catalog"[0m[37m.[0m[37m"card_template_catalog_terms"[0m [37m([0m[37m"card_template_id"[0m[37m,[0m [37m"catalog_term_id"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_card_catalog_card_template_catalog_terms_catalog_term_id"[0m
+      [94mON[0m [37m"card_catalog"[0m[37m.[0m[37m"card_template_catalog_terms"[0m [37m([0m[37m"catalog_term_id"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m [94mINSERT INTO[0m [37m"migrations"[0m[37m([0m[37m"timestamp"[0m[37m,[0m [37m"name"[0m[37m)[0m [94mVALUES[0m [37m([0m[37m$[0m[32m1[0m[37m,[0m [37m$[0m[32m2[0m[37m)[0m [90m-- PARAMETERS: [1786791535418,"CreateCardCatalogSchema1786791535418"][0m
+[4mMigration CreateCardCatalogSchema1786791535418 has been executed successfully.[24m
+[90m[4mquery:[24m[39m [94mCREATE[0m [37mSCHEMA[0m [94mIF[0m [94mNOT[0m [94mEXISTS[0m [37m"product_catalog"[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"product_catalog"[0m[37m.[0m[37m"products"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"code"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"name"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"description"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"rating_average"[0m [95mnumeric[0m[37m([0m[32m3[0m[37m,[0m[32m2[0m[37m)[0m[37m,[0m
+        [37m"rating_count"[0m [94minteger[0m [94mNOT NULL[0m [94mDEFAULT[0m [32m0[0m[37m,[0m
+        [37m"is_new"[0m [37mboolean[0m [94mNOT NULL[0m [94mDEFAULT[0m [94mfalse[0m[37m,[0m
+        [37m"image_url"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"status"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m [94mDEFAULT[0m [32m0[0m[37m,[0m
+        [37m"created_by"[0m [37muuid[0m[37m,[0m
+        [37m"created_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"updated_by"[0m [37muuid[0m[37m,[0m
+        [37m"updated_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"deleted_by"[0m [37muuid[0m[37m,[0m
+        [37m"deleted_at"[0m [37mtimestamptz[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_product_catalog_products_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_product_catalog_products_status"[0m [94mCHECK[0m [37m([0m[37m"status"[0m [94mIN[0m [37m([0m[37m'ACTIVE'[0m[37m,[0m [37m'INACTIVE'[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_product_catalog_products_rating_count"[0m [94mCHECK[0m [37m([0m[37m"rating_count"[0m [37m>=[0m [32m0[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_product_catalog_products_rating_average_range"[0m
+          [94mCHECK[0m [37m([0m[37m"rating_average"[0m [94mIS NULL[0m [94mOR[0m [37m([0m[37m"rating_average"[0m [37m>=[0m [32m0[0m [94mAND[0m [37m"rating_average"[0m [37m<=[0m [32m5[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_product_catalog_products_rating_average_requires_count"[0m
+          [94mCHECK[0m [37m([0m[37m"rating_count"[0m [37m>[0m [32m0[0m [94mOR[0m [37m"rating_average"[0m [94mIS NULL[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_product_catalog_products_code"[0m
+      [94mON[0m [37m"product_catalog"[0m[37m.[0m[37m"products"[0m [37m([0m[37m"code"[0m[37m)[0m [94mWHERE[0m [37m"deleted_at"[0m [94mIS NULL[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_product_catalog_products_status"[0m [94mON[0m [37m"product_catalog"[0m[37m.[0m[37m"products"[0m [37m([0m[37m"status"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_product_catalog_products_deleted_at"[0m [94mON[0m [37m"product_catalog"[0m[37m.[0m[37m"products"[0m [37m([0m[37m"deleted_at"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"product_catalog"[0m[37m.[0m[37m"product_variants"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"product_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"sku"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"price"[0m [95mnumeric[0m[37m([0m[32m12[0m[37m,[0m[32m2[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"compare_at_price"[0m [95mnumeric[0m[37m([0m[32m12[0m[37m,[0m[32m2[0m[37m)[0m[37m,[0m
+        [37m"currency"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m3[0m[37m)[0m [94mNOT NULL[0m [94mDEFAULT[0m [37m'VND'[0m[37m,[0m
+        [37m"is_default"[0m [37mboolean[0m [94mNOT NULL[0m [94mDEFAULT[0m [94mtrue[0m[37m,[0m
+        [37m"is_available"[0m [37mboolean[0m [94mNOT NULL[0m [94mDEFAULT[0m [94mtrue[0m[37m,[0m
+        [37m"prep_min_days"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"prep_max_days"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"supports_rush"[0m [37mboolean[0m [94mNOT NULL[0m [94mDEFAULT[0m [94mfalse[0m[37m,[0m
+        [37m"fulfillment_mode"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_product_catalog_product_variants_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_product_catalog_product_variants_product_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"product_id"[0m[37m)[0m [94mREFERENCES[0m [37m"product_catalog"[0m[37m.[0m[37m"products"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_product_catalog_product_variants_price_positive"[0m [94mCHECK[0m [37m([0m[37m"price"[0m [37m>[0m [32m0[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_product_catalog_product_variants_compare_at_price"[0m
+          [94mCHECK[0m [37m([0m[37m"compare_at_price"[0m [94mIS NULL[0m [94mOR[0m [37m"compare_at_price"[0m [37m>[0m [37m"price"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_product_catalog_product_variants_prep_window"[0m
+          [94mCHECK[0m [37m([0m[37m"prep_min_days"[0m [37m>=[0m [32m0[0m [94mAND[0m [37m"prep_max_days"[0m [37m>=[0m [37m"prep_min_days"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_product_catalog_product_variants_fulfillment_mode"[0m
+          [94mCHECK[0m [37m([0m[37m"fulfillment_mode"[0m [94mIN[0m [37m([0m[37m'MADE_TO_ORDER'[0m[37m,[0m [37m'IN_STOCK'[0m[37m)[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_product_catalog_product_variants_sku"[0m [94mON[0m [37m"product_catalog"[0m[37m.[0m[37m"product_variants"[0m [37m([0m[37m"sku"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_product_catalog_product_variants_product_id"[0m [94mON[0m [37m"product_catalog"[0m[37m.[0m[37m"product_variants"[0m [37m([0m[37m"product_id"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_product_catalog_product_variants_price"[0m [94mON[0m [37m"product_catalog"[0m[37m.[0m[37m"product_variants"[0m [37m([0m[37m"price"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"product_catalog"[0m[37m.[0m[37m"product_catalog_terms"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"product_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"catalog_term_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"is_primary"[0m [37mboolean[0m [94mNOT NULL[0m [94mDEFAULT[0m [94mfalse[0m[37m,[0m
+        [37m"weight"[0m [94minteger[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_product_catalog_product_catalog_terms_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_product_catalog_product_catalog_terms_product_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"product_id"[0m[37m)[0m [94mREFERENCES[0m [37m"product_catalog"[0m[37m.[0m[37m"products"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_product_catalog_product_catalog_terms_product_term"[0m
+      [94mON[0m [37m"product_catalog"[0m[37m.[0m[37m"product_catalog_terms"[0m [37m([0m[37m"product_id"[0m[37m,[0m [37m"catalog_term_id"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_product_catalog_product_catalog_terms_catalog_term_id"[0m
+      [94mON[0m [37m"product_catalog"[0m[37m.[0m[37m"product_catalog_terms"[0m [37m([0m[37m"catalog_term_id"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m [94mINSERT INTO[0m [37m"migrations"[0m[37m([0m[37m"timestamp"[0m[37m,[0m [37m"name"[0m[37m)[0m [94mVALUES[0m [37m([0m[37m$[0m[32m1[0m[37m,[0m [37m$[0m[32m2[0m[37m)[0m [90m-- PARAMETERS: [1786791535419,"CreateProductCatalogSchema1786791535419"][0m
+[4mMigration CreateProductCatalogSchema1786791535419 has been executed successfully.[24m
+[90m[4mquery:[24m[39m [94mCREATE[0m [37mSCHEMA[0m [94mIF[0m [94mNOT[0m [94mEXISTS[0m [37m"content"[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"categories"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"slug"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"label"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_categories_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_categories_slug_format"[0m [94mCHECK[0m [37m([0m[37m"slug"[0m [37m~[0m [37m'^[a-z0-9]+(-[a-z0-9]+)*$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_categories_label_not_blank"[0m [94mCHECK[0m [37m([0m[95mbtrim[0m[37m([0m[37m"label"[0m[37m)[0m [37m<>[0m [37m''[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_categories_slug"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"categories"[0m [37m([0m[37m"slug"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"needs"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"slug"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"title"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"description"[0m [94mtext[0m [94mNOT NULL[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_needs_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_needs_slug_format"[0m [94mCHECK[0m [37m([0m[37m"slug"[0m [37m~[0m [37m'^[a-z0-9]+(-[a-z0-9]+)*$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_needs_title_not_blank"[0m [94mCHECK[0m [37m([0m[95mbtrim[0m[37m([0m[37m"title"[0m[37m)[0m [37m<>[0m [37m''[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_needs_slug"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"needs"[0m [37m([0m[37m"slug"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"articles"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"slug"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"topic_label"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"title"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m300[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"excerpt"[0m [94mtext[0m [94mNOT NULL[0m[37m,[0m
+        [37m"read_minutes"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"published_on"[0m [37mdate[0m [94mNOT NULL[0m[37m,[0m
+        [37m"image_url"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"image_alt"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m300[0m[37m)[0m[37m,[0m
+        [37m"is_featured"[0m [37mboolean[0m [94mNOT NULL[0m [94mDEFAULT[0m [94mfalse[0m[37m,[0m
+        [37m"status"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m16[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"search_text"[0m [94mtext[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_articles_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_articles_slug_format"[0m [94mCHECK[0m [37m([0m[37m"slug"[0m [37m~[0m [37m'^[a-z0-9]+(-[a-z0-9]+)*$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_articles_status"[0m [94mCHECK[0m [37m([0m[37m"status"[0m [94mIN[0m [37m([0m[37m'DRAFT'[0m[37m,[0m [37m'PUBLISHED'[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_articles_read_minutes_positive"[0m [94mCHECK[0m [37m([0m[37m"read_minutes"[0m [37m>[0m [32m0[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_articles_title_not_blank"[0m [94mCHECK[0m [37m([0m[95mbtrim[0m[37m([0m[37m"title"[0m[37m)[0m [37m<>[0m [37m''[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_articles_image_alt_required"[0m
+          [94mCHECK[0m [37m([0m[37m"image_url"[0m [94mIS NULL[0m [94mOR[0m [37m([0m[37m"image_alt"[0m [94mIS NOT NULL[0m [94mAND[0m [95mbtrim[0m[37m([0m[37m"image_alt"[0m[37m)[0m [37m<>[0m [37m''[0m[37m)[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_articles_slug"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"articles"[0m [37m([0m[37m"slug"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_articles_single_published_featured"[0m
+      [94mON[0m [37m"content"[0m[37m.[0m[37m"articles"[0m [37m([0m[37m"is_featured"[0m[37m)[0m [94mWHERE[0m [37m"is_featured"[0m [94mAND[0m [37m"status"[0m [37m=[0m [37m'PUBLISHED'[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_content_articles_status_published_on"[0m
+      [94mON[0m [37m"content"[0m[37m.[0m[37m"articles"[0m [37m([0m[37m"status"[0m[37m,[0m [37m"published_on"[0m [94mDESC[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"article_categories"[0m [37m([0m
+        [37m"article_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"category_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"position"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_article_categories"[0m [94mPRIMARY KEY[0m [37m([0m[37m"article_id"[0m[37m,[0m [37m"category_id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"UQ_content_article_categories_article_position"[0m [94mUNIQUE[0m [37m([0m[37m"article_id"[0m[37m,[0m [37m"position"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_content_article_categories_article_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"article_id"[0m[37m)[0m [94mREFERENCES[0m [37m"content"[0m[37m.[0m[37m"articles"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_content_article_categories_category_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"category_id"[0m[37m)[0m [94mREFERENCES[0m [37m"content"[0m[37m.[0m[37m"categories"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [37mRESTRICT[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_content_article_categories_category_id"[0m
+      [94mON[0m [37m"content"[0m[37m.[0m[37m"article_categories"[0m [37m([0m[37m"category_id"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"article_needs"[0m [37m([0m
+        [37m"article_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"need_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"position"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_article_needs"[0m [94mPRIMARY KEY[0m [37m([0m[37m"article_id"[0m[37m,[0m [37m"need_id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"UQ_content_article_needs_article_position"[0m [94mUNIQUE[0m [37m([0m[37m"article_id"[0m[37m,[0m [37m"position"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_content_article_needs_article_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"article_id"[0m[37m)[0m [94mREFERENCES[0m [37m"content"[0m[37m.[0m[37m"articles"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_content_article_needs_need_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"need_id"[0m[37m)[0m [94mREFERENCES[0m [37m"content"[0m[37m.[0m[37m"needs"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [37mRESTRICT[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_content_article_needs_need_id"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"article_needs"[0m [37m([0m[37m"need_id"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"wish_prompts"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"slug"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"occasion"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"opener"[0m [94mtext[0m [94mNOT NULL[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_wish_prompts_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_wish_prompts_slug_format"[0m [94mCHECK[0m [37m([0m[37m"slug"[0m [37m~[0m [37m'^[a-z0-9]+(-[a-z0-9]+)*$'[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_wish_prompts_slug"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"wish_prompts"[0m [37m([0m[37m"slug"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"customer_stories"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"slug"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"occasion"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"read_minutes"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"title"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m300[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"body"[0m [94mtext[0m [94mNOT NULL[0m[37m,[0m
+        [37m"image_url"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"image_alt"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m300[0m[37m)[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_customer_stories_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_customer_stories_slug_format"[0m [94mCHECK[0m [37m([0m[37m"slug"[0m [37m~[0m [37m'^[a-z0-9]+(-[a-z0-9]+)*$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_customer_stories_read_minutes_positive"[0m [94mCHECK[0m [37m([0m[37m"read_minutes"[0m [37m>[0m [32m0[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_customer_stories_image_alt_required"[0m
+          [94mCHECK[0m [37m([0m[37m"image_url"[0m [94mIS NULL[0m [94mOR[0m [37m([0m[37m"image_alt"[0m [94mIS NOT NULL[0m [94mAND[0m [95mbtrim[0m[37m([0m[37m"image_alt"[0m[37m)[0m [37m<>[0m [37m''[0m[37m)[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_customer_stories_slug"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"customer_stories"[0m [37m([0m[37m"slug"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"guides"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"slug"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"number"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"title"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m300[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"excerpt"[0m [94mtext[0m [94mNOT NULL[0m[37m,[0m
+        [37m"read_minutes"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_guides_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_guides_slug_format"[0m [94mCHECK[0m [37m([0m[37m"slug"[0m [37m~[0m [37m'^[a-z0-9]+(-[a-z0-9]+)*$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_guides_number_positive"[0m [94mCHECK[0m [37m([0m[37m"number"[0m [37m>[0m [32m0[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_guides_read_minutes_positive"[0m [94mCHECK[0m [37m([0m[37m"read_minutes"[0m [37m>[0m [32m0[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_guides_slug"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"guides"[0m [37m([0m[37m"slug"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_guides_number"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"guides"[0m [37m([0m[37m"number"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"search_suggestions"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"label"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_search_suggestions_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_search_suggestions_label_not_blank"[0m [94mCHECK[0m [37m([0m[95mbtrim[0m[37m([0m[37m"label"[0m[37m)[0m [37m<>[0m [37m''[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_search_suggestions_label"[0m
+      [94mON[0m [37m"content"[0m[37m.[0m[37m"search_suggestions"[0m [37m([0m[37m"label"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m [94mINSERT INTO[0m [37m"migrations"[0m[37m([0m[37m"timestamp"[0m[37m,[0m [37m"name"[0m[37m)[0m [94mVALUES[0m [37m([0m[37m$[0m[32m1[0m[37m,[0m [37m$[0m[32m2[0m[37m)[0m [90m-- PARAMETERS: [1798004757261,"CreateContentSchema1798004757261"][0m
+[4mMigration CreateContentSchema1798004757261 has been executed successfully.[24m
+[90m[4mquery:[24m[39m [94mCOMMIT[0m
+exit_code=0

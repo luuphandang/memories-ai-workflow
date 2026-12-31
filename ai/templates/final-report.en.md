@@ -31,7 +31,7 @@
 
 ## Git
 
-- Scripts and agents did not commit or push.
-- Scripts and agents did not change branches or manage worktrees.
+- Scripts and agents did not mutate Git remotes; local Git operations are permitted.
+- Local branches/worktrees are task-scoped; evidence is bound to the current HEAD and source snapshot.
 - A reopened task continues in its registered worktree; scripts do not create a new worktree.
 - The developer remains responsible for inspecting the diff and following the project's Git workflow.

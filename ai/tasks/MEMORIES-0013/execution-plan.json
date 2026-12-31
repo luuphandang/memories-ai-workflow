@@ -1,0 +1,192 @@
+{
+  "task_id": "MEMORIES-0013",
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "plan_version": 1,
+  "applied_patches": [],
+  "status": "ready",
+  "slices": [
+    {
+      "id": "backend-content-api",
+      "title": "Backend — module content: schema, seed, API overview + danh sách bài",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "AC1 — Schema & seed",
+        "AC2 — API nội dung"
+      ],
+      "requirement_details": {
+        "AC1 — Schema & seed": [
+          "migration `CreateContentSchema` chạy `migration:run`/`migration:revert` sạch trên Postgres throwaway; `npm run db:seed` chạy nhiều lần không nhân bản dữ liệu và tạo đủ nội dung prototype.",
+          "Module `content` sở hữu schema `content` với dữ liệu đủ cho trang: — Bài viết: slug (duy nhất), chủ đề hiển thị (nhãn, ví dụ `Lưu giữ kỷ niệm`, `Tình yêu`, `Gia đình`), các chủ đề lọc (`Gợi ý quà`, `Gợi ý lời chúc`, `Ý tưởng thiệp`, `Câu chuyện khách hàng`, `Làm quà`, `Hướng dẫn LUUMORY`), các “điều muốn nói” (needs), tiêu đề, tóm tắt, thời gian đọc (số phút), ngày xuất bản, ảnh tùy chọn + alt text, cờ nổi bật, trạng thái xuất bản. — Danh mục chủ đề lọc và “điều bạn muốn nói” (tiêu đề + mô tả) có thứ tự hiển thị. — Gợi ý lời chúc (dịp, câu mở đầu, slug), câu chuyện khách hàng (dịp, thời gian đọc, slug, tiêu đề, nội dung ngắn, ảnh tùy chọn + alt), hướng dẫn (số thứ tự, tiêu đề, tóm tắt, thời gian đọc, slug), gợi ý tìm kiếm — có thứ tự hiển thị. — Màu chủ đề **không** lưu dạng hex ở backend; frontend map chủ đề → token design system.",
+          "Thiết kế domain/persistence theo clean architecture của repo; chỉ trả nội dung đã xuất bản. Giải thích mô hình (bảng riêng hay gom) trong handoff.",
+          "Một migration `CreateContentSchema` mới (đúng quy ước), có `down` đầy đủ; tên index/constraint có prefix schema; unique slug.",
+          "Seed local idempotent (`npm run db:seed`) tạo đúng toàn bộ nội dung prototype (`FEATURED`, 12 `ARTICLES`, `CATS`, `INTENTS`, `WISHES`, `STORIES`, `GUIDES`, `SUGGESTIONS`), giữ nguyên câu chữ tiếng Việt."
+        ],
+        "AC2 — API nội dung": [
+          "endpoint overview trả đủ các khối; endpoint danh sách lọc theo chủ đề, need, tìm kiếm (không phân biệt hoa thường), kết hợp được, phân trang đúng, loại bài nổi bật và bài chưa xuất bản; 400 với `errorCode` ổn định cho input không hợp lệ. OpenAPI phản ánh đúng contract. Có e2e test chạy migration thật.",
+          "Endpoint public (không cần đăng nhập): — `GET /api/v1/content/stories/overview` (tên có thể điều chỉnh, ghi rõ trong handoff): trả bài nổi bật, danh sách chủ đề lọc, “điều bạn muốn nói”, gợi ý lời chúc, câu chuyện khách hàng, hướng dẫn, gợi ý tìm kiếm. — `GET /api/v1/content/articles` với query `category?`, `need?`, `search?`, `page`, `pageSize` (giới hạn trên hợp lý): lọc theo chủ đề lọc, theo need, tìm không phân biệt hoa thường trên tiêu đề + tóm tắt + chủ đề + needs (nên hỗ trợ bỏ dấu tiếng Việt nếu hợp lý; nếu không, ghi rõ trong handoff), sắp xếp ngày xuất bản giảm dần, trả `items`, `total`, `page`, `pageSize`, `totalPages`. Bài nổi bật không lặp trong danh sách (theo prototype). — Validate query bằng DTO; sai định dạng / chủ đề hoặc need không tồn tại trả 400 với `errorCode` ổn định. Ngày trả ISO 8601. Không trả ID nội bộ không cần thiết (dùng slug).",
+          "OpenAPI cập nhật đúng contract (DTO có decorator Swagger) và export lại `openapi.json`.",
+          "Unit test (lọc, tìm kiếm, phân trang, mapping) và e2e test API chạy migration thật trên Postgres throwaway theo `ai/repos/backend/testing.md`: overview, danh sách mặc định, lọc chủ đề, lọc need, tìm kiếm, kết hợp lọc, rỗng, phân trang, input không hợp lệ, bài chưa xuất bản không xuất hiện."
+        ]
+      },
+      "deliverables": [
+        "libs/modules/content: domain, application use cases, TypeORM persistence, controller + DTO Swagger",
+        "Migration CreateContentSchema (up/down) trong libs/platform/database/src/migrations",
+        "SeedContentUseCase idempotent đăng ký trong seed.command.ts với toàn bộ nội dung prototype",
+        "Đăng ký module trong apps/api; openapi.json export lại"
+      ],
+      "tests": [
+        "Unit: lọc chủ đề/need, tìm kiếm, phân trang, mapping, loại bài nổi bật/chưa xuất bản",
+        "E2E real Postgres: overview, danh sách mặc định/lọc/tìm/kết hợp/rỗng/phân trang, 400 errorCode, seed idempotent"
+      ],
+      "validation": [
+        "backend: lint, typecheck, test, build, test-architecture, export-openapi, migration-run, migration-revert, migration-run, test-e2e"
+      ],
+      "external_dependencies": [],
+      "resource_accesses": [],
+      "status": "completed"
+    },
+    {
+      "id": "frontend-route-shell-and-api",
+      "title": "Frontend — route /chuyen-de-nho, nav, api-client, query hooks và khung trang",
+      "depends_on": [
+        "backend-content-api"
+      ],
+      "acceptance_criteria": [
+        "AC3 — Route & khung trang"
+      ],
+      "requirement_details": {
+        "AC3 — Route & khung trang": [
+          "`/chuyen-de-nho` dùng header/footer/bottom nav hiện tại của site (không có header, menu mobile, footer, bottom nav của prototype); menu header/footer trỏ đúng route mới, không còn `disabled`, đánh dấu trang hiện tại; metadata/canonical/sitemap đúng; thương hiệu hiển thị theo `BRAND`.",
+          "Route mới `/chuyen-de-nho` trong `app/(marketing)` (header/footer/bottom nav của site), metadata/SEO qua `buildPageMetadata` (title/description/canonical/OG theo prototype, dùng `BRAND.name` thay cho chữ `LUUMORY` ở mọi nơi hiển thị, kể cả `Hướng dẫn LUUMORY`, `Thư từ LUUMORY`, `Từ người dùng LUUMORY`). Thêm vào `app/sitemap.ts`.",
+          "Thêm `PUBLIC_ROUTES.stories = '/chuyen-de-nho'`; `MAIN_NAV` và `FOOTER_LINK_GROUPS` dùng hằng số này, bỏ `disabled`. Header đánh dấu `aria-current=\"page\"` khi ở trang này. Không thêm các link footer riêng của prototype.",
+          "Gọi API qua client có type mới trong `packages/api-client` (`createContentApi`), hook query trong `lib/queries` (danh sách dùng phân trang/infinite theo pattern repo, giữ dữ liệu cũ khi đổi bộ lọc), mapper DTO → view model trong `lib/api` (thời gian đọc `N phút đọc`, ngày `dd.MM.yyyy` theo prototype). Không gọi `fetch` trực tiếp trong component.",
+          "Breadcrumb `Trang chủ / Chuyện để nhớ` theo prototype.",
+          "Link bài viết/lời chúc/câu chuyện/hướng dẫn trỏ tới `/chuyen-de-nho/<slug>` qua một helper route duy nhất. Trang chi tiết ngoài phạm vi: route đó chưa tồn tại nên link phải không dẫn tới trải nghiệm hỏng — hoặc dẫn tới trang `not-found` hiện có của site, hoặc hiển thị phản hồi trung thực “bài viết đang được hoàn thiện”; chọn một cách, nhất quán, ghi rõ trong handoff."
+        ]
+      },
+      "deliverables": [
+        "app/(marketing)/chuyen-de-nho/page.tsx dùng header/footer/bottom nav của site, metadata, sitemap",
+        "PUBLIC_ROUTES.stories, MAIN_NAV/FOOTER_LINK_GROUPS bỏ disabled",
+        "packages/api-client: generated types + createContentApi",
+        "lib/queries hooks (overview + danh sách phân trang) + lib/api mapper",
+        "Helper route bài viết + xử lý link chi tiết nhất quán"
+      ],
+      "tests": [
+        "Provider-backed: route constants/nav, request đúng endpoint/query, mapper format thời gian đọc/ngày"
+      ],
+      "validation": [
+        "frontend: lint, typecheck, test, build"
+      ],
+      "external_dependencies": [],
+      "resource_accesses": [],
+      "status": "completed"
+    },
+    {
+      "id": "frontend-discovery-and-filters",
+      "title": "Frontend — hero, bài nổi bật, intent, danh sách bài có lọc/tìm/tải thêm",
+      "depends_on": [
+        "frontend-route-shell-and-api"
+      ],
+      "acceptance_criteria": [
+        "AC4 — Khám phá & lọc"
+      ],
+      "requirement_details": {
+        "AC4 — Khám phá & lọc": [
+          "tab chủ đề, intent, tìm kiếm + gợi ý, chip đang xem, đặt lại, tải thêm, đếm kết quả hoạt động như prototype với dữ liệu từ API; trạng thái loading, rỗng và lỗi được phân biệt rõ; trạng thái lọc giữ được qua URL.",
+          "**Hero**: eyebrow, H1, mô tả, CTA `Khám phá câu chuyện` (cuộn tới `Chuyện mới để đọc`) và `Tìm ý tưởng quà` (lọc chủ đề `Gợi ý quà`), tem ngày + câu trích dẫn (ẩn/hiện theo prototype).",
+          "**Đọc trước — bài nổi bật**: ảnh (placeholder có alt khi thiếu), chủ đề, tiêu đề, tóm tắt, thời gian đọc, ngày, nút lưu, `Đọc câu chuyện`.",
+          "**Bạn đang muốn nói điều gì?**: 8 thẻ intent; chọn để lọc theo need (bấm lại để bỏ), trạng thái active có `aria-pressed`, cuộn tới danh sách (tôn trọng reduced-motion).",
+          "**Chuyện mới để đọc**: — Tab chủ đề (`Tất cả` + 6 chủ đề) có trạng thái active; ô tìm `Tìm trong Chuyện để nhớ` có nút xóa, gợi ý `Nhiều người đang tìm` (mở khi focus, đóng khi chọn/click ngoài/`Escape`, truy cập được bằng bàn phím); chip `Đang xem:` + đặt lại bộ lọc; số kết quả `N câu chuyện`. — Bố cục lưới theo prototype (hàng 2 – 3 – 1 bài lớn – còn lại), màu nhãn chủ đề map sang token design system. — `Xem thêm câu chuyện` tải trang kế tiếp từ API (5 bài/lần như prototype; trang đầu 7 bài), có skeleton khi tải, ẩn khi hết; đổi bộ lọc/tìm reset về trang đầu. — Trạng thái rỗng `Chưa tìm thấy câu chuyện phù hợp` + gợi ý; trạng thái lỗi API riêng (không hiển thị như rỗng) có thử lại; loading lần đầu bằng skeleton. — Tìm kiếm có debounce và đồng bộ trạng thái lọc với URL query (`?chu-de=…&nhu-cau=…&q=…` hoặc tương đương theo quy ước section query-state của repo) để chia sẻ/back được. — Mỗi thẻ: ảnh/placeholder, chủ đề, tiêu đề, tóm tắt, thời gian đọc, ngày, nút lưu (`aria-pressed`, nhãn `Lưu bài viết …`/`Bỏ lưu bài viết …`) và link `Đọc tiếp`."
+        ]
+      },
+      "deliverables": [
+        "components/stories: hero, featured, intents, article list (tabs, search + suggestions, chip, grid 2-3-1-rest, load more, skeleton, empty, error)",
+        "Đồng bộ bộ lọc với URL query"
+      ],
+      "tests": [
+        "Provider-backed: lọc chủ đề, need bật/tắt, tìm + gợi ý + xóa, kết hợp + đặt lại, tải thêm/skeleton/hết, rỗng, lỗi + thử lại, URL query"
+      ],
+      "validation": [
+        "frontend: lint, typecheck, test, build"
+      ],
+      "external_dependencies": [],
+      "resource_accesses": [],
+      "status": "completed"
+    },
+    {
+      "id": "frontend-sections-save-newsletter",
+      "title": "Frontend — lưu bài, các section nội dung, newsletter trung thực, CTA, responsive",
+      "depends_on": [
+        "frontend-discovery-and-filters"
+      ],
+      "acceptance_criteria": [
+        "AC5 — Lưu bài & newsletter",
+        "AC6 — Nội dung & điều hướng",
+        "AC7 — Thẩm mỹ, responsive & a11y"
+      ],
+      "requirement_details": {
+        "AC5 — Lưu bài & newsletter": [
+          "lưu/bỏ lưu bền vững qua reload, có toast, chịu lỗi storage; newsletter validate đúng và phản hồi trung thực, không giả lập đăng ký thành công.",
+          "**Lưu bài**: lưu danh sách slug trong `localStorage` (key ổn định, chịu lỗi khi storage không khả dụng hoặc dữ liệu hỏng), toast `Đã lưu để đọc lại sau.` / `Đã bỏ khỏi danh sách đã lưu.`; không gây hydration mismatch.",
+          "**Thư từ <BRAND>** (newsletter): validate email đúng thông điệp prototype, `aria-invalid`/`aria-describedby`, checkbox opt-in, trạng thái đang gửi chống submit trùng. Chưa có backend đăng ký nhận thư nên **phản hồi trung thực**: không hiển thị “Cảm ơn bạn. Lá thư tiếp theo sẽ tìm đến đúng nơi.” như thể đã đăng ký; dùng thông điệp rõ ràng rằng tính năng đang được hoàn thiện và chỉ dẫn kênh liên hệ thật (`CONTACT`)."
+        ],
+        "AC6 — Nội dung & điều hướng": [
+          "đủ các section của prototype (hero, bài nổi bật, intent, danh sách, lời chúc, câu chuyện khách hàng, làm quà, hướng dẫn, trích dẫn, newsletter, CTA cuối); CTA trỏ tới route thật; link bài viết xử lý nhất quán theo quyết định đã ghi.",
+          "**Gợi ý lời chúc** (8 dịp), **Tìm lời cho tấm thiệp của bạn** → `/tao-thiep`; **Từ người dùng — Những điều đã được giữ lại** (3 câu chuyện); **Một điều bạn có thể tự làm cuối tuần này** (khối làm quà tĩnh theo prototype); **Dùng <BRAND> dễ hơn bạn nghĩ** (4 hướng dẫn); dải trích dẫn + tem.",
+          "**CTA cuối trang**: `Tạo một tấm thiệp` → `PUBLIC_ROUTES.cardEditor`, `Tìm một món quà` → `PUBLIC_ROUTES.giftProducts`."
+        ],
+        "AC7 — Thẩm mỹ, responsive & a11y": [
+          "phần nội dung bám sát prototype về bố cục, màu, typography, khoảng cách ở desktop và mobile 375px; không tràn ngang; reduced-motion được tôn trọng; điều khiển truy cập được bằng bàn phím/screen reader; dùng design system/primitive có sẵn thay vì style inline sao chép từ prototype.",
+          "Responsive theo prototype (breakpoint desktop ≈ 1000px tương ứng `useViewportTier`/Tailwind của repo), không tràn ngang ở 375px; animation reveal tôn trọng `prefers-reduced-motion` (dùng `Reveal` có sẵn)."
+        ]
+      },
+      "deliverables": [
+        "Lưu bài localStorage + toast",
+        "Sections lời chúc, câu chuyện khách hàng, làm quà, hướng dẫn, trích dẫn",
+        "Newsletter validate + phản hồi trung thực",
+        "CTA cuối trang; responsive 375px/desktop; reduced-motion"
+      ],
+      "tests": [
+        "Provider-backed: lưu/bỏ lưu + toast + storage hỏng/bị chặn, newsletter validate + không giả lập thành công, CTA href"
+      ],
+      "validation": [
+        "frontend: lint, typecheck, test, build"
+      ],
+      "external_dependencies": [],
+      "resource_accesses": [],
+      "status": "completed"
+    },
+    {
+      "id": "cross-repo-verification",
+      "title": "Chung — kiểm chứng hai repo và knowledge updates",
+      "depends_on": [
+        "frontend-sections-save-newsletter"
+      ],
+      "acceptance_criteria": [
+        "AC8 — Kiểm chứng"
+      ],
+      "requirement_details": {
+        "AC8 — Kiểm chứng": [
+          "test tự động provider-backed (frontend) và unit/e2e (backend) bao phủ các hành vi trên; lint, typecheck, test, build pass ở hai repo với evidence của cycle hiện tại.",
+          "Test provider-backed (fetch stub, `renderWithProviders`) cho: render overview, lọc chủ đề, lọc need (bật/tắt), tìm kiếm + gợi ý + xóa, kết hợp bộ lọc và đặt lại, tải thêm + skeleton + hết dữ liệu, rỗng, lỗi API + thử lại, lưu/bỏ lưu + toast + localStorage hỏng, newsletter validate + phản hồi trung thực, nav/route constants, đồng bộ URL query.",
+          "Test thay đổi liên quan; lint, typecheck, test, build pass ở cả hai repo.",
+          "Knowledge update đề xuất trong `implementation.json.knowledge_updates` nếu phát sinh kiến thức bền vững (contract `content`, route mới, quy ước lưu bài local)."
+        ]
+      },
+      "deliverables": [
+        "Evidence validation đầy đủ hai repo cho cycle hiện tại",
+        "knowledge_updates trong implementation.json"
+      ],
+      "tests": [
+        "Toàn bộ test frontend + unit/e2e backend"
+      ],
+      "validation": [
+        "backend + frontend full validation"
+      ],
+      "external_dependencies": [],
+      "resource_accesses": [],
+      "status": "completed"
+    }
+  ]
+}

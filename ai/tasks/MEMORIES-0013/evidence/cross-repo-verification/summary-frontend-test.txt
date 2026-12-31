@@ -1,0 +1,4 @@
+test-public-web-shard1 exit=0 (15s) :: npm run test --workspace=@memories/public-web -- --shard=1/2 --maxWorkers=3 --minWorkers=1
+test-public-web-shard2 exit=0 (29s) :: npm run test --workspace=@memories/public-web -- --shard=2/2 --maxWorkers=3 --minWorkers=1
+test-rest exit=0 (11s) :: npm run test --workspace=@memories/admin-web --workspace=packages/analytics --workspace=packages/api-client --workspace=packages/auth --workspace=packages/config --workspace=packages/design-system --workspace=packages/editor-core --workspace=packages/eslint-config --workspace=packages/forms --workspace=packages/i18n --workspace=packages/observability --workspace=packages/query --workspace=packages/seo --workspace=packages/types --workspace=packages/typescript-config --workspace=packages/ui --workspace=packages/utilities --workspace=packages/validation --if-present
+FAILED=0

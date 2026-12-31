@@ -1,0 +1,99 @@
+$ npm run build --workspaces --if-present
+npm notice run @memories/admin-web@0.1.0 build
+npm notice run next build
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/25) ...
+   Generating static pages (6/25) 
+   Generating static pages (12/25) 
+   Generating static pages (18/25) 
+ ✓ Generating static pages (25/25)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    196 B          87.5 kB
+├ ○ /_not-found                          196 B          87.5 kB
+├ ○ /card-catalog                        196 B          87.5 kB
+├ ○ /card-templates                      196 B          87.5 kB
+├ ○ /content                             196 B          87.5 kB
+├ ○ /custom-orders                       196 B          87.5 kB
+├ ○ /customers                           196 B          87.5 kB
+├ ○ /design-assets                       196 B          87.5 kB
+├ ○ /inventory                           196 B          87.5 kB
+├ ○ /login                               14.2 kB         136 kB
+├ ○ /notifications                       196 B          87.5 kB
+├ ○ /orders                              196 B          87.5 kB
+├ ○ /overview                            196 B          87.5 kB
+├ ○ /product-categories                  196 B          87.5 kB
+├ ○ /product-options                     196 B          87.5 kB
+├ ○ /production                          196 B          87.5 kB
+├ ○ /products                            196 B          87.5 kB
+├ ○ /promotions                          196 B          87.5 kB
+├ ○ /reports                             196 B          87.5 kB
+├ ○ /reviews                             196 B          87.5 kB
+├ ○ /settings                            196 B          87.5 kB
+├ ○ /staff                               196 B          87.5 kB
+└ ○ /support                             196 B          87.5 kB
++ First Load JS shared by all            87.3 kB
+  ├ chunks/1dd3208c-706386b4942e52d7.js  53.6 kB
+  ├ chunks/528-6886e093decad7b2.js       31.7 kB
+  └ other shared chunks (total)          1.95 kB
+
+
+○  (Static)  prerendered as static content
+
+npm notice run @memories/public-web@0.1.0 build
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/23) ...
+   Generating static pages (5/23) 
+   Generating static pages (11/23) 
+   Generating static pages (17/23) 
+ ✓ Generating static pages (23/23)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    4.87 kB         154 kB
+├ ○ /_not-found                          186 B          87.5 kB
+├ ○ /cart                                186 B          87.5 kB
+├ ○ /checkout                            186 B          87.5 kB
+├ ○ /custom-orders                       186 B          87.5 kB
+├ ○ /dat-lam-rieng                       5.78 kB         129 kB
+├ ƒ /design/[cardDesignId]               186 B          87.5 kB
+├ ○ /gio-hang                            7.81 kB         136 kB
+├ ○ /login                               555 B           140 kB
+├ ○ /manifest.webmanifest                0 B                0 B
+├ ○ /mau-thiep                           4.43 kB         149 kB
+├ ○ /orders/lookup                       186 B          87.5 kB
+├ ƒ /policies/[slug]                     186 B          87.5 kB
+├ ○ /products                            186 B          87.5 kB
+├ ƒ /products/[productId]                186 B          87.5 kB
+├ ○ /profile                             2.24 kB        89.6 kB
+├ ○ /qua-ky-niem                         7.87 kB         153 kB
+├ ○ /register                            186 B          87.5 kB
+├ ○ /robots.txt                          0 B                0 B
+├ ○ /sitemap.xml                         0 B                0 B
+├ ƒ /tao-thiep                           47.2 kB         189 kB
+├ ○ /templates                           186 B          87.5 kB
+├ ƒ /templates/[templateId]              186 B          87.5 kB
+├ ○ /tra-cuu-don-hang                    20 kB           169 kB
+└ ƒ /view/[cardId]                       186 B          87.5 kB
++ First Load JS shared by all            87.3 kB
+  ├ chunks/1528-c56a82e327fff033.js      31.7 kB
+  ├ chunks/1dd3208c-fc5e1a6fd1294940.js  53.6 kB
+  └ other shared chunks (total)          1.98 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

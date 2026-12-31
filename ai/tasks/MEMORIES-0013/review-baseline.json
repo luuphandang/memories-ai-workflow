@@ -1,0 +1,270 @@
+{
+  "task_id": "MEMORIES-0013",
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "created_at": "2026-12-23T16:21:14+07:00",
+  "acceptance_criteria": [
+    "AC1 — Persist the prototype content with a reversible migration and idempotent seed",
+    "AC2 — Provide validated public overview and filterable article APIs with stable contracts",
+    "AC3 — Integrate `/chuyen-de-nho` with site shell, navigation, metadata and sitemap",
+    "AC4 — Implement URL-backed discovery, keyboard search and 7-then-5 pagination",
+    "AC5 — Implement honest newsletter behavior and robust device-local saved stories",
+    "AC6 — Render the complete API-backed prototype content and sections",
+    "AC7 — Meet responsive, accessible and visual-fidelity requirements",
+    "AC8 — Pass required deterministic implementation and review validation"
+  ],
+  "risk_areas": [
+    {
+      "area": "backend_architecture",
+      "status": "reviewed",
+      "evidence": "Traced ContentModule ownership and its API/CLI/worker/scheduler consumers with Serena. Controller-to-use-case-to-domain-port-to-TypeORM-adapter dependency direction, DI bindings, UnitOfWork transaction use, migration ownership and public exports are consistent; inspected files had no Serena diagnostics."
+    },
+    {
+      "area": "backend_solid_dry",
+      "status": "reviewed",
+      "evidence": "Use cases and repository ports are cohesive, infrastructure implements domain ports, and existing UnitOfWork/repository resolver/id generator abstractions are reused. No verified duplication or need for speculative service/interface extraction was found."
+    },
+    {
+      "area": "frontend_component_reuse",
+      "status": "reviewed",
+      "evidence": "Searched packages/ui, design-system, common and feature components. The implementation reuses SectionHeading, Reveal, ErrorState, EmptyState, CatalogSkeletonGrid, Button, FormField, Input, IconButton and toast primitives. New story components are justified by feature-specific editorial, filtering, image, save and link behavior."
+    },
+    {
+      "area": "frontend_component_api",
+      "status": "reviewed",
+      "evidence": "Reviewed typed consumer-driven APIs and compatible defaults for SectionHeading, StoryCard, StoryImage, StorySaveButton, StoryTopic and StorySearch. Serena references and tests cover actual variants/defaults; no speculative universal API was introduced."
+    },
+    {
+      "area": "database_migration",
+      "status": "reviewed",
+      "evidence": "Reviewed forward and reverse migration SQL, ownership, FKs, indexes, CHECK/unique constraints and the partial unique featured index. Current-cycle run/revert/run and invariant-matrix evidence passed."
+    },
+    {
+      "area": "transactions_and_concurrency",
+      "status": "reviewed",
+      "evidence": "Seed writes and article-link replacement use the shared UnitOfWork transaction. Current-cycle invariant/e2e evidence covers rollback, rerun convergence and concurrent same-natural-key behavior."
+    },
+    {
+      "area": "public_api_compatibility",
+      "status": "reviewed",
+      "evidence": "Reviewed DTO/controller/OpenAPI/generated schema/client/query chain. OpenAPI export, contract checker, API e2e and generated-type drift validation passed."
+    },
+    {
+      "area": "security",
+      "status": "reviewed",
+      "evidence": "Endpoints intentionally remain public; DTOs bound slugs/search/page/pageSize, SQL uses parameters/strpos, responses exclude IDs/search_text and no secrets, PII collection or authorization bypass was introduced. Rate-limit and security regression suites passed."
+    },
+    {
+      "area": "browser_behavior_accessibility_responsiveness",
+      "status": "reviewed",
+      "evidence": "Live reviewer session covered desktop, tablet and mobile layouts, keyboard suggestion selection, filter/reset/empty/load-more, save persistence, newsletter accessibility, reduced motion and horizontal overflow. Required behaviors passed."
+    },
+    {
+      "area": "deterministic_ui_fidelity_evidence",
+      "status": "reviewed",
+      "evidence": "Prototype and actual captures were visually inspected, but the required durable fidelity-matrix.json is absent. The skill checker failed with Errno 2, so deterministic reference/actual hashes, comparison metadata, thresholds and pass records are unavailable."
+    }
+  ],
+  "test_contract": [
+    {
+      "sources": [
+        "requirement: AC1 database migration",
+        "diff-impact: libs/platform/database/src/migrations/1798004757261-CreateContentSchema.ts"
+      ],
+      "target": "Content schema lifecycle",
+      "test_level": "integration",
+      "scenario": "Apply migration to an empty PostgreSQL database, revert it, and apply it again.",
+      "expected_result": "All content tables, constraints and indexes are created and removed cleanly on every lifecycle step."
+    },
+    {
+      "sources": [
+        "requirement: AC1 prototype content and idempotent seed",
+        "diff-impact: SeedContentUseCase/content-seed-data.ts"
+      ],
+      "target": "Content seed",
+      "test_level": "e2e",
+      "scenario": "Seed an empty database and rerun the same seed.",
+      "expected_result": "Prototype collections and relationships are present in display order and reruns converge without duplicates."
+    },
+    {
+      "sources": [
+        "requirement: AC2 overview endpoint",
+        "diff-impact: GetStoriesOverviewUseCase/content.controller.ts"
+      ],
+      "target": "GET /api/v1/content/stories/overview",
+      "test_level": "e2e",
+      "scenario": "Request the public overview with seeded content.",
+      "expected_result": "Ordered collections and the published featured article are returned without internal identifiers."
+    },
+    {
+      "sources": [
+        "requirement: AC2 article filtering and pagination",
+        "diff-impact: ListArticlesUseCase/TypeormArticleRepository"
+      ],
+      "target": "GET /api/v1/content/articles",
+      "test_level": "e2e",
+      "scenario": "Exercise default, category, need, accent-insensitive search, combined filters, empty result and pagination cases.",
+      "expected_result": "Filters combine correctly, ordering/counts are stable and search is case/accent insensitive."
+    },
+    {
+      "sources": [
+        "requirement: AC2 stable invalid-query behavior",
+        "diff-impact: list-articles.dto.ts/content-errors.ts"
+      ],
+      "target": "Article-list validation",
+      "test_level": "e2e",
+      "scenario": "Submit malformed bounds and unknown category/need slugs.",
+      "expected_result": "Malformed values return 400/http_exception and unknown slugs return their stable content error codes."
+    },
+    {
+      "sources": [
+        "requirement: AC1 integrity and idempotence",
+        "diff-impact: TypeORM repositories and content migration"
+      ],
+      "target": "Transactions and database invariants",
+      "test_level": "integration",
+      "scenario": "Exercise rollback, concurrent same-natural-key writes, link replacement, FK restrictions and CHECK/unique constraints.",
+      "expected_result": "Writes are atomic, converge safely and database invariants reject invalid state."
+    },
+    {
+      "sources": [
+        "requirement: AC3 route shell, metadata and navigation",
+        "diff-impact: page.tsx/nav.ts/sitemap.ts/build-metadata.ts"
+      ],
+      "target": "Public stories route integration",
+      "test_level": "integration",
+      "scenario": "Render `/chuyen-de-nho`, inspect metadata/navigation/sitemap/branding and follow an intentionally unavailable detail link.",
+      "expected_result": "The route uses site chrome and brand data, is discoverable, marks navigation correctly and missing detail pages use site not-found behavior."
+    },
+    {
+      "sources": [
+        "requirement: AC4 URL filters and keyboard search",
+        "diff-impact: use-story-filters.ts/story-search.tsx/stories-discovery.tsx"
+      ],
+      "target": "Discovery interaction state",
+      "test_level": "e2e",
+      "scenario": "Select category/need/search suggestions, use keyboard navigation, reset filters and revisit cached filters.",
+      "expected_result": "URL state is canonical, category/need remain mutually exclusive, search combines correctly and list state resets without stale pages."
+    },
+    {
+      "sources": [
+        "requirement: AC4 load 7 then 5",
+        "diff-impact: use-story-articles.ts/story-list.tsx"
+      ],
+      "target": "Article load-more boundary",
+      "test_level": "integration",
+      "scenario": "Load a result set larger than seven and one exactly seven items long.",
+      "expected_result": "The UI grows from 7 to 12 by five and hides load-more when no additional visible items remain."
+    },
+    {
+      "sources": [
+        "requirement: AC5 device-local saved articles",
+        "diff-impact: use-saved-stories.ts/story-save-button.tsx"
+      ],
+      "target": "Saved-story persistence",
+      "test_level": "integration",
+      "scenario": "Save/unsave, reload, load corrupt storage, simulate blocked/quota storage, hydrate and synchronize cross-tab writes.",
+      "expected_result": "Slugs persist when possible, failures remain session-usable and honest, and hydration/cross-tab state does not clobber data."
+    },
+    {
+      "sources": [
+        "requirement: AC5 newsletter honesty and accessibility",
+        "diff-impact: story-newsletter.tsx/packages/validation/src/newsletter.ts"
+      ],
+      "target": "Newsletter form",
+      "test_level": "e2e",
+      "scenario": "Submit an invalid address and then a valid fake address when no subscription backend exists.",
+      "expected_result": "Invalid input receives accessible focused feedback; valid input is not sent or falsely reported as subscribed and real contact links are offered."
+    },
+    {
+      "sources": [
+        "requirement: AC6 complete prototype sections",
+        "diff-impact: components/stories/* and overview mapper"
+      ],
+      "target": "Editorial page sections",
+      "test_level": "integration",
+      "scenario": "Render the full route from seeded API data.",
+      "expected_result": "Featured, needs, articles, wishes, customer stories, DIY, guides, quote, newsletter and CTA sections render with real links/actions."
+    },
+    {
+      "sources": [
+        "requirement: AC7 responsive, keyboard and reduced-motion behavior",
+        "diff-impact: story components and responsive styles"
+      ],
+      "target": "Responsive and accessible UI",
+      "test_level": "manual",
+      "scenario": "Inspect desktop, tablet and mobile widths, keyboard flows and prefers-reduced-motion.",
+      "expected_result": "No horizontal overflow occurs, controls remain operable and content is not hidden when reduced motion is requested."
+    },
+    {
+      "sources": [
+        "requirement: AC7 visual fidelity",
+        "requirement: required review-frontend-ui-fidelity skill evidence",
+        "diff-impact: complete `/chuyen-de-nho` UI"
+      ],
+      "target": "Deterministic route × viewport × state fidelity matrix",
+      "test_level": "static",
+      "scenario": "Validate hashed reference/actual pairs and recorded comparison results for required viewports and material states.",
+      "expected_result": "A current fidelity-matrix.json exists and passes the checker, including the acceptance `--require-all-passed` gate."
+    },
+    {
+      "sources": [
+        "requirement: AC8 deterministic project validation",
+        "diff-impact: complete backend/frontend change set"
+      ],
+      "target": "Repository validation suites",
+      "test_level": "integration",
+      "scenario": "Run lint, typecheck, unit/integration/e2e tests, builds, architecture checks and contract generation checks.",
+      "expected_result": "All configured repository checks pass on the reviewed revision."
+    },
+    {
+      "sources": [
+        "requirement: public content access with normal platform protections",
+        "diff-impact: controller DTOs/repository SQL/openapi-contracts.json"
+      ],
+      "target": "Content API security",
+      "test_level": "e2e",
+      "scenario": "Access public endpoints and exercise validation, rate limiting and injection-shaped filter text.",
+      "expected_result": "Public reads work without auth, bounds/rate limits apply, SQL remains parameterized and no private fields leak."
+    },
+    {
+      "sources": [
+        "requirement: AC2 typed client compatibility",
+        "diff-impact: openapi-contracts.json/schema.d.ts/content-client.ts"
+      ],
+      "target": "Backend/frontend contract compatibility",
+      "test_level": "contract",
+      "scenario": "Export OpenAPI and compare generated frontend types and client paths with controller behavior.",
+      "expected_result": "Schemas, statuses, parameters and client types remain synchronized without drift."
+    },
+    {
+      "sources": [
+        "diff-impact: changed backend HTTP test bootstraps",
+        "diff-impact: apps/api/test/* and platform e2e suites"
+      ],
+      "target": "HTTP test isolation regression",
+      "test_level": "e2e",
+      "scenario": "Run all affected Supertest suites with applications listening once on ephemeral 127.0.0.1 ports and decoy collision coverage.",
+      "expected_result": "Requests always reach the intended application and no intermittent foreign-port status is observed."
+    },
+    {
+      "sources": [
+        "diff-impact: section-heading.tsx and new story component APIs",
+        "requirement: preserve shared component behavior"
+      ],
+      "target": "Component defaults and reuse",
+      "test_level": "unit",
+      "scenario": "Render existing default SectionHeading behavior and story-specific typed variants/components.",
+      "expected_result": "Existing defaults remain compatible and new APIs expose only parameters required by their consumers."
+    }
+  ],
+  "initial_findings": [
+    {
+      "severity": "major",
+      "repo": "frontend",
+      "file": "ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json",
+      "title": "Required deterministic UI fidelity matrix is missing",
+      "expected_fix": "Provide and validate a durable fidelity matrix covering the required route, viewports and material states with current hashed reference/actual artifacts and real comparison results."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+env: task infra memories-backend-memories-0012 DATABASE_PORT=59889 REDIS_PORT=59890 S3_ENDPOINT=:59891
+lint cmd="npm run lint" rc=0 secs=8 finished=2026-12-10T10:42:00+0700
+typecheck cmd="npm run typecheck" rc=0 secs=4 finished=2026-12-10T10:42:04+0700
+test cmd="npm run test" rc=0 secs=21 finished=2026-12-10T10:42:25+0700
+build cmd="npm run build" rc=0 secs=5 finished=2026-12-10T10:42:30+0700
+test-architecture cmd="npm run test:architecture" rc=0 secs=1 finished=2026-12-10T10:42:31+0700
+export-openapi cmd="npm run export:openapi" rc=0 secs=4 finished=2026-12-10T10:42:35+0700
+migration-run cmd="npm run migration:run" rc=0 secs=3 finished=2026-12-10T10:42:38+0700
+migration-revert cmd="npm run migration:revert" rc=0 secs=4 finished=2026-12-10T10:42:42+0700
+migration-run-2 cmd="npm run migration:run" rc=0 secs=4 finished=2026-12-10T10:42:46+0700
+seed-1 cmd="npm run db:seed" rc=0 secs=4 finished=2026-12-10T10:42:50+0700
+test-e2e cmd="npm run test:e2e" rc=0 secs=20 finished=2026-12-10T10:43:10+0700
+seed-2 cmd="npm run db:seed" rc=0 secs=5 finished=2026-12-10T10:43:15+0700
+migration-show cmd="npm run migration:show" rc=0 secs=3 finished=2026-12-10T10:43:18+0700
+DONE
+negative-control rc=1 (expected): old findByCode-first lookup reverted temporarily -> 2 anti-enumeration e2e tests fail (+7 child queries on wrong-contact path); fix restored (cmp identical)
+checks: check_port_bindings/check_module_wiring/check_invariant_matrix/validate_execution_plan/check_openapi_contract rc=0 (checks/)

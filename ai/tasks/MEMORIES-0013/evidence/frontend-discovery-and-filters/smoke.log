@@ -1,0 +1,55 @@
+PASS [375x812] initial cards of 12: 7
+PASS [1440x900] initial cards of 12: 7
+PASS [375x812] no horizontal overflow: true
+PASS [1440x900] no horizontal overflow: true
+PASS [375x812] tabs: 7
+PASS [1440x900] tabs: 7
+PASS [375x812] needs: 8
+PASS [1440x900] needs: 8
+PASS [375x812] cards after load more: 12
+PASS [1440x900] cards after load more: 12
+PASS [375x812] load more hidden: 0
+PASS [1440x900] load more hidden: 0
+PASS [1440x900] need filter: 2
+PASS [1440x900] need URL: {"nhu-cau":"noi-loi-cam-on"}
+PASS [375x812] need filter: 2
+PASS [375x812] need URL: {"nhu-cau":"noi-loi-cam-on"}
+PASS [1440x900] list scrolled below sticky bars: true
+PASS [375x812] list scrolled below sticky bars: true
+PASS [1440x900] category filter: 3
+PASS [1440x900] category URL: {"chu-de":"lam-qua"}
+PASS [375x812] category filter: 3
+PASS [375x812] category URL: {"chu-de":"lam-qua"}
+PASS [1440x900] Back restores need: 2
+PASS [375x812] Back restores need: 2
+PASS [1440x900] reset: 7
+PASS [1440x900] reset URL: {}
+PASS [375x812] reset: 7
+PASS [375x812] reset URL: {}
+PASS [1440x900] suggestions: 8
+PASS [375x812] suggestions: 8
+PASS [1440x900] no overflow with suggestions: true
+PASS [375x812] no overflow with suggestions: true
+PASS [1440x900] Escape closes suggestions: 0
+PASS [375x812] Escape closes suggestions: 0
+PASS [375x812] picked suggestion URL: {"q":"Album ảnh"}
+PASS [1440x900] picked suggestion URL: {"q":"Album ảnh"}
+PASS [375x812] picked suggestion closes list: 0
+PASS [1440x900] picked suggestion closes list: 0
+PASS [375x812] empty state count: 0
+PASS [1440x900] empty state count: 0
+PASS [375x812] cleared search: 7
+PASS [1440x900] cleared search: 7
+PASS [375x812] hero gift CTA: 3
+PASS [1440x900] hero gift CTA: 3
+PASS [375x812] hero gift CTA scrolls to list: true
+PASS [1440x900] hero gift CTA scrolls to list: true
+PASS [375x812] shared URL with unaccented search: 1
+PASS [375x812] page errors and failed responses: []
+PASS [1440x900] shared URL with unaccented search: 1
+PASS [1440x900] page errors and failed responses: []
+PASS [375x812] API failure is not shown as empty: 0
+PASS [1440x900] API failure is not shown as empty: 0
+PASS [1440x900] retry recovers: 7
+PASS [375x812] retry recovers: 7
+SMOKE PASSED

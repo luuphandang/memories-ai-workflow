@@ -28,7 +28,7 @@ class CreateTaskWorktreeTest(unittest.TestCase):
                 "frontend":{"branch":"epic/MEMORIES-10-parent"},
             }}))
             with patch.object(MODULE, "task_dir", side_effect=lambda task_id: root / task_id):
-                self.assertEqual(MODULE.base_ref_for("story", "MEMORIES-10"), "origin/epic/MEMORIES-10-parent")
+                self.assertEqual(MODULE.base_ref_for("story", "MEMORIES-10"), "epic/MEMORIES-10-parent")
 
     def test_parent_repositories_must_share_branch(self):
         with tempfile.TemporaryDirectory() as raw:

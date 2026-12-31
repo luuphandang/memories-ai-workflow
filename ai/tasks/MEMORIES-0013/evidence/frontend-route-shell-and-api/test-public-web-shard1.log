@@ -1,0 +1,35 @@
+$ npm run test --workspace=@memories/public-web -- --shard=1/2 --maxWorkers=3 --minWorkers=1
+npm notice run @memories/public-web@0.1.0 test
+npm notice run vitest run --shard=1/2 --maxWorkers=3 --minWorkers=1
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web
+
+ ✓ test/use-card-editor.spec.ts (33 tests) 140ms
+ ✓ test/editor-element.spec.tsx (21 tests) 160ms
+ ✓ test/stories-page.spec.tsx (13 tests) 379ms
+ ✓ test/gift-catalog.spec.tsx (25 tests) 2083ms
+   ✓ GiftCatalog filter/empty-state (backed by the real API contract) > shows an empty state with a working "clear filters" action when search matches nothing 745ms
+ ✓ test/draft-storage.spec.ts (18 tests) 490ms
+ ✓ test/site-header.spec.tsx (13 tests) 817ms
+ ✓ test/editor-preview-dialog.spec.tsx (5 tests) 416ms
+ ✓ test/canvas-geometry.spec.ts (15 tests) 4ms
+ ✓ test/auth-provider.spec.tsx (5 tests) 174ms
+ ✓ test/home-page.spec.tsx (44 tests) 6230ms
+   ✓ Templates filter and price contract (review fix review:3:1) > toggles aria-pressed and filters the visible cards without changing the section landmark 464ms
+   ✓ Templates filter and price contract (review fix review:3:1) > exercises every non-empty filter and yields the intended card counts 675ms
+   ✓ Footer newsletter validation (task.md AC8) > reports an invalid email and clears once a valid email is submitted 366ms
+ ✓ test/oauth-redirect-handler.spec.tsx (8 tests) 540ms
+ ✓ test/login-form.spec.tsx (5 tests) 475ms
+ ✓ test/cart-item-personalization.spec.tsx (3 tests) 585ms
+ ✓ test/use-tool-mode.spec.ts (4 tests) 13ms
+ ✓ test/custom-order-form.spec.tsx (2 tests) 514ms
+ ✓ test/traversal-guard.spec.ts (2 tests) 2ms
+ ✓ test/mobile-bottom-nav.spec.tsx (3 tests) 96ms
+
+ Test Files  17 passed (17)
+      Tests  219 passed (219)
+   Start at  14:07:04
+   Duration  11.07s (transform 1.42s, setup 1.35s, collect 4.91s, tests 13.12s, environment 7.08s, prepare 1.08s)
+
+exit_code=0

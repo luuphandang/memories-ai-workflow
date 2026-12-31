@@ -6,7 +6,7 @@ Bộ workspace điều phối quy trình:
 
 ```text
 Jira requirement
-→ developer tạo worktree
+→ AI/script hoặc developer tạo worktree
 → runtime dependency/capability coordination
 → Claude triển khai
 → validation deterministic
@@ -481,11 +481,11 @@ report:
 - `review.fail_on`: các severity được xem là finding chặn. Giá trị hỗ trợ: `blocker`, `major`, `minor`, `note`. Giá trị này được dùng trong prompt Codex, `request-fixes`, `finalize-task` và `accept-task`.
 - `report.language`: `vi` hoặc `en`.
 - Các field `report.include_*`: bật/tắt từng section trong `final-report.md`.
-- Quyền Git ghi không được cấu hình theo task. Task mới không có `git.allow_*`; block legacy chỉ được giữ để tương thích và mọi giá trị phải là `false`.
+- Git local, tạo worktree và cài dependency được phép. Cấm ghi Git remote; legacy flag local được chấp nhận, flag bật remote hoặc không nhận diện bị chặn.
 
-## 9. Tạo Git worktree — developer thực hiện
+## 9. Tạo Git worktree
 
-AI và script không tự tạo worktree.
+AI/script được tạo worktree và cài dependency qua `ai task create`; developer cũng có thể tạo và đăng ký thủ công như dưới đây.
 
 ```bash
 mkdir -p worktrees/PROJ-1002

@@ -21,11 +21,18 @@ def main() -> None:
     task = __import__("yaml").safe_load((task_dir / "task.yaml").read_text(encoding="utf-8"))
     state = __import__("yaml").safe_load((task_dir / "state.yaml").read_text(encoding="utf-8"))
     session_id = "fake-claude-session"
-    print(json.dumps({"type": "system", "subtype": "init", "session_id": session_id}))
+    print(json.dumps({"type": "system", "subtype": "init", "session_id": session_id, "model": "fixture-claude"}))
     mode = os.environ.get("FAKE_CLAUDE_MODE", "success")
     if mode == "quota":
         print(json.dumps({"type": "error", "session_id": session_id, "message": "You've hit your session limit"}))
         raise SystemExit(1)
+    # Real implementation fixture: a stable, task-owned source change. Review
+    # coverage must be computed from Git, not a hardcoded clean README path.
+    for item in task.get("worktrees", []):
+        source = root / item["path"] / "README.md"
+        marker = "\nImplemented by the local fake-agent fixture.\n"
+        if marker not in source.read_text():
+            source.write_text(source.read_text() + marker)
     plan = json.loads((task_dir / "execution-plan.json").read_text(encoding="utf-8"))
 
     # Determine which slice(s) this session is actually scoped to, from the same compact
@@ -91,12 +98,14 @@ def main() -> None:
         progress["updated_at"] = now
         progress_path.write_text(json.dumps(progress, indent=2) + "\n", encoding="utf-8")
 
+    sys.path.insert(0, str(root / "ai/bin"))
+    from lib.ai_common import git_worktree_paths, task_repository_base
     artifact = {
         "task_id": task_id,
         "status": "implemented",
         "summary": "Fake Claude implementation for orchestration testing.",
         "applied_skills": applied,
-        "repositories": [{"name": item["repo"], "changed_files": []} for item in task.get("worktrees", [])],
+        "repositories": [{"name": item["repo"], "changed_files": sorted(git_worktree_paths(root / item["path"], task_repository_base(task_id, item["repo"])))} for item in task.get("worktrees", [])],
         "decisions": [], "assumptions": [], "validation_commands": [],
         "acceptance_criteria": preserved_criteria + new_criteria,
         "knowledge_updates": [],

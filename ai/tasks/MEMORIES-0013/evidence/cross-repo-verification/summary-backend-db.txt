@@ -1,0 +1,21 @@
+migration-1-revert-all exit=0 (48s) :: revert_all
+after revert-all: migrations=0 content_schema=0
+migration-2-run-empty exit=0 (4s) :: npm run migration:run
+migration-3-seed exit=0 (3s) :: npm run db:seed
+content counts: 13|6|8|13|20|8|3|4|8
+migration-4-content-e2e exit=0 (4s) :: npm run test:e2e -- content
+migration-5-revert-last exit=0 (4s) :: npm run migration:revert
+after revert of last migration: content_schema=0
+migration-6-revert-all exit=0 (25s) :: revert_all
+after revert-all: migrations=0 content_schema=0
+migration-7-run exit=0 (4s) :: npm run migration:run
+migration-8-seed exit=0 (4s) :: npm run db:seed
+content counts: 13|6|8|13|20|8|3|4|8
+migration-9-seed-again exit=0 (5s) :: npm run db:seed
+content counts after reseed: 13|6|8|13|20|8|3|4|8
+migration-show exit=0 (4s) :: npm run migration:show
+e2e-full exit=0 (20s) :: npm run test:e2e
+e2e-full-with-decoys exit=0 (24s) :: npm run test:e2e
+decoys 59 from 57692
+requests answered by decoys 0
+FAILED=0

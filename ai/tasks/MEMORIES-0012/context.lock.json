@@ -1,0 +1,684 @@
+{
+  "generated_at": "2026-12-07T11:26:47+07:00",
+  "task_id": "MEMORIES-0012",
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "active_change": null,
+  "requirement_precedence": "task.md then unconsolidated requirement addenda by ascending cycle (addenda from cycles at or below requirements_consolidated_through_cycle are already folded into task.md and excluded here); newest active unconsolidated addendum wins only for explicit conflicts",
+  "files": [
+    {
+      "path": "worktrees/MEMORIES-0012/docs/README.md",
+      "sha256": "6f1131ffb65c5f49f4a3d2a02eb11ad860dcadb5df911bbc91dcd4b9395f5ed1",
+      "load": "initial",
+      "category": "requirement-source"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/docs/prototype/Tra-cuu-don.dc.html",
+      "sha256": "42425f2b86915ffb78f566cb96d3e2afde69a3e09dc22e4622721bf550c727ca",
+      "load": "initial",
+      "category": "requirement-source"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/docs/prototype/support.js",
+      "sha256": "8fe7df74405f3c55f49b7249c74ea1397e65d07dea2b1bd3b4a489bec2e28cbe",
+      "load": "initial",
+      "category": "requirement-source"
+    },
+    {
+      "path": "ai/shared/policies/security.md",
+      "sha256": "03b2bc8a21431383667f5d39127d23ce509cb47cdac767344e4f6805e13d2619",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/shared/policies/git-policy.md",
+      "sha256": "9522cf7e2b0b7feecb5cb0d8ab9f03f1977f3aba18232189281aab0084063c71",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/shared/policies/worktree-policy.md",
+      "sha256": "dfb1e3ea9a5f37bace7ad22c8e72830c48af7929f9283452e3289da31f91a9b0",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/shared/quality/definition-of-done.md",
+      "sha256": "42f4f66c4e9aa8a16fedef512280f3ef2f45ab3a5be75e4bbcc3c64bc05de2fe",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/shared/workflows/requirement-change.md",
+      "sha256": "88b06544caa84e0544a6142ef1cfcd36f0eb7ed02daee5ff6a4f4d644dc5c254",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/shared/workflows/user-acceptance.md",
+      "sha256": "81fcf1017b1677e7c9ccc5023a96cffbce496617d1ce57873f5286b19cc8e249",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/backend/INDEX.md",
+      "sha256": "b70684673e92c48cbd67598908d450de69a0094314e3823d3f13a85d87217363",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/backend/architecture.md",
+      "sha256": "e98c83ad4bbfbd8443574331d7c1ded2f8cbb1d5e9f5906e5513ed9e1b3d0ad9",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/backend/conventions.md",
+      "sha256": "95a4e326deaf0e73aae9976763a9e908fd0f044ca6be6518f3dd580420cfc52d",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/backend/api-rules.md",
+      "sha256": "593ddd4d50b84e862dcaaa4e6c41eee8f14ccdcf1f99ad0cba232e728f74c08a",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/backend/database-rules.md",
+      "sha256": "b0a79b9b066e0ac8d51368b28f7b606d4da8d19c73227ed695652bed0222929d",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/backend/testing.md",
+      "sha256": "8d7d80be4107605ceeb0790a4678a6636360538f2ccea0568492c7d10a4761c3",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/backend/commands.yaml",
+      "sha256": "1f58623b280686772879f696475d83b7fe31fc453c5f341312d1a9ec31ec427e",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/backend/source-map.md",
+      "sha256": "a75d9ef01a6a31c6a223d0bc0737d590ebfd00cd68ff6c7e5ea555ef4c4595dd",
+      "load": "on-demand",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/backend/libs/modules/product-catalog/src/product-catalog.module.ts",
+      "sha256": "6c4079eec674373ae2eed315db0b7417153055ab5f12255cabec63bc9cf84a98",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/backend/libs/modules/product-catalog/src/presentation/http/product.controller.ts",
+      "sha256": "4ddc2779ac0a1ddaa3c455cbfd5b85b2ad83710e46ec192592fa239dc3cb64be",
+      "load": "on-demand",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/backend/libs/modules/product-catalog/src/application/use-cases/seed-products.use-case.ts",
+      "sha256": "6b0568a559bbf61e1d280ca822d1f5ed8a30fba2830f44ae7262920c77dd6120",
+      "load": "on-demand",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/backend/apps/cli/src/commands/seed.command.ts",
+      "sha256": "1696b487d06a6fac14d9089c2e4e1d437d545e80f0c635fdbdedb3ca7a76e9e3",
+      "load": "on-demand",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/backend/libs/modules/orders/src/orders.module.ts",
+      "sha256": "522b5e5bc426ccef83a0a1573dfb221874ba97451f9a28d775df62d6f96f19dd",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/backend/docs/guides/database-migration.md",
+      "sha256": "c4dd3b07b203a63a5a5234bf23d7520fefa7565b1488c39379f6747baf21c6fe",
+      "load": "on-demand",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/frontend/INDEX.md",
+      "sha256": "7a8c5b9e30c31d6c8bb836a12fe86c14047ed4e9ccbdf38a47595428a934d5f1",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/frontend/architecture.md",
+      "sha256": "8398f25a35098560887f28753b5fa04906d38dcb2bda9fb30121a83f1300ceb3",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/frontend/conventions.md",
+      "sha256": "9fcfc28642e67f97bf6a82020c41524bed39bfcb75e184ead65f9cba88df6d3c",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/frontend/ui-rules.md",
+      "sha256": "8477b6a10de8a4e3fc432c4594814ffcb5b038d5a7f4e3f6afb9bca81224fa2d",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/frontend/api-client-rules.md",
+      "sha256": "c9ce9a26fb108fbcd45f9e6a6923c3430a8065602fd03a6610d2ea390443aad5",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/frontend/testing.md",
+      "sha256": "46bf4c87dd0e2f91935b5922083a1b636c70b67461224dcafa4ba16a4db4fb09",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/frontend/commands.yaml",
+      "sha256": "ef9a81853044dac1c039b860492d4dbaf5fd5f61b87ea89fbc163b94f661b6ba",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/repos/frontend/source-map.md",
+      "sha256": "5007204941f741555046c91a439a16d5daf301ab8054a0fe688f53fa41a264e5",
+      "load": "on-demand",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/frontend/apps/public-web/app/(marketing)/layout.tsx",
+      "sha256": "2656bfaaeb6c4de024af30dc136eeacf481c48540a9e04200c792076c0c31640",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/frontend/apps/public-web/app/(marketing)/dat-lam-rieng/page.tsx",
+      "sha256": "753d67baa80818df56ede3b7c52b3dbb15e09598fa6c379fe0c218cb52b66d65",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/frontend/apps/public-web/lib/routes.ts",
+      "sha256": "063e25501797d84d6b47418a54f87b734d2e324cff3c337d92c16fe55aa43482",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/frontend/apps/public-web/lib/nav.ts",
+      "sha256": "5fe9a707b2163d8da950f2e7b0cae9b1d90efae50016f9b474b0f4e833b253c1",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/frontend/apps/public-web/app/(commerce)/orders/lookup/page.tsx",
+      "sha256": "928d3bb4c53e75001701b33b202899e4f03b6d74296bc1e49adac49fa2d40221",
+      "load": "on-demand",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/frontend/apps/public-web/lib/queries/use-products.ts",
+      "sha256": "a4b7c10294550d03771cd8d5c001bd00eb331797790ea7d732348f334504b767",
+      "load": "on-demand",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/frontend/packages/api-client/src/product-client.ts",
+      "sha256": "62bb372bffa7b309198ac2cfd626ae8bb44da8c0bbb34010781b971501761b14",
+      "load": "on-demand",
+      "category": "knowledge"
+    },
+    {
+      "path": "worktrees/MEMORIES-0012/docs/prototype/Tra-cuu-don.dc.html",
+      "sha256": "42425f2b86915ffb78f566cb96d3e2afde69a3e09dc22e4622721bf550c727ca",
+      "load": "initial",
+      "category": "knowledge"
+    },
+    {
+      "path": "ai/tasks/MEMORIES-0012/task.md",
+      "sha256": "e522c3f74778cb9b61bdc5a6ded73411493eeb6d14385b1b56d19eb8e155227f",
+      "load": "initial",
+      "category": "requirement"
+    }
+  ],
+  "requirements": [
+    "ai/tasks/MEMORIES-0012/task.md"
+  ],
+  "repositories": {
+    "backend": {
+      "path": "worktrees/MEMORIES-0012/backend",
+      "base_sha": "4a9f897b9919103fd7f8d456da3e928e4f105b6e",
+      "base_ref": "origin/master",
+      "head_sha": "4a9f897b9919103fd7f8d456da3e928e4f105b6e",
+      "branch": "epic/MEMORIES-0012-trien-khai-trang-tra-cuu-don-hang",
+      "registered_branch": "epic/MEMORIES-0012-trien-khai-trang-tra-cuu-don-hang",
+      "status": ""
+    },
+    "frontend": {
+      "path": "worktrees/MEMORIES-0012/frontend",
+      "base_sha": "ce2be2bbff2715317b64558be3ce4600453212ea",
+      "base_ref": "origin/master",
+      "head_sha": "ce2be2bbff2715317b64558be3ce4600453212ea",
+      "branch": "epic/MEMORIES-0012-trien-khai-trang-tra-cuu-don-hang",
+      "registered_branch": "epic/MEMORIES-0012-trien-khai-trang-tra-cuu-don-hang",
+      "status": ""
+    }
+  },
+  "codegraph": {
+    "mode": "optional",
+    "repositories": {
+      "backend": {
+        "mode": "optional",
+        "path": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/backend",
+        "available": true,
+        "indexed": true,
+        "ready": true,
+        "command": "/Users/cmc/.nvm/versions/node/v24.18.0/bin/codegraph",
+        "status_text": "CodeGraph Status\n\nProject: /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/backend\n\nIndex Statistics:\n  Files:     466\n  Nodes:     4,294\n  Edges:     11,888\n  DB Size:   16.37 MB\n  Backend:   node:sqlite — built-in (full WAL)\n  Journal:   wal\n\nNodes by Kind:\n  import          1,770\n  method          638\n  file            460\n  property        423\n  class           272\n  function        223\n  constant        219\n  interface       187\n  enum_member     43\n  route           33\n  enum            13\n  type_alias      11\n  variable        2\n\nFiles by Language:\n  typescript      455\n  yaml            6\n  javascript      5\n\n✓ Index is up to date"
+      },
+      "frontend": {
+        "mode": "optional",
+        "path": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend",
+        "available": true,
+        "indexed": true,
+        "ready": true,
+        "command": "/Users/cmc/.nvm/versions/node/v24.18.0/bin/codegraph",
+        "status_text": "CodeGraph Status\n\nProject: /Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend\n\nIndex Statistics:\n  Files:     357\n  Nodes:     2,668\n  Edges:     7,384\n  DB Size:   10.46 MB\n  Backend:   node:sqlite — built-in (full WAL)\n  Journal:   wal\n\nNodes by Kind:\n  import          1,109\n  function        492\n  file            352\n  constant        329\n  interface       177\n  type_alias      85\n  route           42\n  method          35\n  component       15\n  variable        13\n  class           12\n  property        7\n\nFiles by Language:\n  tsx             194\n  typescript      143\n  javascript      15\n  yaml            5\n\n✓ Index is up to date"
+      }
+    }
+  },
+  "skills": {
+    "required": {
+      "implement": [
+        "decompose-implementation-task",
+        "verify-implementation-handoff",
+        "validate-evidence-provenance",
+        "implement-nestjs-vertical-slice",
+        "create-backend-migration",
+        "design-database-invariants",
+        "verify-openapi-contract",
+        "implement-nextjs-vertical-slice",
+        "migrate-prototype-nextjs-page"
+      ],
+      "review": [
+        "review-code-change",
+        "review-vertical-slice-completeness",
+        "review-frontend-ui-fidelity"
+      ]
+    },
+    "locked": {
+      "create-backend-migration": {
+        "path": "ai/skills/create-backend-migration/SKILL.md",
+        "sha256": "a08ba955158d37512fa958db730f6c01aa4db29f72fcc454d2b18c8203da78db",
+        "files": [
+          {
+            "path": "ai/skills/create-backend-migration/SKILL.md",
+            "sha256": "a3a8045812e74d02e988538c4393e3f52ffea5ee3063ae459e79905755fcc18a"
+          },
+          {
+            "path": "ai/skills/create-backend-migration/agents/openai.yaml",
+            "sha256": "34330de18b16b2ef15cc22b073e57fbf2f8cd4be8c0157506e40ba4f5903124a"
+          }
+        ]
+      },
+      "decompose-implementation-task": {
+        "path": "ai/skills/decompose-implementation-task/SKILL.md",
+        "sha256": "0d8e89a94111bd5679c8c5ef6c8f5ce250621909f51704bf676af966f2fd4673",
+        "files": [
+          {
+            "path": "ai/skills/decompose-implementation-task/SKILL.md",
+            "sha256": "e76360df532bcd2ca38cde438c7626d17330561e5299343400c0a6b746d152e3"
+          },
+          {
+            "path": "ai/skills/decompose-implementation-task/agents/openai.yaml",
+            "sha256": "c7bf833bcb990adf03cabfaddf25b463ad652bc6c69a385f094c4ab3d67a5d3f"
+          },
+          {
+            "path": "ai/skills/decompose-implementation-task/references/scope-thresholds.md",
+            "sha256": "b913b844e0371b7916c27e112a1e0c4d3a645dbc5659916bfdd6d6309107fe54"
+          },
+          {
+            "path": "ai/skills/decompose-implementation-task/scripts/validate_execution_plan.py",
+            "sha256": "e7aee9f8bbd374ee7ccd909f09cb3a91adb963fb0fe4a40d974201cec867833c"
+          }
+        ]
+      },
+      "design-database-invariants": {
+        "path": "ai/skills/design-database-invariants/SKILL.md",
+        "sha256": "be72c2b32b011c21030c2c411b780bc3a45c9f47ef52b6f54ec05b0ca5008741",
+        "files": [
+          {
+            "path": "ai/skills/design-database-invariants/SKILL.md",
+            "sha256": "c44a427cf342ba9ab8644e4a52de480b261689865d6507ce7490923222e4c441"
+          },
+          {
+            "path": "ai/skills/design-database-invariants/agents/openai.yaml",
+            "sha256": "1d41bc27c747578addcb92a374cca735255119c947cfa36c206796263940d5b4"
+          },
+          {
+            "path": "ai/skills/design-database-invariants/references/mutation-matrix.md",
+            "sha256": "bc6a18346ecd042a6a13774a43ac83ecb8ac012ec5a2da866c0898893cb56d24"
+          },
+          {
+            "path": "ai/skills/design-database-invariants/scripts/check_invariant_matrix.py",
+            "sha256": "61b2b71960864210859cc4c07a098409be75271efebad5cd20b82165336ad3aa"
+          }
+        ]
+      },
+      "implement-nestjs-vertical-slice": {
+        "path": "ai/skills/implement-nestjs-vertical-slice/SKILL.md",
+        "sha256": "592eb19d83b951ea3d226549dc417d2f73543c6f68a837a9bb9adddee6920f79",
+        "files": [
+          {
+            "path": "ai/skills/implement-nestjs-vertical-slice/SKILL.md",
+            "sha256": "d2fd8e3b76d834d1eebab0f6c483c8f8f4fd4719af59897bf17b910d47b30b09"
+          },
+          {
+            "path": "ai/skills/implement-nestjs-vertical-slice/agents/openai.yaml",
+            "sha256": "94ac591ab17919e4a12c2f7ff9b86ada8f5369fc766eae18146491421f60ff19"
+          },
+          {
+            "path": "ai/skills/implement-nestjs-vertical-slice/references/clean-architecture.md",
+            "sha256": "ba60b34ee1ed005a1762e1bd14f10ea18b6f96dcaf1144ef2f89f20a6bfb9a7e"
+          },
+          {
+            "path": "ai/skills/implement-nestjs-vertical-slice/references/dependency-injection.md",
+            "sha256": "5b0735862d5e39a0d4e8cc5121eadb52b9038e825db53714ad571ef5d071043a"
+          },
+          {
+            "path": "ai/skills/implement-nestjs-vertical-slice/references/persistence.md",
+            "sha256": "99fdb0c0040089f249d95e83f1472c3b3204f01df23064ec604f0bb5a922d498"
+          },
+          {
+            "path": "ai/skills/implement-nestjs-vertical-slice/references/testing.md",
+            "sha256": "83652fe179d6b695a58282e79e06321f0c6b406a3b53c565a4b0a41093a40129"
+          },
+          {
+            "path": "ai/skills/implement-nestjs-vertical-slice/scripts/check_module_wiring.py",
+            "sha256": "40717005a2b7c64f9508bf96f08ad424a50686f89c4a02843d9b543e11fa9782"
+          },
+          {
+            "path": "ai/skills/implement-nestjs-vertical-slice/scripts/check_port_bindings.py",
+            "sha256": "50b16fb42abb1ad7012577aef0ec03d1e913a8e70fb0bac6737056c59480647f"
+          }
+        ]
+      },
+      "implement-nextjs-vertical-slice": {
+        "path": "ai/skills/implement-nextjs-vertical-slice/SKILL.md",
+        "sha256": "0a46e8ef31d157fdfad8d302db20054371afdcc98d78ee60af9abbd9905f8bff",
+        "files": [
+          {
+            "path": "ai/skills/implement-nextjs-vertical-slice/SKILL.md",
+            "sha256": "19325fb329fbeda49d4e4ae3f8a3ba69dd2c3fe4a3b33a85d0cf815c90b569b1"
+          },
+          {
+            "path": "ai/skills/implement-nextjs-vertical-slice/agents/openai.yaml",
+            "sha256": "b3121fffc2cbb4089ade994a2b970eddcb88b17dac14890201381b10344fbd33"
+          },
+          {
+            "path": "ai/skills/implement-nextjs-vertical-slice/references/accessibility-and-testing.md",
+            "sha256": "b0dd89baf39155898f05a1379e96095355df3918cf256c61cc4ef2b45dd5c97b"
+          },
+          {
+            "path": "ai/skills/implement-nextjs-vertical-slice/references/data-and-forms.md",
+            "sha256": "fc4277a6cb0dee2c3d48ee751e1eeace502d5a9d12b7b3c68829109a543e5485"
+          },
+          {
+            "path": "ai/skills/implement-nextjs-vertical-slice/references/routing-and-rendering.md",
+            "sha256": "16f1e1972eda80e22d40cc8460d136f186cd3e12ec70f217bd486795b2ff696c"
+          },
+          {
+            "path": "ai/skills/implement-nextjs-vertical-slice/scripts/check_frontend_security.py",
+            "sha256": "78ec09be475518e271c4cf678c6390b19525698c9566529208e68f4e88538af4"
+          }
+        ]
+      },
+      "migrate-prototype-nextjs-page": {
+        "path": "ai/skills/migrate-prototype-nextjs-page/SKILL.md",
+        "sha256": "f5bf71761335eb1b5cad9d7c703d866de72f7677d32c93ddde2b7f6bb5f84f61",
+        "files": [
+          {
+            "path": "ai/skills/migrate-prototype-nextjs-page/SKILL.md",
+            "sha256": "3bc40950bd8c91984d24f819448d582609979a4f1f7331126b5699769c14d046"
+          },
+          {
+            "path": "ai/skills/migrate-prototype-nextjs-page/agents/openai.yaml",
+            "sha256": "9f551d20ca9c7997ce00de30a8474b3e2b0ce03cea8cb723bce28bf187226878"
+          },
+          {
+            "path": "ai/skills/migrate-prototype-nextjs-page/references/dom-to-react.md",
+            "sha256": "b8dfb617011ccf6bd841f263987c79de8e434bc226b688c77711c79ca7012846"
+          },
+          {
+            "path": "ai/skills/migrate-prototype-nextjs-page/references/route-migration-checklist.md",
+            "sha256": "75f52ac350cc1a8e1cee655268845ee33dc357297aacca25b84fc846c5a04abf"
+          },
+          {
+            "path": "ai/skills/migrate-prototype-nextjs-page/scripts/check_prototype_migration.py",
+            "sha256": "0817e51bb3e238d12c3bf080ed643fdd87acd287b24a5ac56a370bc414679c0c"
+          }
+        ]
+      },
+      "review-code-change": {
+        "path": "ai/skills/review-code-change/SKILL.md",
+        "sha256": "38948020059ff71ae0e2b476ffce2eea7cb1929f81d0407ab4afb139ded27c72",
+        "files": [
+          {
+            "path": "ai/skills/review-code-change/SKILL.md",
+            "sha256": "32259d4a21603e4be7d538e9d70e6191ea5e7cbf2f9e62b8e04eb9a2a110d170"
+          },
+          {
+            "path": "ai/skills/review-code-change/agents/openai.yaml",
+            "sha256": "89bf0eb8d7d8c4c46768a8ef8a7ff6e0b884d138b6827faf6b20235f7f6da239"
+          },
+          {
+            "path": "ai/skills/review-code-change/references/findings-and-verdicts.md",
+            "sha256": "1bbb59875a28fed74258913dcf49281369fcd1f2ac6a5c8964cb49a3f4bf2677"
+          },
+          {
+            "path": "ai/skills/review-code-change/references/review-passes.md",
+            "sha256": "7ecad0c461cc959de9fde636fe793d431962e2a689cd3bdd69fc4de0d4c0b65e"
+          },
+          {
+            "path": "ai/skills/review-code-change/references/test-matrix.md",
+            "sha256": "0e5113c2fd032589d08075564c1ce2b8e50775a4759a447cf8422a85bc3bd166"
+          },
+          {
+            "path": "ai/skills/review-code-change/scripts/validate_review.py",
+            "sha256": "dd05ec7697f07d4ae1a00969de135a74fd608f1c085182beb911a03c914a4a07"
+          }
+        ]
+      },
+      "review-frontend-ui-fidelity": {
+        "path": "ai/skills/review-frontend-ui-fidelity/SKILL.md",
+        "sha256": "2a3c14f3509a74963117495d9a26605699bc064b3581739c87c53baec29c32f2",
+        "files": [
+          {
+            "path": "ai/skills/review-frontend-ui-fidelity/SKILL.md",
+            "sha256": "eba9478141f491ab7ed26f791ae3cfdef150842d9ab9494dd83c3caa4b18b3af"
+          },
+          {
+            "path": "ai/skills/review-frontend-ui-fidelity/agents/openai.yaml",
+            "sha256": "5bedc0c1e6777b7c70e7bd814bd8ad382742d67af72708914fa607fe704da974"
+          },
+          {
+            "path": "ai/skills/review-frontend-ui-fidelity/references/evidence-matrix.md",
+            "sha256": "35a88a2c903f68891371c774d8033877e2b19ad90bc26f91f0db5fda1eef60f0"
+          },
+          {
+            "path": "ai/skills/review-frontend-ui-fidelity/references/severity-and-review-gates.md",
+            "sha256": "093bed2d8e0153cfee741e56b35dcd35c9158eadccbd4ae12b011a6a8a1d511e"
+          },
+          {
+            "path": "ai/skills/review-frontend-ui-fidelity/scripts/check_fidelity_matrix.py",
+            "sha256": "a69e4b0ed00df64f4baaf1b0c35415c8e2a819bda12a5c187a5da15495061298"
+          }
+        ]
+      },
+      "review-vertical-slice-completeness": {
+        "path": "ai/skills/review-vertical-slice-completeness/SKILL.md",
+        "sha256": "269ab7146d495a8c21e446592a9eae64c174aab74b86c11923e8b129b7ef6921",
+        "files": [
+          {
+            "path": "ai/skills/review-vertical-slice-completeness/SKILL.md",
+            "sha256": "719c4c9b19935f327211297855d24b0a12a99d5fa6a089c514c3d86022a5581f"
+          },
+          {
+            "path": "ai/skills/review-vertical-slice-completeness/agents/openai.yaml",
+            "sha256": "e196bf2320746ec34429ae876a64884421aae76b9aae46369b016ea4e7744742"
+          },
+          {
+            "path": "ai/skills/review-vertical-slice-completeness/references/evidence-matrix.md",
+            "sha256": "94c10689d431deb1d20bbfcebfeddf9479f1b28517ce2ccb653f71987614bf16"
+          },
+          {
+            "path": "ai/skills/review-vertical-slice-completeness/references/review-gates.md",
+            "sha256": "49b2ec8c1b41687890f0434088b635e108d23765dd5dbf3bada9e3efd529c467"
+          },
+          {
+            "path": "ai/skills/review-vertical-slice-completeness/scripts/build_evidence_matrix.py",
+            "sha256": "5cc138b08818c819cb1ab32b16212e52f2d3a898007a6675feaf383de96e5614"
+          },
+          {
+            "path": "ai/skills/review-vertical-slice-completeness/scripts/check_evidence_freshness.py",
+            "sha256": "42b2cfb487b3ca96977b86ffd890a64af7e7cc98e234aff247528a026897588d"
+          }
+        ]
+      },
+      "validate-evidence-provenance": {
+        "path": "ai/skills/validate-evidence-provenance/SKILL.md",
+        "sha256": "15aa1882c029c5343e4d4880fc43032028b5e4ec00854b4b1edbe0b94642caae",
+        "files": [
+          {
+            "path": "ai/skills/validate-evidence-provenance/SKILL.md",
+            "sha256": "4b3c8734b043753630396547d22cb2d00152f36a198ff011e188f2fa6b4e7a62"
+          },
+          {
+            "path": "ai/skills/validate-evidence-provenance/agents/openai.yaml",
+            "sha256": "84e0d62d27ea824ba63a3ec2aaece7e19de2f89b700b95181eedd2c5c8fbe139"
+          },
+          {
+            "path": "ai/skills/validate-evidence-provenance/references/manifest.md",
+            "sha256": "72a44180f3f92a131cad7f3f5b233b84c9b34a1d2e7632e5a5fed9dcdef7eeef"
+          },
+          {
+            "path": "ai/skills/validate-evidence-provenance/scripts/check_provenance.py",
+            "sha256": "ea3ce99b19e8d3c049a05b2809f2061d37ab869f887b7a223f7004a8a8903887"
+          },
+          {
+            "path": "ai/skills/validate-evidence-provenance/scripts/finalize_provenance_run.py",
+            "sha256": "c52dafd7af6e3864d26cfe9d45bed5ff925f3c8a1110ee2ff8d1601654a267a6"
+          },
+          {
+            "path": "ai/skills/validate-evidence-provenance/scripts/refresh_validation_artifacts.py",
+            "sha256": "a4ab79a0200e9d103472bd6eae59f0ba534c092c70bcd50a1ddcf1262c90dd5e"
+          },
+          {
+            "path": "ai/skills/validate-evidence-provenance/scripts/sync_provenance.py",
+            "sha256": "8c7b222814185768ddde989d061f77034d4910d1ea51bdc22a1c807f828d1259"
+          }
+        ]
+      },
+      "verify-implementation-handoff": {
+        "path": "ai/skills/verify-implementation-handoff/SKILL.md",
+        "sha256": "9ee249fea0144836793fbf4e6953157ef9538df2bd195ee6bda39360f6cf5de2",
+        "files": [
+          {
+            "path": "ai/skills/verify-implementation-handoff/SKILL.md",
+            "sha256": "e1d26530d15ad4e723ba68d980128aeb281845aa5ce45ef38e083364ac4e9916"
+          },
+          {
+            "path": "ai/skills/verify-implementation-handoff/agents/openai.yaml",
+            "sha256": "762a6330b1443adf98cc3e7098e81b9d42e44deae1252e9b6424f03130e7e2a2"
+          },
+          {
+            "path": "ai/skills/verify-implementation-handoff/scripts/check_handoff.py",
+            "sha256": "2c3039619cb114ea714f1333e4e13ed2271b6af84e1ab0ed0b62adfbea02bff9"
+          }
+        ]
+      },
+      "verify-openapi-contract": {
+        "path": "ai/skills/verify-openapi-contract/SKILL.md",
+        "sha256": "4b5c103150744c29734659b1e898f227cc5660828ff1596ce2677866995a6ef0",
+        "files": [
+          {
+            "path": "ai/skills/verify-openapi-contract/SKILL.md",
+            "sha256": "b1e6de17cc69a9ae38a10e1092baf53c0b05961580caffbef356345e005d8407"
+          },
+          {
+            "path": "ai/skills/verify-openapi-contract/agents/openai.yaml",
+            "sha256": "810ea071b2fdd1fd56c1963a4417a230bb8eae844c3aa5847e74dbdff3a01af5"
+          },
+          {
+            "path": "ai/skills/verify-openapi-contract/references/manifest.md",
+            "sha256": "b793e00004be5146274e0fe73c403970ff9f95f98b0230638c4bd889e264d544"
+          },
+          {
+            "path": "ai/skills/verify-openapi-contract/scripts/check_openapi_contract.py",
+            "sha256": "dba23dfb4d4ab6e11d510a9b6b87e32eb432ed5554e9db5041698a1a7464e5c1"
+          }
+        ]
+      }
+    },
+    "known_issues": {}
+  },
+  "serena": {
+    "mode": "optional",
+    "repositories": {
+      "backend": {
+        "mode": "optional",
+        "path": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/backend",
+        "available": true,
+        "configured": true,
+        "ready": true,
+        "home": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/.ai/serena/backend/home",
+        "project_config": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/.ai/serena/backend/project-data/project.yml",
+        "read_only": true,
+        "tools": [
+          "find_declaration",
+          "find_implementations",
+          "find_referencing_symbols",
+          "find_symbol",
+          "get_diagnostics_for_file",
+          "get_symbols_overview"
+        ],
+        "command": "/Users/cmc/.local/bin/serena"
+      },
+      "frontend": {
+        "mode": "optional",
+        "path": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/frontend",
+        "available": true,
+        "configured": true,
+        "ready": true,
+        "home": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/.ai/serena/frontend/home",
+        "project_config": "/Users/cmc/Documents/Memories/worktrees/MEMORIES-0012/.ai/serena/frontend/project-data/project.yml",
+        "read_only": true,
+        "tools": [
+          "find_declaration",
+          "find_implementations",
+          "find_referencing_symbols",
+          "find_symbol",
+          "get_diagnostics_for_file",
+          "get_symbols_overview"
+        ],
+        "command": "/Users/cmc/.local/bin/serena"
+      }
+    }
+  },
+  "execution_plan": "ai/tasks/MEMORIES-0012/execution-plan.json",
+  "scope_assessment": {
+    "acceptance_items": 21,
+    "risk_dimensions": [
+      "api",
+      "database",
+      "ui"
+    ],
+    "large": true
+  }
+}

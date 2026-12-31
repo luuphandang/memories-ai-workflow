@@ -1,0 +1,78 @@
+PASS [1440x900] no horizontal overflow: true
+PASS [768x1024] no horizontal overflow: true
+PASS [1440x900] level-2 sections: 9
+PASS [768x1024] level-2 sections: 9
+PASS [1440x900] wishes: 8
+PASS [768x1024] wishes: 8
+PASS [1440x900] customer stories: 3
+PASS [768x1024] customer stories: 3
+PASS [1440x900] guides: 4
+PASS [768x1024] guides: 4
+PASS [1440x900] prototype brand absent: false
+PASS [768x1024] prototype brand absent: false
+PASS [1440x900] controls hidden behind opacity: 0
+PASS [768x1024] controls hidden behind opacity: 0
+PASS [375x812] no horizontal overflow: true
+PASS [375x812] level-2 sections: 9
+PASS [1440x900] save toast: true
+PASS [768x1024] save toast: true
+PASS [375x812] wishes: 8
+PASS [375x812] customer stories: 3
+PASS [375x812] guides: 4
+PASS [375x812] prototype brand absent: false
+PASS [375x812] controls hidden behind opacity: 0
+PASS [1440x900] stored slugs: 1
+PASS [768x1024] toast clears the bottom nav: true
+PASS [768x1024] stored slugs: 1
+PASS [375x812] save toast: true
+PASS [1440x900] saved after reload: "true"
+PASS [375x812] toast clears the bottom nav: true
+PASS [768x1024] saved after reload: "true"
+PASS [375x812] stored slugs: 1
+PASS [1440x900] unsave toast: true
+PASS [1440x900] storage after unsave: "[]"
+PASS [768x1024] unsave toast: true
+PASS [768x1024] storage after unsave: "[]"
+PASS [375x812] saved after reload: "true"
+PASS [375x812] unsave toast: true
+PASS [375x812] storage after unsave: "[]"
+PASS [1440x900] invalid email: "Địa chỉ email chưa đúng. Bạn kiểm tra lại giúp nhé."
+PASS [1440x900] aria-invalid: "true"
+PASS [768x1024] invalid email: "Địa chỉ email chưa đúng. Bạn kiểm tra lại giúp nhé."
+PASS [768x1024] aria-invalid: "true"
+PASS [1440x900] honest newsletter notice: true
+PASS [1440x900] newsletter requests: []
+PASS [1440x900] no overflow with notice: true
+PASS [375x812] invalid email: "Địa chỉ email chưa đúng. Bạn kiểm tra lại giúp nhé."
+PASS [375x812] aria-invalid: "true"
+PASS [768x1024] honest newsletter notice: true
+PASS [768x1024] newsletter requests: []
+PASS [768x1024] no overflow with notice: true
+PASS [375x812] honest newsletter notice: true
+PASS [375x812] newsletter requests: []
+PASS [375x812] no overflow with notice: true
+PASS [1440x900] all guides link filters the list: "true"
+PASS [768x1024] all guides link filters the list: "true"
+PASS [1440x900] CTA Tìm lời cho tấm thiệp của bạn: ["/tao-thiep",200]
+PASS [768x1024] CTA Tìm lời cho tấm thiệp của bạn: ["/tao-thiep",200]
+PASS [375x812] all guides link filters the list: "true"
+PASS [768x1024] CTA Tạo một tấm thiệp: ["/tao-thiep",200]
+PASS [1440x900] CTA Tạo một tấm thiệp: ["/tao-thiep",200]
+PASS [768x1024] CTA Tìm một món quà: ["/qua-ky-niem",200]
+PASS [768x1024] page errors: []
+PASS [1440x900] CTA Tìm một món quà: ["/qua-ky-niem",200]
+PASS [1440x900] page errors: []
+PASS [375x812] CTA Tìm lời cho tấm thiệp của bạn: ["/tao-thiep",200]
+PASS [375x812] CTA Tạo một tấm thiệp: ["/tao-thiep",200]
+PASS [375x812] CTA Tìm một món quà: ["/qua-ky-niem",200]
+PASS [375x812] page errors: []
+PASS [768x1024] blocked storage still saves for the visit: 1
+PASS [1440x900] blocked storage still saves for the visit: 1
+PASS [375x812] blocked storage still saves for the visit: 1
+PASS [768x1024] blocked storage page errors: []
+PASS [375x812] blocked storage page errors: []
+PASS [1440x900] blocked storage page errors: []
+PASS [1440x900] sections still hidden after scrolling: 0
+PASS [768x1024] sections still hidden after scrolling: 0
+PASS [375x812] sections still hidden after scrolling: 0
+SMOKE PASSED

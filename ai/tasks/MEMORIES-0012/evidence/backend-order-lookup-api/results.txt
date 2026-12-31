@@ -1,0 +1,15 @@
+lint rc=0 secs=8
+typecheck rc=0 secs=4
+test rc=0 secs=22
+build rc=0 secs=5
+test-architecture rc=0 secs=1
+export-openapi rc=0 secs=4
+migration-run rc=0 secs=4
+migration-revert rc=0 secs=4
+migration-run-2 rc=0 secs=4
+test-e2e rc=0 secs=21
+seed-1 rc=0 secs=4
+seed-counts-1 rc=0 secs=4
+seed-2 rc=0 secs=4
+seed-counts-2 rc=0 secs=4
+migration-show rc=0 secs=4

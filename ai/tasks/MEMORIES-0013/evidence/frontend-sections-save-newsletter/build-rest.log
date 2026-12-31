@@ -1,0 +1,50 @@
+$ npm run build --workspace=@memories/admin-web --workspace=packages/analytics --workspace=packages/api-client --workspace=packages/auth --workspace=packages/config --workspace=packages/design-system --workspace=packages/editor-core --workspace=packages/eslint-config --workspace=packages/forms --workspace=packages/i18n --workspace=packages/observability --workspace=packages/query --workspace=packages/seo --workspace=packages/types --workspace=packages/typescript-config --workspace=packages/ui --workspace=packages/utilities --workspace=packages/validation --if-present 
+npm notice run @memories/admin-web@0.1.0 build
+npm notice run next build
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/25) ...
+   Generating static pages (6/25) 
+   Generating static pages (12/25) 
+   Generating static pages (18/25) 
+ ✓ Generating static pages (25/25)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    196 B          87.5 kB
+├ ○ /_not-found                          196 B          87.5 kB
+├ ○ /card-catalog                        196 B          87.5 kB
+├ ○ /card-templates                      196 B          87.5 kB
+├ ○ /content                             196 B          87.5 kB
+├ ○ /custom-orders                       196 B          87.5 kB
+├ ○ /customers                           196 B          87.5 kB
+├ ○ /design-assets                       196 B          87.5 kB
+├ ○ /inventory                           196 B          87.5 kB
+├ ○ /login                               14 kB           136 kB
+├ ○ /notifications                       196 B          87.5 kB
+├ ○ /orders                              196 B          87.5 kB
+├ ○ /overview                            196 B          87.5 kB
+├ ○ /product-categories                  196 B          87.5 kB
+├ ○ /product-options                     196 B          87.5 kB
+├ ○ /production                          196 B          87.5 kB
+├ ○ /products                            196 B          87.5 kB
+├ ○ /promotions                          196 B          87.5 kB
+├ ○ /reports                             196 B          87.5 kB
+├ ○ /reviews                             196 B          87.5 kB
+├ ○ /settings                            196 B          87.5 kB
+├ ○ /staff                               196 B          87.5 kB
+└ ○ /support                             196 B          87.5 kB
++ First Load JS shared by all            87.3 kB
+  ├ chunks/1dd3208c-706386b4942e52d7.js  53.6 kB
+  ├ chunks/528-6886e093decad7b2.js       31.7 kB
+  └ other shared chunks (total)          1.95 kB
+
+
+○  (Static)  prerendered as static content
+
+exit_code=0

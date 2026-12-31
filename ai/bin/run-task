@@ -24,6 +24,8 @@ def repository_fingerprint(task: dict, task_dir: Path | None = None) -> str:
     for item in sorted(task.get("worktrees", []), key=lambda value: value.get("repo", "")):
         repo = ROOT / item["path"]
         digest.update(str(item.get("repo", "")).encode())
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, stdout=subprocess.PIPE, check=True)
+        digest.update(head.stdout)
         diff = subprocess.run(
             ["git", "diff", "--binary", "HEAD", "--"],
             cwd=repo,

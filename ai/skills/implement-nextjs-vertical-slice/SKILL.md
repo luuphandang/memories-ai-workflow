@@ -14,3 +14,9 @@ description: Implement or modify a Next.js frontend feature as a complete vertic
 7. Record loading, empty, error, unauthorized and success evidence in the handoff.
 
 Reuse the established design system and generated API client. Do not duplicate cross-app internals or bypass backend authorization with presentation-only checks.
+
+Before creating a component, inspect current shared and feature components and record
+reuse/extension candidates. Prefer composition or extending an existing component; justify
+each new component. Expose real consumer parameters through typed props/variants/slots or
+tokens with compatible defaults and tests for used variants. Do not clone primitives for
+cosmetic differences or create a speculative universal API.

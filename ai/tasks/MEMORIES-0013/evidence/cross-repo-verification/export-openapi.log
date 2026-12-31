@@ -1,0 +1,5 @@
+$ npm run export:openapi
+npm notice run @memories/backend@0.1.0 export:openapi
+npm notice run ts-node -r tsconfig-paths/register apps/api/src/export-openapi.ts
+Wrote OpenAPI document to /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/backend/openapi.json
+exit_code=0

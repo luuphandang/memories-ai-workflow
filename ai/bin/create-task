@@ -29,7 +29,7 @@ def parent_branch(parent_id: str, expected_type: str) -> str:
 def base_ref_for(task_type: str, parent_id: str | None) -> str:
     if task_type == "epic": return "origin/master"
     assert parent_id
-    return f"origin/{parent_branch(parent_id, 'epic' if task_type == 'story' else 'story')}"
+    return parent_branch(parent_id, 'epic' if task_type == 'story' else 'story')
 
 def create_worktree(repo: str, destination: Path, branch: str, base_ref: str) -> dict:
     source = ROOT / "apps" / repo

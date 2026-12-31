@@ -11,6 +11,10 @@
 - `classify-skills`: đề xuất skill theo repository/nội dung; chỉ sửa `task.yaml` khi có `--apply`.
 - `manage-codegraph`: tạo/sync/kiểm tra CodeGraph index cho mọi worktree của task; MCP
   được sinh động theo task cho Claude và Codex, không sửa global agent config.
+- `manage-serena`: chuẩn bị Serena read-only riêng cho từng task/repo; `--health-check`
+  kiểm tra language server. `prepare-context` khóa trạng thái, các runner ghép MCP với CodeGraph.
+- `run-claude` và `run-codex-review` dùng Caveman khi CLI sẵn có ở mode `auto`;
+  custom command giữ nguyên, `required` chặn nếu thiếu CLI, `off` chạy agent trực tiếp.
 - `run-claude`: gọi Claude implementer cho cycle hiện hành; lưu checkpoint/log theo attempt và resume phiên bị gián đoạn khi có session ID.
 - `run-claude` đồng thời bắt buộc skill hash, handoff skill evidence và các deterministic implementation checks.
 - `run-task`: tự động lặp implement → validate → review → request-fixes; tự chuyển validation/
@@ -68,6 +72,8 @@ Delta chỉ được chọn khi review liền trước là một full review (kh
 delta liên tiếp); delta không bao giờ tự authorize report/user acceptance — luôn cần
 một full review đạt `pass` theo sau. Delta pass luôn được theo sau bởi một final full
 review. Có thể ép mode qua `ai task review <ID> --mode full|delta`.
+Hai mode đều phải khai báo đủ exact changed-file inventory do orchestrator sinh từ task
+base và source hiện hành; delta thu hẹp review passes, không được bỏ path khỏi inventory.
 
 Correction sau review chỉ mở lại đúng slice bị finding ảnh hưởng (+ dependency trực
 tiếp) khi `correction-scope-review-<cycle>.json` xác định được rõ ràng; slice khác giữ
@@ -75,8 +81,10 @@ nguyên evidence cũ. Không xác định được, hoặc finding thuộc nhóm
 về toàn bộ execution plan.
 
 `ai metrics <ID>` báo input, cache creation/read, output, turns, cost và tổng theo
-slice — cho cả Claude (implement) và Codex (review, qua `codex exec --json`). Fix
-request chỉ giữ đoạn lỗi giới hạn và trỏ về artifact đầy đủ; validation summary chỉ
+slice — cho cả Claude (implement) và Codex (review, qua `codex exec --json`).
+Metric thiếu giữ `null`; `known_totals` là tổng phần đã biết và `coverage` chỉ rõ độ đầy đủ.
+Manifest mỗi invocation nằm tại `.ai/metrics/runs/<run-id>.json`, liên kết với JSONL event.
+Fix request chỉ giữ đoạn lỗi giới hạn và trỏ về artifact đầy đủ; validation summary chỉ
 giữ output đầy đủ (12000 ký tự) cho command thất bại, command đã pass chỉ giữ tail
 ngắn.
 

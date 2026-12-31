@@ -31,7 +31,7 @@
 
 ## Git
 
-- Script/agent không commit hoặc push.
-- Script/agent không đổi branch hoặc quản lý worktree.
+- Script/agent không ghi Git remote; thao tác Git local được phép.
+- Branch/worktree local được quản lý theo scope; evidence gắn HEAD và source snapshot hiện hành.
 - Task reopened tiếp tục dùng worktree đã đăng ký; script không tạo worktree mới.
 - Developer chịu trách nhiệm kiểm tra diff và thực hiện Git flow của dự án.

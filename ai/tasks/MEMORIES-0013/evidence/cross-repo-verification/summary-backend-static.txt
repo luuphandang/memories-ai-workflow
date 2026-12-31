@@ -1,0 +1,7 @@
+lint-backend exit=0 (9s) :: npm run lint
+typecheck-backend exit=0 (4s) :: npm run typecheck
+test-backend exit=0 (20s) :: npm run test
+build-backend exit=0 (5s) :: npm run build
+architecture-backend exit=0 (1s) :: npm run test:architecture
+export-openapi exit=0 (4s) :: npm run export:openapi
+FAILED=0

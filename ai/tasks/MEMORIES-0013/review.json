@@ -1,0 +1,1086 @@
+{
+  "applied_skills": [
+    {
+      "name": "review-code-change",
+      "sha256": "38948020059ff71ae0e2b476ffce2eea7cb1929f81d0407ab4afb139ded27c72",
+      "checks_completed": [
+        "Reviewed the effective requirements and complete backend/frontend diff.",
+        "Traced changed symbols, callers, contracts, tests, validation evidence and regression impact.",
+        "Completed requirements, diff, architecture, behavior, tests, security and regression passes."
+      ]
+    },
+    {
+      "name": "review-vertical-slice-completeness",
+      "sha256": "269ab7146d495a8c21e446592a9eae64c174aab74b86c11923e8b129b7ef6921",
+      "checks_completed": [
+        "Mapped AC1-AC8 through migration, persistence, domain, application, HTTP contract, generated client, frontend state and UI.",
+        "Verified module registration, dependency injection, public exports, OpenAPI generation, route wiring and test coverage.",
+        "Ran the evidence-matrix checker; every acceptance criterion had implementation and validation evidence."
+      ]
+    },
+    {
+      "name": "review-frontend-ui-fidelity",
+      "sha256": "2a3c14f3509a74963117495d9a26605699bc064b3581739c87c53baec29c32f2",
+      "checks_completed": [
+        "Reviewed prototype structure, responsive states, design-system reuse and deterministic fidelity artifacts.",
+        "Verified all 66 fidelity entries, three viewports, section coverage, hashes, thresholds and negative controls.",
+        "Completed a fresh same-tab Playwright session covering desktop, mobile, keyboard, URL state, saved state, newsletter validation, overflow and reduced motion."
+      ]
+    }
+  ],
+  "task_id": "MEMORIES-0013",
+  "verdict": "pass",
+  "reviewed_repositories": [
+    "backend",
+    "frontend"
+  ],
+  "review_coverage": {
+    "review_passes": [
+      "requirements",
+      "diff",
+      "architecture",
+      "behavior",
+      "tests",
+      "security",
+      "regression"
+    ],
+    "changed_files": [
+      {
+        "repo": "backend",
+        "file": "apps/api/test/auth-flow.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed the ephemeral-port HTTP bootstrap regression change; the current backend e2e run passed 22 suites and 196 tests."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/card-templates.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed the app.listen(0, 127.0.0.1) bootstrap change; the affected e2e suite passed."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/catalog-inactive-terms.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed the isolated HTTP-listener change and regression coverage; the full e2e run passed."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/catalog.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed the isolated HTTP-listener change and regression coverage; the full e2e run passed."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/content.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed real-Postgres migration, seed, overview, filtering, pagination, invalid-input and concurrency scenarios; the suite passed."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/health.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed the ephemeral-port bootstrap change; health e2e regression passed."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/media-upload-flow.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed the ephemeral-port bootstrap change; media-flow regression passed."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/oauth-flow.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed listener setup for both OAuth test applications; the e2e regression run passed."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/openapi-contract.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed assertions for the two content operations, schemas, query constraints and response codes; contract e2e passed."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/products.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed the ephemeral-port bootstrap change; products regression passed."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/rate-limit.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed the isolated listener change and retained public rate-limit coverage; the suite passed."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/security-headers.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed the isolated listener change and retained security-header assertions; the suite passed."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/cli/src/commands/seed.command.ts",
+        "status": "reviewed",
+        "evidence": "Traced SeedContentUseCase injection and execution through the CLI composition root and shared UnitOfWork."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/application/article-output.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed public article mapping, date formatting and omission of persistence identifiers against DTO and OpenAPI tests."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/application/seed/content-seed-data.ts",
+        "status": "reviewed",
+        "evidence": "Compared the complete seed catalog with every prototype section and seed-data tests."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/application/use-cases/get-stories-overview.use-case.ts",
+        "status": "reviewed",
+        "evidence": "Traced overview aggregation from repository port to controller output; unit and e2e coverage passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/application/use-cases/list-articles.use-case.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed validation, category/need existence checks, filter composition and output mapping; unit and e2e tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/application/use-cases/seed-content.use-case.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed transactional, idempotent upsert orchestration and link replacement; seed tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/content.module.ts",
+        "status": "reviewed",
+        "evidence": "Traced controller, use-case, repository-adapter and UnitOfWork bindings with Serena; architecture validation reported no violations."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/domain/article/article.repository.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed the application-facing repository contract, pagination/filter types and adapter conformance."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/domain/article/article.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed entity invariants, normalized search text and persistence reconstruction; domain tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/domain/catalog/content-catalog.repository.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed catalog port operations used by overview and seed flows and checked adapter implementation."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/domain/content-errors.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed stable category/need error codes and their HTTP e2e assertions."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/domain/search-text.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed case/accent normalization, including Vietnamese đ mapping and whitespace collapse; search tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/domain/slug.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed slug validation against database constraints, DTO behavior and seeded values."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/infrastructure/persistence/article-category/article-category.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed composite key, position uniqueness and foreign-key relationship mapping against the migration."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/infrastructure/persistence/article-need/article-need.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed composite key, position uniqueness and foreign-key relationship mapping against the migration."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/infrastructure/persistence/article/article-row.mapper.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed row-to-domain conversion, date handling, ordered relationships and null image fields."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/infrastructure/persistence/article/article.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed ORM columns, indexes and relations against domain invariants and migration DDL."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/infrastructure/persistence/article/typeorm-article.repository.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed parameterized filtering, normalized search, ordering, pagination, locking/upserts and relationship replacement; repository tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/infrastructure/persistence/category/category.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed category mapping, unique slug and display-order fields against migration and seed behavior."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/infrastructure/persistence/content-catalog/typeorm-content-catalog.repository.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed ordered overview queries and parameterized idempotent catalog upserts against the repository port."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/infrastructure/persistence/customer-story/customer-story.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed customer-story persistence fields, ordering and slug constraints against API output."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/infrastructure/persistence/guide/guide.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed guide persistence fields and unique guide number against migration and overview output."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/infrastructure/persistence/need/need.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed need mapping, unique slug, description and display order against API behavior."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/infrastructure/persistence/search-suggestion/search-suggestion.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed unique suggestion label and display ordering against seeded overview data."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/infrastructure/persistence/wish-prompt/wish-prompt.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed wish-prompt persistence fields, slug constraint and display ordering against overview output."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/presentation/http/content-response.dto.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed every public response DTO and OpenAPI annotation against generated frontend types and contract tests."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/presentation/http/content.controller.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed public routes, rate-limit integration, use-case delegation and response contracts; e2e tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/presentation/http/list-articles.dto.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed transform and validation boundaries for search, page and pageSize; DTO tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/src/public-api.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed exported module and SeedContentUseCase consumers with Serena reference tracing."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/test/article.fixture.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed fixture defaults and override support used by domain and repository behavior tests."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/test/article.spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed domain creation, reconstruction and search-text invariant coverage; tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/test/content-seed-data.spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed assertions for complete prototype content, references and uniqueness; tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/test/get-stories-overview.use-case.spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed overview delegation, ordering and mapping scenarios; tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/test/list-articles.dto.spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed positive and boundary query-validation cases; tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/test/list-articles.use-case.spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed combined filters, unknown slugs, pagination and mapping cases; tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/content/test/typeorm-article.repository.spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed real persistence, search, ordering, idempotence, rollback and concurrent-slug coverage; tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/context/test/runtime-context.service.spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed listener-related regression adjustment; the platform test suite passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/database/src/migrations/1798004757261-CreateContentSchema.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed complete up/down DDL, prefixed constraints, partial unique index, relationships and checks; run/revert/run passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/observability/test/logger.module.spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed HTTP test bootstrap cleanup and retained logger assertions; tests passed."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/security/test/http-context-lifecycle.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed ephemeral-port lifecycle change; security-context e2e passed."
+      },
+      {
+        "repo": "backend",
+        "file": "openapi-contracts.json",
+        "status": "reviewed",
+        "evidence": "Reviewed generated content paths and schemas against controller DTOs and frontend generated declarations."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/app/(marketing)/chuyen-de-nho/page.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed route composition, metadata and all required sections; verified the live route in desktop and mobile Playwright sessions."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/app/providers.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed query-client reuse and Toaster placement; live toast behavior and automated provider-backed tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/app/sitemap.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed inclusion of the canonical stories route; sitemap/build validation passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/common/section-heading.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed additive typed editorial variant and unchanged defaults; regression tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/icons.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed the added icon export and its typed story-component consumers."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/customer-stories.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed feature-specific typed API, responsive cards, links and prototype fidelity; section tests and live rendering passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/featured-story.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed typed article rendering, save action, responsive layout and link behavior; tests and live checks passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/stories-cta.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed final CTA content and real route targets against prototype and route constants."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/stories-discovery.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed overview/list orchestration and distinct loading, error and empty states; provider-backed tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/stories-hero.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed semantic hero structure, typography, responsive layout and prototype fidelity."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/stories-inspiration.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed composition of overview-backed inspiration sections and error/loading propagation."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-card.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed typed card variants, accessible save control, metadata and responsive behavior; tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-category-tabs.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed active state, typed callbacks, reset behavior and accessible controls; URL-state tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-diy.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed prototype-specific composition and reuse of shared primitives; section tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-guides.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed guide ordering, route construction and feature-specific typed props; section tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-image.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed image/fallback behavior, alt handling and typed presentation API."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-link.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed consistent story-detail links with prefetch disabled while the detail route remains out of scope."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-list.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed 7-then-5 disclosure, count, load-more and exact-boundary behavior; tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-needs.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed need controls, typed callbacks and selected state against URL filters and prototype behavior."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-newsletter.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed schema validation, duplicate-submit guard, focus management and honest no-backend response; tests and live checks passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-quote.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed semantic quotation markup, responsive styling and deterministic fidelity evidence."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-save-button.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed accessible state, typed callback and storage-result toast wording; save/reload behavior passed live."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-search.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed combobox semantics, keyboard navigation, suggestions and submission; same-tab Playwright keyboard flow passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/story-topic.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed display-topic component API and reuse in cards/featured content."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/stories/wish-prompts.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed ordered wishes, consistent story links and feature-specific rendering against prototype."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/toaster.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed mobile viewport offset above bottom navigation and accessibility behavior; live toast was visible."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/api/map-story.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed generated-contract mapping, brand substitution, date/read-time formatting and null handling."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/hooks/use-saved-stories.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed post-mount hydration, corrupt/blocked storage fallback, merge-before-write and storage-event synchronization; tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/hooks/use-story-filters.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed URL-backed category/need/search updates, mutual exclusion and reset/back behavior; tests and live checks passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/nav.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed enabled header/footer stories navigation and current-page behavior in the existing site shell."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/queries/query-keys.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed stable content query-key additions and filter-key isolation."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/queries/use-stories-overview.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed typed API query and mapper integration with existing query infrastructure."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/queries/use-story-articles.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed 10-item prefetch/7 reveal followed by five-item pages, cache reset and next-page calculation; tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/routes.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed canonical stories path, category and detail helpers and all consumers."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/story-filters.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed parsing/serialization, category/need exclusivity and trimmed search behavior."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/types/story.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed consumer-oriented story view-model types and their mapper/component usage."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/test/section-heading.spec.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed default-style regression and editorial-variant assertions; tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/test/stories-discovery.spec.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed URL filters, keyboard search, pagination, empty/error/loading and reset cases; tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/test/stories-page.spec.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed provider-backed full-page composition, metadata-facing content and route behavior; tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/test/stories-sections.spec.tsx",
+        "status": "reviewed",
+        "evidence": "Reviewed save/storage, newsletter, section links, accessibility and responsive-content cases; tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/test/utils/story-fixtures.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed complete generated-contract fixtures used across provider-backed page tests."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/api-client/src/content-client.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed typed overview/list methods, query serialization and shared request/error handling; client tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/api-client/src/generated/schema.d.ts",
+        "status": "reviewed",
+        "evidence": "Compared generated content operations and DTOs with backend OpenAPI contract and mapper use."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/api-client/src/index.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed public export of the content API factory and downstream import."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/api-client/src/routes.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed content endpoint constants against backend controller routes."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/api-client/test/content-client.spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed request paths, filter encoding, response typing and error propagation; tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/seo/src/build-metadata.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed stories metadata/canonical addition and preserved existing defaults; SEO tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/seo/test/build-metadata.spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed canonical and metadata assertions for the new route plus regressions; tests passed."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/validation/src/index.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed public export of the newsletter schema and application import."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/validation/src/newsletter.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed normalized email validation and Vietnamese error contract."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/validation/test/newsletter.spec.ts",
+        "status": "reviewed",
+        "evidence": "Reviewed valid, invalid and boundary newsletter inputs; all five tests passed."
+      }
+    ],
+    "risk_areas": [
+      {
+        "area": "backend_architecture",
+        "status": "reviewed",
+        "evidence": "Serena tracing and direct reads confirmed controller → use case → domain port → TypeORM adapter direction, composition-root DI, CLI export and shared UnitOfWork use; dependency-cruiser passed 534 modules/2050 dependencies."
+      },
+      {
+        "area": "backend_solid_dry",
+        "status": "reviewed",
+        "evidence": "Responsibilities remain separated across domain normalization/entity invariants, application orchestration, ports and adapters; existing UnitOfWork, Result/error and repository abstractions are reused without speculative layers or duplicated business rules."
+      },
+      {
+        "area": "frontend_component_reuse",
+        "status": "reviewed",
+        "evidence": "Searched packages/ui, design-system and feature components. The implementation reuses Button, Input, FormField, IconButton, toast primitives, SectionHeading, Reveal, ErrorState, EmptyState and CatalogSkeletonGrid; new story components are page-specific compositions."
+      },
+      {
+        "area": "frontend_component_api",
+        "status": "reviewed",
+        "evidence": "New components expose consumer-needed typed article/catalog data, callbacks and focused variants. SectionHeading adds an editorial variant with compatible defaults and regression coverage; no speculative universal API was introduced."
+      },
+      {
+        "area": "database_integrity_and_transactions",
+        "status": "reviewed",
+        "evidence": "Reviewed migration constraints, rollback, transaction ownership, idempotent upserts, relationship replacement and concurrent same-slug behavior; migration run/revert/run and database invariant evidence passed."
+      },
+      {
+        "area": "public_api_security",
+        "status": "reviewed",
+        "evidence": "Reviewed validation bounds, stable errors, public rate limiting, parameterized SQL, injection-shaped search, security headers and absence of internal IDs; contract/e2e tests passed."
+      },
+      {
+        "area": "frontend_live_behavior",
+        "status": "reviewed",
+        "evidence": "Fresh Playwright session opened the local route after closing the prior browser and kept the same tab for actions/checks. Desktop, 375x812 mobile, keyboard, URL, empty/reset, save/reload, newsletter, reduced-motion and no-overflow flows passed."
+      },
+      {
+        "area": "backend_frontend_contract_compatibility",
+        "status": "reviewed",
+        "evidence": "Backend DTO/OpenAPI operations, generated schema declarations, API client, mappers and hooks agree; backend contract export and both repository builds/typechecks passed."
+      },
+      {
+        "area": "fidelity_evidence",
+        "status": "reviewed",
+        "evidence": "Verified 66 passed matrix rows across 375x812, 768x1024 and 1440x900, all reference/actual hashes, comparison thresholds, blank negative controls and rejection of known incorrect tablet layouts."
+      }
+    ],
+    "prior_findings": [
+      {
+        "source": "prior cycle blocking-findings ledger",
+        "title": "Required deterministic UI fidelity matrix is missing",
+        "status": "resolved",
+        "evidence": "ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json now contains 66 passed entries covering 22 sections/states at each of three viewports. Reference/actual SHA-256 values and thresholds were independently checked; current delivery-gate evidence reports the matrix passed and the capture tool includes effective negative controls.",
+        "finding_id": "frontend:ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json:major:missing-fidelity-matrix"
+      }
+    ],
+    "completion_statement": true
+  },
+  "findings": [],
+  "test_matrix": [
+    {
+      "id": "TM-01",
+      "sources": [
+        "requirement: AC1 schema migration",
+        "diff-impact: backend/libs/platform/database/src/migrations/1798004757261-CreateContentSchema.ts"
+      ],
+      "target": "Postgres content schema lifecycle",
+      "test_level": "integration",
+      "scenario": "Run migration, revert it, then run it again on the current validation database.",
+      "expected_result": "All content objects and constraints are created, removed and recreated without error.",
+      "status": "passed",
+      "evidence": "Current backend validation records migration:run, migration:revert and migration:run passed."
+    },
+    {
+      "id": "TM-02",
+      "sources": [
+        "requirement: AC1 complete idempotent seed",
+        "diff-impact: SeedContentUseCase and content-seed-data.ts"
+      ],
+      "target": "Content seed transaction",
+      "test_level": "integration",
+      "scenario": "Seed the full prototype catalog repeatedly and inspect natural-key records and article links.",
+      "expected_result": "All prototype data exists, repeated runs converge without duplicates and failures roll back.",
+      "status": "passed",
+      "evidence": "content-seed-data, use-case and real repository tests passed; database invariant evidence reports all six invariants passed."
+    },
+    {
+      "id": "TM-03",
+      "sources": [
+        "requirement: AC2 overview contract",
+        "diff-impact: GetStoriesOverviewUseCase/content-response.dto.ts"
+      ],
+      "target": "GET /api/v1/content/stories/overview",
+      "test_level": "contract",
+      "scenario": "Request the public overview and inspect every collection, order and exposed field.",
+      "expected_result": "The response includes featured content, categories, needs, wishes, customer stories, guides and suggestions in display order without internal IDs.",
+      "status": "passed",
+      "evidence": "Content e2e, overview unit test and OpenAPI contract checks passed."
+    },
+    {
+      "id": "TM-04",
+      "sources": [
+        "requirement: AC2 article filtering and pagination",
+        "diff-impact: ListArticlesUseCase/TypeormArticleRepository"
+      ],
+      "target": "GET /api/v1/content/articles",
+      "test_level": "e2e",
+      "scenario": "Exercise category, need, accent/case-insensitive search, combined filters, ordering and pages.",
+      "expected_result": "Only published non-featured articles match AND-combined filters; totals, pages and deterministic order are correct.",
+      "status": "passed",
+      "evidence": "Use-case, repository and content e2e suites passed, including Vietnamese normalization."
+    },
+    {
+      "id": "TM-05",
+      "sources": [
+        "requirement: AC2 stable invalid-input errors",
+        "diff-impact: list-articles.dto.ts/content-errors.ts"
+      ],
+      "target": "Content query validation",
+      "test_level": "e2e",
+      "scenario": "Send invalid page/pageSize/search bounds and unknown category/need slugs.",
+      "expected_result": "Requests return 400 with the specified stable error codes and no internal error details.",
+      "status": "passed",
+      "evidence": "DTO, use-case and content e2e negative cases passed."
+    },
+    {
+      "id": "TM-06",
+      "sources": [
+        "requirement: AC1 and AC2 persistence safety",
+        "diff-impact: migration constraints and TypeormArticleRepository.save"
+      ],
+      "target": "Database invariants and concurrency",
+      "test_level": "integration",
+      "scenario": "Attempt conflicting featured/slug writes, force rollback and concurrently save the same slug.",
+      "expected_result": "Constraints hold, failed transactions leave no partial state and concurrent writes converge safely.",
+      "status": "passed",
+      "evidence": "Repository real-Postgres tests and six-row database invariant matrix passed."
+    },
+    {
+      "id": "TM-07",
+      "sources": [
+        "requirement: AC3 route and site shell",
+        "diff-impact: page.tsx/nav.ts/build-metadata.ts/sitemap.ts"
+      ],
+      "target": "Stories route integration",
+      "test_level": "e2e",
+      "scenario": "Open /chuyen-de-nho and inspect existing header/footer/bottom nav, active navigation, metadata, sitemap and detail links.",
+      "expected_result": "The route uses the existing shell, canonical/metadata/sitemap are correct and out-of-scope detail URLs consistently reach site not-found handling.",
+      "status": "passed",
+      "evidence": "Automated page/SEO tests and the live desktop/mobile Playwright session passed."
+    },
+    {
+      "id": "TM-08",
+      "sources": [
+        "requirement: AC4 URL-backed discovery",
+        "diff-impact: use-story-filters.ts/story-search.tsx"
+      ],
+      "target": "Filter and search interaction",
+      "test_level": "manual",
+      "scenario": "Use keyboard suggestions, category selection, no-match search, reset and browser history in the same opened tab.",
+      "expected_result": "Controls update accessible state and URL parameters, results follow the URL and reset/back restore the expected view.",
+      "status": "passed",
+      "evidence": "Live Playwright verified Tab/Enter suggestion selection, ?q=, ?chu-de=, empty/reset behavior; provider-backed automated tests cover Back behavior."
+    },
+    {
+      "id": "TM-09",
+      "sources": [
+        "requirement: AC4 load-more behavior",
+        "diff-impact: use-story-articles.ts/story-list.tsx"
+      ],
+      "target": "Incremental story disclosure",
+      "test_level": "unit",
+      "scenario": "Render more than seven stories, load additional groups and test exactly seven results.",
+      "expected_result": "Seven show initially, then five per action, with no load-more control at the exact boundary or after exhaustion.",
+      "status": "passed",
+      "evidence": "stories-discovery tests passed the pagination and exact-boundary cases."
+    },
+    {
+      "id": "TM-10",
+      "sources": [
+        "requirement: AC5 saved stories",
+        "diff-impact: use-saved-stories.ts/story-save-button.tsx"
+      ],
+      "target": "Device-local saved state",
+      "test_level": "integration",
+      "scenario": "Save and unsave, reload, provide corrupt/blocked storage and simulate a storage event from another tab.",
+      "expected_result": "State persists when possible, corrupt data becomes empty, blocked writes remain usable with honest toast text and cross-tab updates do not overwrite newer state.",
+      "status": "passed",
+      "evidence": "Section tests cover storage failure/corruption/cross-tab behavior; live Playwright verified toast and persistence after navigation/reload."
+    },
+    {
+      "id": "TM-11",
+      "sources": [
+        "requirement: AC5 honest newsletter behavior",
+        "diff-impact: newsletter.ts/story-newsletter.tsx"
+      ],
+      "target": "Newsletter form",
+      "test_level": "manual",
+      "scenario": "Submit invalid input, valid fake email and repeated submissions.",
+      "expected_result": "Invalid input is focused and described accessibly; valid input clearly says it was not stored/subscribed, exposes real contact routes and duplicate submission is guarded.",
+      "status": "passed",
+      "evidence": "Validation and section tests passed; live Playwright verified invalid focus/error and honest valid response."
+    },
+    {
+      "id": "TM-12",
+      "sources": [
+        "requirement: AC6 complete content and navigation",
+        "diff-impact: page.tsx and components/stories/*"
+      ],
+      "target": "Editorial page composition",
+      "test_level": "e2e",
+      "scenario": "Render API-backed overview/list data and inspect every prototype section and CTA/link target.",
+      "expected_result": "Hero, featured, intent, list, wishes, customer stories, DIY, guides, quote, newsletter and final CTA appear with consistent routes.",
+      "status": "passed",
+      "evidence": "Page/section tests and live desktop/mobile inspection showed every required section."
+    },
+    {
+      "id": "TM-13",
+      "sources": [
+        "requirement: AC7 responsive and accessible UI",
+        "diff-impact: story components and SectionHeading editorial variant"
+      ],
+      "target": "Desktop, tablet and mobile presentation",
+      "test_level": "manual",
+      "scenario": "Inspect desktop, resize to 375x812, use keyboard controls and emulate reduced motion.",
+      "expected_result": "No horizontal overflow occurs, bottom navigation remains usable, content is keyboard accessible and reduced motion does not hide content.",
+      "status": "passed",
+      "evidence": "Live Playwright measured scrollWidth=innerWidth=375, verified keyboard interactions, mobile navigation and visible content with reduced motion active."
+    },
+    {
+      "id": "TM-14",
+      "sources": [
+        "requirement: AC7 prototype fidelity",
+        "diff-impact: complete stories page visual composition",
+        "prior-finding: missing fidelity matrix"
+      ],
+      "target": "Deterministic section fidelity",
+      "test_level": "e2e",
+      "scenario": "Compare 22 named sections/states at 375x812, 768x1024 and 1440x900 with blank and known-wrong negative controls.",
+      "expected_result": "All 66 comparisons remain within threshold while negative controls and wrong tablet layouts are rejected.",
+      "status": "passed",
+      "evidence": "fidelity-matrix.json has 66 passed rows; hashes and thresholds were independently verified and delivery-gate evidence passed."
+    },
+    {
+      "id": "TM-15",
+      "sources": [
+        "requirement: AC8 repository validation",
+        "diff-impact: all 104 inventoried paths"
+      ],
+      "target": "Backend and frontend validation suites",
+      "test_level": "integration",
+      "scenario": "Run required lint, typecheck, unit/e2e tests, builds, architecture analysis and OpenAPI export.",
+      "expected_result": "Every required current-cycle command passes.",
+      "status": "passed",
+      "evidence": "Backend: 93/93 suites and 592 tests, build, architecture, OpenAPI and 22/22 e2e suites with 196 tests passed. Frontend lint, typecheck, 656 tests and build passed."
+    },
+    {
+      "id": "TM-16",
+      "sources": [
+        "requirement: AC2 public API robustness",
+        "diff-impact: content.controller.ts/list-articles.dto.ts/parameterized repositories"
+      ],
+      "target": "Public content endpoint security",
+      "test_level": "e2e",
+      "scenario": "Send oversized/malformed filters and injection-shaped search while exercising public rate limits.",
+      "expected_result": "Validation or normal parameterized matching handles input safely, rate limiting remains active and responses expose no private IDs.",
+      "status": "passed",
+      "evidence": "Content, rate-limit, security-header and OpenAPI e2e suites passed; SQL inspection confirmed bound parameters."
+    },
+    {
+      "id": "TM-17",
+      "sources": [
+        "requirement: AC2 OpenAPI correctness",
+        "diff-impact: openapi-contracts.json/generated schema/content-client.ts"
+      ],
+      "target": "Backend/frontend contract compatibility",
+      "test_level": "contract",
+      "scenario": "Compare controller DTOs and exported OpenAPI with generated declarations, client methods and frontend mappers.",
+      "expected_result": "Paths, query parameters, response shapes, nullability and error responses agree end to end.",
+      "status": "passed",
+      "evidence": "OpenAPI export/contract tests, API-client tests and both repository typechecks/builds passed."
+    },
+    {
+      "id": "TM-18",
+      "sources": [
+        "diff-impact: HTTP test bootstrap changes across API/platform suites",
+        "regression: unrelated backend e2e suites"
+      ],
+      "target": "HTTP test listener isolation",
+      "test_level": "e2e",
+      "scenario": "Run all supertest suites with applications listening on ephemeral 127.0.0.1 ports.",
+      "expected_result": "Each application owns one deterministic listener and unrelated suites retain their expected responses.",
+      "status": "passed",
+      "evidence": "All 22 backend e2e suites and 196 tests passed in the current cycle."
+    },
+    {
+      "id": "TM-19",
+      "sources": [
+        "requirement: AC7 design-system reuse",
+        "diff-impact: SectionHeading and new story component APIs"
+      ],
+      "target": "Shared defaults and feature component contracts",
+      "test_level": "unit",
+      "scenario": "Render default and editorial SectionHeading variants plus story components with typed fixtures and optional states.",
+      "expected_result": "Existing defaults remain compatible and feature components expose only required typed inputs with accessible behavior.",
+      "status": "passed",
+      "evidence": "section-heading and provider-backed story component tests passed; Serena diagnostics returned no issues in inspected frontend files."
+    },
+    {
+      "id": "TM-20",
+      "sources": [
+        "prior-finding: frontend:ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json:major:missing-fidelity-matrix",
+        "regression: current delivery gates"
+      ],
+      "target": "Prior fidelity-evidence gap",
+      "test_level": "static",
+      "scenario": "Verify matrix existence, completeness, current artifact hashes, thresholds and effective negative controls.",
+      "expected_result": "The former missing-evidence condition is fully resolved and reproducible for every required viewport/state.",
+      "status": "passed",
+      "evidence": "The matrix exists with 66/66 passed entries, all artifact hashes matched recomputation and negative-control implementation was inspected."
+    }
+  ],
+  "validation_assessment": {
+    "passed": true,
+    "missing": []
+  },
+  "acceptance_criteria": [
+    {
+      "criterion": "AC1 — Schema & seed",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC2 — API nội dung",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC3 — Route & khung trang",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC4 — Khám phá & lọc",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC5 — Lưu bài & newsletter",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC6 — Nội dung & điều hướng",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC7 — Thẩm mỹ, responsive & a11y",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC8 — Kiểm chứng",
+      "status": "passed"
+    }
+  ],
+  "knowledge_updates": [
+    {
+      "target": "ai/repos/backend/api-rules.md",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/backend/database-rules.md",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/frontend/api-client-rules.md",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/frontend/ui-rules.md",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/backend/source-map.md",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/frontend/source-map.md",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/backend/testing.md",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/frontend/testing.md",
+      "approved": true
+    }
+  ],
+  "summary": "Full cycle-1 review completed across all seven required passes and all 104 inventoried paths. AC1-AC8, current-cycle deterministic validation, architecture, API compatibility, security/regression coverage and fresh live browser verification passed. The prior missing fidelity-matrix finding is resolved; no blocking or non-blocking defects were found. The implementation is technically ready for user acceptance.",
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "reviewed_revisions": {
+    "backend": {
+      "head": "4a9f897b9919103fd7f8d456da3e928e4f105b6e",
+      "dirty_snapshot_sha256": "e03e0b5ddc01018b7bd63a458522080f12d20e5ef3d255adfbd424f25c42e7d5"
+    },
+    "frontend": {
+      "head": "ce2be2bbff2715317b64558be3ce4600453212ea",
+      "dirty_snapshot_sha256": "e9372c95949e61879154f47499d628894f88018585d8644fe0abd1a0d6c84436"
+    }
+  },
+  "browser_verification": {
+    "status": "verified",
+    "review_cycle": 2,
+    "trace_path": "worktrees/MEMORIES-0013/.ai/exchange/codex-browser-review-002.json",
+    "trace_sha256": "ecbb72d0fdb6d4134eb1a0ddc3689db9e91bd9f243c4dfd086d64237fb924b92"
+  }
+}

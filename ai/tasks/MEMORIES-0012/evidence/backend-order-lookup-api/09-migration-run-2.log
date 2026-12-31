@@ -1,0 +1,214 @@
+npm notice run @memories/backend@0.1.0 migration:run
+npm notice run typeorm-ts-node-commonjs migration:run -d libs/platform/database/src/data-source.ts
+[90m[4mquery:[24m[39m [94mSELECT[0m [95mversion[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [95mcurrent_schema[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"information_schema"[0m[37m.[0m[37m"tables"[0m [94mWHERE[0m [37m"table_schema"[0m [37m=[0m [37m'public'[0m [94mAND[0m [37m"table_name"[0m [37m=[0m [37m'migrations'[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"migrations"[0m [37m"migrations"[0m [94mORDER BY[0m [37m"id"[0m [94mDESC[0m
+[4m7 migrations are already loaded in the database.[24m
+[4m8 migrations were found in the source code.[24m
+[4mCreateProductCatalogSchema1786791535419 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).[24m
+[4m1 migrations are new migrations must be executed.[24m
+[90m[4mquery:[24m[39m [37mSTART[0m [37mTRANSACTION[0m
+[90m[4mquery:[24m[39m [94mCREATE[0m [37mSCHEMA[0m [94mIF[0m [94mNOT[0m [94mEXISTS[0m [37m"orders"[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"orders"[0m[37m.[0m[37m"orders"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"code"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m32[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"status"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"current_step_index"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"pending_action"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"placed_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"last_updated_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"estimated_delivery_from"[0m [37mdate[0m[37m,[0m
+        [37m"estimated_delivery_to"[0m [37mdate[0m[37m,[0m
+        [37m"delivered_at"[0m [37mtimestamptz[0m[37m,[0m
+        [37m"contact_phone"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m16[0m[37m)[0m[37m,[0m
+        [37m"contact_email"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m254[0m[37m)[0m[37m,[0m
+        [37m"payment_total"[0m [95mnumeric[0m[37m([0m[32m14[0m[37m,[0m[32m0[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"payment_paid"[0m [95mnumeric[0m[37m([0m[32m14[0m[37m,[0m[32m0[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"payment_status"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"payment_method"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"recipient_name"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"recipient_phone"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m16[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"recipient_area"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"recipient_address_line"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"shipping_method"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"carrier_name"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"tracking_number"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"created_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"updated_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_orders_orders_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_code_format"[0m [94mCHECK[0m [37m([0m[37m"code"[0m [37m~[0m [37m'^[A-Z0-9]{8,32}$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_status"[0m [94mCHECK[0m [37m([0m[37m"status"[0m [94mIN[0m [37m([0m
+          [37m'RECEIVED'[0m[37m,[0m [37m'CONFIRMED'[0m[37m,[0m [37m'DESIGNING'[0m[37m,[0m [37m'AWAITING_DESIGN_APPROVAL'[0m[37m,[0m
+          [37m'IN_PRODUCTION'[0m[37m,[0m [37m'PACKING'[0m[37m,[0m [37m'SHIPPING'[0m[37m,[0m [37m'DELIVERED'[0m
+        [37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_current_step_index"[0m [94mCHECK[0m [37m([0m[37m"current_step_index"[0m [37m>=[0m [32m0[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_pending_action"[0m
+          [94mCHECK[0m [37m([0m[37m"pending_action"[0m [94mIS NULL[0m [94mOR[0m [37m"pending_action"[0m [94mIN[0m [37m([0m[37m'PAYMENT'[0m[37m,[0m [37m'DESIGN_APPROVAL'[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_estimated_delivery_range"[0m [94mCHECK[0m [37m([0m
+          [37m([0m[37m"estimated_delivery_from"[0m [94mIS NULL[0m [94mAND[0m [37m"estimated_delivery_to"[0m [94mIS NULL[0m[37m)[0m
+          [94mOR[0m [37m([0m[37m"estimated_delivery_from"[0m [94mIS NOT NULL[0m [94mAND[0m [37m"estimated_delivery_to"[0m [94mIS NOT NULL[0m
+              [94mAND[0m [37m"estimated_delivery_from"[0m [37m<=[0m [37m"estimated_delivery_to"[0m[37m)[0m
+        [37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_delivered_at"[0m
+          [94mCHECK[0m [37m([0m[37m([0m[37m"status"[0m [37m=[0m [37m'DELIVERED'[0m[37m)[0m [37m=[0m [37m([0m[37m"delivered_at"[0m [94mIS NOT NULL[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_contact_required"[0m
+          [94mCHECK[0m [37m([0m[37m"contact_phone"[0m [94mIS NOT NULL[0m [94mOR[0m [37m"contact_email"[0m [94mIS NOT NULL[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_contact_phone_format"[0m
+          [94mCHECK[0m [37m([0m[37m"contact_phone"[0m [94mIS NULL[0m [94mOR[0m [37m"contact_phone"[0m [37m~[0m [37m'^0[0-9]{9,10}$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_contact_email_lowercase"[0m
+          [94mCHECK[0m [37m([0m[37m"contact_email"[0m [94mIS NULL[0m [94mOR[0m [37m"contact_email"[0m [37m=[0m [95mlower[0m[37m([0m[37m"contact_email"[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_payment_amounts"[0m
+          [94mCHECK[0m [37m([0m[37m"payment_total"[0m [37m>=[0m [32m0[0m [94mAND[0m [37m"payment_paid"[0m [37m>=[0m [32m0[0m [94mAND[0m [37m"payment_paid"[0m [37m<=[0m [37m"payment_total"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_payment_status"[0m
+          [94mCHECK[0m [37m([0m[37m"payment_status"[0m [94mIN[0m [37m([0m[37m'UNPAID'[0m[37m,[0m [37m'DEPOSIT_PAID'[0m[37m,[0m [37m'PAID'[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_payment_method"[0m
+          [94mCHECK[0m [37m([0m[37m"payment_method"[0m [94mIN[0m [37m([0m[37m'BANK_TRANSFER'[0m[37m,[0m [37m'E_WALLET'[0m[37m,[0m [37m'CARD'[0m[37m,[0m [37m'CASH_ON_DELIVERY'[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_recipient_phone_format"[0m
+          [94mCHECK[0m [37m([0m[37m"recipient_phone"[0m [37m~[0m [37m'^0[0-9]{9,10}$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_shipping_method"[0m
+          [94mCHECK[0m [37m([0m[37m"shipping_method"[0m [94mIN[0m [37m([0m[37m'STANDARD'[0m[37m,[0m [37m'EXPRESS'[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_orders_tracking_requires_carrier"[0m
+          [94mCHECK[0m [37m([0m[37m"tracking_number"[0m [94mIS NULL[0m [94mOR[0m [37m"carrier_name"[0m [94mIS NOT NULL[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_orders_orders_code"[0m [94mON[0m [37m"orders"[0m[37m.[0m[37m"orders"[0m [37m([0m[37m"code"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"orders"[0m[37m.[0m[37m"order_items"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"order_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"position"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"name"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"item_type"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"quantity"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"unit_price"[0m [95mnumeric[0m[37m([0m[32m14[0m[37m,[0m[32m0[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"image_url"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_orders_order_items_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_orders_order_items_order_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"order_id"[0m[37m)[0m [94mREFERENCES[0m [37m"orders"[0m[37m.[0m[37m"orders"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_order_items_position"[0m [94mCHECK[0m [37m([0m[37m"position"[0m [37m>=[0m [32m0[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_order_items_item_type"[0m
+          [94mCHECK[0m [37m([0m[37m"item_type"[0m [94mIN[0m [37m([0m[37m'CUSTOM_MADE'[0m[37m,[0m [37m'READY_MADE'[0m[37m,[0m [37m'DIGITAL_CARD'[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_order_items_quantity"[0m [94mCHECK[0m [37m([0m[37m"quantity"[0m [37m>[0m [32m0[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_order_items_unit_price"[0m [94mCHECK[0m [37m([0m[37m"unit_price"[0m [37m>=[0m [32m0[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_orders_order_items_order_position"[0m
+      [94mON[0m [37m"orders"[0m[37m.[0m[37m"order_items"[0m [37m([0m[37m"order_id"[0m[37m,[0m [37m"position"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"orders"[0m[37m.[0m[37m"order_item_attributes"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"order_item_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"position"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"label"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"value"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_orders_order_item_attributes_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_orders_order_item_attributes_order_item_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"order_item_id"[0m[37m)[0m [94mREFERENCES[0m [37m"orders"[0m[37m.[0m[37m"order_items"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_order_item_attributes_position"[0m [94mCHECK[0m [37m([0m[37m"position"[0m [37m>=[0m [32m0[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_orders_order_item_attributes_item_position"[0m
+      [94mON[0m [37m"orders"[0m[37m.[0m[37m"order_item_attributes"[0m [37m([0m[37m"order_item_id"[0m[37m,[0m [37m"position"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"orders"[0m[37m.[0m[37m"order_steps"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"order_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"position"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"stage"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"completed_at"[0m [37mtimestamptz[0m[37m,[0m
+        [37m"cta"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_orders_order_steps_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_orders_order_steps_order_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"order_id"[0m[37m)[0m [94mREFERENCES[0m [37m"orders"[0m[37m.[0m[37m"orders"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_order_steps_position"[0m [94mCHECK[0m [37m([0m[37m"position"[0m [37m>=[0m [32m0[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_order_steps_stage"[0m [94mCHECK[0m [37m([0m[37m"stage"[0m [94mIN[0m [37m([0m
+          [37m'RECEIVED'[0m[37m,[0m [37m'CONFIRMED'[0m[37m,[0m [37m'DESIGNING'[0m[37m,[0m [37m'AWAITING_DESIGN_APPROVAL'[0m[37m,[0m
+          [37m'IN_PRODUCTION'[0m[37m,[0m [37m'PACKING'[0m[37m,[0m [37m'SHIPPING'[0m[37m,[0m [37m'DELIVERED'[0m
+        [37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_order_steps_cta"[0m [94mCHECK[0m [37m([0m
+          [37m"cta"[0m [94mIS NULL[0m [94mOR[0m [37m"cta"[0m [94mIN[0m [37m([0m[37m'DESIGN_REVIEW'[0m[37m,[0m [37m'SHIPMENT_TRACKING'[0m[37m,[0m [37m'CONFIRM_RECEIPT'[0m[37m)[0m
+        [37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_orders_order_steps_order_position"[0m
+      [94mON[0m [37m"orders"[0m[37m.[0m[37m"order_steps"[0m [37m([0m[37m"order_id"[0m[37m,[0m [37m"position"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"orders"[0m[37m.[0m[37m"order_photos"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"order_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"position"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"label"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"caption"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"image_url"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_orders_order_photos_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_orders_order_photos_order_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"order_id"[0m[37m)[0m [94mREFERENCES[0m [37m"orders"[0m[37m.[0m[37m"orders"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_order_photos_position"[0m [94mCHECK[0m [37m([0m[37m"position"[0m [37m>=[0m [32m0[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_orders_order_photos_order_position"[0m
+      [94mON[0m [37m"orders"[0m[37m.[0m[37m"order_photos"[0m [37m([0m[37m"order_id"[0m[37m,[0m [37m"position"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"orders"[0m[37m.[0m[37m"order_updates"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"order_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"occurred_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"message"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_orders_order_updates_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_orders_order_updates_order_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"order_id"[0m[37m)[0m [94mREFERENCES[0m [37m"orders"[0m[37m.[0m[37m"orders"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_orders_order_updates_order_occurred_at"[0m
+      [94mON[0m [37m"orders"[0m[37m.[0m[37m"order_updates"[0m [37m([0m[37m"order_id"[0m[37m,[0m [37m"occurred_at"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"orders"[0m[37m.[0m[37m"order_payment_transactions"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"order_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"kind"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [37m"amount"[0m [95mnumeric[0m[37m([0m[32m14[0m[37m,[0m[32m0[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"occurred_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_orders_order_payment_transactions_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_orders_order_payment_transactions_order_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"order_id"[0m[37m)[0m [94mREFERENCES[0m [37m"orders"[0m[37m.[0m[37m"orders"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_order_payment_transactions_kind"[0m
+          [94mCHECK[0m [37m([0m[37m"kind"[0m [94mIN[0m [37m([0m[37m'DEPOSIT'[0m[37m,[0m [37m'FULL_PAYMENT'[0m[37m,[0m [37m'BALANCE'[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_orders_order_payment_transactions_amount"[0m [94mCHECK[0m [37m([0m[37m"amount"[0m [37m>[0m [32m0[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_orders_order_payment_transactions_order_id"[0m
+      [94mON[0m [37m"orders"[0m[37m.[0m[37m"order_payment_transactions"[0m [37m([0m[37m"order_id"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"orders"[0m[37m.[0m[37m"order_shipment_events"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"order_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"occurred_at"[0m [37mtimestamptz[0m [94mNOT NULL[0m[37m,[0m
+        [37m"description"[0m [37mcharacter[0m [37mvarying[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_orders_order_shipment_events_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_orders_order_shipment_events_order_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"order_id"[0m[37m)[0m [94mREFERENCES[0m [37m"orders"[0m[37m.[0m[37m"orders"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_orders_order_shipment_events_order_occurred_at"[0m
+      [94mON[0m [37m"orders"[0m[37m.[0m[37m"order_shipment_events"[0m [37m([0m[37m"order_id"[0m[37m,[0m [37m"occurred_at"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m [94mINSERT INTO[0m [37m"migrations"[0m[37m([0m[37m"timestamp"[0m[37m,[0m [37m"name"[0m[37m)[0m [94mVALUES[0m [37m([0m[37m$[0m[32m1[0m[37m,[0m [37m$[0m[32m2[0m[37m)[0m [90m-- PARAMETERS: [1796618131447,"CreateOrdersSchema1796618131447"][0m
+[4mMigration CreateOrdersSchema1796618131447 has been executed successfully.[24m
+[90m[4mquery:[24m[39m [94mCOMMIT[0m

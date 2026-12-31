@@ -22,7 +22,7 @@ coordination:
   target_ref: origin/master
 review:
   max_cycles: 5
-  fail_on: [blocker, major]
+  fail_on: [blocker, major, minor, note]
 validation: {}
 report:
   language: vi

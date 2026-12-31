@@ -7,7 +7,7 @@ Report only defects or risks supported by specific evidence. Classify severity b
 - `minor`: lower-impact edge case or maintainability defect.
 - `note`: optional improvement that does not fail acceptance.
 
-Each finding must identify severity, repository, file and line when available, concise title, evidence and expected outcome. For every severity configured in `fail_on`, add:
+Each finding must identify severity, repository, file and line when available, concise title, evidence and expected outcome. For every finding, including minor/note, add:
 
 ```json
 {
@@ -26,6 +26,12 @@ Apply verdicts as follows:
 
 - `blocked`: review coverage or required evidence is incomplete.
 - `changes_requested`: coverage is complete and one or more configured blocking findings remain.
-- `pass`: coverage is complete, no configured blocking finding remains, required matrix cases pass and core acceptance criteria are verified.
+- `pass`: coverage is complete, no finding remains unresolved, required matrix cases pass and core acceptance criteria are verified.
 
 A pass means technically ready for the workflow's next gate, not user acceptance or task completion. A delta pass never authorizes final acceptance.
+
+All findings are tracked to verified resolution, including minor/note; fail_on is a severity
+classification, not permission to ignore other findings. A regressed prior finding must
+remain in findings under its original ID. Every prior finding needs an evidence-backed
+resolved/regressed/not_applicable outcome. Pass requires no open findings. Do not silently
+accept a deferral or implementer self-certification.

@@ -1,0 +1,75 @@
+version: 1
+id: MEMORIES-0013
+title: Triển khai trang Chuyện để nhớ
+jira:
+  type: epic
+  parent_id: null
+  epic_id: MEMORIES-0013
+priority: medium
+status: ready
+children: []
+worktrees:
+- repo: backend
+  path: worktrees/MEMORIES-0013/backend
+  base_ref: origin/master
+  target_ref: origin/master
+  writable: true
+- repo: frontend
+  path: worktrees/MEMORIES-0013/frontend
+  base_ref: origin/master
+  target_ref: origin/master
+  writable: true
+agents:
+  implementer: claude
+  reviewer: codex
+skills:
+  implement:
+  - decompose-implementation-task
+  - verify-implementation-handoff
+  - validate-evidence-provenance
+  - implement-nestjs-vertical-slice
+  - create-backend-migration
+  - design-database-invariants
+  - verify-openapi-contract
+  - implement-nextjs-vertical-slice
+  - migrate-prototype-nextjs-page
+  review:
+  - review-code-change
+  - review-vertical-slice-completeness
+  - review-frontend-ui-fidelity
+scope:
+  execution_plan_required: true
+coordination:
+  dynamic_producer: proposal_only
+  target_ref: origin/master
+review:
+  max_cycles: 5
+  fail_on:
+  - blocker
+  - major
+  - minor
+  - note
+validation:
+  backend:
+  - lint
+  - typecheck
+  - test
+  - build
+  - test-architecture
+  - export-openapi
+  - migration-run
+  - migration-revert
+  - migration-run
+  - test-e2e
+  frontend:
+  - lint
+  - typecheck
+  - test
+  - build
+report:
+  language: vi
+  include_diff_stat: true
+  include_changed_files: true
+  include_test_results: true
+  include_review_findings: true
+  include_knowledge_updates: true

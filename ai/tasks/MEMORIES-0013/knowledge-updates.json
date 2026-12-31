@@ -1,0 +1,61 @@
+{
+  "task_id": "MEMORIES-0013",
+  "updates": [
+    {
+      "target": "ai/repos/backend/api-rules.md",
+      "type": "append",
+      "summary": "Public content API contract for Chuyện để nhớ",
+      "content": "\n## Public content API (`content` module, Chuyện để nhớ)\n\n- `GET /api/v1/content/stories/overview` (public): `{ featured: Article | null, categories[{slug,label}], needs[{slug,title,description}], wishes[{slug,occasion,opener}], customerStories[{slug,occasion,readMinutes,title,body,imageUrl,imageAlt}], guides[{slug,number,title,excerpt,readMinutes}], searchSuggestions: string[] }`, every collection in display order. Statuses 200, 429.\n- `GET /api/v1/content/articles?category&need&search&page&pageSize` (public; `pageSize` default 7, max 50; `search` max 100 chars): published, non-featured articles ordered `publishedOn DESC, slug ASC`; filters combine with AND; search is case- and Vietnamese-accent-insensitive substring over title + excerpt + display topic + need titles. Response `{items, total, page, pageSize, totalPages}` (`totalPages >= 1`). Statuses 200, 400, 429.\n- Article shape: `{slug, topicLabel, title, excerpt, readMinutes, publishedOn (YYYY-MM-DD), imageUrl|null, imageAlt|null, categories: slug[], needs: slug[]}`; only slugs are exposed, never internal ids.\n- 400 `errorCode`: malformed query -> `http_exception`; unknown slug -> `content_category_not_found` / `content_need_not_found`.\n",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/backend/database-rules.md",
+      "type": "append",
+      "summary": "Schema content ownership and invariants",
+      "content": "\n## Schema `content`\n\n- Module `content` owns schema `content` (migration `CreateContentSchema`): `categories`, `needs`, `articles`, join tables `article_categories`/`article_needs` (composite PK, `UNIQUE (article_id, position)`, FK cascade to article, restrict to category/need), `wish_prompts`, `customer_stories`, `guides` (unique `number`), `search_suggestions` (unique `label`). Every slug is unique and CHECKed kebab-case.\n- At most one published featured article: partial unique index `UQ_content_articles_single_published_featured` on `(is_featured) WHERE is_featured AND status = 'PUBLISHED'`; status is `DRAFT|PUBLISHED`.\n- Accent-insensitive search uses the stored `articles.search_text`, built by the domain `normalizeSearchText` (NFD mark strip, `đ`->`d`, lower-case, collapsed whitespace) on every save; the query term is normalized the same way and matched with `strpos` (no `unaccent` extension).\n- Seed (`SeedContentUseCase`, run by `npm run db:seed`) upserts by natural key with `INSERT ... ON CONFLICT ... DO UPDATE` inside one `UnitOfWork` transaction and replaces article links, so re-runs converge without duplicates. Dates are `date` columns rendered with `to_char(..., 'YYYY-MM-DD')` to avoid node-postgres local-time conversion.\n",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/frontend/api-client-rules.md",
+      "type": "append",
+      "summary": "Content API client, story hooks and link helper",
+      "content": "\n## Content API (Chuyện để nhớ, route `/chuyen-de-nho`)\n\n- `createContentApi` (`packages/api-client/src/content-client.ts`) wraps `GET /content/stories/overview` and `GET /content/articles`. In `apps/public-web`, use `useStoriesOverview()` and `useStoryArticles({ category, need, search })` from `lib/queries`; both return view models mapped by `lib/api/map-story.ts` (read time `N phút đọc`, date `dd.MM.yyyy`, stored brand name replaced by `BRAND.name`).\n- `useStoryArticles` is an infinite query exposing 7 items, then 5 more per `fetchNextPage()`. Because the API only has `page`/`pageSize`, the first request is `page=1&pageSize=10` and later ones are `page=3,4,…&pageSize=5`; surplus items stay hidden until the next step. Use the hook's `hasNextPage`, not the API `totalPages`.\n- Build every article, wish, customer-story and guide link with `storyPath(slug)` (`lib/routes.ts`). Until the detail route exists these URLs show the site `not-found` page.\n- The list always restarts at the first page when a filter changes: `useStoryArticles` removes the replaced filter's cached pages. An infinite query otherwise restores every page loaded earlier for that filter.\n- The page's filters live in the URL: `?chu-de=<category slug>&nhu-cau=<need slug>&q=<text>` (`lib/story-filters.ts`, `useStoryFilters`). Category and need are mutually exclusive; search combines with either. Link to a preset category with `storyCategoryPath(slug)`.\n- Render `storyPath` links with `components/stories/story-link.tsx` (`StoryLink`), which disables prefetching while the detail route does not exist.\n",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/frontend/ui-rules.md",
+      "type": "append",
+      "summary": "Device-local saved lists, toaster placement, editorial headings, unfinished features",
+      "content": "\n## Ghi chú: lưu local, toast và tính năng chưa có backend (MEMORIES-0013)\n\n- Bài viết đã lưu nằm trong `localStorage` key `memories-saved-stories` (mảng slug) qua `useSavedStories()` (`apps/public-web/lib/hooks/use-saved-stories.ts`). Quy ước cho danh sách lưu trên thiết bị: đọc trong effect sau khi mount để không gây hydration mismatch; dữ liệu hỏng coi như rỗng; mỗi lần ghi bắt đầu từ giá trị đang có trong storage và lắng nghe event `storage` để tab khác không bị ghi đè; khi storage bị chặn hoặc đầy thì vẫn chạy trong lần truy cập và toast phải nói rõ điều đó.\n- `Toaster` của public-web nằm ở `components/toaster.tsx`; viewport được đặt phía trên `MobileBottomNav` ở dưới breakpoint `lg`. Test cần kiểm tra toast thì render `<Toaster />` thật cạnh component; toast store là global nên toast của test trước có thể còn hiển thị.\n- `SectionHeading` có `variant=\"editorial\"` (tối đa 38px, weight 500; mô tả 0.95rem, line-height 1.8) cho trang kiểu bài viết; mặc định không đổi.\n- Form cho tính năng chưa có backend (ví dụ `StoryNewsletter`) vẫn validate đầy đủ, nhưng không giả lập gửi hay thành công: nói rõ dữ liệu chưa được lưu và đưa kênh liên hệ thật từ `CONTACT`.\n",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/backend/source-map.md",
+      "type": "append",
+      "summary": "Source map of the content module",
+      "content": "\n## Module `content` (Chuyện để nhớ)\n\n- API: `libs/modules/content/src/presentation/http/content.controller.ts` (`GET /content/stories/overview`, `GET /content/articles`), query DTO `list-articles.dto.ts`, response DTO `content-response.dto.ts`.\n- Use case: `libs/modules/content/src/application/use-cases/{get-stories-overview,list-articles,seed-content}.use-case.ts`; nội dung seed `application/seed/content-seed-data.ts`, chạy qua `npm run db:seed` (`apps/cli/src/commands/seed.command.ts`).\n- Domain: `src/domain/article/` (entity + repository port), `src/domain/catalog/content-catalog.repository.ts` (các danh mục còn lại), `src/domain/search-text.ts` (chuẩn hóa tìm kiếm không dấu), `src/domain/content-errors.ts` (`errorCode`).\n- Persistence: `src/infrastructure/persistence/article/typeorm-article.repository.ts`, `src/infrastructure/persistence/content-catalog/typeorm-content-catalog.repository.ts`; migration `libs/platform/database/src/migrations/1798004757261-CreateContentSchema.ts`.\n- Test: unit `libs/modules/content/test/*.spec.ts`; e2e `apps/api/test/content.e2e-spec.ts`.\n",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/frontend/source-map.md",
+      "type": "append",
+      "summary": "Source map of the Chuyện để nhớ page",
+      "content": "\n## Chuyện để nhớ (`/chuyen-de-nho`)\n\n- Route: `apps/public-web/app/(marketing)/chuyen-de-nho/page.tsx` (`PUBLIC_ROUTES.stories`). Trang chi tiết `/chuyen-de-nho/<slug>` chưa có; mọi link nội dung đi qua `storyPath(slug)` và hiện dẫn tới trang `not-found` của site.\n- API: `createContentApi` (`packages/api-client/src/content-client.ts`); hook `lib/queries/use-stories-overview.ts`, `lib/queries/use-story-articles.ts`; mapper `lib/api/map-story.ts`; kiểu view model `lib/types/story.ts`.\n- State: bộ lọc trên URL `lib/hooks/use-story-filters.ts` + `lib/story-filters.ts`; bài đã lưu `lib/hooks/use-saved-stories.ts`.\n- UI: `components/stories/`. `StoriesDiscovery` sở hữu bài nổi bật, intent, tìm kiếm, danh sách và thông báo lỗi/thử lại của overview; `StoriesInspiration` (lời chúc, câu chuyện khách hàng, tự làm quà, hướng dẫn) dùng chung request overview đó. `StoriesHero`, `StoryQuote`, `StoryNewsletter`, `StoriesCta` không phụ thuộc API.\n- Test: `apps/public-web/test/stories-{page,discovery,sections}.spec.tsx`, fixture `test/utils/story-fixtures.ts`.\n",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/backend/testing.md",
+      "type": "append",
+      "summary": "HTTP test suites must hold one 127.0.0.1 port",
+      "content": "\n## Suite HTTP dùng `supertest`\n\nTrong `beforeAll`, gọi `await app.listen(0, '127.0.0.1')` thay cho `await app.init()` (`listen` đã bao gồm `init`), áp dụng cho mọi app được truyền vào `request(app.getHttpServer())`. Nếu app chưa listen, `supertest` mở một cổng mới trên `::` cho từng request nhưng lại kết nối tới `127.0.0.1`; trên macOS, tiến trình khác đang giữ `127.0.0.1` ở đúng cổng đó sẽ trả lời thay và test fail ngẫu nhiên với status lạ (ví dụ 401). App không nhận HTTP request (ví dụ worker) vẫn dùng `app.init()`.\n",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/frontend/testing.md",
+      "type": "append",
+      "summary": "Fidelity comparison must be able to reject wrong and blank layouts",
+      "content": "\n## Ghi chú: so sánh fidelity phải loại được layout sai và vùng trống (MEMORIES-0013)\n\n- Dung sai 40/kênh của `image-diff.mjs` (MEMORIES-0010/0012) lớn hơn khoảng cách giữa các màu nền của site (page `#F7F1E7`, card `#FFFDFC`, khung ảnh `#EFE2CF`, chênh tối đa 45 ở một kênh), nên có thể bỏ qua card hoặc khung ảnh bị thiếu. Với trang nền sáng dùng `ai/tasks/MEMORIES-0013/evidence/fidelity/tool/section-diff.mjs`: lưới 24x16, dung sai 12; vùng chỉ có chữ dùng lưới 6x4, dung sai 8.\n- So sánh từng section, không so cả trang dài: trên trang cao gần 10.000px một ô lưới che mất cả một hàng nội dung. Giới hạn thêm chênh lệch chiều cao vì lưới tự co theo ảnh.\n- Mỗi vùng cần đối chứng âm: ảnh chỉ có màu nền phải vượt ngưỡng. Nếu không, vùng đó quá thưa để kết luận và phải crop sát nội dung hơn.\n- Luôn đo cả 768px: layout dùng `flex-wrap`/`auto-fit` trong prototype có thể xếp khác breakpoint `lg` của app dù 375px và 1440px đều khớp.\n- Ẩn `nav[aria-label=\"Điều hướng dưới\"]` khi chụp full-page, vì thanh cố định có thể che nội dung.\n",
+      "approved": true
+    }
+  ]
+}

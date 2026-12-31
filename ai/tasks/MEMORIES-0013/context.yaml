@@ -1,0 +1,137 @@
+version: 1
+mandatory:
+- path: ai/shared/policies/security.md
+  reason: Security boundaries
+  load: initial
+- path: ai/shared/policies/git-policy.md
+  reason: Git restrictions
+  load: initial
+- path: ai/shared/policies/worktree-policy.md
+  reason: Worktree restrictions
+  load: initial
+- path: ai/shared/quality/definition-of-done.md
+  reason: Completion criteria
+  load: initial
+- path: ai/shared/workflows/requirement-change.md
+  reason: Requirement precedence and change-cycle rules
+  load: initial
+- path: ai/shared/workflows/user-acceptance.md
+  reason: User acceptance gate
+  load: initial
+repositories:
+  backend:
+  - path: ai/repos/backend/INDEX.md
+    reason: Repository knowledge index
+    load: initial
+  - path: ai/repos/backend/architecture.md
+    reason: Module boundaries and clean architecture
+    load: initial
+  - path: ai/repos/backend/conventions.md
+    reason: Backend coding conventions
+    load: initial
+  - path: ai/repos/backend/api-rules.md
+    reason: REST prefix, error envelope, throttling
+    load: initial
+  - path: ai/repos/backend/database-rules.md
+    reason: Schema ownership and migration rules
+    load: initial
+  - path: ai/repos/backend/testing.md
+    reason: Unit and real-Postgres e2e strategy
+    load: initial
+  - path: ai/repos/backend/commands.yaml
+    reason: Deterministic backend validation commands
+    load: initial
+  - path: ai/repos/backend/source-map.md
+    reason: Source navigation map
+    load: on-demand
+  - path: worktrees/MEMORIES-0013/backend/libs/modules/product-catalog/src/product-catalog.module.ts
+    reason: Reference module wiring for a public read API
+    load: initial
+  - path: worktrees/MEMORIES-0013/backend/libs/modules/product-catalog/src/presentation/http/product.controller.ts
+    reason: Reference public list controller + Swagger DTO pattern
+    load: on-demand
+  - path: worktrees/MEMORIES-0013/backend/libs/modules/product-catalog/src/presentation/http/list-products.dto.ts
+    reason: Reference query DTO validation (filters, search, pagination)
+    load: on-demand
+  - path: worktrees/MEMORIES-0013/backend/libs/modules/product-catalog/src/application/use-cases/list-products.use-case.ts
+    reason: Reference filtered/paginated list use case
+    load: on-demand
+  - path: worktrees/MEMORIES-0013/backend/libs/modules/product-catalog/src/application/use-cases/seed-products.use-case.ts
+    reason: Reference idempotent seed use case
+    load: on-demand
+  - path: worktrees/MEMORIES-0013/backend/apps/cli/src/commands/seed.command.ts
+    reason: Seed command to register the content seed
+    load: on-demand
+  - path: worktrees/MEMORIES-0013/backend/libs/modules/content/src/content.module.ts
+    reason: Empty content module scaffold to implement
+    load: initial
+  - path: worktrees/MEMORIES-0013/backend/docs/guides/database-migration.md
+    reason: Migration creation workflow
+    load: on-demand
+  frontend:
+  - path: ai/repos/frontend/INDEX.md
+    reason: Repository knowledge index
+    load: initial
+  - path: ai/repos/frontend/architecture.md
+    reason: Next.js structure, typed query layer, store invariants
+    load: initial
+  - path: ai/repos/frontend/conventions.md
+    reason: Frontend implementation conventions
+    load: initial
+  - path: ai/repos/frontend/ui-rules.md
+    reason: Responsive, accessibility and section query-state rules
+    load: initial
+  - path: ai/repos/frontend/api-client-rules.md
+    reason: Typed API client and generated contract rules
+    load: initial
+  - path: ai/repos/frontend/testing.md
+    reason: Provider-backed Vitest/Testing Library rules
+    load: initial
+  - path: ai/repos/frontend/commands.yaml
+    reason: Deterministic frontend validation commands
+    load: initial
+  - path: ai/repos/frontend/source-map.md
+    reason: Source navigation map
+    load: on-demand
+  - path: worktrees/MEMORIES-0013/frontend/apps/public-web/app/(marketing)/layout.tsx
+    reason: Site header/footer/bottom-nav layout the page must use
+    load: initial
+  - path: worktrees/MEMORIES-0013/frontend/apps/public-web/app/(marketing)/dat-lam-rieng/page.tsx
+    reason: Reference marketing page with metadata and breadcrumb
+    load: initial
+  - path: worktrees/MEMORIES-0013/frontend/apps/public-web/app/(marketing)/qua-ky-niem/page.tsx
+    reason: Reference API-backed listing with filters/search/query-state
+    load: on-demand
+  - path: worktrees/MEMORIES-0013/frontend/apps/public-web/lib/routes.ts
+    reason: PUBLIC_ROUTES constants
+    load: initial
+  - path: worktrees/MEMORIES-0013/frontend/apps/public-web/lib/nav.ts
+    reason: Header/footer nav with disabled Chuyện để nhớ entries
+    load: initial
+  - path: worktrees/MEMORIES-0013/frontend/apps/public-web/lib/brand.ts
+    reason: BRAND/CONTACT constants replacing prototype branding
+    load: on-demand
+  - path: worktrees/MEMORIES-0013/frontend/apps/public-web/app/sitemap.ts
+    reason: Sitemap to include the new route
+    load: on-demand
+  - path: worktrees/MEMORIES-0013/frontend/apps/public-web/lib/queries/use-products.ts
+    reason: Reference typed query hook
+    load: on-demand
+  - path: worktrees/MEMORIES-0013/frontend/packages/api-client/src/product-client.ts
+    reason: Reference typed endpoint client
+    load: on-demand
+  - path: worktrees/MEMORIES-0013/docs/prototype/Chuyen-de-nho.dc.html
+    reason: UI prototype (content, states, behaviour) — header/footer/menu/bottom
+      nav excluded
+    load: initial
+domains: []
+exclude:
+- ai/runtime/**
+- ai/tasks/*/changes/*/baseline/**
+- ai/tasks/*/final-report.md
+- ai/tasks/*/review.json
+- '**/node_modules/**'
+- '**/dist/**'
+- '**/build/**'
+- '**/.env*'
+- '**/secrets/**'

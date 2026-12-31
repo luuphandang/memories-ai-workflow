@@ -1,0 +1,9 @@
+$ drift
+npm notice run @memories/frontend@0.1.0 npx
+npm notice run 'openapi-typescript' ../../../backend/openapi.json -o /var/folders/jk/t316kss930s4kkrl9t0539980000gq/T/tmp.7w59JXDSED/schema.d.ts
+✨ openapi-typescript 7.13.0
+🚀 ../../../backend/openapi.json → /var/folders/jk/t316kss930s4kkrl9t0539980000gq/T/tmp.7w59JXDSED/schema.d.ts [215.4ms]
+npm notice run @memories/frontend@0.1.0 npx
+npm notice run 'prettier' --stdin-filepath packages/api-client/src/generated/schema.d.ts
+generated types match backend/openapi.json
+exit_code=0

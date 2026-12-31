@@ -1,0 +1,17 @@
+{
+  "task_id": "MEMORIES-0012",
+  "review_cycle": 6,
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "reviewed_revisions": {
+    "backend": {
+      "head": "4a9f897b9919103fd7f8d456da3e928e4f105b6e",
+      "dirty_snapshot_sha256": "69192ad31ebeb3a55e50f99dfa7ae36d0cacc18da05f95abce0286e0213c5a6b"
+    },
+    "frontend": {
+      "head": "ce2be2bbff2715317b64558be3ce4600453212ea",
+      "dirty_snapshot_sha256": "0f6a7f2c5c913b50b4309c2e14e0569bd2d35765e2548d8777701dc1fbf97949"
+    }
+  },
+  "findings": []
+}

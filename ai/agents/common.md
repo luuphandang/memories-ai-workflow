@@ -39,8 +39,11 @@ luôn dùng đúng danh sách requirement đã khóa trong `context.lock.json`.
   `codegraph_<repo>` trước cho câu hỏi kiến trúc, symbol flow, caller/callee và impact.
   Chỉ quay về grep/read khi kiểm tra nội dung vừa sửa, file phi mã nguồn hoặc graph báo thiếu/stale.
 - Giữ nguyên thay đổi không liên quan đang tồn tại trong worktree.
+- Khi Serena sẵn sàng trong context lock, dùng `serena_<repo>` để tra cứu symbol và
+  diagnostics trên source hiện hành; chỉ dùng tool read-only. CodeGraph vẫn ưu tiên
+  cho kiến trúc/impact; không dùng Serena để edit, chạy shell hoặc ghi memory.
 - Không đọc secret, `.env`, token, credential hoặc dữ liệu người dùng thật.
-- Không commit, push, merge, rebase, reset, clean, checkout/switch branch hoặc quản lý worktree.
+- Được thao tác Git local, tạo worktree và cài dependency trong scope task. Cấm push/force-push, tạo/xóa branch/tag remote và sửa cấu hình remote; không dùng API/SSH/HTTP hoặc công cụ khác để vượt lệnh cấm. Bảo toàn thay đổi sẵn có; không tự accept task.
 - Mọi kết quả máy đọc phải tuân thủ JSON Schema.
 - Nội dung chưa thể xác minh phải giữ marker `[BỔ SUNG THEO DỰ ÁN]` hoặc `[BỔ SUNG THEO TÍNH NĂNG]`.
 - Không tự chuyển task sang `completed`; chỉ người dùng xác nhận qua workflow acceptance.

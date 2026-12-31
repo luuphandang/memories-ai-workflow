@@ -1,0 +1,46 @@
+{
+  "task_id": "MEMORIES-0013",
+  "review_cycle": 1,
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "reviewed_revisions": {
+    "backend": {
+      "head": "4a9f897b9919103fd7f8d456da3e928e4f105b6e",
+      "dirty_snapshot_sha256": "e03e0b5ddc01018b7bd63a458522080f12d20e5ef3d255adfbd424f25c42e7d5"
+    },
+    "frontend": {
+      "head": "ce2be2bbff2715317b64558be3ce4600453212ea",
+      "dirty_snapshot_sha256": "7bb88c68ad21564bdcff52cdfa8e28f488a6687ff424552253b6ea4d0354e420"
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "frontend:ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json:major:missing-fidelity-matrix",
+      "severity": "major",
+      "repo": "frontend",
+      "file": "ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json",
+      "line": null,
+      "title": "Required deterministic UI fidelity matrix is missing",
+      "evidence": "The prototype and implementation screenshots exist and the reviewer completed live browser checks, but no ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json exists. Running `.venv/bin/python ai/skills/review-frontend-ui-fidelity/scripts/check_fidelity_matrix.py ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json --root ai/tasks/MEMORIES-0013/evidence` fails with `Fidelity matrix FAILED - cannot read/parse matrix: [Errno 2] No such file or directory`. The implementation's by-eye comparison does not provide locked reference/actual hashes, comparison tool/version/algorithm, threshold, score or durable state coverage required by the review skill and AC7/AC8 evidence gate.",
+      "expected_fix": "Provide and validate a durable fidelity matrix covering the required route, viewports and material states with current hashed reference/actual artifacts and real comparison results.",
+      "implementation_guidance": {
+        "approach": "Create the fidelity matrix using the review-frontend-ui-fidelity schema and record current prototype/reference and implementation/actual image pairs for `/chuyen-de-nho`. Include mobile, tablet and desktop coverage plus applicable success, empty, error, search-suggestion, saved and newsletter states. Each comparison must contain the artifact SHA-256 values and an actual comparison record with tool, tool version, algorithm, threshold, score and pass result; document any intentional site-chrome exclusions or threshold rationale rather than treating them as unmeasured.",
+        "code_locations": [
+          "ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json",
+          "ai/tasks/MEMORIES-0013/evidence/frontend-discovery-and-filters/browser",
+          "worktrees/MEMORIES-0013/.ai/validation/skills"
+        ],
+        "tests": [
+          "Run `.venv/bin/python ai/skills/review-frontend-ui-fidelity/scripts/check_fidelity_matrix.py ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json --root ai/tasks/MEMORIES-0013/evidence`.",
+          "Run the same checker with `--require-all-passed` for acceptance and preserve its current-cycle output in deterministic skill evidence.",
+          "Regenerate or re-hash actual screenshots after any UI change and verify every required route × viewport × state row remains current."
+        ],
+        "done_when": [
+          "The matrix exists, parses and covers every required route, viewport and material state with existing reference and actual artifacts.",
+          "Every artifact hash matches the referenced file and every comparison contains non-placeholder tool/version/algorithm/threshold/score data.",
+          "The fidelity checker and its `--require-all-passed` acceptance invocation both pass in current-cycle evidence."
+        ]
+      }
+    }
+  ]
+}

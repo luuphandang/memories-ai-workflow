@@ -1,0 +1,153 @@
+$ set -e; for i in 1 2 3 4 5 6 7 8; do npm run migration:revert; done; npm run migration:show
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = 'public' AND "table_name" = 'migrations'
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+8 migrations are already loaded in the database.
+CreateOrdersSchema1796618131447 is the last executed migration. It was executed on Mon Dec 07 2026 11:35:31 GMT+0700 (Indochina Time).
+Now reverting it...
+query: START TRANSACTION
+query: DROP TABLE "orders"."order_shipment_events"
+query: DROP TABLE "orders"."order_payment_transactions"
+query: DROP TABLE "orders"."order_updates"
+query: DROP TABLE "orders"."order_photos"
+query: DROP TABLE "orders"."order_steps"
+query: DROP TABLE "orders"."order_item_attributes"
+query: DROP TABLE "orders"."order_items"
+query: DROP TABLE "orders"."orders"
+query: DROP SCHEMA IF EXISTS "orders" CASCADE
+query: DELETE FROM "migrations" WHERE "timestamp" = $1 AND "name" = $2 -- PARAMETERS: [1796618131447,"CreateOrdersSchema1796618131447"]
+Migration CreateOrdersSchema1796618131447 has been reverted successfully.
+query: COMMIT
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = 'public' AND "table_name" = 'migrations'
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+7 migrations are already loaded in the database.
+CreateProductCatalogSchema1786791535419 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).
+Now reverting it...
+query: START TRANSACTION
+query: DROP TABLE "product_catalog"."product_catalog_terms"
+query: DROP TABLE "product_catalog"."product_variants"
+query: DROP TABLE "product_catalog"."products"
+query: DROP SCHEMA IF EXISTS "product_catalog" CASCADE
+query: DELETE FROM "migrations" WHERE "timestamp" = $1 AND "name" = $2 -- PARAMETERS: [1786791535419,"CreateProductCatalogSchema1786791535419"]
+Migration CreateProductCatalogSchema1786791535419 has been reverted successfully.
+query: COMMIT
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = 'public' AND "table_name" = 'migrations'
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+6 migrations are already loaded in the database.
+CreateCardCatalogSchema1786791535418 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).
+Now reverting it...
+query: START TRANSACTION
+query: DROP TABLE "card_catalog"."card_template_catalog_terms"
+query: DROP TABLE "card_catalog"."card_templates"
+query: DROP SCHEMA IF EXISTS "card_catalog" CASCADE
+query: DELETE FROM "migrations" WHERE "timestamp" = $1 AND "name" = $2 -- PARAMETERS: [1786791535418,"CreateCardCatalogSchema1786791535418"]
+Migration CreateCardCatalogSchema1786791535418 has been reverted successfully.
+query: COMMIT
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = 'public' AND "table_name" = 'migrations'
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+5 migrations are already loaded in the database.
+CreateCatalogSchema1786791535417 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).
+Now reverting it...
+query: START TRANSACTION
+query: DROP TRIGGER IF EXISTS "TRG_catalog_catalog_terms_hierarchy_guard" ON "catalog"."catalog_terms"
+query: DROP FUNCTION IF EXISTS "catalog"."enforce_catalog_terms_hierarchy"()
+query: DROP TABLE "catalog"."catalog_terms"
+query: DROP SCHEMA IF EXISTS "catalog" CASCADE
+query: DELETE FROM "migrations" WHERE "timestamp" = $1 AND "name" = $2 -- PARAMETERS: [1786791535417,"CreateCatalogSchema1786791535417"]
+Migration CreateCatalogSchema1786791535417 has been reverted successfully.
+query: COMMIT
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = 'public' AND "table_name" = 'migrations'
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+4 migrations are already loaded in the database.
+CreateUserProfilesSchema1786791535416 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).
+Now reverting it...
+query: START TRANSACTION
+query: DROP TABLE "profile"."user_profiles"
+query: DROP SCHEMA IF EXISTS "profile" CASCADE
+query: DELETE FROM "migrations" WHERE "timestamp" = $1 AND "name" = $2 -- PARAMETERS: [1786791535416,"CreateUserProfilesSchema1786791535416"]
+Migration CreateUserProfilesSchema1786791535416 has been reverted successfully.
+query: COMMIT
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = 'public' AND "table_name" = 'migrations'
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+3 migrations are already loaded in the database.
+CreateIdentityAccessSchema1786791535415 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).
+Now reverting it...
+query: START TRANSACTION
+query: DROP TABLE "identity"."role_permissions"
+query: DROP TABLE "identity"."account_roles"
+query: DROP TABLE "identity"."permissions"
+query: DROP TABLE "identity"."roles"
+query: DROP TABLE "identity"."refresh_sessions"
+query: DROP TYPE "identity"."refresh_sessions_portal_enum"
+query: DROP TABLE "identity"."auth_identities"
+query: DROP TYPE "identity"."auth_identities_provider_enum"
+query: DROP TABLE "identity"."accounts"
+query: DROP TYPE "identity"."accounts_status_enum"
+query: DROP SCHEMA IF EXISTS "identity" CASCADE
+query: DELETE FROM "migrations" WHERE "timestamp" = $1 AND "name" = $2 -- PARAMETERS: [1786791535415,"CreateIdentityAccessSchema1786791535415"]
+Migration CreateIdentityAccessSchema1786791535415 has been reverted successfully.
+query: COMMIT
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = 'public' AND "table_name" = 'migrations'
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+2 migrations are already loaded in the database.
+CreateBackgroundJobsSchema1786791535414 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).
+Now reverting it...
+query: START TRANSACTION
+query: DROP TABLE "background_jobs"."outbox_messages"
+query: DROP SCHEMA IF EXISTS "background_jobs" CASCADE
+query: DELETE FROM "migrations" WHERE "timestamp" = $1 AND "name" = $2 -- PARAMETERS: [1786791535414,"CreateBackgroundJobsSchema1786791535414"]
+Migration CreateBackgroundJobsSchema1786791535414 has been reverted successfully.
+query: COMMIT
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = 'public' AND "table_name" = 'migrations'
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+1 migrations are already loaded in the database.
+CreateMediaSchema1786791535413 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).
+Now reverting it...
+query: START TRANSACTION
+query: DROP TABLE "media"."assets"
+query: DROP TYPE "media"."assets_status_enum"
+query: DROP SCHEMA IF EXISTS "media" CASCADE
+query: DELETE FROM "migrations" WHERE "timestamp" = $1 AND "name" = $2 -- PARAMETERS: [1786791535413,"CreateMediaSchema1786791535413"]
+Migration CreateMediaSchema1786791535413 has been reverted successfully.
+query: COMMIT
+npm notice run @memories/backend@0.1.0 migration:show
+npm notice run typeorm-ts-node-commonjs migration:show -d libs/platform/database/src/data-source.ts
+[ ] CreateMediaSchema1786791535413
+[ ] CreateBackgroundJobsSchema1786791535414
+[ ] CreateIdentityAccessSchema1786791535415
+[ ] CreateUserProfilesSchema1786791535416
+[ ] CreateCatalogSchema1786791535417
+[ ] CreateCardCatalogSchema1786791535418
+[ ] CreateProductCatalogSchema1786791535419
+[ ] CreateOrdersSchema1796618131447

@@ -24,6 +24,7 @@ from lib.ai_common import (
     validate_json,
 )
 from lib.codegraph import inspect_task_repositories
+from lib.serena import inspect_task_repositories as inspect_serena_repositories
 
 
 def iter_context_items(context: dict):
@@ -183,6 +184,7 @@ def main() -> None:
 
         repositories[wt["repo"]] = {
             "path": wt["path"],
+            "base_sha": previous.get("base_sha") or previous.get("head_sha") or git_value(worktree_path, ["rev-parse", "HEAD"]),
             "base_ref": wt["base_ref"],
             "head_sha": git_value(worktree_path, ["rev-parse", "HEAD"]),
             "branch": branch,
@@ -191,6 +193,9 @@ def main() -> None:
         }
 
     codegraph_repositories = inspect_task_repositories(ROOT, task, sync=True)
+    serena_repositories = inspect_serena_repositories(
+        ROOT, task, task_id=args.task_id, runtime=runtime_dir(args.task_id),
+    )
 
     if missing:
         raise SystemExit(
@@ -228,6 +233,10 @@ def main() -> None:
             "repositories": codegraph_repositories,
         },
         "skills": {"required": required_skills, "locked": locked_skills, "known_issues": known_issues},
+        "serena": {
+            "mode": __import__("os").environ.get("AI_SERENA_MODE", "optional"),
+            "repositories": serena_repositories,
+        },
         "execution_plan": f"ai/tasks/{args.task_id}/execution-plan.json" if execution_plan.is_file() else None,
         "scope_assessment": {
             "acceptance_items": acceptance_count,

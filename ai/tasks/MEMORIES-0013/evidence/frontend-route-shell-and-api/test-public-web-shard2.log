@@ -1,0 +1,86 @@
+$ npm run test --workspace=@memories/public-web -- --shard=2/2 --maxWorkers=3 --minWorkers=1
+npm notice run @memories/public-web@0.1.0 test
+npm notice run vitest run --shard=2/2 --maxWorkers=3 --minWorkers=1
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web
+
+stderr | test/export-image.spec.ts > renderPageToCanvas / exportPagePngBlob > rejects with a clear message when the browser has no working 2D canvas context
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at Module.renderPageToCanvas (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web/lib/editor/export-image.ts:693:22)
+    at /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web/test/export-image.spec.ts:89:7
+    at file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/@vitest/runner/dist/index.js:146:14
+    at file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/@vitest/runner/dist/index.js:533:11
+    at runWithTimeout (file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/@vitest/runner/dist/index.js:39:7)
+    at runTest (file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/@vitest/runner/dist/index.js:1056:17)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5) undefined
+
+stderr | test/export-image.spec.ts > renderPageToCanvas / exportPagePngBlob > propagates the same failure through exportPagePngBlob
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at renderPageToCanvas (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web/lib/editor/export-image.ts:693:22)
+    at Module.exportPagePngBlob (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web/lib/editor/export-image.ts:765:10)
+    at /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web/test/export-image.spec.ts:95:7
+    at file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/@vitest/runner/dist/index.js:146:14
+    at file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/@vitest/runner/dist/index.js:533:11
+    at runWithTimeout (file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/@vitest/runner/dist/index.js:39:7)
+    at runTest (file:///Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/@vitest/runner/dist/index.js:1056:17) undefined
+
+ ✓ test/export-image.spec.ts (23 tests) 25ms
+ ✓ test/editor-share-download-dialogs.spec.tsx (8 tests) 276ms
+ ✓ test/card-catalog.spec.tsx (13 tests) 1135ms
+   ✓ CardCatalog filter/empty-state/preview (backed by the real API contract) > shows an empty state with a working "clear filters" action when search matches nothing 621ms
+ ✓ test/auth-modal.spec.tsx (13 tests) 496ms
+ ✓ test/editor-advanced-tools.spec.ts (11 tests) 4ms
+ ✓ test/register-form.spec.tsx (6 tests) 812ms
+ ✓ test/user-menu-trigger.spec.tsx (4 tests) 157ms
+ ✓ test/element-and-page-operations.spec.ts (17 tests) 5ms
+ ✓ test/login-page.spec.tsx (4 tests) 289ms
+ ✓ test/routes.spec.tsx (6 tests) 256ms
+ ✓ test/finish-checklist.spec.ts (3 tests) 2ms
+ ✓ test/reveal.spec.tsx (4 tests) 52ms
+ ✓ test/privacy.spec.ts (4 tests) 2ms
+ ✓ test/cart-view.spec.tsx (2 tests) 258ms
+stderr | test/editor-view.spec.tsx > EditorView finish flow > "Tải PDF để in" opens the download dialog with PNG preselected and PDF/print genuinely disabled, and a failed export shows an honest error
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at renderPageToCanvas (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web/lib/editor/export-image.ts:693:22)
+    at Module.exportPagePngBlob (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web/lib/editor/export-image.ts:765:10)
+    at runExport (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web/components/editor/editor-download-dialog.tsx:95:28)
+    at HTMLUnknownElement.callCallback (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+    at invokeEventListeners (/Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3) undefined
+
+ ✓ test/editor-view.spec.tsx (102 tests) 18663ms
+   ✓ EditorView editor actions > adds a text block to the canvas, selects it and deletes it via the properties panel 334ms
+   ✓ EditorView top bar and editor frame > shows an accurate draft status via text and a live region, not color alone 463ms
+   ✓ EditorView top bar and editor frame > saves via Ctrl/⌘+S the same real, on-device write as the manual save button 354ms
+   ✓ EditorView top bar and editor frame > warns before leaving with unsaved changes and stops warning after a successful save 491ms
+   ✓ EditorView top bar and editor frame > does not announce success before the Ctrl/⌘+S save actually settles, then announces it once 377ms
+   ✓ EditorView top bar and editor frame > keeps one independent dismissal timer per toast and clears every pending one on unmount 684ms
+   ✓ EditorView top bar and editor frame > announces the real actionable error, not a false success, when the Ctrl/⌘+S write fails 357ms
+   ✓ EditorView top bar and editor frame > never announces a false success for a Ctrl/⌘+S save superseded by a later edit 450ms
+   ✓ EditorView unsaved navigation guard > blocks exit links while a save is still in flight (saving) or failed (error), not only unsaved 397ms
+   ✓ EditorView unsaved navigation guard > lets both exit links navigate immediately, with no dialog, once the draft is saved 393ms
+   ✓ EditorView unsaved navigation guard > does not warn on browser Back/Forward once the draft is saved 393ms
+   ✓ EditorView canvas element interactions > duplicates, renames, locks and hides the selected element from the properties panel 365ms
+   ✓ EditorView canvas element interactions > resizes and rotates the selected element by keyboard with bounds, Shift steps, lock refusal and undo 892ms
+   ✓ EditorView text tool > never commits a cleared/out-of-range font size, so every saved draft still restores 814ms
+   ✓ EditorView video, QR, event and layers tools > rejects an edit to an existing video link that fails the same http(s) policy as add-time validation 358ms
+   ✓ EditorView video, QR, event and layers tools > lists layers in z-order, selects the matching canvas element, renames, hides/locks and reorders 556ms
+ ✓ test/share-link.spec.ts (6 tests) 2ms
+
+ Test Files  16 passed (16)
+      Tests  226 passed (226)
+   Start at  14:17:34
+   Duration  20.97s (transform 1.09s, setup 711ms, collect 3.00s, tests 22.43s, environment 4.43s, prepare 604ms)
+
+exit_code=0

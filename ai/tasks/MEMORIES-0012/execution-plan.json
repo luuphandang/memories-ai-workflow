@@ -1,0 +1,201 @@
+{
+  "task_id": "MEMORIES-0012",
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "plan_version": 1,
+  "applied_patches": [],
+  "status": "ready",
+  "slices": [
+    {
+      "id": "backend-order-lookup-api",
+      "title": "Backend — schema orders, seed và API POST /orders/lookup",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "AC1 — Schema & seed",
+        "AC2 — API tra cứu",
+        "AC3 — Bảo vệ dữ liệu"
+      ],
+      "requirement_details": {
+        "AC1 — Schema & seed": [
+          "migration mới tạo schema `orders` chạy `migration:run`/`migration:revert` sạch trên Postgres throwaway; `npm run db:seed` chạy nhiều lần không nhân bản dữ liệu và tạo đủ 4 đơn demo của prototype.",
+          "Module `orders` sở hữu schema `orders` với dữ liệu đủ cho trang tra cứu: đơn (mã đơn, trạng thái, ngày đặt, cập nhật gần nhất, khoảng ngày dự kiến giao hoặc ngày đã giao, thông tin liên hệ người đặt dùng để xác minh), các dòng sản phẩm (tên, loại, số lượng, đơn giá, thuộc tính cá nhân hóa dạng cặp nhãn–giá trị, ảnh tùy chọn), hành trình (danh sách bước có thứ tự, thời điểm hoàn thành, bước hiện tại, CTA của bước nếu có), việc cần làm (nếu có), ảnh quá trình (tùy chọn), nhật ký cập nhật, thanh toán (tổng, đã trả, trạng thái, phương thức, lịch sử), giao hàng (người nhận, SĐT, khu vực, phương thức, đơn vị vận chuyển, mã vận đơn, nhật ký vận chuyển).",
+          "Thiết kế domain/persistence theo clean architecture của repo. Có thể gom thanh toán/giao hàng phục vụ tra cứu vào read model của `orders` nếu chưa có nghiệp vụ payments/shipping thật; giải thích lựa chọn trong handoff. Tiền lưu `numeric` theo VND, không dùng float.",
+          "Một migration `Create<…>Schema` mới cho schema `orders` (đúng quy ước sau MEMORIES consolidation), có `down` đầy đủ; tên index/constraint có prefix schema.",
+          "Seed local idempotent (`npm run db:seed`) tạo 4 đơn demo tương ứng 4 tình huống của prototype (mã `LM240815A7F2`, `LM240902B1C8`, `LM240910D4E3`, `LM240820C3K1` cùng SĐT/email xác minh như prototype).",
+          "Unit test (chuẩn hóa, so khớp, che dữ liệu, mapping) và e2e test API chạy migration thật trên Postgres throwaway theo `ai/repos/backend/testing.md`: tìm thấy, sai liên hệ, sai mã, input không hợp lệ, liên hệ dạng `+84`, che dữ liệu."
+        ],
+        "AC2 — API tra cứu": [
+          "`POST /api/v1/orders/lookup` trả đúng DTO khi mã + liên hệ khớp (kể cả mã chữ thường/có khoảng trắng, SĐT có định dạng hoặc dạng `+84`, email khác hoa thường); trả cùng 404 `order_not_found` cho sai mã, sai liên hệ và đơn không tồn tại; 400 cho input không hợp lệ; 429 khi vượt rate limit riêng. Có e2e test chạy migration thật.",
+          "Endpoint chi tiết: chuẩn hóa mã/liên hệ (+84 ≡ 0), DTO validate → 400, mọi không khớp → cùng 404 `order_not_found`, rate limit riêng → 429, response đã che (SĐT người nhận `090 ••• •567`, chỉ khu vực, không có liên hệ người đặt/ID nội bộ), thời gian ISO 8601, tiền số nguyên VND.",
+          "Unit test (chuẩn hóa, so khớp, che dữ liệu, mapping) và e2e test API chạy migration thật trên Postgres throwaway theo `ai/repos/backend/testing.md`: tìm thấy, sai liên hệ, sai mã, input không hợp lệ, liên hệ dạng `+84`, che dữ liệu."
+        ],
+        "AC3 — Bảo vệ dữ liệu": [
+          "response không chứa thông tin liên hệ người đặt, địa chỉ chi tiết hay SĐT người nhận đầy đủ; SĐT người nhận được che theo prototype. OpenAPI phản ánh đúng contract.",
+          "Endpoint chi tiết: chuẩn hóa mã/liên hệ (+84 ≡ 0), DTO validate → 400, mọi không khớp → cùng 404 `order_not_found`, rate limit riêng → 429, response đã che (SĐT người nhận `090 ••• •567`, chỉ khu vực, không có liên hệ người đặt/ID nội bộ), thời gian ISO 8601, tiền số nguyên VND.",
+          "OpenAPI cập nhật đúng contract (DTO có decorator Swagger) và export lại `openapi.json`."
+        ]
+      },
+      "deliverables": [
+        "libs/modules/orders domain/application/infrastructure/presentation theo clean architecture",
+        "Migration Create<…>Schema cho schema orders (up/down)",
+        "Use case + controller POST /api/v1/orders/lookup với DTO Swagger và throttle riêng",
+        "Seed idempotent 4 đơn demo, đăng ký vào SeedCommand",
+        "openapi.json export lại"
+      ],
+      "tests": [
+        "Unit: chuẩn hóa mã/liên hệ, so khớp, che dữ liệu, mapping",
+        "E2E trên Postgres thật: tìm thấy, sai liên hệ, sai mã, đơn không tồn tại, input không hợp lệ, +84, che dữ liệu, 429",
+        "Seed chạy 2 lần không nhân bản"
+      ],
+      "validation": [
+        "backend: lint, typecheck, test, build, test-architecture, export-openapi, migration-run, migration-revert, migration-run, test-e2e"
+      ],
+      "evidence_requirements": {
+        "AC1 — Schema & seed": {
+          "min_test_level": "e2e",
+          "requires_real_infra": [
+            "database"
+          ]
+        },
+        "AC2 — API tra cứu": {
+          "min_test_level": "e2e",
+          "requires_real_infra": [
+            "database"
+          ]
+        },
+        "AC3 — Bảo vệ dữ liệu": {
+          "min_test_level": "e2e",
+          "requires_real_infra": [
+            "database"
+          ]
+        }
+      },
+      "external_dependencies": [],
+      "resource_accesses": [],
+      "status": "completed"
+    },
+    {
+      "id": "frontend-route-and-lookup-form",
+      "title": "Frontend — route /tra-cuu-don-hang, API client và phiếu tra cứu",
+      "depends_on": [
+        "backend-order-lookup-api"
+      ],
+      "acceptance_criteria": [
+        "AC4 — Route & khung trang",
+        "AC5 — Form tra cứu"
+      ],
+      "requirement_details": {
+        "AC4 — Route & khung trang": [
+          "`/tra-cuu-don-hang` dùng header/footer/bottom nav hiện tại của site (không có header/footer/menu của prototype); `/orders/lookup` chuyển hướng vĩnh viễn; menu header/footer trỏ đúng route mới và đánh dấu trang hiện tại; metadata/canonical đúng; thương hiệu hiển thị theo `BRAND`.",
+          "Route mới `/tra-cuu-don-hang` trong `app/(marketing)` (header/footer/bottom nav của site), metadata/SEO qua `buildPageMetadata` (canonical `/tra-cuu-don-hang`, mô tả theo prototype, dùng `BRAND.name` thay cho chữ `LUUMORY` của prototype ở mọi nơi hiển thị).",
+          "Thêm `PUBLIC_ROUTES.orderLookup = '/tra-cuu-don-hang'`; cập nhật `MAIN_NAV` và `FOOTER_LINK_GROUPS` dùng hằng số này; `/orders/lookup` chuyển hướng vĩnh viễn sang `/tra-cuu-don-hang` (xóa stub cũ). Header đánh dấu `aria-current=\"page\"` khi ở trang này.",
+          "Breadcrumb `Trang chủ / Tra cứu đơn` theo prototype."
+        ],
+        "AC5 — Form tra cứu": [
+          "validate, thông điệp lỗi, trạng thái loading, chống submit trùng, nút `Tôi không nhớ mã đơn`, khối mã demo (ẩn ở production) hoạt động như prototype và truy cập được bằng bàn phím/screen reader.",
+          "Hero + **Phiếu tra cứu** theo prototype: eyebrow, H1, mô tả, 3 cam kết, form có nhãn, icon, placeholder, thông điệp bảo mật, nút `Tôi không nhớ mã đơn`.",
+          "Gọi API qua client có type mới trong `packages/api-client` (`createOrderApi`), hook mutation trong `lib/queries`, mapper DTO → view model trong `lib/api` (định dạng tiền `vi-VN` + `₫`, ngày `dd/MM/yyyy · HH:mm` theo múi giờ Việt Nam, khoảng ngày dự kiến). Không gọi `fetch` trực tiếp trong component."
+        ]
+      },
+      "deliverables": [
+        "app/(marketing)/tra-cuu-don-hang/page.tsx dùng header/footer của site",
+        "PUBLIC_ROUTES.orderLookup, MAIN_NAV/FOOTER_LINK_GROUPS, redirect /orders/lookup",
+        "packages/api-client: generated types + createOrderApi",
+        "lib/queries hook mutation + lib/api mapper",
+        "Hero + phiếu tra cứu, validate, loading, khối mã demo (ẩn production), dialog Tìm lại mã đơn"
+      ],
+      "tests": [
+        "Provider-backed: validate form, request body/endpoint, loading/chống submit trùng, mã demo ẩn ở production, nav + redirect"
+      ],
+      "validation": [
+        "frontend: lint, typecheck, test, build"
+      ],
+      "external_dependencies": [],
+      "resource_accesses": [],
+      "status": "completed"
+    },
+    {
+      "id": "frontend-lookup-result",
+      "title": "Frontend — kết quả tra cứu, dialog, section tĩnh và responsive",
+      "depends_on": [
+        "frontend-route-and-lookup-form"
+      ],
+      "acceptance_criteria": [
+        "AC6 — Kết quả",
+        "AC7 — Dialog & thao tác",
+        "AC8 — Thẩm mỹ & responsive"
+      ],
+      "requirement_details": {
+        "AC6 — Kết quả": [
+          "với từng đơn seed, trang hiển thị đúng headline, trạng thái, tiến độ (progressbar ARIA), stepper desktop/timeline mobile, bước hiện tại và CTA, việc cần làm, sản phẩm, ảnh quá trình, cập nhật (rút gọn/mở rộng), thanh toán, giao hàng đã che, hỗ trợ; trạng thái chưa tra cứu, không tìm thấy và lỗi khác được phân biệt rõ.",
+          "Vùng kết quả có `aria-live=\"polite\"` với các trạng thái:",
+          "Khối kết quả theo prototype: mã đơn, headline, badge trạng thái màu theo trạng thái, nút `Sao chép mã đơn` (clipboard + toast), thông tin đặt ngày/cập nhật/dự kiến giao; **Hành trình đơn hàng** với progressbar có ARIA, đếm bước, thông điệp tiến độ (đặc biệt cho `Chờ duyệt mẫu`), stepper ngang ở desktop + panel “Bước hiện tại” (CTA bước, thông tin vận chuyển) và timeline dọc ở mobile (mô tả từng bước, CTA của bước hiện tại); **Việc bạn cần làm** (thanh toán: tổng/đã trả/còn lại; duyệt mẫu); khối **Món quà đã đến nơi** cho đơn đã giao; **Sản phẩm trong đơn**; **Ảnh phía sau món quà** khi có; **Những cập nhật gần đây** (5 mục đầu, `Xem tất cả cập nhật`); sidebar **Thanh toán**, **Giao đến** (dữ liệu đã che + ghi chú), **Cần hỗ trợ?**. Ảnh thiếu dùng placeholder có tên truy cập được."
+        ],
+        "AC7 — Dialog & thao tác": [
+          "6 dialog mở/đóng đúng, có focus trap, `Escape`, trả focus; sao chép mã có toast; mọi thao tác chưa có backend phản hồi trung thực, không giả lập thành công.",
+          "Dialog dùng primitive Dialog có sẵn (focus trap, `Escape`, khóa scroll, trả focus): `Tìm lại mã đơn hàng`, `Chi tiết thanh toán`, `Nhắn với <BRAND>` (form hỗ trợ: mã đơn readonly, chủ đề, nội dung), `Đánh giá sản phẩm` (chọn sao có `aria-pressed`, nội dung, ảnh tùy chọn), `Bản thiết kế của bạn` (duyệt / yêu cầu chỉnh sửa), `Theo dõi vận chuyển` (đơn vị, mã vận đơn, nhật ký).",
+          "Các thao tác chưa có backend (thanh toán, duyệt mẫu, yêu cầu chỉnh sửa, gửi hỗ trợ, gửi đánh giá, xác nhận đã nhận, mua lại) phải có UI hoàn chỉnh nhưng **phản hồi trung thực**: không hiển thị “đã gửi/đã ghi nhận/đã thanh toán thành công”; dùng thông điệp rõ ràng rằng tính năng đang được hoàn thiện và chỉ dẫn liên hệ qua kênh hỗ trợ thật (`CONTACT`). `Mua lại` có thể dẫn tới trang quà kỷ niệm."
+        ],
+        "AC8 — Thẩm mỹ & responsive": [
+          "phần nội dung bám sát prototype về bố cục, màu, typography, khoảng cách ở desktop và mobile 375px; không tràn ngang; reduced-motion được tôn trọng; dùng design system/primitive có sẵn thay vì style inline sao chép từ prototype.",
+          "Các section tĩnh dưới kết quả: **Hành trình một món quà** (4 chặng), **Câu hỏi thường gặp** (accordion `aria-expanded`, một mục mở tại một thời điểm), CTA cuối trang (`Khám phá quà kỷ niệm`, `Tạo thiệp`… theo prototype, link tới route thật).",
+          "Responsive theo prototype (breakpoint mobile ≈ 900px tương ứng `useViewportTier`/Tailwind của repo), không tràn ngang ở 375px; animation tôn trọng `prefers-reduced-motion`."
+        ]
+      },
+      "deliverables": [
+        "Trạng thái idle / không tìm thấy / lỗi khác / kết quả",
+        "Stepper desktop + timeline mobile, việc cần làm, sản phẩm, ảnh, cập nhật, thanh toán, giao hàng, hỗ trợ",
+        "6 dialog với focus trap và phản hồi trung thực",
+        "Section Hành trình, FAQ, CTA cuối trang",
+        "Responsive 375px/desktop, reduced-motion"
+      ],
+      "tests": [
+        "Provider-backed cho 4 tình huống đơn seed, không tìm thấy, lỗi mạng/429, sao chép mã, mở rộng cập nhật, FAQ, dialog, phản hồi trung thực"
+      ],
+      "validation": [
+        "frontend: lint, typecheck, test, build"
+      ],
+      "evidence_requirements": {
+        "AC8 — Thẩm mỹ & responsive": {
+          "min_test_level": "manual",
+          "requires_real_infra": [
+            "browser"
+          ]
+        }
+      },
+      "external_dependencies": [],
+      "resource_accesses": [],
+      "status": "completed"
+    },
+    {
+      "id": "cross-repo-verification",
+      "title": "Kiểm chứng tổng thể hai repo và knowledge update",
+      "depends_on": [
+        "frontend-lookup-result"
+      ],
+      "acceptance_criteria": [
+        "AC9 — Kiểm chứng"
+      ],
+      "requirement_details": {
+        "AC9 — Kiểm chứng": [
+          "test tự động provider-backed (frontend) và unit/e2e (backend) bao phủ các hành vi trên; lint, typecheck, test, build pass ở hai repo với evidence của cycle hiện tại.",
+          "Test thay đổi liên quan; lint, typecheck, test, build pass ở cả hai repo.",
+          "Knowledge update đề xuất trong `implementation.json.knowledge_updates` nếu phát sinh kiến thức bền vững (contract `orders/lookup`, quy ước che dữ liệu, route mới)."
+        ]
+      },
+      "deliverables": [
+        "Evidence validation đầy đủ của cycle hiện tại cho backend và frontend",
+        "Đề xuất knowledge_updates (contract orders/lookup, quy ước che dữ liệu, route mới)"
+      ],
+      "tests": [
+        "Chạy đủ validation đã cấu hình cho hai repo"
+      ],
+      "validation": [
+        "backend + frontend: toàn bộ lệnh trong task.yaml.validation"
+      ],
+      "external_dependencies": [],
+      "resource_accesses": [],
+      "status": "completed"
+    }
+  ]
+}

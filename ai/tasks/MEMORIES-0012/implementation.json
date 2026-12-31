@@ -1,0 +1,674 @@
+{
+  "task_id": "MEMORIES-0012",
+  "status": "implemented",
+  "summary": "Current-state facts: [implementation-attempt: 18] [implementation-cycle: 1] [change-cycle: 0] [acceptance-state: pending] [integration-state: feature_worktree_only] [head-revision: 4a9f897b9919103fd7f8d456da3e928e4f105b6e] [unit-tests: 95 suites / 627 tests] [e2e-tests: 24 suites / 191 tests] [provenance-inventory: 88 inputs / 83 artifacts]. Attempt 15 resolves Codex cycle 3 finding lookup-timing-oracle: public lookup verifies the contact against a fixed-shape credential probe and hydrates the order aggregate only after a match, so an unknown code and a known code with a wrong contact run the identical single query (unit + real-Postgres e2e workload regression with negative control). Slice backend-order-lookup-api: OrdersModule (clean architecture) with schema `orders` (migration CreateOrdersSchema), idempotent demo seed of the 4 prototype orders registered in SeedCommand, public POST /api/v1/orders/lookup with normalization, constant-time contact matching, uniform 404 order_not_found, masked response, opt-in strict throttler (429), Swagger DTOs, OpenAPI contract test and re-exported openapi.json. Slice frontend-route-and-lookup-form: route /tra-cuu-don-hang in app/(marketing) with the site header/footer/bottom nav, buildPageMetadata canonical + BRAND.name, PUBLIC_ROUTES.orderLookup in MAIN_NAV/FOOTER_LINK_GROUPS/sitemap, /orders/lookup permanentRedirect, typed createOrderApi + generated schema, useOrderLookup mutation, DTO→view-model mapper (vi-VN ₫, dd/MM/yyyy · HH:mm Asia/Ho_Chi_Minh, delivery range), hero + Phiếu tra cứu with prototype validation, loading/duplicate-submit guard, demo codes hidden in production and the Tìm lại mã đơn hàng dialog. Result rendering (AC6-AC8) belongs to slice frontend-lookup-result. Slice frontend-lookup-result: aria-live result region with idle journey strip / not-found / failure (network, 429, 5xx) / result; OrderResult with code, headline, status badge, copy-code toast, ARIA progressbar, desktop stepper + current-step panel and mobile timeline, to-do (payment/design), delivered block, items, photos, updates (5 + expand), payment/delivery/support sidebar; six dialogs on the Dialog primitive with honest PendingFeatureNotice; Hành trình một món quà guide, single-open FAQ and closing CTAs; responsive at lg and motion-safe animations. Slice cross-repo-verification: fixed the cross-repo contract gap (nullable enums pendingAction/cta emitted as `$ref`+nullable, typed non-null in the generated client) and re-ran every configured validation for both repos (backend from an empty schema in CI order, frontend full workspaces), browser capture and fidelity against the current backend build, all skill checkers and provenance; knowledge updates cover the orders/lookup contract, masking convention, nullable enum rule, e2e seed precondition and the new route. Attempt 16 (implementation-contract fix request 001): no code change; the checklist row finding:…:major:lookup-timing-oracle is now marked completed with evidence, and lookup-order.use-case.spec was re-run (9/9, evidence/backend-order-lookup-api/attempt-016-contract-fix/01-lookup-use-case-unit-verbose.log). Attempt 17 consolidated a duplicate review_finding checklist row; attempt 18 (delivery-gate fix request 003) refreshes the stale implementation-attempt fact tag; no code change.",
+  "applied_skills": [
+    {
+      "name": "decompose-implementation-task",
+      "sha256": "0d8e89a94111bd5679c8c5ef6c8f5ce250621909f51704bf676af966f2fd4673",
+      "checks_completed": [
+        "Worked one slice at a time: backend-order-lookup-api, then only frontend-route-and-lookup-form",
+        "validate_execution_plan.py PASSED (4 slices)",
+        "implementation-progress checkpoint updated per milestone; execution-plan status and current_slice untouched",
+        "Slice frontend-lookup-result worked alone after frontend-route-and-lookup-form; execution-plan status and current_slice untouched",
+        "Slice cross-repo-verification worked alone after frontend-lookup-result; validate_execution_plan.py PASSED (4 slices); execution-plan status and current_slice untouched",
+        "Attempt 15: post-review correction scoped to slice backend-order-lookup-api (AC2 lookup timing); other slices untouched; validate_execution_plan.py PASSED; plan status and current_slice not modified"
+      ]
+    },
+    {
+      "name": "verify-implementation-handoff",
+      "sha256": "9ee249fea0144836793fbf4e6953157ef9538df2bd195ee6bda39360f6cf5de2",
+      "checks_completed": [
+        "changed_files taken from git (check_handoff.py inventory of tracked + untracked paths) for backend/frontend worktrees",
+        "check_handoff.py run on task dir after final edit",
+        "Slice frontend-lookup-result: changed_files regenerated from git_worktree_paths for both worktrees; check_handoff.py PASSED",
+        "Slice cross-repo-verification: changed_files re-diffed against git status --porcelain --untracked-files=all (backend 47, frontend 36, no missing/extra); check_handoff.py run after the final edit; evidence counts recomputed from the current logs",
+        "Attempt 15: changed_files re-diffed against git status --porcelain --untracked-files=all (backend 48, frontend 36, no missing/extra); acceptance evidence counts/paths replaced, not appended; check_handoff.py and check_evidence_freshness.py run after the final edit"
+      ]
+    },
+    {
+      "name": "validate-evidence-provenance",
+      "sha256": "15aa1882c029c5343e4d4880fc43032028b5e4ec00854b4b1edbe0b94642caae",
+      "checks_completed": [
+        "Evidence produced after final source edit; manifest ai/tasks/MEMORIES-0012/evidence/provenance.json hashes migration, seed, sources and logs",
+        "Frontend evidence rerun after the final frontend source edit (first build hit a transient next/font fetch; full rerun rc=0); manifest extended with frontend sources and logs",
+        "sync_provenance.py + check_provenance.py run",
+        "Slice frontend-lookup-result: lint/typecheck/test/build, checkers and browser capture rerun after the final source edit; frontend inputs re-hashed from git inventory; sync_provenance.py + check_provenance.py PASSED (88 inputs / 73 artifacts)",
+        "Slice cross-repo-verification: every artifact regenerated after the final edit (backend/frontend validation, seed counts, browser capture, fidelity); stale per-slice logs dropped from the manifest; canonical evidence/provenance.json rebuilt with HEAD + dirty fingerprints; sync_provenance.py + check_provenance.py PASSED (88 inputs / 75 artifacts)",
+        "Attempt 15: backend evidence regenerated after the final edit on task infra; stale cross-repo-verification backend logs dropped from the manifest; finalize/sync/check_provenance PASSED with 88 inputs / 83 artifacts"
+      ]
+    },
+    {
+      "name": "implement-nestjs-vertical-slice",
+      "sha256": "592eb19d83b951ea3d226549dc417d2f73543c6f68a837a9bb9adddee6920f79",
+      "checks_completed": [
+        "Layer matrix: domain Order/credentials/repository port; application LookupOrderUseCase/SeedDemoOrdersUseCase; infrastructure TypeOrmOrderRepository+OrderMapper+8 ORM entities grouped per concept; presentation OrderLookupController+DTOs; wiring OrdersModule",
+        "check_port_bindings.py PASSED",
+        "check_module_wiring.py PASSED",
+        "Runtime reachability proven by e2e booting AppModule",
+        "Slice cross-repo-verification: check_port_bindings.py (33 tokens) and check_module_wiring.py (42 classes) PASSED on final source; e2e boots AppModule against real infra (24 suites/189 tests)",
+        "Attempt 15: fix kept in the orders module layers (domain port method, TypeORM adapter projection, use case flow); check_port_bindings.py and check_module_wiring.py PASSED; unit run 95 suites / 627 tests"
+      ]
+    },
+    {
+      "name": "create-backend-migration",
+      "sha256": "a08ba955158d37512fa958db730f6c01aa4db29f72fcc454d2b18c8203da78db",
+      "checks_completed": [
+        "Migration created via `npm run migration:create -- CreateOrdersSchema` -> libs/platform/database/src/migrations/1796618131447-CreateOrdersSchema.ts, then edited (hand SQL: CHECK constraints and schema-prefixed names TypeORM cannot infer)",
+        "No soft-delete columns so no partial unique index needed",
+        "Lifecycle on task Postgres: migration:run -> migration:revert -> migration:run -> e2e -> seed x2; migration:show",
+        "Slice cross-repo-verification: migration unchanged; full lifecycle re-run on the task DB from an empty schema (8 migrations reverted) -> migration:run -> revert -> run -> db:seed -> e2e -> db:seed; migration:show lists 8 applied",
+        "Attempt 15: no schema change needed (credential probe uses the existing unique code index); migration run/revert/run rc=0 on the task Postgres after the fix"
+      ]
+    },
+    {
+      "name": "design-database-invariants",
+      "sha256": "be72c2b32b011c21030c2c411b780bc3a45c9f47ef52b6f54ec05b0ca5008741",
+      "checks_completed": [
+        "Invariant matrix ai/tasks/MEMORIES-0012/evidence/orders-invariant-matrix.json (9 invariants) check_invariant_matrix.py PASSED",
+        "Real-DB tests apps/api/test/orders-persistence-invariants.e2e-spec.ts incl. aggregate-replacement failure before/after child delete",
+        "Matrix published to gate path worktrees/MEMORIES-0012/.ai/validation/database-invariants.json (copy of evidence/orders-invariant-matrix.json); check_invariant_matrix.py PASSED: 9 invariants",
+        "Slice cross-repo-verification: check_invariant_matrix.py PASSED (9 invariants); orders-persistence-invariants e2e passed on real Postgres in the current run",
+        "Attempt 15: invariants unchanged; check_invariant_matrix.py PASSED (9 invariants); orders-persistence-invariants e2e passed on real Postgres in the attempt-15 run"
+      ]
+    },
+    {
+      "name": "verify-openapi-contract",
+      "sha256": "4b5c103150744c29734659b1e898f227cc5660828ff1596ce2677866995a6ef0",
+      "checks_completed": [
+        "Outcomes enumerated: 200, 400 (ValidationPipe), 404 order_not_found, 429 strict throttler",
+        "openapi-contracts.json entry added; contract test in apps/api/test/openapi-contract.e2e-spec.ts asserts statuses, request/response schemas, masked fields",
+        "npm run export:openapi regenerated openapi.json (gitignored artifact)",
+        "check_openapi_contract.py PASSED (5 operations)",
+        "Slice cross-repo-verification: nullable enums pendingAction/cta fixed (inline enum, no $ref) with openapi-contract e2e assertion; npm run export:openapi regenerated openapi.json; check_openapi_contract.py PASSED (5 operations); frontend schema.d.ts regenerated via npm run generate",
+        "Attempt 15: contract unchanged (same 200/400/404/429 responses); export:openapi left openapi.json byte-identical; check_openapi_contract.py PASSED (5 operations)"
+      ]
+    },
+    {
+      "name": "implement-nextjs-vertical-slice",
+      "sha256": "0a46e8ef31d157fdfad8d302db20054371afdcc98d78ee60af9abbd9905f8bff",
+      "checks_completed": [
+        "Slice frontend-route-and-lookup-form: page.tsx in app/(marketing) is a Server Component (metadata + composition); client boundary only OrderLookupSection/OrderLookupForm/ForgotCodeDialog",
+        "Data: createOrderApi on the shared ApiClient (packages/api-client), mutation useOrderLookup in lib/queries (buyer contact never in a query key), mapper in lib/api; no fetch in components",
+        "States: idle; field errors (aria-invalid, aria-describedby, role=alert, focus first invalid field); pending (disabled + aria-busy + Đang tra cứu…, duplicate submit ignored); success/not-found/error rendering handed to slice frontend-lookup-result",
+        "Reuse: Breadcrumb, Button, Input, Dialog/DialogClose/DialogTitle/DialogDescription, existing MailIcon; new feature components justified in decisions",
+        "check_frontend_security.py PASSED; frontend lint/typecheck/test/build rc=0",
+        "Slice frontend-lookup-result: client boundary stays in OrderLookupSection subtree; guide/FAQ static; idle/not-found/error/429/result states plus pending aria-busy; reuse candidates recorded in decisions; check_frontend_security PASSED",
+        "Slice cross-repo-verification: frontend lint/typecheck/test(467 public-web)/build rc=0; check_frontend_security.py PASSED; loading/not-found/error/success states covered by provider-backed tests and browser capture 21/21",
+        "Attempt 15: no frontend change required by the finding; previous frontend validation and provider-backed tests remain current (frontend tree unchanged)"
+      ]
+    },
+    {
+      "name": "migrate-prototype-nextjs-page",
+      "sha256": "f5bf71761335eb1b5cad9d7c703d866de72f7677d32c93ddde2b7f6bb5f84f61",
+      "checks_completed": [
+        "Prototype ORDERS data used as seed/test reference only (backend slice)",
+        "Route inventory for docs/prototype/Tra-cuu-don.dc.html hero, Phiếu tra cứu, demo block and forgot-code modal: copy, labels, placeholders, icons, validation messages and submit labels mirrored; prototype header/footer/menu not migrated (site chrome used); LUUMORY replaced by BRAND.name",
+        "Prototype setState/setTimeout logic replaced by React state + TanStack mutation; document.getElementById replaced by refs",
+        "check_prototype_migration.py PASSED",
+        "Slice frontend-lookup-result: result, dialogs, guide, FAQ and CTA sections migrated to React state/props (no DOM scripts); check_prototype_migration PASSED; prototype vs implementation fidelity matrix at 375x812 and 1440x900 (10/10 passed)",
+        "Slice cross-repo-verification: check_prototype_migration.py PASSED; fidelity vs docs/prototype/Tra-cuu-don.dc.html re-run at 375x812 and 1440x900, 10/10 passed",
+        "Attempt 15: no UI change; browser capture 21/21 and fidelity 10/10 from cross-repo-verification remain current (frontend tree unchanged)"
+      ]
+    }
+  ],
+  "repositories": [
+    {
+      "name": "backend",
+      "changed_files": [
+        "apps/api/test/media-upload-flow.e2e-spec.ts",
+        "apps/api/test/openapi-contract.e2e-spec.ts",
+        "apps/api/test/order-lookup-rate-limit.e2e-spec.ts",
+        "apps/api/test/order-lookup.e2e-spec.ts",
+        "apps/api/test/orders-persistence-invariants.e2e-spec.ts",
+        "apps/cli/src/commands/seed.command.ts",
+        "libs/modules/orders/src/application/seed/demo-orders.seed-data.ts",
+        "libs/modules/orders/src/application/use-cases/lookup-order.use-case.ts",
+        "libs/modules/orders/src/application/use-cases/order-lookup.output.ts",
+        "libs/modules/orders/src/application/use-cases/seed-demo-orders.use-case.ts",
+        "libs/modules/orders/src/domain/order/order-lookup-credentials.ts",
+        "libs/modules/orders/src/domain/order/order-types.ts",
+        "libs/modules/orders/src/domain/order/order.errors.ts",
+        "libs/modules/orders/src/domain/order/order.repository.ts",
+        "libs/modules/orders/src/domain/order/order.ts",
+        "libs/modules/orders/src/infrastructure/persistence/order-item-attribute/order-item-attribute.orm-entity.ts",
+        "libs/modules/orders/src/infrastructure/persistence/order-item/order-item.orm-entity.ts",
+        "libs/modules/orders/src/infrastructure/persistence/order-payment-transaction/order-payment-transaction.orm-entity.ts",
+        "libs/modules/orders/src/infrastructure/persistence/order-photo/order-photo.orm-entity.ts",
+        "libs/modules/orders/src/infrastructure/persistence/order-shipment-event/order-shipment-event.orm-entity.ts",
+        "libs/modules/orders/src/infrastructure/persistence/order-step/order-step.orm-entity.ts",
+        "libs/modules/orders/src/infrastructure/persistence/order-update/order-update.orm-entity.ts",
+        "libs/modules/orders/src/infrastructure/persistence/order/order.mapper.ts",
+        "libs/modules/orders/src/infrastructure/persistence/order/order.orm-entity.ts",
+        "libs/modules/orders/src/infrastructure/persistence/order/typeorm-order.repository.ts",
+        "libs/modules/orders/src/orders.module.ts",
+        "libs/modules/orders/src/presentation/http/lookup-order.dto.ts",
+        "libs/modules/orders/src/presentation/http/order-lookup-response.dto.ts",
+        "libs/modules/orders/src/presentation/http/order-lookup.controller.ts",
+        "libs/modules/orders/src/public-api.ts",
+        "libs/modules/orders/test/lookup-order.dto.spec.ts",
+        "libs/modules/orders/test/lookup-order.use-case.spec.ts",
+        "libs/modules/orders/test/order-fixture.ts",
+        "libs/modules/orders/test/order-lookup-credentials.spec.ts",
+        "libs/modules/orders/test/order-lookup.output.spec.ts",
+        "libs/modules/orders/test/order.mapper.spec.ts",
+        "libs/modules/orders/test/order.spec.ts",
+        "libs/modules/orders/test/seed-demo-orders.use-case.spec.ts",
+        "libs/platform/configuration/src/config/security.config.ts",
+        "libs/platform/configuration/src/schemas/env.schema.ts",
+        "libs/platform/context/test/runtime-context.service.spec.ts",
+        "libs/platform/database/src/migrations/1796618131447-CreateOrdersSchema.ts",
+        "libs/platform/security/src/public-api.ts",
+        "libs/platform/security/src/security.module.ts",
+        "libs/platform/security/src/strict-rate-limit.decorator.ts",
+        "libs/platform/security/test/http-context-lifecycle.e2e-spec.ts",
+        "libs/platform/security/test/strict-rate-limit.decorator.spec.ts",
+        "openapi-contracts.json"
+      ]
+    },
+    {
+      "name": "frontend",
+      "changed_files": [
+        "apps/public-web/app/(commerce)/orders/lookup/page.tsx",
+        "apps/public-web/app/(marketing)/tra-cuu-don-hang/page.tsx",
+        "apps/public-web/app/sitemap.ts",
+        "apps/public-web/components/icons.tsx",
+        "apps/public-web/components/order-lookup/demo-codes.ts",
+        "apps/public-web/components/order-lookup/forgot-code-dialog.tsx",
+        "apps/public-web/components/order-lookup/order-dialog.tsx",
+        "apps/public-web/components/order-lookup/order-dialogs.tsx",
+        "apps/public-web/components/order-lookup/order-journey.tsx",
+        "apps/public-web/components/order-lookup/order-lookup-faq.tsx",
+        "apps/public-web/components/order-lookup/order-lookup-form.tsx",
+        "apps/public-web/components/order-lookup/order-lookup-guide.tsx",
+        "apps/public-web/components/order-lookup/order-lookup-hero.tsx",
+        "apps/public-web/components/order-lookup/order-lookup-section.tsx",
+        "apps/public-web/components/order-lookup/order-lookup-states.tsx",
+        "apps/public-web/components/order-lookup/order-presentation.ts",
+        "apps/public-web/components/order-lookup/order-result-blocks.tsx",
+        "apps/public-web/components/order-lookup/order-result.tsx",
+        "apps/public-web/components/order-lookup/order-sidebar.tsx",
+        "apps/public-web/lib/api/map-order-lookup.ts",
+        "apps/public-web/lib/nav.ts",
+        "apps/public-web/lib/queries/query-keys.ts",
+        "apps/public-web/lib/queries/use-order-lookup.ts",
+        "apps/public-web/lib/routes.ts",
+        "apps/public-web/lib/types/order-lookup.ts",
+        "apps/public-web/test/map-order-lookup.spec.ts",
+        "apps/public-web/test/order-lookup-page.spec.tsx",
+        "apps/public-web/test/order-lookup-result.spec.tsx",
+        "packages/api-client/src/generated/schema.d.ts",
+        "packages/api-client/src/index.ts",
+        "packages/api-client/src/order-client.ts",
+        "packages/api-client/src/routes.ts",
+        "packages/api-client/test/order-client.spec.ts",
+        "packages/validation/src/index.ts",
+        "packages/validation/src/order-lookup.ts",
+        "packages/validation/test/order-lookup.spec.ts"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Order lookup read model (payment summary + transactions, shipment + events) lives in the `orders` schema owned by OrdersModule",
+      "reason": "payments/shipping modules are empty scaffolds with no real business flow; requirement allows folding them into the orders read model. Can be split out when real payments/shipping contexts exist."
+    },
+    {
+      "decision": "Tables orders.orders, order_items, order_item_attributes, order_steps, order_photos, order_updates, order_payment_transactions, order_shipment_events; money numeric(14,0) whole VND; all index/constraint names prefixed `orders_`",
+      "reason": "Relational child collections with DB-enforced ordering/uniqueness/FK cascade; numeric scale 0 guarantees integer VND without float."
+    },
+    {
+      "decision": "API returns stable enum codes (status/stage, step CTA, pending action, item type, payment status/method, shipping method) instead of Vietnamese labels/headlines",
+      "reason": "Prototype copy embeds the brand name (LUUMORY -> BRAND.name) and belongs to the frontend; codes keep the contract language-neutral."
+    },
+    {
+      "decision": "Contact matching: normalize in domain (code: strip whitespace + upper-case; phone: strip separators, +84/0084 -> 0; email lower-case), constant-time compare, and compare against a dummy contact when the code is unknown",
+      "reason": "Same 404 order_not_found and comparable work for wrong code vs wrong contact; avoids early-return timing differences."
+    },
+    {
+      "decision": "Generic opt-in `@StrictRateLimit()` + named throttler `strict` in SecurityModule configured by STRICT_RATE_LIMIT_TTL_SECONDS (60) / STRICT_RATE_LIMIT_MAX_REQUESTS (10)",
+      "reason": "Static @Throttle values cannot read config; a skipIf-gated named throttler keeps config in ConfigService, applies only to marked routes, and stacks with the global default limit."
+    },
+    {
+      "decision": "Invalid input returns 400 with the repository-standard errorCode `http_exception` from the shared ValidationPipe; DTO keeps raw JSON values so numbers are not implicitly converted to strings",
+      "reason": "Stable, documented errorCode consistent with every other endpoint; contract accepts strings only."
+    },
+    {
+      "decision": "Restored `// @ts-expect-error` in libs/platform/context/test/runtime-context.service.spec.ts",
+      "reason": "Base commit d442ef5 (comment cleanup) removed the directive, breaking the required `npm run typecheck`; restoring it is the minimal fix for the required validation."
+    },
+    {
+      "decision": "Added `strictRateLimit` to the fake SecurityConfig in libs/platform/security/test/http-context-lifecycle.e2e-spec.ts",
+      "reason": "SecurityModule now reads security.strictRateLimit; the hand-written fake must match the real SecurityConfig shape."
+    },
+    {
+      "decision": "Seed messages replace prototype brand `LUUMORY` with `MEMORIES` (frontend BRAND.name); seeded recipients get fictional street addresses that are never exposed",
+      "reason": "Brand must follow BRAND; addresses let e2e prove the API never returns the street address."
+    },
+    {
+      "decision": "[frontend-route-and-lookup-form] Legacy /orders/lookup is a page-level permanentRedirect(PUBLIC_ROUTES.orderLookup); the stub placeholder content is removed",
+      "reason": "Requirement drops the stub and redirects permanently. Deleting the file was repeatedly blocked by the session's tool-safety check, so the redirect stays in that page rather than being duplicated in next.config.js; behaviour is the same (prerendered 308, built as ○ /orders/lookup)."
+    },
+    {
+      "decision": "[frontend-route-and-lookup-form] New feature components OrderLookupSection (owns the mutation), OrderLookupForm (presentational: pending/onSubmit/showDemoCodes props), OrderLookupHero, ForgotCodeDialog, demo-codes",
+      "reason": "Candidates checked: custom-order-form (multi-step wizard, different state model), ui FormField (no leading-icon slot, own id generation), auth forms (bound to useAuth). Reused Input/Button/Dialog primitives, Breadcrumb and MailIcon; no primitive cloned."
+    },
+    {
+      "decision": "[frontend-route-and-lookup-form] Demo-code visibility decided server-side in page.tsx via isOrderLookupDemoEnabled(getAppEnv().NEXT_PUBLIC_ENV): hidden only in production",
+      "reason": "Keeps the form prop-driven and the environment rule unit-testable."
+    },
+    {
+      "decision": "[frontend-route-and-lookup-form] orderLookupSchema reports only the first failing rule per field",
+      "reason": "Matches the prototype's if/else messages exactly; the earlier chained rules produced two messages for empty input."
+    },
+    {
+      "decision": "[frontend-route-and-lookup-form] Removed a duplicate MailIcon added in an earlier attempt and reused the existing one; kept the new PackageIcon",
+      "reason": "Duplicate export broke compilation; the existing envelope icon matches the prototype."
+    },
+    {
+      "decision": "[frontend-lookup-result] New feature components under components/order-lookup: order-result, order-journey, order-result-blocks, order-sidebar, order-lookup-states, order-dialog (OrderDialog frame + PendingFeatureNotice), order-dialogs (payment, support, review, design, tracking), order-lookup-guide, order-lookup-faq, order-presentation (status/step labels and tones)",
+      "reason": "Candidates checked: @memories/ui Dialog/Button/Input/Select/FormField/toast are reused (no primitive cloned); common ErrorState reused for the failure state; no existing stepper, timeline, accordion or order view existed. OrderDialog only composes the Dialog primitive for the six dialogs sharing the same frame."
+    },
+    {
+      "decision": "[frontend-lookup-result] Actions without a backend (payment, design approval/revision, support message, review, confirm receipt) render the full UI and then a role=status PendingFeatureNotice / toast stating the feature is being completed, with CONTACT email/phone links; Mua lại links to /qua-ky-niem",
+      "reason": "AC7 requires honest responses; tests assert no \"đã gửi/đã ghi nhận/thanh toán thành công\" text appears."
+    },
+    {
+      "decision": "[frontend-lookup-result] Desktop stepper vs mobile timeline switch on Tailwind lg (1024px) via CSS (hidden lg:grid / lg:hidden) rather than JS viewport detection; current-step pulse uses motion-safe:animate-ping",
+      "reason": "CSS breakpoints avoid hydration mismatch and keep both layouts accessible to the right viewport; motion-safe honours prefers-reduced-motion (browser-verified)."
+    },
+    {
+      "decision": "[frontend-lookup-result] Lookup error classification: 404/order_not_found -> not found; 429 -> rate-limited; anything else -> unavailable with retry of the last submitted values",
+      "reason": "AC6 requires not-found and other failures to be clearly distinct."
+    },
+    {
+      "decision": "[cross-repo-verification] Nullable enum response fields (OrderLookupResponseDto.pendingAction, OrderLookupStepDto.cta) use inline `@ApiProperty({ enum, nullable: true })` without enumName; frontend schema.d.ts regenerated",
+      "reason": "A named enum is emitted as `$ref` and OpenAPI 3.0 ignores `nullable` beside `$ref`, so the generated client typed both fields non-null although the API returns null. No consumer referenced the named OrderStepCta/OrderActionKind schemas; openapi-contract e2e now asserts both are nullable and not $ref."
+    },
+    {
+      "decision": "[cross-repo-verification] Backend e2e evidence run in CI order on an empty schema: revert all 8 migrations, migration:run/revert/run, db:seed, test:e2e",
+      "reason": "ci.yml seeds before test:e2e; pre-existing catalog-seed-convergence and cli-runner.audit-persistence suites need seeded rows (on an unseeded DB auth-flow/media-upload suites create roles without the system actor first). Failed runs kept outside evidence; no test was changed."
+    },
+    {
+      "decision": "[cross-repo-verification] Capture scripts accept optional API_TARGET to relay the app API origin (:3000) to another backend instance; failing result headings are recorded as failed checks with a screenshot instead of aborting",
+      "reason": "The local :3000 API (pre-existing process, not started by this session) points to a database that no longer exists; evidence ran against the current backend build on :3012 with the seeded task DB. Default behaviour unchanged."
+    },
+    {
+      "decision": "[validation fix attempt-002] media-upload-flow e2e boots the worker metrics server on an OS-assigned free METRICS_PORT (restored after the suite) instead of the fixed 9464",
+      "reason": "Plain `npm run test:e2e` failed with EADDRINUSE :::9464 because another worker process held the default port; the suite exercises media flow, not the metrics port (unit spec worker-metrics.server.spec.ts already uses port 0). Removes the earlier METRICS_PORT=19464 command workaround."
+    },
+    {
+      "decision": "Attempt 14 delivery-gate fix (evidence-freshness): acceptance evidence now carries one canonical [tag: value] fact set in summary; per-criterion test-level tags unified to e2e (AC1-3 real-Postgres e2e, AC8 automated real-Chromium capture) and infra/other levels moved to prose so no tag carries two values. No code changes; existing validation evidence at backend HEAD 4a9f897 unchanged.",
+      "reason": "check_evidence_freshness rejects a tag claimed with different values and requires mandatory current-state facts; build_evidence_matrix still needs test-level rank >= e2e/manual on AC1-3 and AC8."
+    },
+    {
+      "decision": "Attempt 15 (Codex cycle 3 finding lookup-timing-oracle): added OrderRepository.findLookupCredentials returning only id + verification contact from one fixed-shape query; LookupOrderUseCase compares against it (dummy contact when absent) and calls findById to hydrate the aggregate only after a match; a vanished order after verification also maps to order_not_found.",
+      "reason": "The previous findByCode loaded 7-8 child-table queries for a known code before rejecting a wrong contact while an unknown code cost 1 query, a timing oracle for order-code enumeration. Reusing the existing findById loader keeps the aggregate mapping single-sourced; no new interface beyond one port method. Verified by unit 95 suites / 627 tests and the real-Postgres workload e2e with a negative control."
+    }
+  ],
+  "assumptions": [
+    "Prototype phone masks (093 ••• •218 etc.) imply recipient phones; full numbers were chosen consistent with the masks (e.g. 0937654218) and with verification phones where they match.",
+    "Prototype times are Vietnam local time (UTC+07:00); API returns UTC ISO 8601 and date-only estimated delivery ranges (YYYY-MM-DD).",
+    "Default strict limit of 10 lookups/60s per client IP; tunable through env without code change.",
+    "Full e2e ran with METRICS_PORT=19464 because a pre-existing `nest start worker --watch` dev process (not started by this session, left running) listens on the default worker metrics port 9464; media-upload-flow e2e boots a worker and fails with EADDRINUSE otherwise. All commands ran with the task infra env from ai/bin/lib/docker_infra (ports only).",
+    ".env.example could not be read under the secrets policy, so new STRICT_RATE_LIMIT_* variables are documented in the env schema defaults and handoff only.",
+    "[frontend-lookup-result] Browser behaviour checks ran against the local public-web dev server (:3100) and the local backend (:3000) with the orders migration and demo seed applied. The required frontend build then rewrote apps/public-web/.next, which that running dev server shares, so its client chunks 404 until it is restarted. The fidelity comparison therefore ran on the standalone production build of the same source on :3101, with API calls relayed by Playwright using the allowed CORS origin (the data is still the real backend data).",
+    "[cross-repo-verification] Browser evidence used the production standalone build of public-web on :3100 (NEXT_PUBLIC_API_BASE_URL baked as http://localhost:3000/api/v1) with Playwright relaying API calls to the current backend dist on :3012 (task DB, default strict rate limit; scripts throttle to 8 lookups/61 s). Two earlier capture attempts timed out once on the first result heading; not reproducible in isolation and the final run passed 21/21."
+  ],
+  "validation_commands": [
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run lint",
+      "name": "lint",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/01-lint.log"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run typecheck",
+      "name": "typecheck",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/02-typecheck.log"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run test",
+      "name": "test",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/03-test.log",
+      "details": "attempt 15 unit run: 95 suites / 627 tests"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run build",
+      "name": "build",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/04-build.log"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run test:architecture",
+      "name": "test-architecture",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/05-test-architecture.log"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run export:openapi",
+      "name": "export-openapi",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/06-export-openapi.log",
+      "details": "openapi.json unchanged (git diff empty)"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run migration:run",
+      "name": "migration-run",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/07-migration-run.log"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run migration:revert",
+      "name": "migration-revert",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/08-migration-revert.log"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run migration:run",
+      "name": "migration-run-2",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/09-migration-run-2.log"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run db:seed",
+      "name": "seed-1",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/10-seed-1.log"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run test:e2e",
+      "name": "test-e2e",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/11-test-e2e.log",
+      "details": "attempt 15 e2e run on task Postgres: Test Suites 24 passed; Tests 191 passed"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run db:seed",
+      "name": "seed-2",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/12-seed-2.log",
+      "details": "re-seed idempotent"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npm run migration:show",
+      "name": "migration-show",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/13-migration-show.log"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npx jest --config ./test/jest-e2e.json apps/api/test/order-lookup.e2e-spec.ts --verbose",
+      "name": "order-lookup-e2e-verbose",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/14-order-lookup-e2e-verbose.log",
+      "details": "attempt 15: 18/18 incl. rejected lookup workload (anti-enumeration) tests"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && npx jest libs/modules/orders/test/lookup-order.use-case.spec.ts --verbose",
+      "name": "lookup-use-case-unit-verbose",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/15-lookup-use-case-unit-verbose.log",
+      "details": "attempt 15: 9/9 incl. probe-only rejection paths"
+    },
+    {
+      "repo": "backend",
+      "command": "cd worktrees/MEMORIES-0012/backend && pre-fix findByCode-first lookup restored temporarily; npx jest --config ./test/jest-e2e.json apps/api/test/order-lookup.e2e-spec.ts -t anti-enumeration; fix restored (cmp identical)",
+      "name": "anti-enumeration-negative-control",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/16-negative-control-old-findByCode-lookup.log",
+      "details": "attempt 15: expected failure rc=1, 2 failed (+7 child queries on wrong-contact path)"
+    },
+    {
+      "repo": "backend",
+      "command": "check_openapi_contract.py",
+      "name": "check_openapi_contract",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/checks/check_openapi_contract.log"
+    },
+    {
+      "repo": "backend",
+      "command": "check_port_bindings.py",
+      "name": "check_port_bindings",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/checks/check_port_bindings.log"
+    },
+    {
+      "repo": "backend",
+      "command": "check_module_wiring.py",
+      "name": "check_module_wiring",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/checks/check_module_wiring.log"
+    },
+    {
+      "repo": "backend",
+      "command": "check_invariant_matrix.py",
+      "name": "check_invariant_matrix",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/checks/check_invariant_matrix.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "npm run lint --workspaces --if-present",
+      "name": "lint",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/cross-repo-verification/frontend/01-lint.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "npm run typecheck --workspaces --if-present",
+      "name": "typecheck",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/cross-repo-verification/frontend/02-typecheck.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "npm run test --workspaces --if-present",
+      "name": "test",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/cross-repo-verification/frontend/03-test.log",
+      "details": "public-web Test Files 35 passed (35); Tests 467 passed (467); all other workspaces pass"
+    },
+    {
+      "repo": "frontend",
+      "command": "npm run build --workspaces --if-present",
+      "name": "build",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/cross-repo-verification/frontend/04-build.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "python3 ai/skills/.../check_frontend_security.py",
+      "name": "check_frontend_security",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/cross-repo-verification/checks/check_frontend_security.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "python3 ai/skills/.../check_prototype_migration.py",
+      "name": "check_prototype_migration",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/cross-repo-verification/checks/check_prototype_migration.log"
+    },
+    {
+      "repo": "frontend",
+      "command": "API_TARGET=http://localhost:3012 node ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/capture.cjs <playwright-core 1.62.1> .../browser http://localhost:3100",
+      "name": "browser-capture",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/logs/browser-capture.log",
+      "details": "checks=21 passed=true"
+    },
+    {
+      "repo": "frontend",
+      "command": "API_TARGET=http://localhost:3012 node .../fidelity/fidelity.mjs <playwright-core 1.62.1> worktrees/MEMORIES-0012/docs/prototype/Tra-cuu-don.dc.html http://localhost:3100 + check_fidelity_matrix.py --require-all-passed",
+      "name": "fidelity-comparison",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/logs/fidelity.log, ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/logs/check_fidelity_matrix.log",
+      "details": "entries=10 failed=0"
+    },
+    {
+      "repo": "task",
+      "command": "validate_execution_plan.py",
+      "name": "validate_execution_plan",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/checks/validate_execution_plan.log"
+    },
+    {
+      "repo": "task",
+      "command": "finalize_provenance_run.py + sync_provenance.py + check_provenance.py",
+      "name": "provenance",
+      "result": "passed",
+      "log": "worktrees/MEMORIES-0012/.ai/validation/provenance.json",
+      "details": "attempt 15: 88 inputs / 83 artifacts"
+    },
+    {
+      "repo": "backend",
+      "command": "npx jest --config ./test/jest-e2e.json apps/api/test/media-upload-flow.e2e-spec.ts (9464 occupied; fixed vs HEAD)",
+      "name": "media-upload-port-regression",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/cross-repo-verification/backend/fix-validation-attempt-002/01-media-upload-e2e-fixed-port9464-held.log, ai/tasks/MEMORIES-0012/evidence/cross-repo-verification/backend/fix-validation-attempt-002/02-media-upload-e2e-original-port9464-held.log",
+      "details": "fixed 7/7 pass; original fails EADDRINUSE (negative control)"
+    },
+    {
+      "repo": "backend",
+      "command": "npx jest libs/modules/orders/test/lookup-order.use-case.spec.ts --verbose",
+      "name": "attempt-018-lookup-use-case-rerun",
+      "result": "passed",
+      "log": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-018-freshness-fix/01-lookup-use-case-unit-verbose.log",
+      "details": "Attempt 18 freshness fix (no code change): lookup use-case spec 9/9 pass, rc=0"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion": "slice:backend-order-lookup-api",
+      "status": "passed",
+      "evidence": "Test level: e2e; Infra: postgres. Real-Postgres e2e (ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/11-test-e2e.log, copied to ai/tasks/MEMORIES-0012/evidence/logs/e2e-full-run.log: Test Suites: 24 passed, 24 total; Tests:       191 passed, 191 total); unit Test Suites: 95 passed, 95 total; Tests:       627 passed, 627 total (ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/03-test.log). AC1: migration 1796618131447-CreateOrdersSchema run/revert/run clean on the task Postgres (backend-order-lookup-api/attempt-015-task-infra/07-09 logs); db:seed twice -> identical counts/ids (4 orders LM240815A7F2/LM240902B1C8/LM240910D4E3/LM240820C3K1; backend-order-lookup-api/attempt-015-task-infra/10-seed-1.log and 12-seed-2.log rc=0; order-lookup e2e seed test asserts identical counts/ids); e2e order-lookup seed test + orders-persistence-invariants (constraints, cascade, atomic replace). AC2: order-lookup.e2e-spec.ts covers exact/lower-case+spaces code, formatted/+84 phone, case-insensitive email, identical 404 order_not_found for wrong code/wrong contact/unknown order, 400 for 7 invalid inputs; order-lookup-rate-limit.e2e-spec.ts 429 after STRICT_RATE_LIMIT_MAX_REQUESTS with default routes unaffected. AC3: e2e data-protection test asserts no contact/full phone/street address/internal id in all 4 responses, masked '090 ••• •567'; openapi-contract.e2e-spec.ts + check_openapi_contract.py PASSED; openapi.json re-exported (backend-order-lookup-api/attempt-015-task-infra/06-export-openapi.log). [backend re-verified after the final edit (attempt 15, Codex cycle 3 fix); earlier backend logs superseded] Codex cycle 3 finding lookup-timing-oracle fixed in attempt 15: LookupOrderUseCase verifies through OrderRepository.findLookupCredentials (one fixed-shape SELECT id, contact_phone, contact_email FROM orders.orders WHERE code) with the dummy-contact constant-time comparison on both paths and hydrates the aggregate via findById only after the contact matched; order-lookup.e2e 'rejected lookup workload (anti-enumeration)' records the SQL TypeORM sends on real Postgres and asserts unknown code, known code + wrong phone and known code + another order's e-mail issue the identical single credential query over 5 repeated runs, and that hydration happens only after verification (ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/14-order-lookup-e2e-verbose.log); negative control with the pre-fix findByCode-first lookup fails both tests (+7 child queries; ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/16-negative-control-old-findByCode-lookup.log)."
+    },
+    {
+      "criterion": "AC1 — Schema & seed",
+      "status": "passed",
+      "evidence": "[test-level: e2e] Infra: real Postgres (evidence/logs/e2e-full-run.log). Real-Postgres e2e (ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/11-test-e2e.log, copied to ai/tasks/MEMORIES-0012/evidence/logs/e2e-full-run.log: Test Suites: 24 passed, 24 total; Tests:       191 passed, 191 total); unit Test Suites: 95 passed, 95 total; Tests:       627 passed, 627 total (ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/03-test.log). migration run/revert/run + seed idempotency + persistence invariants on real Postgres. Details in slice:backend-order-lookup-api evidence. [backend re-verified after the final edit (attempt 15, Codex cycle 3 fix); earlier backend logs superseded]"
+    },
+    {
+      "criterion": "AC2 — API tra cứu",
+      "status": "passed",
+      "evidence": "[test-level: e2e] Infra: real Postgres (evidence/logs/e2e-full-run.log). Real-Postgres e2e (ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/11-test-e2e.log, copied to ai/tasks/MEMORIES-0012/evidence/logs/e2e-full-run.log: Test Suites: 24 passed, 24 total; Tests:       191 passed, 191 total); unit Test Suites: 95 passed, 95 total; Tests:       627 passed, 627 total (ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/03-test.log). POST /api/v1/orders/lookup found/normalization/404/400/429 e2e on real Postgres. Details in slice:backend-order-lookup-api evidence. [backend re-verified after the final edit (attempt 15, Codex cycle 3 fix); earlier backend logs superseded] Codex cycle 3 finding lookup-timing-oracle fixed in attempt 15: LookupOrderUseCase verifies through OrderRepository.findLookupCredentials (one fixed-shape SELECT id, contact_phone, contact_email FROM orders.orders WHERE code) with the dummy-contact constant-time comparison on both paths and hydrates the aggregate via findById only after the contact matched; order-lookup.e2e 'rejected lookup workload (anti-enumeration)' records the SQL TypeORM sends on real Postgres and asserts unknown code, known code + wrong phone and known code + another order's e-mail issue the identical single credential query over 5 repeated runs, and that hydration happens only after verification (ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/14-order-lookup-e2e-verbose.log); negative control with the pre-fix findByCode-first lookup fails both tests (+7 child queries; ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/16-negative-control-old-findByCode-lookup.log)."
+    },
+    {
+      "criterion": "AC3 — Bảo vệ dữ liệu",
+      "status": "passed",
+      "evidence": "[test-level: e2e] Infra: real Postgres (evidence/logs/e2e-full-run.log). Real-Postgres e2e (ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/11-test-e2e.log, copied to ai/tasks/MEMORIES-0012/evidence/logs/e2e-full-run.log: Test Suites: 24 passed, 24 total; Tests:       191 passed, 191 total); unit Test Suites: 95 passed, 95 total; Tests:       627 passed, 627 total (ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api/attempt-015-task-infra/03-test.log). masking/no-leak e2e + OpenAPI contract test/checker. Details in slice:backend-order-lookup-api evidence. [backend re-verified after the final edit (attempt 15, Codex cycle 3 fix); earlier backend logs superseded]"
+    },
+    {
+      "criterion": "slice:frontend-route-and-lookup-form",
+      "status": "passed",
+      "evidence": "Test level: component, provider-backed. Frontend lint/typecheck/test/build rc=0 (frontend/results.txt); check_frontend_security + check_prototype_migration PASSED. AC4 and AC5 evidence below: apps/public-web/test/order-lookup-page.spec.tsx (11 tests) and apps/public-web/test/map-order-lookup.spec.ts (4 tests) in test.log, plus packages/api-client/test/order-client.spec.ts and packages/validation/test/order-lookup.spec.ts. [backend re-verified after the final edit (attempt 15, Codex cycle 3 fix); earlier backend logs superseded]"
+    },
+    {
+      "criterion": "AC4 — Route & khung trang",
+      "status": "passed",
+      "evidence": "Test level: component, provider-backed. order-lookup-page.spec.tsx (frontend/03-test.log): PUBLIC_ROUTES.orderLookup = /tra-cuu-don-hang used by MAIN_NAV and FOOTER_LINK_GROUPS (Hỗ trợ); SiteHeader on /tra-cuu-don-hang marks Tra cứu đơn with aria-current=page; legacy app/(commerce)/orders/lookup/page.tsx calls permanentRedirect('/tra-cuu-don-hang'); metadata title/description use BRAND.name, canonical = new URL('/tra-cuu-don-hang', BRAND.siteUrl); page renders Breadcrumb Trang chủ / Tra cứu đơn (aria-current) and no LUUMORY text. Page sits in app/(marketing) whose layout renders SiteHeader/SiteFooter/MobileBottomNav; sitemap entry added. build.log lists ○ /tra-cuu-don-hang and ○ /orders/lookup. [backend re-verified after the final edit (attempt 15, Codex cycle 3 fix); earlier backend logs superseded]"
+    },
+    {
+      "criterion": "AC5 — Form tra cứu",
+      "status": "passed",
+      "evidence": "Test level: component, provider-backed. order-lookup-page.spec.tsx with the real ApiClient + QueryClient and stubbed fetch: prototype messages for empty / short code / invalid contact exposed via aria-describedby + aria-invalid, focus moves to the first invalid field, no request sent; a valid submit POSTs trimmed {code, contact} JSON to http://localhost/api/v1/orders/lookup exactly once while the button is disabled + aria-busy with label Đang tra cứu… (extra click and Enter ignored), re-enabled after a 404; demo chip fills both fields; isOrderLookupDemoEnabled('production') = false hides Mã demo để thử; Tôi không nhớ mã đơn opens the Tìm lại mã đơn hàng dialog (mailto support link) and Đã hiểu closes it; a pending form never calls onSubmit. map-order-lookup.spec.ts: vi-VN ₫ money, dd/MM/yyyy · HH:mm in Asia/Ho_Chi_Minh, delivery ranges, step states/progress, null-safe cta/pendingAction. packages/api-client/test/order-client.spec.ts: endpoint, body, abort signal and order_not_found ApiClientError; packages/validation/test/order-lookup.spec.ts: first-failure messages. Components never call fetch (createOrderApi via useOrderLookup). [backend re-verified after the final edit (attempt 15, Codex cycle 3 fix); earlier backend logs superseded]"
+    },
+    {
+      "criterion": "slice:frontend-lookup-result",
+      "status": "passed",
+      "evidence": "Test level: component, provider-backed, manual; Infra: browser. Frontend lint/typecheck/test/build rc=0 (frontend/results.txt); ai/tasks/MEMORIES-0012/evidence/cross-repo-verification/frontend/03-test.log (apps/public-web/test/order-lookup-result.spec.tsx, 20 tests); check_frontend_security + check_prototype_migration PASSED; real-browser capture against the seeded backend ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/browser/browser-results.json (21/21 checks) with screenshots in ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/browser. AC6, AC7 and AC8 evidence below. Fidelity: ai/tasks/MEMORIES-0012/evidence/fidelity-matrix.json, 10/10 entries passed (prototype docs/prototype/Tra-cuu-don.dc.html vs implementation, element screenshots of the lookup area and the 4 seed-order result blocks at 375x812 and 1440x900, coarse color-grid score 0–0.06 against threshold 0.25; check_fidelity_matrix.py --require-all-passed PASSED). Documented adaptations: BRAND.name in place of LUUMORY, shared --memories-container width (1420px) in place of the prototype 1320px, and mapper date/money formats. [backend re-verified after the final edit (attempt 15, Codex cycle 3 fix); earlier backend logs superseded]"
+    },
+    {
+      "criterion": "AC6 — Kết quả",
+      "status": "passed",
+      "evidence": "Test level: component, provider-backed. ai/tasks/MEMORIES-0012/evidence/cross-repo-verification/frontend/03-test.log (apps/public-web/test/order-lookup-result.spec.tsx, 20 tests): for each seed order (payment 65%, shipping 80%, design 50%, delivered 100%), the headline, status, progressbar aria-valuenow, current-step CTA, to-do, items, photos, sidebar (payment, masked delivery, support), tracking info, design progress message and delivered block are checked; idle journey strip in the aria-live region; 404 \"Chưa tìm thấy đơn hàng\" vs network/5xx unavailable vs 429 rate-limit; updates collapse to 5 and expand. Browser: 4 seed orders return 200 with desktop stepper / mobile timeline visibility and not-found 404 at 375 and 1440 (ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/browser/browser-results.json (21/21 checks)). [backend re-verified after the final edit (attempt 15, Codex cycle 3 fix); earlier backend logs superseded]"
+    },
+    {
+      "criterion": "AC7 — Dialog & thao tác",
+      "status": "passed",
+      "evidence": "Test level: component, provider-backed. ai/tasks/MEMORIES-0012/evidence/cross-repo-verification/frontend/03-test.log (apps/public-web/test/order-lookup-result.spec.tsx, 20 tests): payment details (focus trap, Escape, focus return), support (read-only code, topic, content), review (aria-pressed stars, optional photo), design (approve / request revision), shipping tracking (carrier, tracking code, event log); forgot-code dialog in order-lookup-page.spec.tsx; copy-code toast and honest clipboard failure; every no-backend action shows a \"đang được hoàn thiện\" notice with CONTACT and FAKE_SUCCESS text never appears. Browser: copy toast + clipboard match the code, and the support dialog focus-in / Escape / focus-return checks pass for 4 orders × 2 viewports (ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/browser/browser-results.json (21/21 checks)). [backend re-verified after the final edit (attempt 15, Codex cycle 3 fix); earlier backend logs superseded]"
+    },
+    {
+      "criterion": "AC8 — Thẩm mỹ & responsive",
+      "status": "passed",
+      "evidence": "[test-level: e2e] Automated real-Chromium browser capture of the running app (browser e2e; manual-level visual fidelity review recorded in evidence/fidelity-matrix.json, 10/10 passed). Infra: browser. Real Chromium capture ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/browser/browser-results.json (21/21 checks): no horizontal overflow (scrollWidth == innerWidth) at 375 and 1440 for idle and all 4 orders and with the support dialog open; stepper is shown only at desktop and the timeline only at mobile; the current-step pulse animates with reducedMotion=no-preference and is hidden with reduce; FAQ keeps a single item open (aria-expanded). Screenshots ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/browser/{mobile-375,desktop-1440}-*.png reviewed against the prototype layout. Component tests cover the 4-stage guide, single-open FAQ and closing CTAs linking to real routes. Fidelity: ai/tasks/MEMORIES-0012/evidence/fidelity-matrix.json, 10/10 entries passed (prototype docs/prototype/Tra-cuu-don.dc.html vs implementation, element screenshots of the lookup area and the 4 seed-order result blocks at 375x812 and 1440x900, coarse color-grid score 0–0.06 against threshold 0.25; check_fidelity_matrix.py --require-all-passed PASSED). Documented adaptations: BRAND.name in place of LUUMORY, shared --memories-container width (1420px) in place of the prototype 1320px, and mapper date/money formats. [backend re-verified after the final edit (attempt 15, Codex cycle 3 fix); earlier backend logs superseded]"
+    },
+    {
+      "criterion": "slice:cross-repo-verification",
+      "status": "passed",
+      "evidence": "Test level: e2e; Infra: postgres, browser. Current-cycle evidence after the final edit (): backend after the final edit (attempt 15; task infra via ai/bin/manage-infra, CI order migration:run -> revert -> run -> db:seed -> test:e2e -> db:seed) lint/typecheck/test/build/test:architecture/export:openapi/migrations/test:e2e/migration:show all rc=0 (backend-order-lookup-api/attempt-015-task-infra/results.txt); unit Test Suites: 95 passed, 95 total; Tests:       627 passed, 627 total (backend-order-lookup-api/attempt-015-task-infra/03-test.log); e2e Test Suites: 24 passed, 24 total; Tests:       191 passed, 191 total (backend-order-lookup-api/attempt-015-task-infra/11-test-e2e.log, copied to evidence/logs/e2e-full-run.log) incl. order-lookup, order-lookup-rate-limit, orders-persistence-invariants, openapi-contract; seed idempotent on current code (seed-1/seed-2 rc=0; order-lookup e2e seed test asserts identical counts/ids). Frontend unchanged since cross-repo-verification: lint/typecheck/test/build rc=0 (cross-repo-verification/frontend/results.txt); public-web Test Files 35 passed, Tests 467 passed incl. provider-backed order-lookup-page.spec.tsx, order-lookup-result.spec.tsx, map-order-lookup.spec.ts; packages api-client order-client.spec.ts and validation order-lookup.spec.ts pass (frontend/03-test.log). Cross-repo contract: pendingAction/step cta now emitted as inline nullable enums so regenerated packages/api-client/src/generated/schema.d.ts types them `... | null` (openapi-contract e2e asserts nullable and no $ref); browser capture against the current backend build + seeded task DB 21/21 (frontend-lookup-result/browser/browser-results.json), fidelity 10/10 (evidence/fidelity-matrix.json). Checkers PASSED after the final edit (backend-order-lookup-api/attempt-015-task-infra/checks/): check_openapi_contract, check_port_bindings, check_module_wiring, check_invariant_matrix, validate_execution_plan; frontend check_frontend_security, check_prototype_migration (cross-repo-verification/checks/); provenance synced 88 inputs/83 artifacts. knowledge_updates: orders/lookup contract + strict rate limit + nullable enum rule (api-rules.md), orders schema (database-rules.md), e2e seed precondition (testing.md), route/feature map (frontend source-map.md). Validation fix attempt-002 (media-upload-flow e2e free METRICS_PORT) still in place; plain npm run test:e2e covered by the attempt-15 run. Codex cycle 3 lookup-timing-oracle fix and its workload e2e + negative control: see AC2 — API tra cứu."
+    },
+    {
+      "criterion": "AC9 — Kiểm chứng",
+      "status": "passed",
+      "evidence": "Test level: e2e; Infra: postgres, browser. Current-cycle evidence after the final edit (): backend after the final edit (attempt 15; task infra via ai/bin/manage-infra, CI order migration:run -> revert -> run -> db:seed -> test:e2e -> db:seed) lint/typecheck/test/build/test:architecture/export:openapi/migrations/test:e2e/migration:show all rc=0 (backend-order-lookup-api/attempt-015-task-infra/results.txt); unit Test Suites: 95 passed, 95 total; Tests:       627 passed, 627 total (backend-order-lookup-api/attempt-015-task-infra/03-test.log); e2e Test Suites: 24 passed, 24 total; Tests:       191 passed, 191 total (backend-order-lookup-api/attempt-015-task-infra/11-test-e2e.log, copied to evidence/logs/e2e-full-run.log) incl. order-lookup, order-lookup-rate-limit, orders-persistence-invariants, openapi-contract; seed idempotent on current code (seed-1/seed-2 rc=0; order-lookup e2e seed test asserts identical counts/ids). Frontend unchanged since cross-repo-verification: lint/typecheck/test/build rc=0 (cross-repo-verification/frontend/results.txt); public-web Test Files 35 passed, Tests 467 passed incl. provider-backed order-lookup-page.spec.tsx, order-lookup-result.spec.tsx, map-order-lookup.spec.ts; packages api-client order-client.spec.ts and validation order-lookup.spec.ts pass (frontend/03-test.log). Cross-repo contract: pendingAction/step cta now emitted as inline nullable enums so regenerated packages/api-client/src/generated/schema.d.ts types them `... | null` (openapi-contract e2e asserts nullable and no $ref); browser capture against the current backend build + seeded task DB 21/21 (frontend-lookup-result/browser/browser-results.json), fidelity 10/10 (evidence/fidelity-matrix.json). Checkers PASSED after the final edit (backend-order-lookup-api/attempt-015-task-infra/checks/): check_openapi_contract, check_port_bindings, check_module_wiring, check_invariant_matrix, validate_execution_plan; frontend check_frontend_security, check_prototype_migration (cross-repo-verification/checks/); provenance synced 88 inputs/83 artifacts. knowledge_updates: orders/lookup contract + strict rate limit + nullable enum rule (api-rules.md), orders schema (database-rules.md), e2e seed precondition (testing.md), route/feature map (frontend source-map.md). Codex cycle 3 lookup-timing-oracle fix and its workload e2e + negative control: see AC2 — API tra cứu."
+    }
+  ],
+  "knowledge_updates": [
+    {
+      "target": "ai/repos/backend/api-rules.md",
+      "type": "append",
+      "summary": "Public order lookup contract and opt-in strict rate limit",
+      "content": "\n## Public order lookup và strict rate limit\n\n- `POST /api/v1/orders/lookup` (module `orders`, không cần đăng nhập) nhận `{ code, contact }`. Mã đơn được bỏ mọi khoảng trắng và upper-case (8-32 ký tự A-Z0-9); liên hệ là SĐT Việt Nam (bỏ khoảng trắng/chấm/gạch/ngoặc, `+84`/`0084` ≡ `0`) hoặc email (lower-case). Input sai định dạng → 400 `http_exception`; sai mã, sai liên hệ và đơn không tồn tại đều trả cùng 404 `order_not_found`; so khớp liên hệ constant-time và vẫn so với liên hệ giả khi không có đơn; use case chỉ đọc `OrderRepository.findLookupCredentials` (một query cố định lấy id + liên hệ xác minh) trước khi xác minh và chỉ hydrate aggregate (`findById`) sau khi khớp, để mã không tồn tại và mã đúng nhưng sai liên hệ có cùng workload database (e2e `order-lookup.e2e-spec.ts` ghi lại SQL để kiểm chứng).\n- Response `OrderLookupResponseDto` chỉ chứa dữ liệu đã che: SĐT người nhận dạng `090 ••• •567` (`maskPhoneNumber`), chỉ khu vực giao hàng, không có email/SĐT người đặt, địa chỉ chi tiết hay ID nội bộ; thời gian là ISO 8601 UTC, khoảng ngày dự kiến là `YYYY-MM-DD`, tiền là số nguyên VND; trạng thái/bước/CTA/việc cần làm/loại sản phẩm/thanh toán/giao hàng trả mã enum ổn định, frontend sở hữu nhãn hiển thị.\n- Route public nhạy cảm (xác minh bí mật) gắn `@StrictRateLimit()` (`libs/platform/security`): throttler có tên `strict` (`STRICT_RATE_LIMIT_TTL_SECONDS`, mặc định 60; `STRICT_RATE_LIMIT_MAX_REQUESTS`, mặc định 10) chỉ áp dụng cho route được đánh dấu qua `skipIf`, cộng dồn với giới hạn global; vượt ngưỡng → 429.\n- Field enum nullable trong response DTO: dùng `@ApiProperty({ enum: X, nullable: true })` (enum inline, không `enumName`). `enumName` sinh `$ref` và OpenAPI 3.0 bỏ qua `nullable` đặt cạnh `$ref`, khiến client sinh từ `openapi.json` (openapi-typescript) gõ field là non-null; contract test nên khẳng định field có `nullable: true` và không có `$ref`.\n"
+    },
+    {
+      "target": "ai/repos/backend/database-rules.md",
+      "type": "append",
+      "summary": "orders schema ownership and VND money storage",
+      "content": "\n## Schema `orders`\n\n- Module `orders` sở hữu schema `orders` (migration `CreateOrdersSchema`): `orders` (mã đơn unique, trạng thái = stage của bước hiện tại, liên hệ xác minh đã chuẩn hóa, tóm tắt thanh toán và giao hàng gồm địa chỉ chi tiết riêng tư) cùng các bảng con `order_items`, `order_item_attributes`, `order_steps`, `order_photos`, `order_updates`, `order_payment_transactions`, `order_shipment_events` (FK `ON DELETE CASCADE`, unique `(order_id, position)` cho collection có thứ tự).\n- Thanh toán/giao hàng phục vụ tra cứu đang là read model trong `orders` vì module `payments`/`shipping` chưa có nghiệp vụ; khi tách context thật, chuyển dữ liệu qua migration và chỉ giữ ID tham chiếu.\n- Tiền VND lưu `numeric(14,0)` (số nguyên đồng), map sang `number` bằng kiểm tra safe integer; không dùng float. `OrderRepository.save` thay thế toàn bộ aggregate và phải chạy trong `UnitOfWork.withTransaction`.\n"
+    },
+    {
+      "target": "ai/repos/frontend/source-map.md",
+      "type": "append",
+      "summary": "Order lookup route and feature files",
+      "content": "\n## Tra cứu đơn hàng (`/tra-cuu-don-hang`)\n\n- Route: `apps/public-web/app/(marketing)/tra-cuu-don-hang/page.tsx` (`PUBLIC_ROUTES.orderLookup`); URL cũ `/orders/lookup` (`app/(commerce)/orders/lookup/page.tsx`) chỉ `permanentRedirect` sang route mới.\n- API: `createOrderApi(client).lookupOrder({ code, contact })` trong `packages/api-client/src/order-client.ts` (`POST /orders/lookup`; không khớp trả `ApiClientError` với `errorCode` `order_not_found`).\n- State: mutation `useOrderLookup` (`lib/queries/use-order-lookup.ts`) — liên hệ người mua không bao giờ nằm trong query key; mapper DTO → view model `lib/api/map-order-lookup.ts` (tiền vi-VN `₫`, ngày giờ `dd/MM/yyyy · HH:mm` theo `Asia/Ho_Chi_Minh`, khoảng ngày dự kiến), kiểu view model `lib/types/order-lookup.ts`.\n- UI: `components/order-lookup/` (`OrderLookupSection` sở hữu mutation, `OrderLookupForm` thuần props, `OrderLookupHero`, `ForgotCodeDialog`, `demo-codes.ts`); validate bằng `orderLookupSchema` (`packages/validation`). Khối mã demo chỉ hiển thị khi `NEXT_PUBLIC_ENV` khác `production`.\n- Kết quả: `OrderLookupSection` render vùng `aria-live` (idle `OrderLookupIdle`, 404 `OrderLookupNotFound`, lỗi khác/429 `OrderLookupError`, kết quả `OrderResult`); `order-journey.tsx` (progressbar, stepper desktop `lg`, timeline mobile), `order-result-blocks.tsx`, `order-sidebar.tsx`, `order-presentation.ts` (nhãn/tone trạng thái). Dialog dùng `OrderDialog` trên primitive `Dialog`; thao tác chưa có backend phải dùng `PendingFeatureNotice` (thông báo trung thực + `CONTACT`), không giả lập thành công. Section tĩnh: `order-lookup-guide.tsx`, `order-lookup-faq.tsx`.\n"
+    },
+    {
+      "target": "ai/repos/backend/testing.md",
+      "type": "append",
+      "summary": "E2E requires a seeded database (CI order)",
+      "content": "\n## Điều kiện tiên quyết của `npm run test:e2e`\n\n- Chạy theo đúng thứ tự CI (`.github/workflows/ci.yml`): `npm run migration:run` → `npm run db:seed` → `npm run test:e2e`. Một số suite có sẵn (`apps/api/test/catalog-seed-convergence.e2e-spec.ts`, `apps/cli/test/cli-runner.audit-persistence.e2e-spec.ts`) giả định dữ liệu seed đã tồn tại; trên database chưa seed, các suite `auth-flow`/`media-upload-flow` tạo role trước mà không có system actor nên `created_by` của role là `NULL` và các suite trên thất bại.\n- Khi tạo lại lifecycle migration trên database dùng chung của task, revert toàn bộ migration (về schema rỗng) rồi chạy lại theo thứ tự trên; `migration:revert` một lần chỉ revert migration mới nhất.\n"
+    }
+  ],
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "slices": [
+    {
+      "id": "backend-order-lookup-api",
+      "status": "implemented",
+      "evidence_dir": "ai/tasks/MEMORIES-0012/evidence/backend-order-lookup-api"
+    },
+    {
+      "id": "frontend-route-and-lookup-form",
+      "status": "implemented",
+      "evidence_dir": "ai/tasks/MEMORIES-0012/evidence/frontend-route-and-lookup-form"
+    },
+    {
+      "id": "frontend-lookup-result",
+      "status": "implemented",
+      "evidence_dir": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result"
+    },
+    {
+      "id": "cross-repo-verification",
+      "status": "implemented",
+      "evidence_dir": "ai/tasks/MEMORIES-0012/evidence/cross-repo-verification"
+    }
+  ]
+}

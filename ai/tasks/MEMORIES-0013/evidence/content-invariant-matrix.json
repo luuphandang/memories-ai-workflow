@@ -1,0 +1,196 @@
+{
+  "slice": "backend-content-api",
+  "invariants": [
+    {
+      "invariant": "Slugs of articles, categories, needs, wish prompts, customer stories and guides are unique and kebab-case",
+      "enforcement": "Unique indexes UQ_content_<table>_slug + CHECK CK_content_<table>_slug_format (migration CreateContentSchema1798004757261); domain isValidSlug in Article.create; DTO @Matches(SLUG_PATTERN)",
+      "cases": [
+        {
+          "operation": "seed re-run (upsert ON CONFLICT (slug))",
+          "expected": "row counts unchanged, no duplicates",
+          "test": "apps/api/test/content.e2e-spec.ts > seed > creates the full prototype content and converges on re-run without duplicates"
+        },
+        {
+          "operation": "direct update creating duplicate or malformed slugs in categories/needs/wish_prompts/customer_stories/guides",
+          "expected": "UQ_/CK_ violation per table",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > rejects duplicate and malformed slugs in %s"
+        },
+        {
+          "operation": "direct update of an article to a malformed or already used slug",
+          "expected": "CK_content_articles_slug_format / UQ_content_articles_slug violation",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > rejects a direct update setting %s (slug rows)"
+        },
+        {
+          "operation": "concurrent saves of the same slug",
+          "expected": "one row holding one complete variant",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > keeps one complete aggregate when the same slug is saved concurrently"
+        },
+        {
+          "operation": "seed data validation",
+          "expected": "all seed slugs unique and valid",
+          "test": "libs/modules/content/test/content-seed-data.spec.ts > uses unique, valid slugs for every slug-identified collection"
+        },
+        {
+          "operation": "GET articles with malformed category/need slug",
+          "expected": "400 http_exception",
+          "test": "apps/api/test/content.e2e-spec.ts > GET /api/v1/content/articles > rejects %o with 400 and errorCode %s"
+        }
+      ]
+    },
+    {
+      "invariant": "At most one published featured article exists; the featured article never appears in the list",
+      "enforcement": "Partial unique index UQ_content_articles_single_published_featured ON (is_featured) WHERE is_featured AND status='PUBLISHED'; list SQL predicate a.is_featured = false",
+      "cases": [
+        {
+          "operation": "insert a second published featured article",
+          "expected": "unique violation, transaction rolled back, row absent",
+          "test": "apps/api/test/content.e2e-spec.ts > GET /api/v1/content/articles > enforces at most one published featured article in the database"
+        },
+        {
+          "operation": "update a draft to published + featured",
+          "expected": "unique violation",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > rejects a direct update setting %s (is_featured row)"
+        },
+        {
+          "operation": "save a draft featured article",
+          "expected": "allowed; overview featured unchanged",
+          "test": "apps/api/test/content.e2e-spec.ts > GET /api/v1/content/articles > never returns unpublished articles, and a draft featured article does not replace the featured one"
+        },
+        {
+          "operation": "default list",
+          "expected": "12 items, featured slug absent",
+          "test": "apps/api/test/content.e2e-spec.ts > GET /api/v1/content/articles > lists the first 7 of 12 published articles newest first, excluding the featured one"
+        }
+      ]
+    },
+    {
+      "invariant": "Only PUBLISHED articles are returned by list, filters, search and overview",
+      "enforcement": "CHECK CK_content_articles_status IN ('DRAFT','PUBLISHED'); status = $1 (PUBLISHED) predicate in list, count and findFeatured",
+      "cases": [
+        {
+          "operation": "draft article matching search/category/need",
+          "expected": "not listed, totals unchanged",
+          "test": "apps/api/test/content.e2e-spec.ts > GET /api/v1/content/articles > never returns unpublished articles, and a draft featured article does not replace the featured one"
+        },
+        {
+          "operation": "update status to an unknown value",
+          "expected": "CK_content_articles_status violation",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > rejects a direct update setting %s (status row)"
+        },
+        {
+          "operation": "item and count queries",
+          "expected": "both restricted to published, non-featured",
+          "test": "libs/modules/content/test/typeorm-article.repository.spec.ts > TypeOrmArticleRepository.list > always restricts to published, non-featured articles newest first"
+        }
+      ]
+    },
+    {
+      "invariant": "Article category/need links reference existing rows, are unique per article, ordered, and replaced atomically on save",
+      "enforcement": "Composite PKs (article_id, category_id)/(article_id, need_id); UNIQUE (article_id, position); FKs ON DELETE CASCADE to articles and ON DELETE RESTRICT to categories/needs; save runs delete+insert inside UnitOfWork.withTransaction after upsert row-locks the article",
+      "cases": [
+        {
+          "operation": "save an existing article with different links",
+          "expected": "links replaced in input order",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > replaces links in the given order when an existing article is saved again"
+        },
+        {
+          "operation": "failure before delete: unknown category or need slug",
+          "expected": "content_category_not_found/content_need_not_found, stored aggregate intact",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > rejects an unknown %s and keeps the stored aggregate"
+        },
+        {
+          "operation": "failure after delete, during category link insert",
+          "expected": "PK violation, original aggregate intact",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > restores the aggregate when a category link insert fails"
+        },
+        {
+          "operation": "failure after category links, during need link insert",
+          "expected": "PK violation, original aggregate intact",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > restores the aggregate when a need link insert fails"
+        },
+        {
+          "operation": "concurrent replacement of the same article",
+          "expected": "links equal exactly one variant, never a mix",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > keeps one complete aggregate when the same slug is saved concurrently"
+        },
+        {
+          "operation": "delete a referenced category/need",
+          "expected": "FK RESTRICT violation",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > restricts deleting referenced %s"
+        },
+        {
+          "operation": "delete an article",
+          "expected": "its links cascade; other tables unchanged",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > cascades an article delete to its links only"
+        },
+        {
+          "operation": "seed re-run replaces links",
+          "expected": "article_categories=13, article_needs=20",
+          "test": "apps/api/test/content.e2e-spec.ts > seed > creates the full prototype content and converges on re-run without duplicates"
+        }
+      ]
+    },
+    {
+      "invariant": "Article read time is a positive integer, publishedOn is a real calendar date returned as ISO YYYY-MM-DD, image URL requires alt text",
+      "enforcement": "CHECK CK_content_articles_read_minutes_positive, CK_content_articles_image_alt_required, date column rendered via to_char; Article.create validation",
+      "cases": [
+        {
+          "operation": "update read_minutes to 0",
+          "expected": "CK_content_articles_read_minutes_positive violation",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > rejects a direct update setting %s (read_minutes row)"
+        },
+        {
+          "operation": "set image_url with null alt",
+          "expected": "CK_content_articles_image_alt_required violation",
+          "test": "apps/api/test/content.e2e-spec.ts > persistence invariants > rejects a direct update setting %s (image row)"
+        },
+        {
+          "operation": "Article.create with invalid minutes, date or image alt",
+          "expected": "DomainError content_article_invalid",
+          "test": "libs/modules/content/test/article.spec.ts > Article > it.each invalid props table"
+        },
+        {
+          "operation": "list response dates",
+          "expected": "ISO YYYY-MM-DD, sorted descending",
+          "test": "apps/api/test/content.e2e-spec.ts > GET /api/v1/content/articles > lists the first 7 of 12 published articles newest first, excluding the featured one"
+        }
+      ]
+    },
+    {
+      "invariant": "Derived list query: filters combine with AND, search is case/accent-insensitive over title+excerpt+topic+need titles, pagination has no overlap/gap and empty result has totalPages 1",
+      "enforcement": "search_text normalized by Article.searchDocument/normalizeSearchText at write; query term normalized by ListArticlesUseCase; EXISTS subqueries per filter; ORDER BY published_on DESC, slug ASC with LIMIT/OFFSET; PaginatedResult.totalPages >= 1",
+      "cases": [
+        {
+          "operation": "category only / need only",
+          "expected": "exact prototype matches",
+          "test": "apps/api/test/content.e2e-spec.ts > GET /api/v1/content/articles > filters by filter category (not by display topic) / filters by need"
+        },
+        {
+          "operation": "search with case, whitespace and accent variants; need-title-only and topic-only matches",
+          "expected": "identical results",
+          "test": "apps/api/test/content.e2e-spec.ts > GET /api/v1/content/articles > searches case- and accent-insensitively over title, excerpt, topic and need titles"
+        },
+        {
+          "operation": "category AND need AND search",
+          "expected": "intersection",
+          "test": "apps/api/test/content.e2e-spec.ts > GET /api/v1/content/articles > combines category, need and search"
+        },
+        {
+          "operation": "pages 1..4 of size 5",
+          "expected": "5,5,2,0 items, 12 unique slugs equal to single page of 50",
+          "test": "apps/api/test/content.e2e-spec.ts > GET /api/v1/content/articles > paginates without overlap or gaps"
+        },
+        {
+          "operation": "no match / zero-count combination",
+          "expected": "items [], total 0, totalPages 1",
+          "test": "apps/api/test/content.e2e-spec.ts > GET /api/v1/content/articles > returns an empty page when nothing matches"
+        },
+        {
+          "operation": "unknown category/need slug",
+          "expected": "400 content_category_not_found / content_need_not_found",
+          "test": "apps/api/test/content.e2e-spec.ts > GET /api/v1/content/articles > rejects %o with 400 and errorCode %s"
+        }
+      ]
+    }
+  ]
+}

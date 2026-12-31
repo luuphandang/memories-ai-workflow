@@ -1,0 +1,733 @@
+{
+  "task_id": "MEMORIES-0012",
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "slice": "attempt 15 post-review correction (Codex cycle 3 lookup-timing-oracle): backend fully re-validated after the final edit; frontend unchanged since cross-repo-verification",
+  "generated_at": "2026-12-10T10:53:28+07:00",
+  "command": "cd worktrees/MEMORIES-0012/backend && (task infra: ai/bin/manage-infra MEMORIES-0012 up -> DATABASE_PORT=59889 REDIS_PORT=59890 S3_ENDPOINT=:59891) npm run lint; npm run typecheck; npm run test; npm run build; npm run test:architecture; npm run export:openapi; npm run migration:run; npm run migration:revert; npm run migration:run; npm run db:seed; npm run test:e2e; npm run db:seed; npm run migration:show; npx jest --config ./test/jest-e2e.json apps/api/test/order-lookup.e2e-spec.ts --verbose; npx jest libs/modules/orders/test/lookup-order.use-case.spec.ts --verbose; negative control (old findByCode-first lookup) -t anti-enumeration; skill checkers",
+  "worktree": "worktrees/MEMORIES-0012/backend",
+  "head": "4a9f897b9919103fd7f8d456da3e928e4f105b6e",
+  "dirty_diff_fingerprint": "90d787392983ff62f7de83f4e497a4531ea540fb5b84093e356ab5108dbb29c7",
+  "frontend": {
+    "worktree": "worktrees/MEMORIES-0012/frontend",
+    "head": "ce2be2bbff2715317b64558be3ce4600453212ea",
+    "dirty_diff_fingerprint": "0f6a7f2c5c913b50b4309c2e14e0569bd2d35765e2548d8777701dc1fbf97949",
+    "generated_at": "2026-12-09T17:10:32+07:00",
+    "command": "cd worktrees/MEMORIES-0012/frontend && npm run lint --workspaces --if-present; npm run typecheck --workspaces --if-present; npm run test --workspaces --if-present; npm run build --workspaces --if-present; standalone build served on :3100, current backend dist on :3012 (task DB, seeded); API_TARGET=http://localhost:3012 node ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/capture.cjs <playwright-core 1.62.1> ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/browser http://localhost:3100; API_TARGET=http://localhost:3012 node ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/fidelity/fidelity.mjs <playwright-core 1.62.1> worktrees/MEMORIES-0012/docs/prototype/Tra-cuu-don.dc.html http://localhost:3100 http://localhost:3000 http://localhost:3100; python3 ai/skills/review-frontend-ui-fidelity/scripts/check_fidelity_matrix.py ai/tasks/MEMORIES-0012/evidence/fidelity-matrix.json --require-all-passed"
+  },
+  "preconditions": [
+    {
+      "name": "Task Postgres/Redis/MinIO stack up via ai/bin/manage-infra (memories-backend-memories-0012)",
+      "passed": true
+    },
+    {
+      "name": "Backend 13 commands rc=0 after the final edit (backend-order-lookup-api/attempt-015-task-infra/results.txt); unit 95 suites/627 tests, e2e 24 suites/191 tests",
+      "passed": true
+    },
+    {
+      "name": "Negative control: anti-enumeration e2e fails on the pre-fix lookup (+7 child queries) and passes on the fix",
+      "passed": true
+    },
+    {
+      "name": "Frontend unchanged since cross-repo-verification (lint/typecheck/test/build rc=0, browser 21/21, fidelity 10/10); frontend artifact hashes still current",
+      "passed": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/apps/api/test/openapi-contract.e2e-spec.ts",
+      "sha256": "75eb6e824c01fb0981a014d2ca0e204b0809b1da157339b4c6e3ecbc188d608d"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/apps/api/test/order-lookup-rate-limit.e2e-spec.ts",
+      "sha256": "c630e6aeb0727b79420d0854d80d5c597c4c48f285198e3b5b0618992dc0f5c6"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/apps/api/test/order-lookup.e2e-spec.ts",
+      "sha256": "436b6a61d4975047f5e3dc54116b4141631d2a9ba5d562a42b0e591763aa2058"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/apps/api/test/orders-persistence-invariants.e2e-spec.ts",
+      "sha256": "feb1640dcb7e710659b700b069537a9364753000b10d77d103204030ea02382f"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/apps/cli/src/commands/seed.command.ts",
+      "sha256": "dde80532c402336d2f6cbe7e28db73a310ecfccb431e4414202183af6824bb01"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/application/seed/demo-orders.seed-data.ts",
+      "sha256": "6fafa27b5032664dae0006e1b152de669a8b6ea598cbd2d80486421b3dc18eba"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/application/use-cases/lookup-order.use-case.ts",
+      "sha256": "150cd005194a7175ba443b9b4577b2d553b8eb3920dea586e72d9ac9848c17d2"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/application/use-cases/order-lookup.output.ts",
+      "sha256": "9f1844aa062dcbd592b71fd03179417faad64add6039d0e13f6c872c592843d1"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/application/use-cases/seed-demo-orders.use-case.ts",
+      "sha256": "ef30f8c3951861139253d4810d5f4dc12dbf78e19801a5ce2d3c54b177990115"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/domain/order/order-lookup-credentials.ts",
+      "sha256": "6cc9680ca2f24b446a37f50b63b84b2e275501d5a969038923de7e71edfc4912"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/domain/order/order-types.ts",
+      "sha256": "901af43622b19f7772c3a0be7d0ab3306839a657bb29881a1e3186fb4e7d9446"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/domain/order/order.errors.ts",
+      "sha256": "5ab2aa978a3b76eb5a3c0acff8a8d16c3ad864a237ae043347c35f8fd34b7bfb"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/domain/order/order.repository.ts",
+      "sha256": "9678d0eda1458d994898f08fc866a1724738456a836f3d2b096533d81854e584"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/domain/order/order.ts",
+      "sha256": "13c8f93458a5cf0da539b1ceb3fa1c34e4fd7b41d03a205589af32d83a1a4551"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/infrastructure/persistence/order-item-attribute/order-item-attribute.orm-entity.ts",
+      "sha256": "0e18a6aba99f3727d0d2463fcfa04c0a8e31bff6bf886b93452b58b5a2123a7f"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/infrastructure/persistence/order-item/order-item.orm-entity.ts",
+      "sha256": "ec0595d0daa4c09acbcf0ad6c256e1a9165d2ab132c6b10cafbecb2a41f877dd"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/infrastructure/persistence/order-payment-transaction/order-payment-transaction.orm-entity.ts",
+      "sha256": "a404791633781772b43f902e2c3a2d853813d064dda1996a0f4996757dede841"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/infrastructure/persistence/order-photo/order-photo.orm-entity.ts",
+      "sha256": "7bc7f9f8fa180497ecd6c45a62f8a4efad5fac1bd1b9452250b7da227f507d61"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/infrastructure/persistence/order-shipment-event/order-shipment-event.orm-entity.ts",
+      "sha256": "5a809cb6b75748cfdcffce26ca05cf700db70ca0e5713cc2b83f7e17ea04c17c"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/infrastructure/persistence/order-step/order-step.orm-entity.ts",
+      "sha256": "e1e986c46321365d4e86482f63df89c61cef5ac86f0ebb394933ae969922004a"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/infrastructure/persistence/order-update/order-update.orm-entity.ts",
+      "sha256": "62d67f3e3eba5777ac5a2c23874222810be1f2b75b3325cfb2bcc13087caecda"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/infrastructure/persistence/order/order.mapper.ts",
+      "sha256": "7708174e5bc7bcd7550cffa37148ad448254cd84bd967ed74111c17e27a4483a"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/infrastructure/persistence/order/order.orm-entity.ts",
+      "sha256": "bc56f8d441b30d8ec9b565efd17fe51eaee27aa1e103d507587741a54e4565c7"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/infrastructure/persistence/order/typeorm-order.repository.ts",
+      "sha256": "96d45e7e5e5e9cc4beb078957bf60ba37c78d224ced525cae19b2ec89df75182"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/orders.module.ts",
+      "sha256": "2afe3fd4b84d71fe7833dc8a3fb3bfb52e67806c9645360473e0120edaea321e"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/presentation/http/lookup-order.dto.ts",
+      "sha256": "ae4d753b19fc56179e3ddf8a45be2251fde426ad4e62179e5dc55cf745433f4e"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/presentation/http/order-lookup-response.dto.ts",
+      "sha256": "8d6a1c9bbc843339b1f0f3f80f83eb49a605461c1a88cfee538bba736d08900d"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/presentation/http/order-lookup.controller.ts",
+      "sha256": "b11aa62d2212974e824dba669f2b3d9880b14020bfdfd488019bfdf99feb943c"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/src/public-api.ts",
+      "sha256": "eb47a585a8409dfbd5980724c1a3bdb1673dba7dc0b5cda9de7aa1c6609cb332"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/test/lookup-order.dto.spec.ts",
+      "sha256": "29fc3580efcfd2dfd28a35ed0fdc9eadbc38b8adc021aaa4b166845c46ec9cb5"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/test/lookup-order.use-case.spec.ts",
+      "sha256": "d0bb36fc757b016533cedea1b5bf879ea20f1838b04c1d85589046472e675ad7"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/test/order-fixture.ts",
+      "sha256": "7cd655a484a0a1fcceba7ae9f23d07d346f0e261c506606064bbf825ff67167d"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/test/order-lookup-credentials.spec.ts",
+      "sha256": "9babf7e93bfda44750581f3a94d8d9a14189e8d28b12928d04c48709737ca515"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/test/order-lookup.output.spec.ts",
+      "sha256": "2914fafa722fce044c2a2744f0112d95a7d0e07de7c2d3ff8a0e8963a9ba77f1"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/test/order.mapper.spec.ts",
+      "sha256": "c5f33fd9d4b5e45f5ffad3b75349632b2d3f6f0b11975b1fbe598377bb635fc9"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/test/order.spec.ts",
+      "sha256": "ba58e57db7ff0b3701ac95104617754f95026ffc66c6935523128e2fb67e0959"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/modules/orders/test/seed-demo-orders.use-case.spec.ts",
+      "sha256": "a34d562d0248b63d9a1c84f711f5aebd8c974819782a20f7893e1174e79c56bc"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/platform/configuration/src/config/security.config.ts",
+      "sha256": "3dfa7d6c94db3104943f2a1c2b5bdfbf89ff0f3962ba52ec2535f5c909aaaa33"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/platform/configuration/src/schemas/env.schema.ts",
+      "sha256": "f6cf5907a4bdbab2a4a92e0c9f2cae6f8cff890a561b680121b64cb276910af0"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/platform/context/test/runtime-context.service.spec.ts",
+      "sha256": "25392583394d4b46aad472118b5491590b8f96e6abb465129d94217976f0def0"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/platform/database/src/migrations/1796618131447-CreateOrdersSchema.ts",
+      "sha256": "00e1a11e04e72c38be24497c2fcf47738c0378c6d5f20db453deea072a2ca738"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/platform/security/src/public-api.ts",
+      "sha256": "a71e1a4fbd024e9faf75a107b897fe671a98dce13f495c44cddfe35f7475e20d"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/platform/security/src/security.module.ts",
+      "sha256": "b28a6851f29004df59260d281be3c7c993767bc66dc61c5fc36bcc88dc53384a"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/platform/security/src/strict-rate-limit.decorator.ts",
+      "sha256": "f6cf225d7d0019fd4341227943633e36718ec0d571b2d32f3eac0f29f5f60d16"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/platform/security/test/http-context-lifecycle.e2e-spec.ts",
+      "sha256": "32119f08000d71a7073eb83a77cafeacb0a29e276d07995aa0f050b02ec68745"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/libs/platform/security/test/strict-rate-limit.decorator.spec.ts",
+      "sha256": "0a9dcc0de32e239abe9700d276102cadfe7703532196ea35a02b7afb6d43f3b9"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/openapi-contracts.json",
+      "sha256": "25c89fbe511c3ba88bc8275c3a30638f118171209f3a24563b12b5a10629bd3b"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/app/(commerce)/orders/lookup/page.tsx",
+      "sha256": "6e39d915245f82d1c598a3c05e0c4271ba12ce37c51ebcfa60ef5e1ccb72b177"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/app/(marketing)/tra-cuu-don-hang/page.tsx",
+      "sha256": "b4cbf04473c44fcaef8ea742126f5769e550eaa216ebd914d6a63c0cbd658958"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/app/sitemap.ts",
+      "sha256": "4c518c7a947da0722ab5dcad4f1a20312c09cff804f12d6d36725241b271b467"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/icons.tsx",
+      "sha256": "2db6afe651bc1d5f177064b4a4091a5b4c0a16fd4ef05ecf88f598b7dda2b82c"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/demo-codes.ts",
+      "sha256": "8616023080f0f903c0d42402f498a4c2b2a216354c4f17a2848d7b677a972c04"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/forgot-code-dialog.tsx",
+      "sha256": "4ba0241a90d7d649c2b307ea1c46880ad083210dc8c4d821e2cb6dbb1e7eb881"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-dialog.tsx",
+      "sha256": "c540f38dfe2558b2b755d32260e816d8d7c09aa4c1099bc7562c41b2b48dec60"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-dialogs.tsx",
+      "sha256": "d260e45a87f8b794d67b73547e3fa10b0c6c89e921929d7bb21cf960e5c667bd"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-journey.tsx",
+      "sha256": "2d8f9a58c6a4b93fc32959c33ac90758390ecb847d06b6ce09f54fb01e69f3f8"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-lookup-faq.tsx",
+      "sha256": "aeab52e63d30bad81fd888bf92c4bb7ee191fcfec7ea742fee54fab359e12e62"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-lookup-form.tsx",
+      "sha256": "d4ee643dce9e770874eeb304ad69a74bccccd5dd34149b193efc47916dc80ad3"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-lookup-guide.tsx",
+      "sha256": "b6d6469a0fa766eff832a60d947c93b723b8b90d217c6213bd2d9b28c0e9e2fc"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-lookup-hero.tsx",
+      "sha256": "db0b3e9dd0d331e415cc04b130dd0450e82f09913828d6425462434ac8b19650"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-lookup-section.tsx",
+      "sha256": "6ef28c6ee28a358f8b1ae82ee6a7a04e6ea25650481f7e970d64cf3d8198b83c"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-lookup-states.tsx",
+      "sha256": "ee57306bf89b73d0efeea1b5995ecc6376e5a9c9075817ae72066bdb396c288d"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-presentation.ts",
+      "sha256": "d930e00adcdeb4570197a69d083917949beb594f84c760a802beeafccfc623f0"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-result-blocks.tsx",
+      "sha256": "d07af7dcb06fd190b77f445b3fe991016e98699f5db2be4ec897c5685de2a736"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-result.tsx",
+      "sha256": "5c9a854d53a05628baed2517287c10290ed4c17c09cf10724c7aafa2e4bce003"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/components/order-lookup/order-sidebar.tsx",
+      "sha256": "01cb0387b87eb13ef3c10c62164fb7c2ad1c23aa20682c6909aef20082a89346"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/lib/api/map-order-lookup.ts",
+      "sha256": "5d98e7439f465dd78b1606824c74bd5be86176a65e1bb1d2cf3a500612843f1d"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/lib/nav.ts",
+      "sha256": "63e79465d1c2c80282a450d76f046f74e326831e1f5b6d9ef096145a5a88bb54"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/lib/queries/query-keys.ts",
+      "sha256": "58b8de32e3800702fd9fa573a471047034c86a086c41cccd60cf5b8179617731"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/lib/queries/use-order-lookup.ts",
+      "sha256": "5e752e29cea5c0333bdfc74e581611313d644dac40c27dd4a126dea5f82313a5"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/lib/routes.ts",
+      "sha256": "dd75d8fda08a795afdc046cca66f6ef27b68065d9b9eaff08553f7959e31f26d"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/lib/types/order-lookup.ts",
+      "sha256": "df3fb164bcbb1eb346c1046a431831062b0101a962a330e34ad8f9f16befbbf7"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/test/map-order-lookup.spec.ts",
+      "sha256": "140b3e285aa95b3d94e60a239be0da0ab71c1fe6d24f925ec2f8e1e38af61538"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/test/order-lookup-page.spec.tsx",
+      "sha256": "25dc1f764c01d38035633f4a4baebbe9d0e0e19f60911890daa0f14c12b90bfc"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/apps/public-web/test/order-lookup-result.spec.tsx",
+      "sha256": "1e4ce84b1a7cef72d2f4f527f6e2e29995586a95890f20fa25fb449160adaa2a"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/packages/api-client/src/generated/schema.d.ts",
+      "sha256": "d0f38ca70e042ed1ee1246d343ae823bf7bf223da40639c7a3fb5971bd26ea0d"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/packages/api-client/src/index.ts",
+      "sha256": "1a86fb05875a1322ab2be99e69f413af38704e374a83fd213ecc1d35b435f093"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/packages/api-client/src/order-client.ts",
+      "sha256": "4f2de66b221badefefe5a85e9524cf756b87f38638a871873ce95bc20e2563d1"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/packages/api-client/src/routes.ts",
+      "sha256": "9a08c7d778fdf1f3ca6ed7ff8e87b390717d6caea098b5b4fb471aa3c59fecae"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/packages/api-client/test/order-client.spec.ts",
+      "sha256": "779fc7cfe09c9a14b629597584392a0d47782a6b76180befe7f54fbd8ee8e8ed"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/packages/validation/src/index.ts",
+      "sha256": "50adb99ad51a580e4bd84bca6a00c7329b2fd1fb1e200f8061ef8f26cd49d736"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/packages/validation/src/order-lookup.ts",
+      "sha256": "d9bbaaefb0bf6da1fc11cb42adf8ad41503361f94af84e81047cde9fd753f1b0"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/frontend/packages/validation/test/order-lookup.spec.ts",
+      "sha256": "878c7baa281a7e465d992c0ef17afaac9d22b53b9a31bafded1699b7e931d17d"
+    },
+    {
+      "path": "frontend-lookup-result/capture.cjs",
+      "sha256": "35cd42499d1b6fd48207dfccdc23deaf2e82bd4e1ea565b47fbeb6cb1879d003"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/fidelity.mjs",
+      "sha256": "14362ed7b8f7e096910c5a3712576f3c22a941edff6e94cdf83c38cb6e2a9d0a"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/tool/image-diff.mjs",
+      "sha256": "5b1976ade0db6ac89df117ca78d67529701d2eba76491a3cae43cb10fbcc0341"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/tool/png.mjs",
+      "sha256": "2580c8e406060064e256b610c48e483b7b6fbb474201fc8f995668380cad30b9"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/docs/prototype/Tra-cuu-don.dc.html",
+      "sha256": "42425f2b86915ffb78f566cb96d3e2afde69a3e09dc22e4622721bf550c727ca"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/01-lint.log",
+      "sha256": "eadceadef528fb93873bed6ad9823db9bcf037907b6dd8ef548d7b5968122dfb"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/02-typecheck.log",
+      "sha256": "dd02a3bc3e876050ad3429c484fc8bc2493f215bd53ce943e1da011724f05dac"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/03-test.log",
+      "sha256": "7a5b37fbe7683905b05223e8e8559e95fc329eaddec76cbd9f97312ee0fa313c"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/04-build.log",
+      "sha256": "8b5b57354d234ae85f8fb5964623d4b99a56d69547f7a5ad6d0aaa24339f9995"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/05-test-architecture.log",
+      "sha256": "8c23849b9ecbc120d79b42d0b6a3977b0fad2a4044518e489eebf89e42897517"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/06-export-openapi.log",
+      "sha256": "825a9f50fc7501276770c720bab1690a5188c9a677b2bb88774ad6f113a91114"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/07-migration-run.log",
+      "sha256": "6a38eb6c246ea07c477c32bb20d2bfc96c57601323db2c985f61c1a3d2a662c7"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/08-migration-revert.log",
+      "sha256": "9ed815e55a6b7b6dc9de5bfe31414e9d4d773eabf7b53be4a4b02e9e4b97a82e"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/09-migration-run-2.log",
+      "sha256": "1800989886e190beacbb97da48ebc9a90652d9102aafd0f5194a83a928db3a34"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/10-seed-1.log",
+      "sha256": "50651cff2faf329b3c026d67dad0fa32641b4d24a5b752cacdaeb0da8c976eaa"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/11-test-e2e.log",
+      "sha256": "45947722e68b763370954ba23a3b05f9f07792f0f4468ab636f4fe8cb6ea0c47"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/12-seed-2.log",
+      "sha256": "50651cff2faf329b3c026d67dad0fa32641b4d24a5b752cacdaeb0da8c976eaa"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/13-migration-show.log",
+      "sha256": "b288ff77cb40934eb013be6317758131eb31d20c03f35ab358654ae467b54208"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/14-order-lookup-e2e-verbose.log",
+      "sha256": "a72e32aedf94a84dc8c5dbfa6ae647d4f66734119e0f188b874367713e1599b9"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/15-lookup-use-case-unit-verbose.log",
+      "sha256": "555b9047f59fa675ac1936b72ced90cab055e79274056950d859837c2622d41e"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/16-negative-control-old-findByCode-lookup.log",
+      "sha256": "18c07b264d2fecb5b96502e0dc79bcf9711e9b4249268aca0bf05fa372620157"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/checks/check_invariant_matrix.log",
+      "sha256": "8d6f96bc28b47b841f79d9641f029a4582e5f0544cf23a653e209ae858eb7b71"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/checks/check_module_wiring.log",
+      "sha256": "229ba9b07381342552a472c01d338755ff6dc60f4ce7b3a847c6d24ab2ecd56d"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/checks/check_openapi_contract.log",
+      "sha256": "06d02e682e6ba5df40da3580b64139988d9841c095d027a2592d8344dfe3648b"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/checks/check_port_bindings.log",
+      "sha256": "e5321b3bead8f369832aa2419545510396fea89df749db8ab5f5dc0b595cc1f8"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/checks/validate_execution_plan.log",
+      "sha256": "9ff551ad8894624f61bb14d1a5b174e8cea25998571ec394789ee9f09a06da2c"
+    },
+    {
+      "path": "backend-order-lookup-api/attempt-015-task-infra/results.txt",
+      "sha256": "48491d7594068eb14aa0e60cc2026a65ca6f2a268c129fe228bdc9cfc733b1ef"
+    },
+    {
+      "path": "logs/unit-test-run.log",
+      "sha256": "7a5b37fbe7683905b05223e8e8559e95fc329eaddec76cbd9f97312ee0fa313c"
+    },
+    {
+      "path": "cross-repo-verification/browser-preconditions.txt",
+      "sha256": "c163e80b76c03158a8a82232d61df50056349de8298094515c37746e5e3fd617"
+    },
+    {
+      "path": "cross-repo-verification/checks/check_frontend_security.log",
+      "sha256": "68634a252297122ccc38a2e5f1f451e29e0c94794d10484dfefa1f3ace661af7"
+    },
+    {
+      "path": "cross-repo-verification/checks/check_invariant_matrix.log",
+      "sha256": "8d6f96bc28b47b841f79d9641f029a4582e5f0544cf23a653e209ae858eb7b71"
+    },
+    {
+      "path": "cross-repo-verification/checks/check_module_wiring.log",
+      "sha256": "229ba9b07381342552a472c01d338755ff6dc60f4ce7b3a847c6d24ab2ecd56d"
+    },
+    {
+      "path": "cross-repo-verification/checks/check_openapi_contract.log",
+      "sha256": "06d02e682e6ba5df40da3580b64139988d9841c095d027a2592d8344dfe3648b"
+    },
+    {
+      "path": "cross-repo-verification/checks/check_port_bindings.log",
+      "sha256": "e5321b3bead8f369832aa2419545510396fea89df749db8ab5f5dc0b595cc1f8"
+    },
+    {
+      "path": "cross-repo-verification/checks/check_prototype_migration.log",
+      "sha256": "799d55c9ffb4f0c944876bb827befbc8fdfbf6aa29a2e981c184ecaf1df0d386"
+    },
+    {
+      "path": "cross-repo-verification/checks/results.txt",
+      "sha256": "bc0274a9e8939a4c9edd7e6ae5f99d2ad4e9c3c4773b687cafdfc3fd1327c948"
+    },
+    {
+      "path": "cross-repo-verification/checks/validate_execution_plan.log",
+      "sha256": "9ff551ad8894624f61bb14d1a5b174e8cea25998571ec394789ee9f09a06da2c"
+    },
+    {
+      "path": "cross-repo-verification/frontend/01-lint.log",
+      "sha256": "4872466c218f0df884fc6c05d1f53548409a0910ee5e01b07af27a465f47379b"
+    },
+    {
+      "path": "cross-repo-verification/frontend/02-typecheck.log",
+      "sha256": "179501064a24c22b3126369c4360c3b4765ec63ed3a80252d086ca55f940c6f1"
+    },
+    {
+      "path": "cross-repo-verification/frontend/03-test.log",
+      "sha256": "0ccd2b3d03b1ab3aaa1eecc63ca24f50f6bc27c8095c02fae16f0f82c6e31e49"
+    },
+    {
+      "path": "cross-repo-verification/frontend/04-build.log",
+      "sha256": "1af83819be0b08b686da76f516c8439e5ff69ccded110378d9d3a0ca7c0a08f6"
+    },
+    {
+      "path": "cross-repo-verification/frontend/results.txt",
+      "sha256": "2851e69f7144bfbee145f7015f7f4dedf3fcc4ae9f39205b5047203b22210bfe"
+    },
+    {
+      "path": "frontend-lookup-result/browser/browser-results.json",
+      "sha256": "99d3501a12480fdf67fbc38f814d448857fdfa592ab007ccef32f4e2f4b5d6ee"
+    },
+    {
+      "path": "frontend-lookup-result/browser/desktop-1440-delivered.png",
+      "sha256": "2a8cf4bc78d7bfa5e4725381980eba010cb97a1ddfc32707160fcd8195b4fb3b"
+    },
+    {
+      "path": "frontend-lookup-result/browser/desktop-1440-design.png",
+      "sha256": "447f830c98e4989c91e6144455c9be20b16abdef4c5744e203e0c79525504ab5"
+    },
+    {
+      "path": "frontend-lookup-result/browser/desktop-1440-idle.png",
+      "sha256": "4bd66342f7cef5ba913037016dbe7913bf151a5404f7a8d7be3012e320ffb977"
+    },
+    {
+      "path": "frontend-lookup-result/browser/desktop-1440-not-found.png",
+      "sha256": "af7e95487b449cc526f474009e6bd2c288521a2050a5900f068c950580df81e3"
+    },
+    {
+      "path": "frontend-lookup-result/browser/desktop-1440-payment.png",
+      "sha256": "0e7de28bd89c1e7962d9bb0b63eac4e9272fd65604638c7a7dc932d79c261bdb"
+    },
+    {
+      "path": "frontend-lookup-result/browser/desktop-1440-shipping.png",
+      "sha256": "30bed8b605c7f9a05ee4e34263fdacef9f44dc8ef6131c8227b2c881416f0726"
+    },
+    {
+      "path": "frontend-lookup-result/browser/desktop-1440-support-dialog.png",
+      "sha256": "93bb14d20ad6b0e178316906e848ca8aa6bc4847200ec74928ce088ed2eff2cf"
+    },
+    {
+      "path": "frontend-lookup-result/browser/mobile-375-delivered.png",
+      "sha256": "8451e2c9fa75f8277b67c7b9d192a80b4ea18117bc51d74253f7957834ae18aa"
+    },
+    {
+      "path": "frontend-lookup-result/browser/mobile-375-design.png",
+      "sha256": "1027235913bce79ed5c47986c5dd021facea653630445ebd890efb9ff3fdc84e"
+    },
+    {
+      "path": "frontend-lookup-result/browser/mobile-375-faq.png",
+      "sha256": "74e859145f1ae93e0c79ede323324dc94addfa02bd8a010105ec688d6e9b64b7"
+    },
+    {
+      "path": "frontend-lookup-result/browser/mobile-375-idle.png",
+      "sha256": "f171a704a526f481cf984c035591966fdd6e91f3f89ccba84e79d7e0a4ef39eb"
+    },
+    {
+      "path": "frontend-lookup-result/browser/mobile-375-not-found.png",
+      "sha256": "a1cd5aec5f7f87007dd1ebd8196291b5ea9b483528d2ae60e12a36df734ef7f6"
+    },
+    {
+      "path": "frontend-lookup-result/browser/mobile-375-payment.png",
+      "sha256": "ec7f02bea50e204da813b0c5a1e406149f96cd9565ed54b982e72da29396fb2a"
+    },
+    {
+      "path": "frontend-lookup-result/browser/mobile-375-shipping.png",
+      "sha256": "66d76d271256e21c013ee8ff5e5de45c70d881edd3c988c6343b3eb24d8a0335"
+    },
+    {
+      "path": "frontend-lookup-result/browser/mobile-375-support-dialog.png",
+      "sha256": "9a38d9960a6bffeeacbba78826a51d3140bf002514f939aefcac72e467ad0692"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/actual/idle-1440x900.png",
+      "sha256": "1679d34b2dd73bdf2c458d9e0f94fb2b404fbb824fa215eeda7dcb5ed3acfcba"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/actual/idle-375x812.png",
+      "sha256": "9e94b1599c77ff218d96a78497942ad7c834b6308de69207b6f08bcf6adcd1c3"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/actual/result-delivered-1440x900.png",
+      "sha256": "95dff3d856ecad47227ec6ce71de5e5ed84457b680c734765bc35f9e68226d1e"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/actual/result-delivered-375x812.png",
+      "sha256": "46fcfda5b918ab9a7ba97b2f619c2af53062461297b2e37d93b4893e8bfcfea2"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/actual/result-design-1440x900.png",
+      "sha256": "ad9dd0e081668851fdff36b703c77c8485ed827bd6dc27f64f77e24d07bc7734"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/actual/result-design-375x812.png",
+      "sha256": "7411538d7c6babbd6006d43406ddc4981c2e12c8acd17d5b9f7c7bc3839e24d5"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/actual/result-payment-1440x900.png",
+      "sha256": "58f1532261671c4748f4e5f8abba4c7dad455ac2309fc26d67a7f4a6dd7559d2"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/actual/result-payment-375x812.png",
+      "sha256": "910d6da1a5bed368e2f3b2e38bca43c8ee1a2758b979ca721bdbd0a0a43ab3db"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/actual/result-shipping-1440x900.png",
+      "sha256": "db7f526575d7332bde03cc087ded1d74869c5e2b700fa6fc016a60b99b2e98f9"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/actual/result-shipping-375x812.png",
+      "sha256": "d0767a60144a9c9434d4462494bd1ea9513613beb3d3335d048b16c13e83f20e"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/reference/idle-1440x900.png",
+      "sha256": "d3cc23a33f8d8e3cdb5b29c384dc66a4d8be1418a1f1ea4205a0063ac158bb19"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/reference/idle-375x812.png",
+      "sha256": "070821ecf77442c6c3cbac6aa5804f0968bd146f295584703c68dca60416d585"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/reference/result-delivered-1440x900.png",
+      "sha256": "27b67ccc4714b571068b82d589805534c4cce722033700f605028d6cf580fbf0"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/reference/result-delivered-375x812.png",
+      "sha256": "95457d113bc671407637bce60638b567c1e46bf37b60fc8b433d47f23cf48ed0"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/reference/result-design-1440x900.png",
+      "sha256": "dc6cfbefb0a4b9bee21e0029229b86c0197b3a18f18e7fcb2e232880ba3a37ec"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/reference/result-design-375x812.png",
+      "sha256": "40a7856770ad7ce9c09adde7ec4fb1e29988ffe4f9d735385199fe38e948100a"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/reference/result-payment-1440x900.png",
+      "sha256": "b64a931b14b4112c8c7661f0db408b9e0e3cd5efa27f5047b221cd9197e02563"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/reference/result-payment-375x812.png",
+      "sha256": "5a8f22ba10de2d237761f839094086a834399c3c4317aaecc8ccc60144804346"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/reference/result-shipping-1440x900.png",
+      "sha256": "94ae80f1b1f0361c139a823f4ff809b3c60878b290ac7c23982e8426b0df2cb1"
+    },
+    {
+      "path": "frontend-lookup-result/fidelity/reference/result-shipping-375x812.png",
+      "sha256": "6a7d776add6157b1aae16260d1a08f83d6cb708cc4073bd340e85315a26a3ed4"
+    },
+    {
+      "path": "frontend-lookup-result/logs/browser-capture.log",
+      "sha256": "3654a0d5f3186e555852fe963546c38ef73665b8753da6ad1eabc30c98f7fb9d"
+    },
+    {
+      "path": "frontend-lookup-result/logs/fidelity.log",
+      "sha256": "b017536b567d737f8c71187d6cbca8dc9678139ecf0c6e866a988c6600c59167"
+    },
+    {
+      "path": "frontend-lookup-result/logs/check_fidelity_matrix.log",
+      "sha256": "29b0305d471d66188c79b68568a9a1620cdcd4289eb6358c5bafcfeaee408b5a"
+    },
+    {
+      "path": "fidelity-matrix.json",
+      "sha256": "cc8a0062ebbcf67e974cc84aace7fb70caeccbe56f2c0d8518f594a7788645a4"
+    },
+    {
+      "path": "orders-invariant-matrix.json",
+      "sha256": "8e0152d30fc1305adc1cc98ce46e8aca40ddbaaef56eedc4a940a46a9a768488"
+    },
+    {
+      "path": "logs/e2e-full-run.log",
+      "sha256": "45947722e68b763370954ba23a3b05f9f07792f0f4468ab636f4fe8cb6ea0c47"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/backend/openapi.json",
+      "sha256": "cf42c3a797769962175d3113c4346e284a2696e58f6826019e425d06bed0d63d"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/.ai/validation/backend.json",
+      "sha256": "e92cd7f0dd40efe93e77405cb0e06ba6d15ca65491cf3b6d5740cf68cfc3b8da"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/.ai/validation/frontend.json",
+      "sha256": "7b4c58fcfa1143c50323a841f4124a854acebb4aed9f17716460d8a54004ea11"
+    },
+    {
+      "path": "../../../../worktrees/MEMORIES-0012/.ai/validation/summary.json",
+      "sha256": "f5b56674efe1f5ce6b2f5b730319ca5634be93457d52e9186f698d055083942d"
+    }
+  ],
+  "validation_artifact_refresh": {
+    "command": "./ai/bin/ai task validate-code MEMORIES-0012 --tier full",
+    "generated_at": "2026-12-10T10:53:28+07:00",
+    "artifacts": [
+      "backend.json",
+      "frontend.json",
+      "summary.json"
+    ]
+  }
+}

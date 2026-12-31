@@ -19,6 +19,7 @@ from lib.ai_common import (
     write_json,
     write_yaml,
 )
+from lib.review_obligations import latest_ledger
 
 
 def impacted_slice_ids_for_file(file_path: str, slices: list[dict]) -> list[str]:
@@ -67,6 +68,7 @@ def build_correction_scope(
         "findings": [
             {
                 "id": index,
+                "finding_id": finding.get("finding_id"),
                 "title": finding.get("title"),
                 "severity": finding.get("severity"),
                 "repo": finding.get("repo"),
@@ -174,13 +176,11 @@ def main() -> None:
         write_yaml(td / "state.yaml", state)
         raise SystemExit(state["last_error"])
 
-    findings = [
-        item for item in review.get("findings", []) if item.get("severity") in fail_on
-    ]
+    findings = latest_ledger(td, state).get("findings", review.get("findings", []))
     lines = [
         f"# Fix request — {args.task_id} — review cycle {cycle}",
         "",
-        "Resolve the verified blocking items below while preserving all effective requirements and unrelated changes. Then update implementation.json.",
+        "Resolve EVERY finding below, including minor/note, while preserving all requirements and unrelated changes. Then update implementation.json. Do not silently defer or drop any finding.",
         "",
         f"Configured blocking severities: {', '.join(fail_on)}.",
         "",
@@ -197,6 +197,7 @@ def main() -> None:
                 f"## {index}. [{finding.get('severity')}] {finding.get('title')}",
                 "",
                 f"- Location: `{location}`",
+                f"- Finding ID: `{finding.get('finding_id')}`",
                 f"- Evidence: {evidence[:800]}",
                 f"- Expected fix: {expected_fix[:500]}",
                 f"- Suggested approach: {str(guidance.get('approach', ''))[:800]}",
@@ -270,13 +271,13 @@ def main() -> None:
             item.get("id"): item for item in progress.get("checklist", []) if item.get("id")
         }
         for index, finding in enumerate(findings, 1):
-            item_id = f"review:{cycle}:{index}"
+            item_id = "finding:" + finding["finding_id"] if finding.get("finding_id") else f"review:{cycle}:{index}"
             guidance = finding.get("implementation_guidance") or {}
             done_when = "; ".join(guidance.get("done_when", []))
             checklist[item_id] = {
                 "id": item_id,
                 "source": "review_finding",
-                "source_ref": f"review:{cycle}",
+                "source_ref": finding.get("finding_id") or f"review:{cycle}:{index}",
                 "description": f"{finding.get('title')}. Done when: {done_when}",
                 "status": "pending",
                 "evidence": "",

@@ -1,0 +1,215 @@
+$ npm run migration:run
+npm notice run @memories/backend@0.1.0 migration:run
+npm notice run typeorm-ts-node-commonjs migration:run -d libs/platform/database/src/data-source.ts
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = 'public' AND "table_name" = 'migrations'
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+7 migrations are already loaded in the database.
+8 migrations were found in the source code.
+CreateProductCatalogSchema1786791535419 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).
+1 migrations are new migrations must be executed.
+query: START TRANSACTION
+query: CREATE SCHEMA IF NOT EXISTS "orders"
+query: 
+      CREATE TABLE "orders"."orders" (
+        "id" uuid NOT NULL,
+        "code" character varying(32) NOT NULL,
+        "status" character varying NOT NULL,
+        "current_step_index" integer NOT NULL,
+        "pending_action" character varying,
+        "placed_at" timestamptz NOT NULL,
+        "last_updated_at" timestamptz NOT NULL,
+        "estimated_delivery_from" date,
+        "estimated_delivery_to" date,
+        "delivered_at" timestamptz,
+        "contact_phone" character varying(16),
+        "contact_email" character varying(254),
+        "payment_total" numeric(14,0) NOT NULL,
+        "payment_paid" numeric(14,0) NOT NULL,
+        "payment_status" character varying NOT NULL,
+        "payment_method" character varying NOT NULL,
+        "recipient_name" character varying NOT NULL,
+        "recipient_phone" character varying(16) NOT NULL,
+        "recipient_area" character varying NOT NULL,
+        "recipient_address_line" character varying,
+        "shipping_method" character varying NOT NULL,
+        "carrier_name" character varying,
+        "tracking_number" character varying,
+        "created_at" timestamptz NOT NULL,
+        "updated_at" timestamptz NOT NULL,
+        CONSTRAINT "PK_orders_orders_id" PRIMARY KEY ("id"),
+        CONSTRAINT "CK_orders_orders_code_format" CHECK ("code" ~ '^[A-Z0-9]{8,32}$'),
+        CONSTRAINT "CK_orders_orders_status" CHECK ("status" IN (
+          'RECEIVED', 'CONFIRMED', 'DESIGNING', 'AWAITING_DESIGN_APPROVAL',
+          'IN_PRODUCTION', 'PACKING', 'SHIPPING', 'DELIVERED'
+        )),
+        CONSTRAINT "CK_orders_orders_current_step_index" CHECK ("current_step_index" >= 0),
+        CONSTRAINT "CK_orders_orders_pending_action"
+          CHECK ("pending_action" IS NULL OR "pending_action" IN ('PAYMENT', 'DESIGN_APPROVAL')),
+        CONSTRAINT "CK_orders_orders_estimated_delivery_range" CHECK (
+          ("estimated_delivery_from" IS NULL AND "estimated_delivery_to" IS NULL)
+          OR ("estimated_delivery_from" IS NOT NULL AND "estimated_delivery_to" IS NOT NULL
+              AND "estimated_delivery_from" <= "estimated_delivery_to")
+        ),
+        CONSTRAINT "CK_orders_orders_delivered_at"
+          CHECK (("status" = 'DELIVERED') = ("delivered_at" IS NOT NULL)),
+        CONSTRAINT "CK_orders_orders_contact_required"
+          CHECK ("contact_phone" IS NOT NULL OR "contact_email" IS NOT NULL),
+        CONSTRAINT "CK_orders_orders_contact_phone_format"
+          CHECK ("contact_phone" IS NULL OR "contact_phone" ~ '^0[0-9]{9,10}$'),
+        CONSTRAINT "CK_orders_orders_contact_email_lowercase"
+          CHECK ("contact_email" IS NULL OR "contact_email" = lower("contact_email")),
+        CONSTRAINT "CK_orders_orders_payment_amounts"
+          CHECK ("payment_total" >= 0 AND "payment_paid" >= 0 AND "payment_paid" <= "payment_total"),
+        CONSTRAINT "CK_orders_orders_payment_status"
+          CHECK ("payment_status" IN ('UNPAID', 'DEPOSIT_PAID', 'PAID')),
+        CONSTRAINT "CK_orders_orders_payment_method"
+          CHECK ("payment_method" IN ('BANK_TRANSFER', 'E_WALLET', 'CARD', 'CASH_ON_DELIVERY')),
+        CONSTRAINT "CK_orders_orders_recipient_phone_format"
+          CHECK ("recipient_phone" ~ '^0[0-9]{9,10}$'),
+        CONSTRAINT "CK_orders_orders_shipping_method"
+          CHECK ("shipping_method" IN ('STANDARD', 'EXPRESS')),
+        CONSTRAINT "CK_orders_orders_tracking_requires_carrier"
+          CHECK ("tracking_number" IS NULL OR "carrier_name" IS NOT NULL)
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_orders_orders_code" ON "orders"."orders" ("code")
+    
+query: 
+      CREATE TABLE "orders"."order_items" (
+        "id" uuid NOT NULL,
+        "order_id" uuid NOT NULL,
+        "position" integer NOT NULL,
+        "name" character varying NOT NULL,
+        "item_type" character varying NOT NULL,
+        "quantity" integer NOT NULL,
+        "unit_price" numeric(14,0) NOT NULL,
+        "image_url" character varying,
+        CONSTRAINT "PK_orders_order_items_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_items_order_id"
+          FOREIGN KEY ("order_id") REFERENCES "orders"."orders" ("id") ON DELETE CASCADE,
+        CONSTRAINT "CK_orders_order_items_position" CHECK ("position" >= 0),
+        CONSTRAINT "CK_orders_order_items_item_type"
+          CHECK ("item_type" IN ('CUSTOM_MADE', 'READY_MADE', 'DIGITAL_CARD')),
+        CONSTRAINT "CK_orders_order_items_quantity" CHECK ("quantity" > 0),
+        CONSTRAINT "CK_orders_order_items_unit_price" CHECK ("unit_price" >= 0)
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_orders_order_items_order_position"
+      ON "orders"."order_items" ("order_id", "position")
+    
+query: 
+      CREATE TABLE "orders"."order_item_attributes" (
+        "id" uuid NOT NULL,
+        "order_item_id" uuid NOT NULL,
+        "position" integer NOT NULL,
+        "label" character varying NOT NULL,
+        "value" character varying NOT NULL,
+        CONSTRAINT "PK_orders_order_item_attributes_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_item_attributes_order_item_id"
+          FOREIGN KEY ("order_item_id") REFERENCES "orders"."order_items" ("id") ON DELETE CASCADE,
+        CONSTRAINT "CK_orders_order_item_attributes_position" CHECK ("position" >= 0)
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_orders_order_item_attributes_item_position"
+      ON "orders"."order_item_attributes" ("order_item_id", "position")
+    
+query: 
+      CREATE TABLE "orders"."order_steps" (
+        "id" uuid NOT NULL,
+        "order_id" uuid NOT NULL,
+        "position" integer NOT NULL,
+        "stage" character varying NOT NULL,
+        "completed_at" timestamptz,
+        "cta" character varying,
+        CONSTRAINT "PK_orders_order_steps_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_steps_order_id"
+          FOREIGN KEY ("order_id") REFERENCES "orders"."orders" ("id") ON DELETE CASCADE,
+        CONSTRAINT "CK_orders_order_steps_position" CHECK ("position" >= 0),
+        CONSTRAINT "CK_orders_order_steps_stage" CHECK ("stage" IN (
+          'RECEIVED', 'CONFIRMED', 'DESIGNING', 'AWAITING_DESIGN_APPROVAL',
+          'IN_PRODUCTION', 'PACKING', 'SHIPPING', 'DELIVERED'
+        )),
+        CONSTRAINT "CK_orders_order_steps_cta" CHECK (
+          "cta" IS NULL OR "cta" IN ('DESIGN_REVIEW', 'SHIPMENT_TRACKING', 'CONFIRM_RECEIPT')
+        )
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_orders_order_steps_order_position"
+      ON "orders"."order_steps" ("order_id", "position")
+    
+query: 
+      CREATE TABLE "orders"."order_photos" (
+        "id" uuid NOT NULL,
+        "order_id" uuid NOT NULL,
+        "position" integer NOT NULL,
+        "label" character varying NOT NULL,
+        "caption" character varying NOT NULL,
+        "image_url" character varying,
+        CONSTRAINT "PK_orders_order_photos_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_photos_order_id"
+          FOREIGN KEY ("order_id") REFERENCES "orders"."orders" ("id") ON DELETE CASCADE,
+        CONSTRAINT "CK_orders_order_photos_position" CHECK ("position" >= 0)
+      )
+    
+query: 
+      CREATE UNIQUE INDEX "UQ_orders_order_photos_order_position"
+      ON "orders"."order_photos" ("order_id", "position")
+    
+query: 
+      CREATE TABLE "orders"."order_updates" (
+        "id" uuid NOT NULL,
+        "order_id" uuid NOT NULL,
+        "occurred_at" timestamptz NOT NULL,
+        "message" character varying NOT NULL,
+        CONSTRAINT "PK_orders_order_updates_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_updates_order_id"
+          FOREIGN KEY ("order_id") REFERENCES "orders"."orders" ("id") ON DELETE CASCADE
+      )
+    
+query: 
+      CREATE INDEX "IDX_orders_order_updates_order_occurred_at"
+      ON "orders"."order_updates" ("order_id", "occurred_at")
+    
+query: 
+      CREATE TABLE "orders"."order_payment_transactions" (
+        "id" uuid NOT NULL,
+        "order_id" uuid NOT NULL,
+        "kind" character varying NOT NULL,
+        "amount" numeric(14,0) NOT NULL,
+        "occurred_at" timestamptz NOT NULL,
+        CONSTRAINT "PK_orders_order_payment_transactions_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_payment_transactions_order_id"
+          FOREIGN KEY ("order_id") REFERENCES "orders"."orders" ("id") ON DELETE CASCADE,
+        CONSTRAINT "CK_orders_order_payment_transactions_kind"
+          CHECK ("kind" IN ('DEPOSIT', 'FULL_PAYMENT', 'BALANCE')),
+        CONSTRAINT "CK_orders_order_payment_transactions_amount" CHECK ("amount" > 0)
+      )
+    
+query: 
+      CREATE INDEX "IDX_orders_order_payment_transactions_order_id"
+      ON "orders"."order_payment_transactions" ("order_id")
+    
+query: 
+      CREATE TABLE "orders"."order_shipment_events" (
+        "id" uuid NOT NULL,
+        "order_id" uuid NOT NULL,
+        "occurred_at" timestamptz NOT NULL,
+        "description" character varying NOT NULL,
+        CONSTRAINT "PK_orders_order_shipment_events_id" PRIMARY KEY ("id"),
+        CONSTRAINT "FK_orders_order_shipment_events_order_id"
+          FOREIGN KEY ("order_id") REFERENCES "orders"."orders" ("id") ON DELETE CASCADE
+      )
+    
+query: 
+      CREATE INDEX "IDX_orders_order_shipment_events_order_occurred_at"
+      ON "orders"."order_shipment_events" ("order_id", "occurred_at")
+    
+query: INSERT INTO "migrations"("timestamp", "name") VALUES ($1, $2) -- PARAMETERS: [1796618131447,"CreateOrdersSchema1796618131447"]
+Migration CreateOrdersSchema1796618131447 has been executed successfully.
+query: COMMIT

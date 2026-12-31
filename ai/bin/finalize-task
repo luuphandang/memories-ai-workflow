@@ -102,17 +102,14 @@ def main() -> None:
         and validation.get("implementation_cycle") == current_implementation_cycle
         and validation.get("change_cycle") == current_change_cycle
     )
-    blocking_findings = [
-        item
-        for item in review_data.get("findings", [])
-        if item.get("severity") in fail_on
-    ]
+    blocking_findings = review_data.get("findings", [])
+
     # The reviewer declared it reviewed a specific revision per repo (orchestrator-injected
     # in run-codex-review, not model-authored). If source moved since then, the verdict is
     # stale and must not authorize acceptance.
     reviewed_revisions = review_data.get("reviewed_revisions", {})
     # dirty_snapshot_sha256 (not head alone) is what actually changes mid-task: this workflow
-    # never commits until acceptance, so HEAD alone would not detect a worktree edited after
+    # uses local commits and uncommitted edits, so HEAD alone cannot detect all changes after
     # review (see ai_common.dirty_worktree_hash's docstring).
     actual_revisions = {
         item["repo"]: {

@@ -40,7 +40,7 @@
 
 - [ ] `implementation.json` khớp diff.
 - [ ] Finding có bằng chứng và mức severity đúng.
-- [ ] Mỗi finding chặn có phương án sửa, code locations, test cần làm và `done_when` cụ thể.
+- [ ] Mỗi finding (kể cả minor/note) có phương án sửa, code locations, test cần làm và `done_when` cụ thể.
 - [ ] Codex pass chỉ chuyển tới user acceptance, không tự completed.
 - [ ] Chỉ tổng hợp kết quả sau khi hoàn tất mọi pass; không phát hành finding theo từng đợt nhỏ.
 - [ ] `review_coverage` không còn `not_reviewed`/`not_verified` trước khi yêu cầu Claude sửa.

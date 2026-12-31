@@ -98,15 +98,14 @@ def main() -> None:
         and summary.get("change_cycle") == current_change_cycle
     )
     fail_on = configured_fail_severities(task)
-    blocking_findings = [
-        item for item in review.get("findings", []) if item.get("severity") in fail_on
-    ]
+    blocking_findings = review.get("findings", [])
+
     # The reviewer declared it reviewed a specific revision per repo (orchestrator-injected
     # in run-codex-review, not model-authored). Checked here too (not only in finalize-task)
     # so a direct manual `accept` call can't authorize acceptance for a stale review.
     reviewed_revisions = review.get("reviewed_revisions", {})
     # dirty_snapshot_sha256 (not head alone) is what actually changes mid-task: this workflow
-    # never commits until acceptance, so HEAD alone would not detect a worktree edited after
+    # uses local commits and uncommitted edits, so HEAD alone cannot detect all changes after
     # review (see ai_common.dirty_worktree_hash's docstring).
     actual_revisions = {
         item["repo"]: {

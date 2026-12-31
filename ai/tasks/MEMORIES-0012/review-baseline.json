@@ -1,0 +1,295 @@
+{
+  "task_id": "MEMORIES-0012",
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "created_at": "2026-12-10T10:27:21+07:00",
+  "acceptance_criteria": [
+    "AC1 — Schema & seed",
+    "AC2 — API tra cứu",
+    "AC3 — Bảo vệ dữ liệu",
+    "AC4 — Route & khung trang",
+    "AC5 — Form tra cứu",
+    "AC6 — Kết quả",
+    "AC7 — Dialog & thao tác",
+    "AC8 — Thẩm mỹ & responsive",
+    "AC9 — Kiểm chứng"
+  ],
+  "risk_areas": [
+    {
+      "area": "backend_architecture",
+      "status": "reviewed",
+      "evidence": "CodeGraph được dùng trước để truy vết OrdersModule → controller → LookupOrderUseCase → OrderRepository/TypeOrm adapter. Module sở hữu schema, dependency hướng vào port/domain, AppModule đăng ký qua module hiện hữu; live source xác nhận wiring."
+    },
+    {
+      "area": "backend_solid_dry",
+      "status": "reviewed",
+      "evidence": "Normalization/masking/invariants tập trung trong domain, mapping tách application/persistence, strict throttling là abstraction dùng chung và DI dùng Symbol token. Không thấy duplication cần service/interface mới; finding timing nằm ở lựa chọn tải aggregate của adapter."
+    },
+    {
+      "area": "frontend_component_reuse",
+      "status": "reviewed",
+      "evidence": "Đã tìm packages/ui, design-system và feature components. Implementation tái sử dụng Button/Input/Select/FormField/Dialog/toast, Breadcrumb, ErrorState conventions và icon helper. Không có stepper/timeline/order-result có sẵn phù hợp; component mới được giới hạn trong feature order-lookup."
+    },
+    {
+      "area": "frontend_component_api",
+      "status": "reviewed",
+      "evidence": "APIs mới dùng typed props theo nhu cầu: showDemoCodes mặc định false, form pending/onSubmit, OrderDialog open/onOpenChange/title/description/children, result nhận OrderLookupView và callback action. Defaults tương thích và component tests bao phủ hành vi chính."
+    },
+    {
+      "area": "security_privacy",
+      "status": "reviewed",
+      "evidence": "Masking, uniform 404 body, DTO whitelist, strict IP throttling và response không chứa contact/address/id đều được kiểm tra. Tuy nhiên, số query khác biệt giữa mã tồn tại và không tồn tại tạo timing oracle được ghi thành finding major."
+    },
+    {
+      "area": "database_migration_transaction",
+      "status": "reviewed",
+      "evidence": "Migration run/revert/run hiện tại pass; schema/constraint/down được đọc. UnitOfWork bao quanh seed/save và e2e chứng minh rollback khi child insert thất bại."
+    },
+    {
+      "area": "api_contract_compatibility",
+      "status": "reviewed",
+      "evidence": "OpenAPI backend, generated schema, order-client, mapper và UI được đối chiếu xuyên repo; nullable inline enums và statuses khớp. Unchanged ApiClient/GlobalExceptionFilter được đánh giá như direct dependencies."
+    },
+    {
+      "area": "frontend_accessibility_responsive_fidelity",
+      "status": "reviewed",
+      "evidence": "Live Playwright cùng tab xác nhận form focus, aria-live, progress, dialogs Escape/focus return, FAQ, desktop/mobile variants, 375px scrollWidth=375 và reduced-motion display:none/animation:none. Fidelity matrix cycle hiện tại có 10/10 entry pass."
+    },
+    {
+      "area": "regression_dependencies",
+      "status": "reviewed",
+      "evidence": "Đã đánh giá unchanged AppModule/business module registration, TypeOrmQueryRunnerContext/UnitOfWork, marketing layout/SiteHeader/ShopProvider, @memories/ui Dialog và ApiClient providers. Current suites pass; console 401 refresh là hành vi layout hiện hữu, còn 404 là lookup test chủ động."
+    }
+  ],
+  "test_contract": [
+    {
+      "sources": [
+        "requirement: AC1 migration run/revert",
+        "diff-impact: libs/platform/database/src/migrations/1796618131447-CreateOrdersSchema.ts"
+      ],
+      "target": "orders schema lifecycle",
+      "test_level": "integration",
+      "scenario": "Chạy migration up, down, up trên Postgres task và kiểm tra tám bảng/constraint/FK.",
+      "expected_result": "Schema tạo và gỡ sạch; numeric VND, FK cascade và tên constraint đúng quy ước."
+    },
+    {
+      "sources": [
+        "requirement: AC1 idempotent four-order seed",
+        "diff-impact: SeedDemoOrdersUseCase/demo-orders.seed-data.ts"
+      ],
+      "target": "CLI seed and demo aggregates",
+      "test_level": "e2e",
+      "scenario": "Chạy seed lặp lại và đối chiếu code, row counts, ids cùng bốn trạng thái prototype.",
+      "expected_result": "Không nhân bản dữ liệu; đủ payment, shipping, design và delivered scenarios."
+    },
+    {
+      "sources": [
+        "requirement: clean persistence and atomic updates",
+        "diff-impact: TypeOrmOrderRepository.save/loadAggregate"
+      ],
+      "target": "persistence invariants and transaction rollback",
+      "test_level": "integration",
+      "scenario": "Vi phạm DB constraints, xóa cascade, lỗi order write và lỗi child insert giữa transaction.",
+      "expected_result": "DB từ chối state sai; rollback giữ nguyên aggregate; không còn child mồ côi."
+    },
+    {
+      "sources": [
+        "requirement: AC2 normalization success",
+        "diff-impact: order-lookup-credentials.ts/LookupOrderUseCase"
+      ],
+      "target": "POST /api/v1/orders/lookup positive paths",
+      "test_level": "e2e",
+      "scenario": "Tra mã lowercase/có khoảng trắng với phone format/+84 và email khác hoa thường cho bốn seed orders.",
+      "expected_result": "200 với đúng DTO đã mask cho mỗi scenario."
+    },
+    {
+      "sources": [
+        "requirement: AC2 invalid input boundary",
+        "diff-impact: lookup-order.dto.ts/order-lookup-credentials.ts"
+      ],
+      "target": "request validation",
+      "test_level": "e2e",
+      "scenario": "Body thiếu field, code ngắn/ký hiệu, contact sai, non-string và unknown property.",
+      "expected_result": "400 với errorCode ổn định http_exception; use case không nhận malformed input."
+    },
+    {
+      "sources": [
+        "requirement: uniform 404 response",
+        "diff-impact: order.errors.ts/LookupOrderUseCase"
+      ],
+      "target": "lookup rejection response contract",
+      "test_level": "e2e",
+      "scenario": "Gửi wrong contact, contact của đơn khác, wrong code và unknown order.",
+      "expected_result": "Mọi trường hợp có cùng 404 order_not_found và message/shape."
+    },
+    {
+      "sources": [
+        "requirement: không khác biệt timing dễ khai thác",
+        "diff-impact: TypeOrmOrderRepository.findByCode/loadAggregate"
+      ],
+      "target": "rejected lookup workload",
+      "test_level": "static",
+      "scenario": "So sánh control flow cho unknown code với existing code + wrong contact.",
+      "expected_result": "Hai đường từ chối có query shape/workload tương đương; aggregate chỉ hydrate sau xác minh."
+    },
+    {
+      "sources": [
+        "requirement: timing regression must be verified",
+        "diff-impact: order-lookup.e2e-spec.ts/lookup-order.use-case.spec.ts"
+      ],
+      "target": "anti-enumeration timing/query regression test",
+      "test_level": "integration",
+      "scenario": "Đo hoặc instrument query workload lặp lại giữa wrong-existing-contact và unknown-code.",
+      "expected_result": "Có evidence ổn định cho workload tương đương và cùng response."
+    },
+    {
+      "sources": [
+        "requirement: AC2 strict rate limit",
+        "diff-impact: SecurityModule/StrictRateLimit/order-lookup-rate-limit.e2e-spec.ts"
+      ],
+      "target": "strict named throttler",
+      "test_level": "e2e",
+      "scenario": "Vượt strict max trên lookup rồi gọi route public khác.",
+      "expected_result": "Lookup trả 429 trong khi route không gắn decorator tiếp tục theo global limit."
+    },
+    {
+      "sources": [
+        "requirement: AC3 data protection",
+        "diff-impact: order-lookup.output.ts/response DTO"
+      ],
+      "target": "public response privacy",
+      "test_level": "e2e",
+      "scenario": "Serialize kết quả của bốn đơn và tìm verification contact, full phone, street address, internal id.",
+      "expected_result": "Không có dữ liệu cấm; phone có dạng 090 ••• •567 và chỉ còn area."
+    },
+    {
+      "sources": [
+        "requirement: AC3 OpenAPI",
+        "diff-impact: response DTO/openapi-contracts/generated schema"
+      ],
+      "target": "cross-repo API contract",
+      "test_level": "contract",
+      "scenario": "Export OpenAPI và sinh client types cho nullable CTA/action cùng response/errors.",
+      "expected_result": "Contract có 200/400/404/429, masked fields và nullable types chính xác."
+    },
+    {
+      "sources": [
+        "requirement: AC4 route/frame",
+        "diff-impact: route pages/nav/routes/sitemap"
+      ],
+      "target": "canonical and legacy routes",
+      "test_level": "manual",
+      "scenario": "Mở /tra-cuu-don-hang và /orders/lookup; kiểm tra marketing frame, canonical nav và redirect.",
+      "expected_result": "Route chính dùng site header/footer/mobile nav; route cũ redirect vĩnh viễn; nav đánh dấu current page."
+    },
+    {
+      "sources": [
+        "requirement: AC5 form behavior",
+        "diff-impact: order-lookup-form.tsx/use-order-lookup.ts"
+      ],
+      "target": "provider-backed lookup form",
+      "test_level": "integration",
+      "scenario": "Submit rỗng/sai, sửa field, submit hợp lệ, nhấn lặp/Enter khi pending và bấm demo.",
+      "expected_result": "Thông điệp prototype, aria-invalid/describedby, focus lỗi đầu, một POST typed, loading disabled và demo đúng môi trường."
+    },
+    {
+      "sources": [
+        "requirement: AC6 idle/error/result states",
+        "diff-impact: order-lookup-section.tsx/order-lookup-states.tsx"
+      ],
+      "target": "aria-live result state machine",
+      "test_level": "integration",
+      "scenario": "Idle, 404, network/5xx, 429, retry và tìm lại đơn khác.",
+      "expected_result": "Mỗi trạng thái có nội dung/action riêng; retry đúng request hoặc reset/focus form; result cũ không giữ dialog state."
+    },
+    {
+      "sources": [
+        "requirement: AC6 four result scenarios and edge cases",
+        "diff-impact: mapper/order-result/journey/result-blocks/sidebar"
+      ],
+      "target": "order result presentation",
+      "test_level": "integration",
+      "scenario": "Render payment 65%, shipping 80%, design 50%, delivered 100%, cùng no carrier/photos/action và ≤5 updates.",
+      "expected_result": "Đủ headline, progress, CTA, cards, masked shipping và ẩn block không áp dụng."
+    },
+    {
+      "sources": [
+        "requirement: AC7 six dialogs and honest actions",
+        "diff-impact: order-dialog.tsx/order-dialogs.tsx/order-result.tsx"
+      ],
+      "target": "dialogs and unsupported actions",
+      "test_level": "manual",
+      "scenario": "Mở/đóng forgot, payment, support, design, shipping, review; thực hiện action chưa có backend.",
+      "expected_result": "Focus trap/Escape/focus return hoạt động; không có thông báo thành công giả; hiển thị CONTACT thật."
+    },
+    {
+      "sources": [
+        "requirement: AC7 clipboard",
+        "diff-impact: OrderResult.copyOrderCode"
+      ],
+      "target": "copy order code feedback",
+      "test_level": "integration",
+      "scenario": "Clipboard thành công và bị browser từ chối.",
+      "expected_result": "Toast success chứa code hoặc toast lỗi trung thực chứa code để sao chép thủ công."
+    },
+    {
+      "sources": [
+        "requirement: AC8 responsive and reduced motion",
+        "diff-impact: order-journey.tsx/responsive layout classes"
+      ],
+      "target": "desktop/mobile UI",
+      "test_level": "manual",
+      "scenario": "Kiểm tra 1440px và 375px, desktop stepper/mobile timeline, overflow và prefers-reduced-motion.",
+      "expected_result": "Không tràn ngang; đúng journey variant; animation và smooth behavior bị vô hiệu khi reduce."
+    },
+    {
+      "sources": [
+        "requirement: AC8 prototype fidelity",
+        "diff-impact: all order-lookup presentation components"
+      ],
+      "target": "visual content fidelity",
+      "test_level": "manual",
+      "scenario": "So sánh idle và bốn result states ở 375x812 và 1440x900 với prototype content sections.",
+      "expected_result": "Bố cục, palette, typography và spacing bám prototype, chỉ có adaptations đã cho phép."
+    },
+    {
+      "sources": [
+        "requirement: typed API/no direct fetch",
+        "diff-impact: order-client.ts/use-order-lookup.ts/map-order-lookup.ts"
+      ],
+      "target": "frontend data layer",
+      "test_level": "unit",
+      "scenario": "POST typed body/signal, map dates/money/progress và propagate ApiClientError.",
+      "expected_result": "Endpoint/body đúng, contact không nằm trong query key, view model đúng vi-VN."
+    },
+    {
+      "sources": [
+        "requirement: transaction/concurrency safety",
+        "diff-impact: form pending guard and UnitOfWork save"
+      ],
+      "target": "duplicate submit and atomic persistence",
+      "test_level": "integration",
+      "scenario": "Click/Enter lặp trong request pending; gây lỗi giữa child replacement.",
+      "expected_result": "Chỉ một request frontend và aggregate backend rollback nguyên vẹn."
+    },
+    {
+      "sources": [
+        "requirement: AC9 current-cycle gates",
+        "diff-impact: complete 84-file inventory"
+      ],
+      "target": "repository quality gates",
+      "test_level": "static",
+      "scenario": "Lint, typecheck, unit, build, architecture, OpenAPI, migrations và e2e cho backend; lint/typecheck/test/build cho frontend.",
+      "expected_result": "Mọi configured command của cycle hiện tại pass."
+    }
+  ],
+  "initial_findings": [
+    {
+      "severity": "major",
+      "repo": "backend",
+      "file": "libs/modules/orders/src/infrastructure/persistence/order/typeorm-order.repository.ts",
+      "title": "Lookup vẫn làm lộ mã đơn tồn tại qua lượng truy vấn khác biệt",
+      "expected_fix": "Đường từ chối cho mã không tồn tại và mã tồn tại nhưng contact sai phải dùng cùng query shape/workload hợp lý và chỉ hydrate aggregate sau khi xác minh thành công."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+npm notice run @memories/backend@0.1.0 npx
+npm notice run 'typeorm-ts-node-commonjs' query SELECT (SELECT count(*)::int FROM orders.orders) AS orders, (SELECT count(*)::int FROM orders.order_items) AS items, (SELECT count(*)::int FROM orders.order_item_attributes) AS item_attributes, (SELECT count(*)::int FROM orders.order_steps) AS steps, (SELECT count(*)::int FROM orders.order_photos) AS photos, (SELECT count(*)::int FROM orders.order_updates) AS updates, (SELECT count(*)::int FROM orders.order_payment_transactions) AS payment_transactions, (SELECT count(*)::int FROM orders.order_shipment_events) AS shipment_events, (SELECT string_agg(code || ':' || id, ',' ORDER BY code) FROM orders.orders) AS ids -d libs/platform/database/src/data-source.ts
+[32mRunning query: [39m[94mSELECT[0m [37m([0m[94mSELECT[0m [95mcount[0m[37m([0m[37m*[0m[37m)[0m[37m:[0m[37m:[0m[37mint[0m [94mFROM[0m [37morders[0m[37m.[0m[37morders[0m[37m)[0m [94mAS[0m [37morders[0m[37m,[0m [37m([0m[94mSELECT[0m [95mcount[0m[37m([0m[37m*[0m[37m)[0m[37m:[0m[37m:[0m[37mint[0m [94mFROM[0m [37morders[0m[37m.[0m[37morder_items[0m[37m)[0m [94mAS[0m [37mitems[0m[37m,[0m [37m([0m[94mSELECT[0m [95mcount[0m[37m([0m[37m*[0m[37m)[0m[37m:[0m[37m:[0m[37mint[0m [94mFROM[0m [37morders[0m[37m.[0m[37morder_item_attributes[0m[37m)[0m [94mAS[0m [37mitem_attributes[0m[37m,[0m [37m([0m[94mSELECT[0m [95mcount[0m[37m([0m[37m*[0m[37m)[0m[37m:[0m[37m:[0m[37mint[0m [94mFROM[0m [37morders[0m[37m.[0m[37morder_steps[0m[37m)[0m [94mAS[0m [37msteps[0m[37m,[0m [37m([0m[94mSELECT[0m [95mcount[0m[37m([0m[37m*[0m[37m)[0m[37m:[0m[37m:[0m[37mint[0m [94mFROM[0m [37morders[0m[37m.[0m[37morder_photos[0m[37m)[0m [94mAS[0m [37mphotos[0m[37m,[0m [37m([0m[94mSELECT[0m [95mcount[0m[37m([0m[37m*[0m[37m)[0m[37m:[0m[37m:[0m[37mint[0m [94mFROM[0m [37morders[0m[37m.[0m[37morder_updates[0m[37m)[0m [94mAS[0m [37mupdates[0m[37m,[0m [37m([0m[94mSELECT[0m [95mcount[0m[37m([0m[37m*[0m[37m)[0m[37m:[0m[37m:[0m[37mint[0m [94mFROM[0m [37morders[0m[37m.[0m[37morder_payment_transactions[0m[37m)[0m [94mAS[0m [37mpayment_transactions[0m[37m,[0m [37m([0m[94mSELECT[0m [95mcount[0m[37m([0m[37m*[0m[37m)[0m[37m:[0m[37m:[0m[37mint[0m [94mFROM[0m [37morders[0m[37m.[0m[37morder_shipment_events[0m[37m)[0m [94mAS[0m [37mshipment_events[0m[37m,[0m [37m([0m[94mSELECT[0m [95mstring_agg[0m[37m([0m[37mcode[0m [37m|[0m[37m|[0m [37m':'[0m [37m|[0m[37m|[0m [37mid[0m[37m,[0m [37m','[0m [94mORDER BY[0m [37mcode[0m[37m)[0m [94mFROM[0m [37morders[0m[37m.[0m[37morders[0m[37m)[0m [94mAS[0m [37mids[0m
+[32mQuery has been executed. Result: [39m
+[
+  {
+    orders: 4,
+    items: 5,
+    item_attributes: 17,
+    steps: 26,
+    photos: 6,
+    updates: 20,
+    payment_transactions: 4,
+    shipment_events: 5,
+    ids: 'LM240815A7F2:01a24ede-c07d-74d8-ac38-4641013fe1e3,LM240820C3K1:01a24ede-c096-74fc-ba31-8ab05ca430ac,LM240902B1C8:01a24ede-c088-77d4-b14a-763de7c7f85e,LM240910D4E3:01a24ede-c090-7218-a258-f9af177852d5'
+  }
+]

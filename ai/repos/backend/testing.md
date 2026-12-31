@@ -11,3 +11,8 @@
 ## Bootstrap parity
 
 Nest application tạo bởi `Test.createTestingModule().createNestApplication()` không tự nhận global prefix, validation pipe hay exception filter từ `main.ts`. Test/e2e và script OpenAPI phải gọi cùng hàm bootstrap dùng chung (`configureApp()` hoặc tương đương) trước khi gửi request/tạo document. Mọi cron publisher phải có handler đăng ký và ít nhất một integration path thực sự invoke luồng publish.
+
+## Điều kiện tiên quyết của `npm run test:e2e`
+
+- Chạy theo đúng thứ tự CI (`.github/workflows/ci.yml`): `npm run migration:run` → `npm run db:seed` → `npm run test:e2e`. Một số suite có sẵn (`apps/api/test/catalog-seed-convergence.e2e-spec.ts`, `apps/cli/test/cli-runner.audit-persistence.e2e-spec.ts`) giả định dữ liệu seed đã tồn tại; trên database chưa seed, các suite `auth-flow`/`media-upload-flow` tạo role trước mà không có system actor nên `created_by` của role là `NULL` và các suite trên thất bại.
+- Khi tạo lại lifecycle migration trên database dùng chung của task, revert toàn bộ migration (về schema rỗng) rồi chạy lại theo thứ tự trên; `migration:revert` một lần chỉ revert migration mới nhất.

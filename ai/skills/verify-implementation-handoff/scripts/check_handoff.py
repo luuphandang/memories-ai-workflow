@@ -8,7 +8,7 @@ import sys
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "bin"))
-from lib.ai_common import git_worktree_paths as changed_files  # noqa: E402
+from lib.ai_common import git_worktree_paths as changed_files, task_repository_base  # noqa: E402
 
 
 def main() -> int:
@@ -23,7 +23,7 @@ def main() -> int:
     for worktree in task.get("worktrees", []):
         name = worktree["repo"]
         repo = (task_dir.parents[2] / worktree["path"]).resolve()
-        actual = changed_files(repo)
+        actual = changed_files(repo, task_repository_base(task_dir.name, name, task_dir))
         values = declared.get(name)
         if values is None:
             errors.append(f"{name}: repository is missing from implementation.json")

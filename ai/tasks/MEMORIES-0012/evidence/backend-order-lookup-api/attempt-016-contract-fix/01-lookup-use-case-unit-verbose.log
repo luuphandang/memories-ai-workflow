@@ -1,0 +1,19 @@
+npm notice run @memories/backend@0.1.0 npx
+npm notice run 'jest' libs/modules/orders/test/lookup-order.use-case.spec.ts --verbose
+PASS libs/modules/orders/test/lookup-order.use-case.spec.ts
+  LookupOrderUseCase
+    ✓ returns the masked order for code "LM240815A7F2" and contact "0901234567" (3 ms)
+    ✓ returns the masked order for code " lm24 0815 a7f2 " and contact "090 123 4567"
+    ✓ returns the masked order for code "lm240815a7f2" and contact "+84 901 234 567" (1 ms)
+    ✓ returns the masked order for code "LM240815A7F2" and contact "AN@Example.com"
+    ✓ rejects a known code with a wrong contact after one credential probe, without hydrating the aggregate
+    ✓ rejects an unknown code with the same order_not_found and the same repository calls (1 ms)
+    ✓ compares the contact even when the code is unknown, so both miss paths run the same check
+    ✓ returns order_not_found when the verified order disappears before it is loaded
+    ✓ never reaches the repository for malformed input that bypassed the DTO
+
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        2.12 s, estimated 3 s
+Ran all test suites matching /libs\/modules\/orders\/test\/lookup-order.use-case.spec.ts/i.

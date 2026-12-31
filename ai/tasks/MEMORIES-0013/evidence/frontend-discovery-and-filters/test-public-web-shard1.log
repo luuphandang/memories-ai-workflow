@@ -1,0 +1,49 @@
+$ npm run test --workspace=@memories/public-web -- --shard=1/2 --maxWorkers=3 --minWorkers=1
+npm notice run @memories/public-web@0.1.0 test
+npm notice run vitest run --shard=1/2 --maxWorkers=3 --minWorkers=1
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web
+
+ ✓ test/use-card-editor.spec.ts (33 tests) 176ms
+ ✓ test/editor-element.spec.tsx (21 tests) 648ms
+ ✓ test/draft-storage.spec.ts (18 tests) 283ms
+ ✓ test/gift-catalog.spec.tsx (25 tests) 3233ms
+   ✓ GiftCatalog filter/empty-state (backed by the real API contract) > shows an empty state with a working "clear filters" action when search matches nothing 1121ms
+   ✓ GiftCatalog filter/empty-state (backed by the real API contract) > restores filters from the URL and traverses filter changes with Back/Forward 307ms
+   ✓ GiftCatalog filter/empty-state (backed by the real API contract) > never lets a slow, now-stale request overwrite results from a newer filter selection 438ms
+ ✓ test/stories-page.spec.tsx (13 tests) 556ms
+   ✓ /chuyen-de-nho route shell > renders inside the site chrome with one header/footer, breadcrumb and branded copy 332ms
+ ✓ test/site-header.spec.tsx (13 tests) 1021ms
+ ✓ test/canvas-geometry.spec.ts (15 tests) 4ms
+ ✓ test/editor-preview-dialog.spec.tsx (5 tests) 816ms
+   ✓ EditorPreviewDialog > reflects text, image, shape, QR, background, rotation, opacity, hidden state and z-order 351ms
+ ✓ test/auth-provider.spec.tsx (5 tests) 130ms
+ ✓ test/home-page.spec.tsx (44 tests) 8199ms
+   ✓ Home page section completeness (task.md AC1/AC4/AC5) > renders 8 Occasions items, and 6 cards each for Templates and Gifts 692ms
+   ✓ Homepage teaser data source (MEMORIES-0011 AC1/AC2) > requests GET /card-templates and GET /products with sortBy=popular, page=1, pageSize=6 348ms
+   ✓ Homepage teaser query states (MEMORIES-0011 AC4) > keeps the last 'gifts' data visible with busy/updating feedback during a background refetch 444ms
+   ✓ Homepage teaser query states (MEMORIES-0011 AC4) > keeps template filters, preview and favorite usable after a failed background refetch 470ms
+   ✓ Gift teaser nullable and unavailable products (MEMORIES-0011 AC5) > renders missing image/rating/description/variant truthfully and blocks add-to-cart 376ms
+   ✓ Homepage composition regression (MEMORIES-0011 AC6) > keeps 11 ordered sections, teaser headings and catalog CTA routes in the 'success' state 321ms
+   ✓ Favorite / add-to-cart shared store (task.md AC7) > updates the header favorites badge when a Templates card is favorited 345ms
+   ✓ Footer newsletter validation (task.md AC8) > reports an invalid email and clears once a valid email is submitted 362ms
+ ✓ test/oauth-redirect-handler.spec.tsx (8 tests) 478ms
+ ✓ test/login-form.spec.tsx (5 tests) 858ms
+   ✓ LoginForm > shows a validation error instead of submitting when the phone is invalid 445ms
+ ✓ test/custom-order-form.spec.tsx (2 tests) 1039ms
+   ✓ CustomOrderForm validation > advances to step 2 once step 1 is filled in validly 874ms
+ ✓ test/cart-item-personalization.spec.tsx (3 tests) 1145ms
+   ✓ CartItemRow wrap/gift-card picker modals and personalization edit > opens the wrap picker modal and updates the selected wrap 353ms
+   ✓ CartItemRow wrap/gift-card picker modals and personalization edit > opens the gift-card picker modal and can remove the gift card 334ms
+   ✓ CartItemRow wrap/gift-card picker modals and personalization edit > edits the personalization message via the edit modal 458ms
+ ✓ test/use-tool-mode.spec.ts (4 tests) 114ms
+ ✓ test/mobile-bottom-nav.spec.tsx (3 tests) 230ms
+ ✓ test/traversal-guard.spec.ts (2 tests) 2ms
+
+ Test Files  17 passed (17)
+      Tests  219 passed (219)
+   Start at  15:09:50
+   Duration  16.09s (transform 1.92s, setup 1.38s, collect 7.03s, tests 18.93s, environment 9.53s, prepare 1.51s)
+
+exit_code=0

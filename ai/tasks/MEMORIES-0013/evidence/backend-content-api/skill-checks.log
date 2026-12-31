@@ -1,0 +1,4 @@
+Port binding check PASSED: 34 injected Symbol tokens
+Nest module wiring check PASSED: 43 use-case/controller classes
+OpenAPI contract check PASSED: 6 operations
+Database invariant matrix PASSED: 6 invariants

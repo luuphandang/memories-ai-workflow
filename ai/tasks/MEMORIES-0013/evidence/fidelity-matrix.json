@@ -1,0 +1,1126 @@
+{
+ "entries": [
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "hero",
+   "status": "passed",
+   "reference": "fidelity/reference/hero-375x812.png",
+   "reference_sha256": "dd2c6722f24bc26ce5d3732ceaa04ce7d5cedcb1427a1904669b175b0ffa26f7",
+   "actual": "fidelity/actual/hero-375x812.png",
+   "actual_sha256": "26fdfba200a52dd4433f16b89b59e7b170d62a1df86e0bacdff2bdfc3ea29aab",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.13
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "category-tabs",
+   "status": "passed",
+   "reference": "fidelity/reference/category-tabs-375x812.png",
+   "reference_sha256": "937ac7bf56f308caf9d3b2f3ddf1cfee66d35ca1ceccda0452d039fde14fec05",
+   "actual": "fidelity/actual/category-tabs-375x812.png",
+   "actual_sha256": "540c96b67ba7abf4aa2c6c43f419b05167d6f7cf01419f2a21a41d845f018487",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 6x4 (text profile), per-channel tolerance 8; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.083
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "featured",
+   "status": "passed",
+   "reference": "fidelity/reference/featured-375x812.png",
+   "reference_sha256": "f478721688541e2f59e4ba520eecff684afb555e332fdf463416d8971b5d44f6",
+   "actual": "fidelity/actual/featured-375x812.png",
+   "actual_sha256": "087e8539a14438b288b0b85021c5c199b3a52447a5b33d445974e7b4c28c8257",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.146
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "needs",
+   "status": "passed",
+   "reference": "fidelity/reference/needs-375x812.png",
+   "reference_sha256": "47168d05b6026b9ea6b156fd801221bac67f0a94fc2ea00247d4c26373c913a8",
+   "actual": "fidelity/actual/needs-375x812.png",
+   "actual_sha256": "78537b58df8fade5a9ceda2ec72bb79a29ee33103cacd7f1b965829b0d5a3b6d",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.083
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "list",
+   "status": "passed",
+   "reference": "fidelity/reference/list-375x812.png",
+   "reference_sha256": "3921776782d10e85392c440a8690cf0df6f5dd227cf2a0056ffb4c708d4e30a5",
+   "actual": "fidelity/actual/list-375x812.png",
+   "actual_sha256": "3464bfc8f5ded5497fb6b41788f0f33580864eff80bdae5f7ba9592310fa7107",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "wishes",
+   "status": "passed",
+   "reference": "fidelity/reference/wishes-375x812.png",
+   "reference_sha256": "87edae55d5cde20d8bd5f58a7b69dffee007486f72b3d3cca349938930b9e567",
+   "actual": "fidelity/actual/wishes-375x812.png",
+   "actual_sha256": "227441c2602ec5833358d69cdec2695e93b95651e074a3f324cb85ffea93f164",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.01
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "customer-stories",
+   "status": "passed",
+   "reference": "fidelity/reference/customer-stories-375x812.png",
+   "reference_sha256": "1b0e673d5f01957ee547b37b05958c9e5152f44771eba063322dc8d267516053",
+   "actual": "fidelity/actual/customer-stories-375x812.png",
+   "actual_sha256": "4e4258ee7b4953c2a1ee7ad08af844b62edc794f3a03c827e3e147892425a8a9",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.023
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "diy",
+   "status": "passed",
+   "reference": "fidelity/reference/diy-375x812.png",
+   "reference_sha256": "173ef51712f146a1d25a2585049f101438f720fb3506e30bcc9b89d78390b31b",
+   "actual": "fidelity/actual/diy-375x812.png",
+   "actual_sha256": "e578d43bbc1f4b245016d3a6569cc69fe03154abbafc8c6be0c87f60c90c1baf",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.159
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "guides",
+   "status": "passed",
+   "reference": "fidelity/reference/guides-375x812.png",
+   "reference_sha256": "6c3b7857f9323d82c1ec9b4c66540f53b0a1728ff3ae9152a76aa50c8e64c3fe",
+   "actual": "fidelity/actual/guides-375x812.png",
+   "actual_sha256": "a409045f9722d23e85e345a8a1e7cb9d89ed47ef7b07f2ba7da7b9de14ab11ed",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.018
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "newsletter",
+   "status": "passed",
+   "reference": "fidelity/reference/newsletter-375x812.png",
+   "reference_sha256": "6aacb887a062d450eafada63bd2bcae413a6fd889e4789c4ef3957b3db4b9121",
+   "actual": "fidelity/actual/newsletter-375x812.png",
+   "actual_sha256": "e0916b3d62c9478493237a5abffb168359680c47a87146a72a9708808ed0b1ae",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.104
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "cta",
+   "status": "passed",
+   "reference": "fidelity/reference/cta-375x812.png",
+   "reference_sha256": "5c0ea70030e56330a7b5b865896f7c167fd98275f1449f9e58a8d7e2fffeeb70",
+   "actual": "fidelity/actual/cta-375x812.png",
+   "actual_sha256": "1427d5177f4501c9bf690fd6446e06549ee70a17de3af1b8f726a67ca89a9f1a",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 6x4 (text profile), per-channel tolerance 8; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.125
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "quote",
+   "status": "passed",
+   "reference": "fidelity/reference/quote-375x812.png",
+   "reference_sha256": "f93952a149de5399c16be1e18d639455683ad3cfda6c3f2ef3adc650aad3a56b",
+   "actual": "fidelity/actual/quote-375x812.png",
+   "actual_sha256": "d533b38e7b2fe483a02565b42a37ddfc998a506753c9f021bbcc5d0ed69f39c1",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 6x4 (text profile), per-channel tolerance 8; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "need-filter",
+   "status": "passed",
+   "reference": "fidelity/reference/need-filter-375x812.png",
+   "reference_sha256": "f67efac4474222eb2bc499cd241364f27632794f9c77f5f525cc62cd29ea2ed7",
+   "actual": "fidelity/actual/need-filter-375x812.png",
+   "actual_sha256": "46683581948d7472623952cbbcc4d6c28ace712dfd16c9786b98d21dc3c4d04c",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "category-filter",
+   "status": "passed",
+   "reference": "fidelity/reference/category-filter-375x812.png",
+   "reference_sha256": "b5200f43dfa936e71877f2d0c46ca48afdd39473e63bd5c85a1c837b77727afe",
+   "actual": "fidelity/actual/category-filter-375x812.png",
+   "actual_sha256": "22d472d25e41dfe75b7f0e294beb4eb78da07ff3c81ba9ae49a00d3d5a3cb184",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.013
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "search-suggestions",
+   "status": "passed",
+   "reference": "fidelity/reference/search-suggestions-375x812.png",
+   "reference_sha256": "706dafb67478c7b04c6e2aece37325d5848fc763320b3f48e99413f19f949562",
+   "actual": "fidelity/actual/search-suggestions-375x812.png",
+   "actual_sha256": "5981cd4b8d560f228758b363f128ad23edbb5f21981ede08cf8609b7635e86a8",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.091
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "empty",
+   "status": "passed",
+   "reference": "fidelity/reference/empty-375x812.png",
+   "reference_sha256": "97296e8889fe4e2e9369cfd1c13eee56353366cec851cb119d7d1912a98f382b",
+   "actual": "fidelity/actual/empty-375x812.png",
+   "actual_sha256": "47e8d8884503718618a7237dcad363212658561992f7b9c36f3c61407ce51d67",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 6x4 (text profile), per-channel tolerance 8; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.25
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "loading-more",
+   "status": "passed",
+   "reference": "fidelity/reference/loading-more-375x812.png",
+   "reference_sha256": "9cef2adba28b0de479ada7f67b1ce70d2452ff49172cf1da82e3647f949bce8a",
+   "actual": "fidelity/actual/loading-more-375x812.png",
+   "actual_sha256": "ecf4a9c59a43623954315d50bdc700b9acc30e23a4d846b641563f7a1ff26671",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "all-loaded",
+   "status": "passed",
+   "reference": "fidelity/reference/all-loaded-375x812.png",
+   "reference_sha256": "60aa06b5106b07c92b54cd78e03e296f4991c5930061356e9428287fbdf81625",
+   "actual": "fidelity/actual/all-loaded-375x812.png",
+   "actual_sha256": "18d4d86524c96174dca55e2eaf2cdc6ccd893d1bc2a251e3d5017fb95af361bb",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.01
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "saved",
+   "status": "passed",
+   "reference": "fidelity/reference/saved-375x812.png",
+   "reference_sha256": "986a4155f705685589ab1139a8f48047d0084d2e4825cd645fd883c41d2a0dee",
+   "actual": "fidelity/actual/saved-375x812.png",
+   "actual_sha256": "85384a171b8a6330d9b79530d3e718e4c8f0c89a3d7809a82279a90c27a4504a",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.083
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "newsletter-invalid",
+   "status": "passed",
+   "reference": "fidelity/reference/newsletter-invalid-375x812.png",
+   "reference_sha256": "c4826d0d5c4dd0974e5b69cad866768d04dcab65264083e80a11e1508641dd5e",
+   "actual": "fidelity/actual/newsletter-invalid-375x812.png",
+   "actual_sha256": "c0ad0b443f2118f9e85ec7bf610334d2a72a039f07251b989b7b80fdc9e74ad2",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.193
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "newsletter-submitted",
+   "status": "passed",
+   "reference": "fidelity/reference/newsletter-submitted-375x812.png",
+   "reference_sha256": "5c76b4716fa2302209710993e1059a5e8a6838c6d32610ce2c7444bb085392fe",
+   "actual": "fidelity/actual/newsletter-submitted-375x812.png",
+   "actual_sha256": "c6e6406a4dfa21f6aaee9142a30b11dccaefffcff478131560776285c5e04e78",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.19
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "375x812",
+   "state": "error",
+   "status": "passed",
+   "reference": "fidelity/reference/error-375x812.png",
+   "reference_sha256": "3a14fa62f2b4dcbcb32bdabbeb8cc4ac008a4f9d1c2c572f733740b8b93f907b",
+   "actual": "fidelity/actual/error-375x812.png",
+   "actual_sha256": "643df0e9b4634021a8e8cba7a461f7b84bb6ad55aa53b1899cd2696651d1ec0e",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.034
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "hero",
+   "status": "passed",
+   "reference": "fidelity/reference/hero-768x1024.png",
+   "reference_sha256": "3acd404c61275d78c9f34ed9fd49c9752228ac3b3c529bea10e80baf83508181",
+   "actual": "fidelity/actual/hero-768x1024.png",
+   "actual_sha256": "809b4ab1c014afbe11d02393fb345f851ac00c13b9ecac6c492a21a3dddf6edc",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.115
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "category-tabs",
+   "status": "passed",
+   "reference": "fidelity/reference/category-tabs-768x1024.png",
+   "reference_sha256": "f0912c3ec239921985a1454d06a312b2348a8ed13396f2fb2b86bc1c47089edb",
+   "actual": "fidelity/actual/category-tabs-768x1024.png",
+   "actual_sha256": "8721394e561b64a3095afdd90698583a2a815cb9daabe8184d10a26937e705bc",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 6x4 (text profile), per-channel tolerance 8; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.083
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "featured",
+   "status": "passed",
+   "reference": "fidelity/reference/featured-768x1024.png",
+   "reference_sha256": "774e63005fc199aac212356e1e0cda15d94648b7b62da091a78cec41f4b28b01",
+   "actual": "fidelity/actual/featured-768x1024.png",
+   "actual_sha256": "01bd64caade32574e851b8eccfc213bdd7428dc658d0b2bcf211796273b540a2",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.214
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "needs",
+   "status": "passed",
+   "reference": "fidelity/reference/needs-768x1024.png",
+   "reference_sha256": "300f85a1661496a6fc647722ab129e8abb79bb73d1409d8ffca2f36737772db6",
+   "actual": "fidelity/actual/needs-768x1024.png",
+   "actual_sha256": "0ba021b37706af86d93a77941efc3e841371ffd88ed27ac5512f5f2581188684",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.042
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "list",
+   "status": "passed",
+   "reference": "fidelity/reference/list-768x1024.png",
+   "reference_sha256": "72f4e32c0fde5fa2e8a49dedfb3f28c5ccc5529751af825581a5f5f58ccc7a1b",
+   "actual": "fidelity/actual/list-768x1024.png",
+   "actual_sha256": "b2558ed5de89c37787fd5f5d87627dc67eeb3da952fa6d4b5aee4c24486d5493",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "wishes",
+   "status": "passed",
+   "reference": "fidelity/reference/wishes-768x1024.png",
+   "reference_sha256": "c7c53468ade32215318264a9215fc269d5f809a25bb4a28c195281480ee58bf5",
+   "actual": "fidelity/actual/wishes-768x1024.png",
+   "actual_sha256": "072a2ea3d6f885902d255346a106a4d0822bf8b8b0bf84008491e7de8f67db13",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.003
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "customer-stories",
+   "status": "passed",
+   "reference": "fidelity/reference/customer-stories-768x1024.png",
+   "reference_sha256": "0e204c5f9e52fc76fcd60bd93ea5012287f67362b2c95ba7062751673babfdce",
+   "actual": "fidelity/actual/customer-stories-768x1024.png",
+   "actual_sha256": "9d4eb8cde96a7f0c673de3ff483aa61521561e9f8e0c118b866c3a71338f6365",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.029
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "diy",
+   "status": "passed",
+   "reference": "fidelity/reference/diy-768x1024.png",
+   "reference_sha256": "c5fd82c4f2256338b3c62aa6e3a3e28d0e643f6f83b2faa7d14bfa7eccf43f17",
+   "actual": "fidelity/actual/diy-768x1024.png",
+   "actual_sha256": "7fed71abd2dbf4a88e71c25f0fc0aac457240165964cb05bc9efe05bfc0d296a",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.047
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "guides",
+   "status": "passed",
+   "reference": "fidelity/reference/guides-768x1024.png",
+   "reference_sha256": "fd54b2b4fc62d87f9936cae472beb1ce74bda6149234af8bdb040f0eb5c66af1",
+   "actual": "fidelity/actual/guides-768x1024.png",
+   "actual_sha256": "b3ed7a0a688ecfb9122c548e7cc67aea1f25e81b8359d522e47dd1a50d5c61d9",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.057
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "newsletter",
+   "status": "passed",
+   "reference": "fidelity/reference/newsletter-768x1024.png",
+   "reference_sha256": "102a5498b2bc75889826aa3cad85a84535ca2e94cdcee742d9ff229d2500c8d0",
+   "actual": "fidelity/actual/newsletter-768x1024.png",
+   "actual_sha256": "4747b0cce915fc111617d960d18daabd81d9ceccf1d7784ea76226d986898d55",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.109
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "cta",
+   "status": "passed",
+   "reference": "fidelity/reference/cta-768x1024.png",
+   "reference_sha256": "36e1f60761a4f92de71044b103dcd8c314a09d948333e017af0ba8d4df7ae12a",
+   "actual": "fidelity/actual/cta-768x1024.png",
+   "actual_sha256": "99a178735574f12fd0c21f8137b76d25db81e308c14f6b0881613d973ee9cea0",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 6x4 (text profile), per-channel tolerance 8; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.083
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "quote",
+   "status": "passed",
+   "reference": "fidelity/reference/quote-768x1024.png",
+   "reference_sha256": "605e0cd13050b2468150aef32cd0e2c1a214737f74297dc53208b5d29c3833d1",
+   "actual": "fidelity/actual/quote-768x1024.png",
+   "actual_sha256": "6fc980f300e998c27d9d245a5c5c91d8367fadb8a8710763303764c95f4046d0",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 6x4 (text profile), per-channel tolerance 8; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.083
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "need-filter",
+   "status": "passed",
+   "reference": "fidelity/reference/need-filter-768x1024.png",
+   "reference_sha256": "6ffc69b797feb1dad37bd56302d26ed1cbce573f77784baeb72f753ffb496ee2",
+   "actual": "fidelity/actual/need-filter-768x1024.png",
+   "actual_sha256": "354f409ef3c80c0f6771f617a17f049f04ab6e856fa33997e8bb0939f4c7ae92",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.055
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "category-filter",
+   "status": "passed",
+   "reference": "fidelity/reference/category-filter-768x1024.png",
+   "reference_sha256": "edc37087bd9a1bb4827bf90898e24f6bfa6091603a3f20edd131e9740a0eb396",
+   "actual": "fidelity/actual/category-filter-768x1024.png",
+   "actual_sha256": "839bebfcabbe8dbe8190f95d90bcf267746c6b8fa6019e068f138787e5c02a17",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.005
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "search-suggestions",
+   "status": "passed",
+   "reference": "fidelity/reference/search-suggestions-768x1024.png",
+   "reference_sha256": "34bab85cdf5171f2ddf3689a3f101a5339a40d912bb8b0df79984bde9305a72f",
+   "actual": "fidelity/actual/search-suggestions-768x1024.png",
+   "actual_sha256": "44944d89898ed097119dd658bd0c36bd22d39d6ee114127af5d2ad661ec39e1c",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.06
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "empty",
+   "status": "passed",
+   "reference": "fidelity/reference/empty-768x1024.png",
+   "reference_sha256": "31e1d96c4a5ab0d49766752eb35bebbba2a7fdc9b1d69017a64190607c9dc03b",
+   "actual": "fidelity/actual/empty-768x1024.png",
+   "actual_sha256": "1eab534995bcf2a27990f33874ba52b2fa35ed702e44f3b84e7e295b7aaebe73",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 6x4 (text profile), per-channel tolerance 8; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.25
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "loading-more",
+   "status": "passed",
+   "reference": "fidelity/reference/loading-more-768x1024.png",
+   "reference_sha256": "72de4c446c25f9735ec440c9704186ebb1bb3c3d395019c7aca16d934d33cd9c",
+   "actual": "fidelity/actual/loading-more-768x1024.png",
+   "actual_sha256": "073a90ea8566ad8b2989940a38bbfab40ddd5db1df8362d59ea0c5844274c85e",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "all-loaded",
+   "status": "passed",
+   "reference": "fidelity/reference/all-loaded-768x1024.png",
+   "reference_sha256": "eb6597a702de84e3be4bed11a207e495957670022c9657a5f7475d8f3881e503",
+   "actual": "fidelity/actual/all-loaded-768x1024.png",
+   "actual_sha256": "57a653f10906c8e8958d9833abd827ec2ee6f7adbd484bc54ff1b97695f60616",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "saved",
+   "status": "passed",
+   "reference": "fidelity/reference/saved-768x1024.png",
+   "reference_sha256": "6525108bb5f2c014a44cb89ef96917db5fa83b843ab3f2f55a14d1d427ba2b94",
+   "actual": "fidelity/actual/saved-768x1024.png",
+   "actual_sha256": "3a69a987a96ecb44e53044ff6d7004b0aca81a265ac42421c834075b27dc3aeb",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.063
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "newsletter-invalid",
+   "status": "passed",
+   "reference": "fidelity/reference/newsletter-invalid-768x1024.png",
+   "reference_sha256": "1dc8b8601a6dc2062412fcff1eb4b9595b9e630dfd7f07b0e7fe23925015c779",
+   "actual": "fidelity/actual/newsletter-invalid-768x1024.png",
+   "actual_sha256": "9582b02a1b78d4cd38ecd3cf52e5732f5d5b3e527e0d4a2f50a1e9bcd2ed28e4",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.164
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "newsletter-submitted",
+   "status": "passed",
+   "reference": "fidelity/reference/newsletter-submitted-768x1024.png",
+   "reference_sha256": "f874925336fd86491ccb898dae8cae6dddbd6cce5272c82d1954a76c956c2f27",
+   "actual": "fidelity/actual/newsletter-submitted-768x1024.png",
+   "actual_sha256": "538d8fe208252e36ad54e229f2a3261a7797298ade32c02759157d3befd805c4",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.122
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "768x1024",
+   "state": "error",
+   "status": "passed",
+   "reference": "fidelity/reference/error-768x1024.png",
+   "reference_sha256": "90bcd63e78660bf97e2940f5bdf9a73cb4909d3576e2318a5024b2f15f62af9f",
+   "actual": "fidelity/actual/error-768x1024.png",
+   "actual_sha256": "94cb86012aabee3796df8416fbcae52b613336ce6627e408712951b727e2864b",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.005
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "hero",
+   "status": "passed",
+   "reference": "fidelity/reference/hero-1440x900.png",
+   "reference_sha256": "f8ad5649aea430d7e918fd0206649e17867d0f74830e2f80738da0039df75943",
+   "actual": "fidelity/actual/hero-1440x900.png",
+   "actual_sha256": "8415b9385d72cb218baffce475470e5140dbd07fff0a2f5cdd8a858f67a11451",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.167
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "category-tabs",
+   "status": "passed",
+   "reference": "fidelity/reference/category-tabs-1440x900.png",
+   "reference_sha256": "7ec6022466ab6d86ee2f65b9f21aa983c382e6b53020d23e97a4f9ba5e2aafbb",
+   "actual": "fidelity/actual/category-tabs-1440x900.png",
+   "actual_sha256": "73bf3ff33e0c4aa8808736db6781af24ffac85c67c25559256601ffd05a686d1",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 6x4 (text profile), per-channel tolerance 8; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.167
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "featured",
+   "status": "passed",
+   "reference": "fidelity/reference/featured-1440x900.png",
+   "reference_sha256": "ab0980b05ea6d9fc3803bc0ef51b24b80b21ebc7b882e5b4a415304b0cb15f5e",
+   "actual": "fidelity/actual/featured-1440x900.png",
+   "actual_sha256": "ee9be7d01b781860e019d560cacb85814930a747f6b5eeafe4422f0563fbe0c0",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.07
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "needs",
+   "status": "passed",
+   "reference": "fidelity/reference/needs-1440x900.png",
+   "reference_sha256": "5fb2e6c61e9a06a91e4e3cf14ddbd02a38f6748f5a452008b1180299cd2d8d0a",
+   "actual": "fidelity/actual/needs-1440x900.png",
+   "actual_sha256": "ec1ae20c8f62d58a9f996e1ccbaa21a3cd98a7f8e73dbacb7ab9e71bebf7cf52",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.094
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "list",
+   "status": "passed",
+   "reference": "fidelity/reference/list-1440x900.png",
+   "reference_sha256": "3ac87288a75e844d0fdd77a4673d271ba0887808cad0f5f228261c2389302bbe",
+   "actual": "fidelity/actual/list-1440x900.png",
+   "actual_sha256": "003a07c5d7c24ee63dc5e1c4ca57962d4b8f22761fb7854ea19b9a263bc6fdac",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "wishes",
+   "status": "passed",
+   "reference": "fidelity/reference/wishes-1440x900.png",
+   "reference_sha256": "e1765c9e7fd2f43bd32cdbd2a7f9531b0161357ac4c8eb69aec1ca2dcdd301ab",
+   "actual": "fidelity/actual/wishes-1440x900.png",
+   "actual_sha256": "fc5725738c0fc10f96b994fdf6b3d053a3a2bd02ffda8a8ffa7573214093d5d1",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.005
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "customer-stories",
+   "status": "passed",
+   "reference": "fidelity/reference/customer-stories-1440x900.png",
+   "reference_sha256": "07c67492a91f1f2389ca044dee4c2f3271f31be7cab11a9076b915f72d72ee29",
+   "actual": "fidelity/actual/customer-stories-1440x900.png",
+   "actual_sha256": "91ba0571f46e147675c07069cbdc107876bbf166a3a5402d6f7b08caece70b3c",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.036
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "diy",
+   "status": "passed",
+   "reference": "fidelity/reference/diy-1440x900.png",
+   "reference_sha256": "110d00e1305cbe4b63a069ddfa744559b0cd9486d2fdd91708eab4dc39c4dd20",
+   "actual": "fidelity/actual/diy-1440x900.png",
+   "actual_sha256": "352c431b6d8b2f4cf48148110f892cf8e998f467bda0e9cac8c9e9fa13c97af7",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.029
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "guides",
+   "status": "passed",
+   "reference": "fidelity/reference/guides-1440x900.png",
+   "reference_sha256": "04d4858470414a6acaf117991768f1783117c1b73a7d844b5b38b428cd777a5e",
+   "actual": "fidelity/actual/guides-1440x900.png",
+   "actual_sha256": "bc7fff633a542d3592bcbf50c1d7eef85d6c7fe1a46aabcbc8a27a3f2c32090b",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.034
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "newsletter",
+   "status": "passed",
+   "reference": "fidelity/reference/newsletter-1440x900.png",
+   "reference_sha256": "e9f9d50f4b0b1889e145da803597f3beb923bd47036e50d8cdd818d67236aa29",
+   "actual": "fidelity/actual/newsletter-1440x900.png",
+   "actual_sha256": "12aabfdd13d0f3a1e36a43e3d4e2c8df2a7265d68c8fcd85bb5ab5c894364f1f",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.047
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "cta",
+   "status": "passed",
+   "reference": "fidelity/reference/cta-1440x900.png",
+   "reference_sha256": "e8b75a736943afb5aa18e9bac2c29d4c6314d541326dcc86e8f14aae42990e47",
+   "actual": "fidelity/actual/cta-1440x900.png",
+   "actual_sha256": "fe99d3bee9266f4e97b65b90158ebe077027f09a4ca74624070f6a34af5eb1c1",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 6x4 (text profile), per-channel tolerance 8; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.208
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "quote",
+   "status": "passed",
+   "reference": "fidelity/reference/quote-1440x900.png",
+   "reference_sha256": "734611c12807441de0a1edbf96e7e2ebb9c42541bb85030cb6f906a4a3fe4f46",
+   "actual": "fidelity/actual/quote-1440x900.png",
+   "actual_sha256": "deeaef43de058804bafd547a1b8384a01f0f97feb8aee8e422db7ba631f42bc1",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 6x4 (text profile), per-channel tolerance 8; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.083
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "need-filter",
+   "status": "passed",
+   "reference": "fidelity/reference/need-filter-1440x900.png",
+   "reference_sha256": "1e6a250acc66eaf47268569a16948d33b761bfde86668889c459e7594b5a1245",
+   "actual": "fidelity/actual/need-filter-1440x900.png",
+   "actual_sha256": "fd685838c7cdd908281a590a13ad3bfc7d43c569f8162675518df967b91cf748",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.07
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "category-filter",
+   "status": "passed",
+   "reference": "fidelity/reference/category-filter-1440x900.png",
+   "reference_sha256": "278818e518ef35169e5d2dd7867efea3a0f59c9844a493ea005b0d95e97b2149",
+   "actual": "fidelity/actual/category-filter-1440x900.png",
+   "actual_sha256": "73b913b518a4b8a0da97ffc3a51275c11f1c03a5b3afbac032611824600b57cf",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "search-suggestions",
+   "status": "passed",
+   "reference": "fidelity/reference/search-suggestions-1440x900.png",
+   "reference_sha256": "52f71bb2f488afd65a45cd6377c8bf4f367461697ff1d0b7286bea76a5a3ddee",
+   "actual": "fidelity/actual/search-suggestions-1440x900.png",
+   "actual_sha256": "5fc0ce09b9b3e13984ca9bb7c7f8f6c650c19b5f32b8e9276e6e6554af6e1c73",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.099
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "empty",
+   "status": "passed",
+   "reference": "fidelity/reference/empty-1440x900.png",
+   "reference_sha256": "168b1dc3a2e3e454968c3fa5a2f5c5afff552a853de9bbac2042a00872cbab2c",
+   "actual": "fidelity/actual/empty-1440x900.png",
+   "actual_sha256": "f567b3db97a2f9fc17ada22ed8b48eaf696acf7aac7a766741b0570ef9f4b829",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 6x4 (text profile), per-channel tolerance 8; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.083
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "loading-more",
+   "status": "passed",
+   "reference": "fidelity/reference/loading-more-1440x900.png",
+   "reference_sha256": "e20d2a655c5566e80587006fb5522ba40f6f297ed4b21576be12bed2deac6b53",
+   "actual": "fidelity/actual/loading-more-1440x900.png",
+   "actual_sha256": "186b01b4cedfe2bc4ae829aacf8931fe436852c55675e0202e2a3c59a73849e6",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "all-loaded",
+   "status": "passed",
+   "reference": "fidelity/reference/all-loaded-1440x900.png",
+   "reference_sha256": "30c87757060821ad2113c5e5c740e32ce5a620e78a854864c1856f89726b11b2",
+   "actual": "fidelity/actual/all-loaded-1440x900.png",
+   "actual_sha256": "8663e9aecf257fbd54818673e61e330bb6637bc49ca6f65e1e4bf3321476befb",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "saved",
+   "status": "passed",
+   "reference": "fidelity/reference/saved-1440x900.png",
+   "reference_sha256": "1605ccffca43d86ea0ea07a778ec19f862651e53f77b150058860fa680ef30cc",
+   "actual": "fidelity/actual/saved-1440x900.png",
+   "actual_sha256": "b94b6c6d53ce74ec90a123a37556fbe2fb6b671e8fcc16a6191044ea986843e0",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.133
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "newsletter-invalid",
+   "status": "passed",
+   "reference": "fidelity/reference/newsletter-invalid-1440x900.png",
+   "reference_sha256": "8f0889e856beca2a078eea73753e9210597836d89b767f82dc20e7215d9be1a8",
+   "actual": "fidelity/actual/newsletter-invalid-1440x900.png",
+   "actual_sha256": "fdcce824800da42d964670496c7eac0b6f936eaf1f1cd5c8ff53bfee2cf85c5a",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.013
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "newsletter-submitted",
+   "status": "passed",
+   "reference": "fidelity/reference/newsletter-submitted-1440x900.png",
+   "reference_sha256": "7a2eff59e1d7c8539cf3c28e900ce17b64ece00971dc7634acec2f0734e8e65c",
+   "actual": "fidelity/actual/newsletter-submitted-1440x900.png",
+   "actual_sha256": "a7d0f792356c1f3b41cab39a9d3a957db2280458ec8333bde8c1c50c503042a6",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.055
+   }
+  },
+  {
+   "route": "/chuyen-de-nho",
+   "viewport": "1440x900",
+   "state": "error",
+   "status": "passed",
+   "reference": "fidelity/reference/error-1440x900.png",
+   "reference_sha256": "bcad5ad728504f4b5697822a6347c75e0ff30b3d9b87ec8fbd5a556a120b2f36",
+   "actual": "fidelity/actual/error-1440x900.png",
+   "actual_sha256": "8c62170c18225a8b75b4acfc642ce1f3013b1235fb79980eb2fd0aca2ed10e65",
+   "comparison": {
+    "tool": "fidelity/capture.mjs + fidelity/tool/section-diff.mjs#score",
+    "tool_version": "1.1.0",
+    "algorithm": "averaged-colour grid 24x16 (surfaces profile), per-channel tolerance 12; score = mismatched cells / all cells (lower is better); area height may differ by at most 20% and a blank area must score above the threshold; area cropping per state: see fidelity/capture.mjs",
+    "threshold": 0.25,
+    "score": 0.021
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+$ npm run test --workspace=@memories/public-web -- --shard=1/2 --maxWorkers=3 --minWorkers=1
+npm notice run @memories/public-web@0.1.0 test
+npm notice run vitest run --shard=1/2 --maxWorkers=3 --minWorkers=1
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web
+
+ ✓ test/use-card-editor.spec.ts (33 tests) 259ms
+ ✓ test/editor-element.spec.tsx (21 tests) 308ms
+ ✓ test/gift-catalog.spec.tsx (25 tests) 2545ms
+   ✓ GiftCatalog filter/empty-state (backed by the real API contract) > shows an empty state with a working "clear filters" action when search matches nothing 861ms
+ ✓ test/draft-storage.spec.ts (18 tests) 178ms
+ ✓ test/stories-page.spec.tsx (13 tests) 812ms
+   ✓ /chuyen-de-nho route shell > renders inside the site chrome with one header/footer, breadcrumb and branded copy 382ms
+ ✓ test/stories-sections.spec.tsx (17 tests) 3465ms
+   ✓ saved articles > saves and unsaves with a toast, and restores the list on the next visit 615ms
+   ✓ saved articles > works for the visit and says so when storage is blocked 503ms
+   ✓ saved articles > works for the visit and says so when storage is full 367ms
+ ✓ test/editor-preview-dialog.spec.tsx (5 tests) 655ms
+ ✓ test/site-header.spec.tsx (13 tests) 965ms
+ ✓ test/canvas-geometry.spec.ts (15 tests) 3ms
+ ✓ test/home-page.spec.tsx (44 tests) 8136ms
+   ✓ Home page section completeness (task.md AC1/AC4/AC5) > renders exactly the 11 prototype sections as landmarks, in prototype order 317ms
+   ✓ Homepage teaser query states (MEMORIES-0011 AC4) > keeps template filters, preview and favorite usable after a failed background refetch 315ms
+   ✓ Templates filter and price contract (review fix review:3:1) > renders "Tất cả" plus the distinct styles of the loaded API items, in API order 368ms
+   ✓ Templates API-backed filter and shared-store interactions (MEMORIES-0011 AC3) > derives style tabs only from styles present in the rendered (capped) API items 422ms
+   ✓ Templates API-backed filter and shared-store interactions (MEMORIES-0011 AC3) > resets a selected style that a refetch removed instead of leaving a stale empty grid 384ms
+   ✓ Templates API-backed filter and shared-store interactions (MEMORIES-0011 AC3) > stores favorite and cart entries in ShopProvider under the canonical API ids 481ms
+   ✓ Testimonials slider (task.md AC8) > navigates slides via the next button and the dots, updating aria-current 325ms
+ ✓ test/auth-provider.spec.tsx (5 tests) 216ms
+ ✓ test/oauth-redirect-handler.spec.tsx (8 tests) 432ms
+ ✓ test/login-form.spec.tsx (5 tests) 778ms
+   ✓ LoginForm > shows a validation error instead of submitting when the phone is invalid 327ms
+ ✓ test/cart-item-personalization.spec.tsx (3 tests) 673ms
+   ✓ CartItemRow wrap/gift-card picker modals and personalization edit > opens the wrap picker modal and updates the selected wrap 344ms
+ ✓ test/use-tool-mode.spec.ts (4 tests) 15ms
+ ✓ test/custom-order-form.spec.tsx (2 tests) 482ms
+   ✓ CustomOrderForm validation > advances to step 2 once step 1 is filled in validly 390ms
+ ✓ test/mobile-bottom-nav.spec.tsx (3 tests) 107ms
+ ✓ test/traversal-guard.spec.ts (2 tests) 2ms
+
+ Test Files  18 passed (18)
+      Tests  236 passed (236)
+   Start at  16:36:37
+   Duration  14.19s (transform 1.74s, setup 1.12s, collect 5.76s, tests 20.03s, environment 7.27s, prepare 1.02s)
+
+exit_code=0

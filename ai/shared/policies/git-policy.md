@@ -1,42 +1,23 @@
 # Git Policy
 
-Agent được phép đọc:
+## Quyền toàn hệ thống
 
-```bash
-git status --short
-git diff --stat
-git diff
-git log --oneline
-git branch --show-current
-git rev-parse HEAD
-```
+- AI/script được đọc Git, fetch/clone, tạo branch/worktree, commit, merge/rebase và cài dependency local phục vụ task.
+- Cấm push/force-push, tạo/xóa branch/tag trên remote, sửa cấu hình remote, URL rewrite hoặc dùng API/SSH/HTTP để thực hiện cùng tác dụng phụ.
+- Không tự accept task. Reviewer giữ read-only để review độc lập.
+- Không xóa/reset thay đổi không thuộc task. Nếu không chứng minh được dữ liệu an toàn, cần người phụ trách xác nhận thao tác phá hủy.
+- Branch/worktree đã đăng ký là identity của task: đổi identity phải đăng ký lại và tạo evidence mới.
 
-Agent không được phép:
+## Enforcement và giới hạn
 
-- `git commit`, `push`, `merge`, `rebase`, `cherry-pick`
-- `git checkout`, `switch`, `reset`, `clean`
-- tạo/xóa/prune worktree
-- sửa `.git/`
+`task_transactional` và subprocess helper đưa `ai/bin/guarded/git` lên PATH cho runner, agent, validation và dependency scripts. Guard cho phép Git local, chặn remote write/config và fail closed với command không nhận diện. Hook Claude kiểm tra thêm Git command trực tiếp, absolute executable và global options; không in command có thể chứa secret.
 
-## Bất biến toàn hệ thống
+Đây là defense-in-depth cho command được điều phối, không phải sandbox chống agent có toàn quyền host. Absolute Git chạy trong script, thay PATH/environment, sửa guard hoặc gọi dịch vụ qua công cụ khác có thể vượt lớp này. Muốn enforcement chống bypass phải dùng credential chỉ đọc và/hoặc transport broker bên ngoài quyền agent. Không tự thay credential hay cấu hình remote để cài lớp này.
 
-Quyền Git ghi không được cấu hình theo từng task. `task.yaml` mới không còn sinh các field `git.allow_*`. Nếu task cũ vẫn có block `git`, mọi giá trị phải là `false`; script sẽ dừng nếu phát hiện giá trị bật.
+Legacy `task.yaml.git.allow_*` cho local operation được chấp nhận; flag bật remote write hoặc flag lạ bị từ chối. Task không được override lệnh cấm remote.
 
-## Các lớp bảo vệ
+## Snapshot và tương thích
 
-1. Quy tắc trong `ai/agents/common.md` và policy này.
-2. `ai/config/claude/settings.json` allow/deny-list.
-3. Hook `ai/config/claude/hooks/block-destructive.sh`.
-4. Script kiểm tra worktree/branch đã đăng ký.
+Local commit phải làm stale validation/review. Fingerprint v2 gồm HEAD và dirty content; inventory task gồm diff từ immutable registration base cùng untracked files. Evidence cũ phải chạy lại validation/review; không tự sửa artifact lịch sử.
 
-Hook chỉ là defense-in-depth. Hook đã chặn command trực tiếp, executable có đường dẫn tuyệt đối và wrapper thông dụng, nhưng regex không thể phân tích an toàn mọi dạng shell indirection, biến, function hoặc binary tùy biến. Không xem hook là sandbox độc lập; deny-list và chế độ read-only của reviewer vẫn là lớp chính.
-
-Branch model, base branch và quy tắc commit thực tế: single long-lived branch `master` cho cả backend và frontend (không có `develop`/`release/*`); commit message theo Conventional Commits (`commitlint.config.js`, extend `@commitlint/config-conventional`, bắt buộc `scope-case` kebab-case), enforce qua Husky hook `commit-msg`; format/lint tự động trước commit qua `lint-staged` ở hook `pre-commit` (cả 2 repo đều có cấu hình này).
-Quy tắc branch của Jira item hiện tại: `[BỔ SUNG THEO TÍNH NĂNG]`.
-
-## Release workflow safety
-
-- Workspace này dùng long-lived branch `master`; workflow không được ngầm giả định `main`/`develop`.
-- Khi workflow checkout một branch rồi chuyển sang branch khác, dùng full history (`fetch-depth: 0`) và fetch ref đích tường minh trước khi checkout.
-- Sau khi push image/tag mutable, lấy digest từ output/metadata của chính build invocation, không đọc lại mutable tag. Dùng concurrency group theo shared resource; deploy và rollback tác động cùng production/manifest branch phải dùng cùng group.
-- Bước tạo tag hoặc ghi artifact durable phải idempotent: rerun chấp nhận kết quả đã tồn tại chỉ khi nó khớp chính xác commit/digest hiện tại.
+Nhánh dài hạn của dự án là `master`; commit theo Conventional Commits và hook hiện có. Child task dùng branch local của parent, không cần push parent. Không vô hiệu hóa hook để làm commit pass.

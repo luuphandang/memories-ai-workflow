@@ -1,0 +1,49 @@
+{
+  "task_id": "MEMORIES-0012",
+  "review_cycle": 5,
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "reviewed_revisions": {
+    "backend": {
+      "head": "4a9f897b9919103fd7f8d456da3e928e4f105b6e",
+      "dirty_snapshot_sha256": "69192ad31ebeb3a55e50f99dfa7ae36d0cacc18da05f95abce0286e0213c5a6b"
+    },
+    "frontend": {
+      "head": "ce2be2bbff2715317b64558be3ce4600453212ea",
+      "dirty_snapshot_sha256": "0f6a7f2c5c913b50b4309c2e14e0569bd2d35765e2548d8777701dc1fbf97949"
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "backend:libs/modules/orders/src/infrastructure/persistence/order/typeorm-order.repository.ts:major:lookup-timing-oracle",
+      "severity": "major",
+      "repo": "backend",
+      "file": "libs/modules/orders/src/infrastructure/persistence/order/typeorm-order.repository.ts",
+      "line": 55,
+      "title": "Lookup vẫn làm lộ mã đơn tồn tại qua lượng truy vấn khác biệt",
+      "evidence": "LookupOrderUseCase gọi findByCode trước khi so contact (lookup-order.use-case.ts:34–37). Với mã không tồn tại, findByCode chỉ chạy findOne rồi trả null. Với mã tồn tại nhưng contact sai, nhánh tại dòng 55 gọi loadAggregate, sau đó chạy tuần tự các query items, steps, photos, updates, payment transactions, shipment events và thường thêm item attributes tại dòng 94–122. Vì vậy hai phản hồi 404 có cùng body nhưng workload khác khoảng 7–8 query so với 1 query; constant-time string comparison và dummy contact không che được chênh lệch database này. E2E hiện tại chỉ so sánh shape/status của 404, không kiểm tra query work hoặc latency. Điều này vi phạm yêu cầu rõ ràng không tạo khác biệt thời gian dễ khai thác giữa sai mã và sai liên hệ, đồng thời cho phép dò mã đơn hợp lệ dù có strict rate limit.",
+      "expected_fix": "Đường từ chối cho mã không tồn tại và mã tồn tại nhưng contact sai phải dùng cùng query shape/workload hợp lý và chỉ hydrate aggregate sau khi xác minh thành công.",
+      "implementation_guidance": {
+        "approach": "Tách bước lấy credential xác minh khỏi bước hydrate aggregate. Thêm một read operation qua port/adapter chỉ lấy định danh nội bộ và contact cần so khớp bằng một query có shape cố định; dùng dummy contact khi không có row, chạy cùng phép so sánh, và chỉ gọi loader aggregate sau khi contact khớp. Nếu cần, dùng query/fallback cố định để hit và miss trả cùng cấu trúc thay vì thêm query giả rời rạc.",
+        "code_locations": [
+          "libs/modules/orders/src/domain/order/order.repository.ts",
+          "libs/modules/orders/src/application/use-cases/lookup-order.use-case.ts",
+          "libs/modules/orders/src/infrastructure/persistence/order/typeorm-order.repository.ts",
+          "apps/api/test/order-lookup.e2e-spec.ts",
+          "libs/modules/orders/test/lookup-order.use-case.spec.ts"
+        ],
+        "tests": [
+          "Thêm unit test chứng minh wrong-existing-contact và unknown-code đều chỉ gọi credential probe một lần và không gọi aggregate loader.",
+          "Thêm integration/e2e instrumentation trên Postgres chứng minh hai đường 404 có cùng số lượng/shape query ứng dụng, cùng status/errorCode/body.",
+          "Thêm regression check có nhiều lần chạy hoặc metric workload ổn định; không dựa vào một ngưỡng thời gian đơn lẻ dễ flaky."
+        ],
+        "done_when": [
+          "Mã không tồn tại và mã tồn tại với contact sai không còn đi qua số query khác nhau do hydrate child collections.",
+          "Cả hai trường hợp vẫn trả cùng 404 order_not_found và không trả dữ liệu nhạy cảm.",
+          "Lookup đúng credential vẫn trả đầy đủ aggregate công khai.",
+          "Test cycle mới chứng minh workload tương đương và toàn bộ unit/e2e/architecture/OpenAPI gates pass."
+        ]
+      }
+    }
+  ]
+}

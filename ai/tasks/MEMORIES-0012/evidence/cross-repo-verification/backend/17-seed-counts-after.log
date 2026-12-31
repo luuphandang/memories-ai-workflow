@@ -1,0 +1,3 @@
+$ psql: SELECT (SELECT count(*) FROM orders.orders),(SELECT count(*) FROM orders.order_items),(SELECT count(*) FROM orders.order_item_attributes),(SELECT count(*) FROM orders.order_steps),(SELECT count(*) FROM orders.order_photos),(SELECT count(*) FROM orders.order_updates),(SELECT count(*) FROM orders.order_payment_transactions),(SELECT count(*) FROM orders.order_shipment_events),(SELECT string_agg(id::text||':'||code, ',' ORDER BY code) FROM orders.orders)
+4|5|17|26|6|20|4|5|01a25a3b-cb8b-77fa-ae22-65d660beb638:LM240815A7F2,01a25a3b-cba3-701d-87c5-836fe753c15d:LM240820C3K1,01a25a3b-cb96-74c1-ae23-5178885bf8ef:LM240902B1C8,01a25a3b-cb9d-710e-aeac-179fd92b6f5b:LM240910D4E3
+IDENTICAL

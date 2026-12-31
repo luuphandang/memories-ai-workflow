@@ -32,8 +32,9 @@ The newest active unconsolidated addendum wins only for the conflicts it explici
 
 - Work only inside worktrees declared in `task.yaml`.
 - Reopened tasks must reuse the registered worktrees; do not create a new worktree.
-- Do not create/remove/switch worktrees or branches.
-- Do not commit, push, merge, rebase, reset or clean.
+- Local branches, worktrees, commits and dependency installation are allowed within task scope.
+- Do not push, mutate remote refs/configuration, or bypass this restriction via another tool.
+- Preserve unrelated changes; changing a registered task branch requires explicit re-registration.
 - Do not read `.env`, credentials, secrets or production data.
 - Do not modify shared knowledge directly.
 - Preserve unrelated user changes.

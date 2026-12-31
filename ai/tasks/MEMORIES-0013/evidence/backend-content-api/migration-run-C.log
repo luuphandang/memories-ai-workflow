@@ -1,0 +1,179 @@
+npm notice run @memories/backend@0.1.0 migration:run
+npm notice run typeorm-ts-node-commonjs migration:run -d libs/platform/database/src/data-source.ts
+[90m[4mquery:[24m[39m [94mSELECT[0m [95mversion[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [95mcurrent_schema[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"information_schema"[0m[37m.[0m[37m"tables"[0m [94mWHERE[0m [37m"table_schema"[0m [37m=[0m [37m'public'[0m [94mAND[0m [37m"table_name"[0m [37m=[0m [37m'migrations'[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"migrations"[0m [37m"migrations"[0m [94mORDER BY[0m [37m"id"[0m [94mDESC[0m
+[4m7 migrations are already loaded in the database.[24m
+[4m8 migrations were found in the source code.[24m
+[4mCreateProductCatalogSchema1786791535419 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).[24m
+[4m1 migrations are new migrations must be executed.[24m
+[90m[4mquery:[24m[39m [37mSTART[0m [37mTRANSACTION[0m
+[90m[4mquery:[24m[39m [94mCREATE[0m [37mSCHEMA[0m [94mIF[0m [94mNOT[0m [94mEXISTS[0m [37m"content"[0m
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"categories"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"slug"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"label"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_categories_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_categories_slug_format"[0m [94mCHECK[0m [37m([0m[37m"slug"[0m [37m~[0m [37m'^[a-z0-9]+(-[a-z0-9]+)*$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_categories_label_not_blank"[0m [94mCHECK[0m [37m([0m[95mbtrim[0m[37m([0m[37m"label"[0m[37m)[0m [37m<>[0m [37m''[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_categories_slug"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"categories"[0m [37m([0m[37m"slug"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"needs"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"slug"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"title"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"description"[0m [94mtext[0m [94mNOT NULL[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_needs_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_needs_slug_format"[0m [94mCHECK[0m [37m([0m[37m"slug"[0m [37m~[0m [37m'^[a-z0-9]+(-[a-z0-9]+)*$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_needs_title_not_blank"[0m [94mCHECK[0m [37m([0m[95mbtrim[0m[37m([0m[37m"title"[0m[37m)[0m [37m<>[0m [37m''[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_needs_slug"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"needs"[0m [37m([0m[37m"slug"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"articles"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"slug"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"topic_label"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"title"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m300[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"excerpt"[0m [94mtext[0m [94mNOT NULL[0m[37m,[0m
+        [37m"read_minutes"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"published_on"[0m [37mdate[0m [94mNOT NULL[0m[37m,[0m
+        [37m"image_url"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"image_alt"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m300[0m[37m)[0m[37m,[0m
+        [37m"is_featured"[0m [37mboolean[0m [94mNOT NULL[0m [94mDEFAULT[0m [94mfalse[0m[37m,[0m
+        [37m"status"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m16[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"search_text"[0m [94mtext[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_articles_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_articles_slug_format"[0m [94mCHECK[0m [37m([0m[37m"slug"[0m [37m~[0m [37m'^[a-z0-9]+(-[a-z0-9]+)*$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_articles_status"[0m [94mCHECK[0m [37m([0m[37m"status"[0m [94mIN[0m [37m([0m[37m'DRAFT'[0m[37m,[0m [37m'PUBLISHED'[0m[37m)[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_articles_read_minutes_positive"[0m [94mCHECK[0m [37m([0m[37m"read_minutes"[0m [37m>[0m [32m0[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_articles_title_not_blank"[0m [94mCHECK[0m [37m([0m[95mbtrim[0m[37m([0m[37m"title"[0m[37m)[0m [37m<>[0m [37m''[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_articles_image_alt_required"[0m
+          [94mCHECK[0m [37m([0m[37m"image_url"[0m [94mIS NULL[0m [94mOR[0m [37m([0m[37m"image_alt"[0m [94mIS NOT NULL[0m [94mAND[0m [95mbtrim[0m[37m([0m[37m"image_alt"[0m[37m)[0m [37m<>[0m [37m''[0m[37m)[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_articles_slug"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"articles"[0m [37m([0m[37m"slug"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_articles_single_published_featured"[0m
+      [94mON[0m [37m"content"[0m[37m.[0m[37m"articles"[0m [37m([0m[37m"is_featured"[0m[37m)[0m [94mWHERE[0m [37m"is_featured"[0m [94mAND[0m [37m"status"[0m [37m=[0m [37m'PUBLISHED'[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_content_articles_status_published_on"[0m
+      [94mON[0m [37m"content"[0m[37m.[0m[37m"articles"[0m [37m([0m[37m"status"[0m[37m,[0m [37m"published_on"[0m [94mDESC[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"article_categories"[0m [37m([0m
+        [37m"article_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"category_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"position"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_article_categories"[0m [94mPRIMARY KEY[0m [37m([0m[37m"article_id"[0m[37m,[0m [37m"category_id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"UQ_content_article_categories_article_position"[0m [94mUNIQUE[0m [37m([0m[37m"article_id"[0m[37m,[0m [37m"position"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_content_article_categories_article_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"article_id"[0m[37m)[0m [94mREFERENCES[0m [37m"content"[0m[37m.[0m[37m"articles"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_content_article_categories_category_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"category_id"[0m[37m)[0m [94mREFERENCES[0m [37m"content"[0m[37m.[0m[37m"categories"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [37mRESTRICT[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_content_article_categories_category_id"[0m
+      [94mON[0m [37m"content"[0m[37m.[0m[37m"article_categories"[0m [37m([0m[37m"category_id"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"article_needs"[0m [37m([0m
+        [37m"article_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"need_id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"position"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_article_needs"[0m [94mPRIMARY KEY[0m [37m([0m[37m"article_id"[0m[37m,[0m [37m"need_id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"UQ_content_article_needs_article_position"[0m [94mUNIQUE[0m [37m([0m[37m"article_id"[0m[37m,[0m [37m"position"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_content_article_needs_article_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"article_id"[0m[37m)[0m [94mREFERENCES[0m [37m"content"[0m[37m.[0m[37m"articles"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [94mCASCADE[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"FK_content_article_needs_need_id"[0m
+          [94mFOREIGN KEY[0m [37m([0m[37m"need_id"[0m[37m)[0m [94mREFERENCES[0m [37m"content"[0m[37m.[0m[37m"needs"[0m [37m([0m[37m"id"[0m[37m)[0m [94mON[0m [94mDELETE[0m [37mRESTRICT[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE INDEX[0m [37m"IDX_content_article_needs_need_id"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"article_needs"[0m [37m([0m[37m"need_id"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"wish_prompts"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"slug"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"occasion"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"opener"[0m [94mtext[0m [94mNOT NULL[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_wish_prompts_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_wish_prompts_slug_format"[0m [94mCHECK[0m [37m([0m[37m"slug"[0m [37m~[0m [37m'^[a-z0-9]+(-[a-z0-9]+)*$'[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_wish_prompts_slug"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"wish_prompts"[0m [37m([0m[37m"slug"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"customer_stories"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"slug"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"occasion"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"read_minutes"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"title"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m300[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"body"[0m [94mtext[0m [94mNOT NULL[0m[37m,[0m
+        [37m"image_url"[0m [37mcharacter[0m [37mvarying[0m[37m,[0m
+        [37m"image_alt"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m300[0m[37m)[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_customer_stories_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_customer_stories_slug_format"[0m [94mCHECK[0m [37m([0m[37m"slug"[0m [37m~[0m [37m'^[a-z0-9]+(-[a-z0-9]+)*$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_customer_stories_read_minutes_positive"[0m [94mCHECK[0m [37m([0m[37m"read_minutes"[0m [37m>[0m [32m0[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_customer_stories_image_alt_required"[0m
+          [94mCHECK[0m [37m([0m[37m"image_url"[0m [94mIS NULL[0m [94mOR[0m [37m([0m[37m"image_alt"[0m [94mIS NOT NULL[0m [94mAND[0m [95mbtrim[0m[37m([0m[37m"image_alt"[0m[37m)[0m [37m<>[0m [37m''[0m[37m)[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_customer_stories_slug"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"customer_stories"[0m [37m([0m[37m"slug"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"guides"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"slug"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"number"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [37m"title"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m300[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"excerpt"[0m [94mtext[0m [94mNOT NULL[0m[37m,[0m
+        [37m"read_minutes"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_guides_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_guides_slug_format"[0m [94mCHECK[0m [37m([0m[37m"slug"[0m [37m~[0m [37m'^[a-z0-9]+(-[a-z0-9]+)*$'[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_guides_number_positive"[0m [94mCHECK[0m [37m([0m[37m"number"[0m [37m>[0m [32m0[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_guides_read_minutes_positive"[0m [94mCHECK[0m [37m([0m[37m"read_minutes"[0m [37m>[0m [32m0[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_guides_slug"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"guides"[0m [37m([0m[37m"slug"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_guides_number"[0m [94mON[0m [37m"content"[0m[37m.[0m[37m"guides"[0m [37m([0m[37m"number"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE TABLE[0m [37m"content"[0m[37m.[0m[37m"search_suggestions"[0m [37m([0m
+        [37m"id"[0m [37muuid[0m [94mNOT NULL[0m[37m,[0m
+        [37m"label"[0m [37mcharacter[0m [95mvarying[0m[37m([0m[32m120[0m[37m)[0m [94mNOT NULL[0m[37m,[0m
+        [37m"sort_order"[0m [94minteger[0m [94mNOT NULL[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"PK_content_search_suggestions_id"[0m [94mPRIMARY KEY[0m [37m([0m[37m"id"[0m[37m)[0m[37m,[0m
+        [94mCONSTRAINT[0m [37m"CK_content_search_suggestions_label_not_blank"[0m [94mCHECK[0m [37m([0m[95mbtrim[0m[37m([0m[37m"label"[0m[37m)[0m [37m<>[0m [37m''[0m[37m)[0m
+      [37m)[0m
+    
+[90m[4mquery:[24m[39m 
+      [94mCREATE UNIQUE INDEX[0m [37m"UQ_content_search_suggestions_label"[0m
+      [94mON[0m [37m"content"[0m[37m.[0m[37m"search_suggestions"[0m [37m([0m[37m"label"[0m[37m)[0m
+    
+[90m[4mquery:[24m[39m [94mINSERT INTO[0m [37m"migrations"[0m[37m([0m[37m"timestamp"[0m[37m,[0m [37m"name"[0m[37m)[0m [94mVALUES[0m [37m([0m[37m$[0m[32m1[0m[37m,[0m [37m$[0m[32m2[0m[37m)[0m [90m-- PARAMETERS: [1798004757261,"CreateContentSchema1798004757261"][0m
+[4mMigration CreateContentSchema1798004757261 has been executed successfully.[24m
+[90m[4mquery:[24m[39m [94mCOMMIT[0m

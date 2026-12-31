@@ -1,0 +1,11 @@
+$ npm run migration:show
+npm notice run @memories/backend@0.1.0 migration:show
+npm notice run typeorm-ts-node-commonjs migration:show -d libs/platform/database/src/data-source.ts
+[X] 11 CreateMediaSchema1786791535413
+[X] 12 CreateBackgroundJobsSchema1786791535414
+[X] 13 CreateIdentityAccessSchema1786791535415
+[X] 14 CreateUserProfilesSchema1786791535416
+[X] 15 CreateCatalogSchema1786791535417
+[X] 16 CreateCardCatalogSchema1786791535418
+[X] 17 CreateProductCatalogSchema1786791535419
+[X] 19 CreateOrdersSchema1796618131447

@@ -95,6 +95,8 @@ def task_transactional(function):
         import sys
         task_id = sys.argv[1] if len(sys.argv) > 1 else ""
         validate_task_id(task_id)
+        from .git_policy import guarded_environment
+        os.environ.update(guarded_environment())
         if os.environ.get("AI_TASK_LOCK_OWNER") == task_id:
             return function(*args, **kwargs)
         from .coordination import CoordinationStore
@@ -237,29 +239,39 @@ def _git_status_records(repo: Path) -> list[tuple[str, str]]:
     return records
 
 
-def git_worktree_paths(repo: Path) -> set[str]:
-    """Every changed path in `repo`: tracked modifications plus untracked files, exactly as
-    `git status --porcelain=v1 -z --untracked-files=all` reports them (a rename keeps only
-    its destination path). Shared by check_handoff.py and dirty_worktree_hash() so both
-    compute over the identical path set instead of two independent implementations that
-    could silently drift apart.
+def git_worktree_paths(repo: Path, base_ref: str | None = None) -> set[str]:
+    """Current status paths, plus net task changes from an optional immutable base.
+
+    Local commits do not hide task changes. Renames use Git's destination path;
+    a delete/add pair without sufficient similarity remains two reviewable paths.
     """
-    return {path for _, path in _git_status_records(repo)}
+    paths = {path for _, path in _git_status_records(repo)}
+    if base_ref:
+        result = subprocess.run(["git", "diff", "--name-only", "-z", "-M", base_ref, "--"], cwd=repo, check=True, stdout=subprocess.PIPE)
+        paths.update(value.decode("utf-8", errors="surrogateescape") for value in result.stdout.split(b"\0") if value)
+    return paths
+
+
+def task_repository_base(task_id: str, repository: str, directory: Path | None = None) -> str:
+    """Immutable registration base, including legacy locks predating local commits."""
+    td = directory if directory is not None else ensure_task(task_id)
+    state = read_yaml(td / "state.yaml").get("repositories", {}).get(repository, {})
+    lock = read_json(td / "context.lock.json").get("repositories", {}).get(repository, {}) if (td / "context.lock.json").is_file() else {}
+    base = state.get("base_sha") or lock.get("base_sha") or lock.get("head_sha") or state.get("head_sha")
+    if base in (None, "", "missing", "unknown"):
+        raise SystemExit(f"Missing immutable base for {repository}; register/prepare context before reviewing")
+    return base
 
 
 def dirty_worktree_hash(repo: Path) -> str:
-    """SHA-256 fingerprint of everything currently dirty in `repo`: the tracked diff against
-    HEAD plus the content of every untracked file, sorted for a stable digest regardless of
-    git's listing order. This task workflow never commits mid-task
-    (enforce_global_git_policy blocks every git-write flag), so HEAD alone never moves while
-    a task is in progress -- this hash is what actually changes when source does, and is the
-    freshness signal validate/review/finalize compare against.
-    """
+    """Fingerprint HEAD plus dirty content: local commits must invalidate evidence too."""
     diff = subprocess.run(
         ["git", "diff", "HEAD"], cwd=repo, check=True, stdout=subprocess.PIPE,
     ).stdout
     untracked = sorted(path for status, path in _git_status_records(repo) if status == "??")
     h = hashlib.sha256()
+    h.update(b"snapshot-v2-head:\n")
+    h.update(subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True, stdout=subprocess.PIPE).stdout)
     h.update(b"diff:\n")
     h.update(diff)
     h.update(b"\nuntracked:\n")
@@ -350,6 +362,17 @@ def run_delivery_quality_gates(
     validate_applied_skills(task, context_lock, implementation, "implement")
     if review is not None:
         validate_applied_skills(task, context_lock, review, "review")
+        from .review_inventory import inventory_errors, expected_inventory
+        errors = inventory_errors(review, expected_inventory(task_id, task))
+        if errors:
+            raise SystemExit("Review inventory gate failed: " + "; ".join(errors))
+        from .review_obligations import finding_errors, latest_ledger, scope_errors
+        from .browser_review import browser_errors
+        inventory = expected_inventory(task_id, task)
+        prior = latest_ledger(td, state, before_cycle=int(state.get("review_cycle", 0)))
+        errors = finding_errors(review, prior) + scope_errors(review, inventory) + browser_errors(task_id, state, review, inventory)
+        if errors:
+            raise SystemExit("Review completion gate failed: " + "; ".join(errors))
 
     checks: list[dict[str, Any]] = []
     failures: list[str] = []
@@ -431,6 +454,8 @@ def run_delivery_quality_gates(
 
 
 def append_agent_metric(task_id: str, event: dict[str, Any]) -> None:
+    from .run_provenance import enrich_metric
+    event = enrich_metric(task_id, event)
     path = runtime_dir(task_id) / "metrics" / "agent-attempts.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:
@@ -545,7 +570,8 @@ def run(
     """
     import os
 
-    merged_env = {**os.environ, **env} if env is not None else None
+    from .git_policy import guarded_environment
+    merged_env = guarded_environment({**os.environ, **(env or {})})
     return subprocess.run(
         cmd,
         cwd=cwd,
@@ -591,20 +617,22 @@ def configured_fail_severities(task: dict[str, Any]) -> list[str]:
             "task.yaml review.fail_on contains invalid severities: "
             + ", ".join(map(str, invalid))
         )
-    return configured
+    # Global review policy: severity prioritizes work, it cannot waive a finding.
+    return allowed
 
 
 def enforce_global_git_policy(task: dict[str, Any]) -> None:
-    """Git write restrictions are global invariants, never per-task opt-ins."""
+    """Legacy local permissions cannot authorize remote writes."""
     legacy = task.get("git")
     if legacy is None:
         return
-    enabled = [key for key, value in legacy.items() if bool(value)]
+    local_flags = {"allow_commit", "allow_merge", "allow_rebase", "allow_cherry_pick", "allow_checkout", "allow_switch", "allow_reset", "allow_clean", "allow_branch", "allow_worktree"}
+    enabled = [key for key, value in legacy.items() if bool(value) and key not in local_flags]
     if enabled:
         raise SystemExit(
             "Unsafe legacy task.yaml git flags are enabled: "
             + ", ".join(enabled)
-            + ". Git writes, branch changes and worktree management cannot be enabled per task."
+            + ". Remote writes cannot be enabled per task. Local Git is allowed globally."
         )
 
 

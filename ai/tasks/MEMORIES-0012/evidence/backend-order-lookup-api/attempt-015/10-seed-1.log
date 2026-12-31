@@ -1,0 +1,173 @@
+npm notice run @memories/backend@0.1.0 db:seed
+npm notice run ts-node -r tsconfig-paths/register apps/cli/src/main.ts seed
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[ioredis] Unhandled error event: AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigurationModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mClsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mClsCommonModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mLoggerModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCustomersModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrivacyModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCardDesignsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMemoriesModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mProductCustomizationModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mInventoryModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCartsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCheckoutModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPaymentsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mShippingModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCustomOrdersModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mProductionModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPromotionsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mReviewsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mContentModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNotificationsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSupportModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mReportingModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuditModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRuntimeContextModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mObservabilityModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDiscoveryModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mClsRootModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mClsPluginsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCacheModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mThrottlerModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mStorageModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mLoggerModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSecurityModule dependencies initialized[39m[38;5;3m +0ms[39m
+[31m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (1)...[39m
+AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[31m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (2)...[39m
+AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[31m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (3)...[39m
+AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[31m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (4)...[39m
+AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[31m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (5)...[39m
+AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[31m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (6)...[39m
+AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[31m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (7)...[39m
+AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[31m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (8)...[39m
+AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[31m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [31m  ERROR[39m [38;5;3m[TypeOrmModule] [39m[31mUnable to connect to the database. Retrying (9)...[39m
+AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)
+[31m[Nest] 12324  - [39m12/10/2026, 10:31:54 AM [31m  ERROR[39m [38;5;3m[ExceptionHandler] [39m[31m[39m
+AggregateError
+    at internalConnectMultiple (node:net:1194:18)
+    at afterConnectMultiple (node:net:1784:7)

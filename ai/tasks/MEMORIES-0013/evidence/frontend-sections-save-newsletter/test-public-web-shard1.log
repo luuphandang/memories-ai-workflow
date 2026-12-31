@@ -1,0 +1,39 @@
+$ npm run test --workspace=@memories/public-web -- --shard=1/2
+npm notice run @memories/public-web@0.1.0 test
+npm notice run vitest run --shard=1/2
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend/apps/public-web
+
+ ✓ test/draft-storage.spec.ts (18 tests) 73ms
+ ✓ test/use-card-editor.spec.ts (33 tests) 239ms
+ ✓ test/editor-element.spec.tsx (21 tests) 276ms
+ ✓ test/canvas-geometry.spec.ts (15 tests) 4ms
+ ✓ test/stories-page.spec.tsx (13 tests) 557ms
+ ✓ test/editor-preview-dialog.spec.tsx (5 tests) 628ms
+ ✓ test/site-header.spec.tsx (13 tests) 1144ms
+   ✓ SiteHeader user icon (task.md AC #1/#8) > opens the auth modal instead of navigating when the visitor is signed out 304ms
+ ✓ test/auth-provider.spec.tsx (5 tests) 228ms
+ ✓ test/oauth-redirect-handler.spec.tsx (8 tests) 432ms
+ ✓ test/gift-catalog.spec.tsx (25 tests) 2395ms
+   ✓ GiftCatalog filter/empty-state (backed by the real API contract) > shows an empty state with a working "clear filters" action when search matches nothing 738ms
+ ✓ test/stories-sections.spec.tsx (17 tests) 2463ms
+   ✓ saved articles > saves and unsaves with a toast, and restores the list on the next visit 651ms
+ ✓ test/use-tool-mode.spec.ts (4 tests) 49ms
+ ✓ test/login-form.spec.tsx (5 tests) 781ms
+   ✓ LoginForm > shows a validation error instead of submitting when the phone is invalid 418ms
+ ✓ test/custom-order-form.spec.tsx (2 tests) 653ms
+   ✓ CustomOrderForm validation > advances to step 2 once step 1 is filled in validly 518ms
+ ✓ test/traversal-guard.spec.ts (2 tests) 2ms
+ ✓ test/cart-item-personalization.spec.tsx (3 tests) 618ms
+ ✓ test/mobile-bottom-nav.spec.tsx (3 tests) 187ms
+ ✓ test/home-page.spec.tsx (44 tests) 4595ms
+   ✓ Home page section completeness (task.md AC1/AC4/AC5) > renders exactly the 11 prototype sections as landmarks, in prototype order 320ms
+   ✓ Home page section completeness (task.md AC1/AC4/AC5) > renders a single page h1 (Hero) and one h2 per remaining section landmark 320ms
+
+ Test Files  18 passed (18)
+      Tests  236 passed (236)
+   Start at  15:28:25
+   Duration  6.91s (transform 2.28s, setup 1.45s, collect 8.00s, tests 15.32s, environment 8.31s, prepare 1.37s)
+
+exit_code=0

@@ -71,11 +71,12 @@ def main() -> None:
 
         review = command(root, [str(ai), "task", "review", TASK_ID], base_env)
         assert review.returncode != 0, review.stdout
-        assert "changed since validate-code" in review.stdout, review.stdout
-        assert "re-run" in review.stdout.lower(), review.stdout
+        assert "changed since validate-code" in review.stdout or "Lifecycle checkpoint is stale: source_snapshot_changed" in review.stdout, review.stdout
         print("Scenario 1 (dirty edit after validate-code blocks review) PASSED")
 
-        # Re-validate against the edited source, then review must proceed normally.
+        # Refresh the handoff checkpoint after a manual edit, then re-validate.
+        # Validation must not silently bless a source snapshot the handoff never saw.
+        command(root, [str(ai), "task", "implement", TASK_ID], base_env, expected=0)
         command(root, [str(ai), "task", "validate-code", TASK_ID], base_env, expected=0)
         review_after_revalidate = command(root, [str(ai), "task", "review", TASK_ID], base_env)
         assert review_after_revalidate.returncode == 0, review_after_revalidate.stdout

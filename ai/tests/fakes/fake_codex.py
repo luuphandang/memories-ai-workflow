@@ -81,7 +81,7 @@ def main() -> None:
         "reviewed_repositories": [item["repo"] for item in task.get("worktrees", [])],
         "review_coverage": {
             "review_passes": ["requirements", "diff", "architecture", "behavior", "tests", "security", "regression"],
-            "changed_files": [{"repo": item["repo"], "file": "README.md", "status": "reviewed", "evidence": "fake-agent-e2e"} for item in task.get("worktrees", [])],
+            "changed_files": [{"repo": repo, "file": path, "status": "reviewed", "evidence": "fake-agent-e2e"} for repo, paths in json.loads((root / "worktrees" / task_id / ".ai/input/review-inventory.json").read_text()).items() for path in paths],
             "risk_areas": [{"area": "fake end-to-end pipeline", "status": "reviewed", "evidence": "fake-agent-e2e"}],
             "prior_findings": ([{
                 "finding_id": finding_id,
@@ -97,6 +97,16 @@ def main() -> None:
         "acceptance_criteria": [], "knowledge_updates": [], "summary": "Fake Codex review passed.",
         "implementation_cycle": int(state.get("implementation_cycle", 1)), "change_cycle": int(state.get("change_cycle", 0)),
     }
+    mode = os.environ.get("FAKE_CODEX_INVENTORY_MODE")
+    rows = artifact["review_coverage"]["changed_files"]
+    if mode == "omit":
+        rows.pop()
+    elif mode == "duplicate":
+        rows.append(dict(rows[0]))
+    elif mode == "wrong_repo":
+        rows[0]["repo"] = "not-registered"
+    elif mode == "drift":
+        (root / task["worktrees"][0]["path"] / "README.md").write_text("changed during review\n")
     output.write_text(json.dumps(artifact, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"type": "thread.started", "thread_id": "fake-codex-thread"}))
     print(json.dumps({"type": "turn.started"}))

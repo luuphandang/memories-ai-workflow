@@ -120,6 +120,16 @@ def main() -> None:
     if codegraph_mode == "required" and shutil.which(os.environ.get("CODEGRAPH_COMMAND", "codegraph")) is None:
         errors.append("CodeGraph is required but CODEGRAPH_COMMAND is not available on PATH")
 
+    for prefix, default, modes, executable in (
+        ("SERENA", "optional", {"off", "optional", "required"}, "serena"),
+        ("CAVEMAN", "auto", {"off", "auto", "required"}, "caveman"),
+    ):
+        mode = os.environ.get(f"AI_{prefix}_MODE", default).strip().lower()
+        if mode not in modes:
+            errors.append(f"AI_{prefix}_MODE must be one of {', '.join(sorted(modes))}")
+        if mode == "required" and shutil.which(os.environ.get(f"{prefix}_COMMAND", executable)) is None:
+            errors.append(f"{prefix} is required but {prefix}_COMMAND is not available on PATH")
+
     if not any(shutil.which(command) for command in ("yarn", "pnpm", "npm")):
         errors.append("No supported JavaScript package manager is available on PATH")
 

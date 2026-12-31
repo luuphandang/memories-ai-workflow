@@ -1,0 +1,4 @@
+$ npm run typecheck --workspace=@memories/public-web
+npm notice run @memories/public-web@0.1.0 typecheck
+npm notice run tsc --noEmit
+exit_code=0

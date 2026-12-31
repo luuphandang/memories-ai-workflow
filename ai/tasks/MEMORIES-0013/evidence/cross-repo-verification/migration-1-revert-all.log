@@ -1,0 +1,145 @@
+$ revert_all
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+[90m[4mquery:[24m[39m [94mSELECT[0m [95mversion[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [95mcurrent_schema[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"information_schema"[0m[37m.[0m[37m"tables"[0m [94mWHERE[0m [37m"table_schema"[0m [37m=[0m [37m'public'[0m [94mAND[0m [37m"table_name"[0m [37m=[0m [37m'migrations'[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"migrations"[0m [37m"migrations"[0m [94mORDER BY[0m [37m"id"[0m [94mDESC[0m
+[4m8 migrations are already loaded in the database.[24m
+[4mCreateContentSchema1798004757261 is the last executed migration. It was executed on Wed Dec 23 2026 12:45:57 GMT+0700 (Indochina Time).[24m
+[4mNow reverting it...[24m
+[90m[4mquery:[24m[39m [37mSTART[0m [37mTRANSACTION[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"search_suggestions"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"guides"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"customer_stories"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"wish_prompts"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"article_needs"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"article_categories"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"articles"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"needs"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"content"[0m[37m.[0m[37m"categories"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mSCHEMA[0m [94mIF[0m [94mEXISTS[0m [37m"content"[0m [94mCASCADE[0m
+[90m[4mquery:[24m[39m [94mDELETE[0m [94mFROM[0m [37m"migrations"[0m [94mWHERE[0m [37m"timestamp"[0m [37m=[0m [37m$[0m[32m1[0m [94mAND[0m [37m"name"[0m [37m=[0m [37m$[0m[32m2[0m [90m-- PARAMETERS: [1798004757261,"CreateContentSchema1798004757261"][0m
+[4mMigration CreateContentSchema1798004757261 has been reverted successfully.[24m
+[90m[4mquery:[24m[39m [94mCOMMIT[0m
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+[90m[4mquery:[24m[39m [94mSELECT[0m [95mversion[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [95mcurrent_schema[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"information_schema"[0m[37m.[0m[37m"tables"[0m [94mWHERE[0m [37m"table_schema"[0m [37m=[0m [37m'public'[0m [94mAND[0m [37m"table_name"[0m [37m=[0m [37m'migrations'[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"migrations"[0m [37m"migrations"[0m [94mORDER BY[0m [37m"id"[0m [94mDESC[0m
+[4m7 migrations are already loaded in the database.[24m
+[4mCreateProductCatalogSchema1786791535419 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).[24m
+[4mNow reverting it...[24m
+[90m[4mquery:[24m[39m [37mSTART[0m [37mTRANSACTION[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"product_catalog"[0m[37m.[0m[37m"product_catalog_terms"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"product_catalog"[0m[37m.[0m[37m"product_variants"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"product_catalog"[0m[37m.[0m[37m"products"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mSCHEMA[0m [94mIF[0m [94mEXISTS[0m [37m"product_catalog"[0m [94mCASCADE[0m
+[90m[4mquery:[24m[39m [94mDELETE[0m [94mFROM[0m [37m"migrations"[0m [94mWHERE[0m [37m"timestamp"[0m [37m=[0m [37m$[0m[32m1[0m [94mAND[0m [37m"name"[0m [37m=[0m [37m$[0m[32m2[0m [90m-- PARAMETERS: [1786791535419,"CreateProductCatalogSchema1786791535419"][0m
+[4mMigration CreateProductCatalogSchema1786791535419 has been reverted successfully.[24m
+[90m[4mquery:[24m[39m [94mCOMMIT[0m
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+[90m[4mquery:[24m[39m [94mSELECT[0m [95mversion[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [95mcurrent_schema[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"information_schema"[0m[37m.[0m[37m"tables"[0m [94mWHERE[0m [37m"table_schema"[0m [37m=[0m [37m'public'[0m [94mAND[0m [37m"table_name"[0m [37m=[0m [37m'migrations'[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"migrations"[0m [37m"migrations"[0m [94mORDER BY[0m [37m"id"[0m [94mDESC[0m
+[4m6 migrations are already loaded in the database.[24m
+[4mCreateCardCatalogSchema1786791535418 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).[24m
+[4mNow reverting it...[24m
+[90m[4mquery:[24m[39m [37mSTART[0m [37mTRANSACTION[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"card_catalog"[0m[37m.[0m[37m"card_template_catalog_terms"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"card_catalog"[0m[37m.[0m[37m"card_templates"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mSCHEMA[0m [94mIF[0m [94mEXISTS[0m [37m"card_catalog"[0m [94mCASCADE[0m
+[90m[4mquery:[24m[39m [94mDELETE[0m [94mFROM[0m [37m"migrations"[0m [94mWHERE[0m [37m"timestamp"[0m [37m=[0m [37m$[0m[32m1[0m [94mAND[0m [37m"name"[0m [37m=[0m [37m$[0m[32m2[0m [90m-- PARAMETERS: [1786791535418,"CreateCardCatalogSchema1786791535418"][0m
+[4mMigration CreateCardCatalogSchema1786791535418 has been reverted successfully.[24m
+[90m[4mquery:[24m[39m [94mCOMMIT[0m
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+[90m[4mquery:[24m[39m [94mSELECT[0m [95mversion[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [95mcurrent_schema[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"information_schema"[0m[37m.[0m[37m"tables"[0m [94mWHERE[0m [37m"table_schema"[0m [37m=[0m [37m'public'[0m [94mAND[0m [37m"table_name"[0m [37m=[0m [37m'migrations'[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"migrations"[0m [37m"migrations"[0m [94mORDER BY[0m [37m"id"[0m [94mDESC[0m
+[4m5 migrations are already loaded in the database.[24m
+[4mCreateCatalogSchema1786791535417 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).[24m
+[4mNow reverting it...[24m
+[90m[4mquery:[24m[39m [37mSTART[0m [37mTRANSACTION[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mTRIGGER[0m [94mIF[0m [94mEXISTS[0m [37m"TRG_catalog_catalog_terms_hierarchy_guard"[0m [94mON[0m [37m"catalog"[0m[37m.[0m[37m"catalog_terms"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mFUNCTION[0m [94mIF[0m [94mEXISTS[0m [37m"catalog"[0m[37m.[0m[37m"enforce_catalog_terms_hierarchy"[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"catalog"[0m[37m.[0m[37m"catalog_terms"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mSCHEMA[0m [94mIF[0m [94mEXISTS[0m [37m"catalog"[0m [94mCASCADE[0m
+[90m[4mquery:[24m[39m [94mDELETE[0m [94mFROM[0m [37m"migrations"[0m [94mWHERE[0m [37m"timestamp"[0m [37m=[0m [37m$[0m[32m1[0m [94mAND[0m [37m"name"[0m [37m=[0m [37m$[0m[32m2[0m [90m-- PARAMETERS: [1786791535417,"CreateCatalogSchema1786791535417"][0m
+[4mMigration CreateCatalogSchema1786791535417 has been reverted successfully.[24m
+[90m[4mquery:[24m[39m [94mCOMMIT[0m
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+[90m[4mquery:[24m[39m [94mSELECT[0m [95mversion[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [95mcurrent_schema[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"information_schema"[0m[37m.[0m[37m"tables"[0m [94mWHERE[0m [37m"table_schema"[0m [37m=[0m [37m'public'[0m [94mAND[0m [37m"table_name"[0m [37m=[0m [37m'migrations'[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"migrations"[0m [37m"migrations"[0m [94mORDER BY[0m [37m"id"[0m [94mDESC[0m
+[4m4 migrations are already loaded in the database.[24m
+[4mCreateUserProfilesSchema1786791535416 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).[24m
+[4mNow reverting it...[24m
+[90m[4mquery:[24m[39m [37mSTART[0m [37mTRANSACTION[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"profile"[0m[37m.[0m[37m"user_profiles"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mSCHEMA[0m [94mIF[0m [94mEXISTS[0m [37m"profile"[0m [94mCASCADE[0m
+[90m[4mquery:[24m[39m [94mDELETE[0m [94mFROM[0m [37m"migrations"[0m [94mWHERE[0m [37m"timestamp"[0m [37m=[0m [37m$[0m[32m1[0m [94mAND[0m [37m"name"[0m [37m=[0m [37m$[0m[32m2[0m [90m-- PARAMETERS: [1786791535416,"CreateUserProfilesSchema1786791535416"][0m
+[4mMigration CreateUserProfilesSchema1786791535416 has been reverted successfully.[24m
+[90m[4mquery:[24m[39m [94mCOMMIT[0m
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+[90m[4mquery:[24m[39m [94mSELECT[0m [95mversion[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [95mcurrent_schema[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"information_schema"[0m[37m.[0m[37m"tables"[0m [94mWHERE[0m [37m"table_schema"[0m [37m=[0m [37m'public'[0m [94mAND[0m [37m"table_name"[0m [37m=[0m [37m'migrations'[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"migrations"[0m [37m"migrations"[0m [94mORDER BY[0m [37m"id"[0m [94mDESC[0m
+[4m3 migrations are already loaded in the database.[24m
+[4mCreateIdentityAccessSchema1786791535415 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).[24m
+[4mNow reverting it...[24m
+[90m[4mquery:[24m[39m [37mSTART[0m [37mTRANSACTION[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"identity"[0m[37m.[0m[37m"role_permissions"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"identity"[0m[37m.[0m[37m"account_roles"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"identity"[0m[37m.[0m[37m"permissions"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"identity"[0m[37m.[0m[37m"roles"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"identity"[0m[37m.[0m[37m"refresh_sessions"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mTYPE[0m [37m"identity"[0m[37m.[0m[37m"refresh_sessions_portal_enum"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"identity"[0m[37m.[0m[37m"auth_identities"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mTYPE[0m [37m"identity"[0m[37m.[0m[37m"auth_identities_provider_enum"[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"identity"[0m[37m.[0m[37m"accounts"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mTYPE[0m [37m"identity"[0m[37m.[0m[37m"accounts_status_enum"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mSCHEMA[0m [94mIF[0m [94mEXISTS[0m [37m"identity"[0m [94mCASCADE[0m
+[90m[4mquery:[24m[39m [94mDELETE[0m [94mFROM[0m [37m"migrations"[0m [94mWHERE[0m [37m"timestamp"[0m [37m=[0m [37m$[0m[32m1[0m [94mAND[0m [37m"name"[0m [37m=[0m [37m$[0m[32m2[0m [90m-- PARAMETERS: [1786791535415,"CreateIdentityAccessSchema1786791535415"][0m
+[4mMigration CreateIdentityAccessSchema1786791535415 has been reverted successfully.[24m
+[90m[4mquery:[24m[39m [94mCOMMIT[0m
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+[90m[4mquery:[24m[39m [94mSELECT[0m [95mversion[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [95mcurrent_schema[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"information_schema"[0m[37m.[0m[37m"tables"[0m [94mWHERE[0m [37m"table_schema"[0m [37m=[0m [37m'public'[0m [94mAND[0m [37m"table_name"[0m [37m=[0m [37m'migrations'[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"migrations"[0m [37m"migrations"[0m [94mORDER BY[0m [37m"id"[0m [94mDESC[0m
+[4m2 migrations are already loaded in the database.[24m
+[4mCreateBackgroundJobsSchema1786791535414 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).[24m
+[4mNow reverting it...[24m
+[90m[4mquery:[24m[39m [37mSTART[0m [37mTRANSACTION[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"background_jobs"[0m[37m.[0m[37m"outbox_messages"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mSCHEMA[0m [94mIF[0m [94mEXISTS[0m [37m"background_jobs"[0m [94mCASCADE[0m
+[90m[4mquery:[24m[39m [94mDELETE[0m [94mFROM[0m [37m"migrations"[0m [94mWHERE[0m [37m"timestamp"[0m [37m=[0m [37m$[0m[32m1[0m [94mAND[0m [37m"name"[0m [37m=[0m [37m$[0m[32m2[0m [90m-- PARAMETERS: [1786791535414,"CreateBackgroundJobsSchema1786791535414"][0m
+[4mMigration CreateBackgroundJobsSchema1786791535414 has been reverted successfully.[24m
+[90m[4mquery:[24m[39m [94mCOMMIT[0m
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+[90m[4mquery:[24m[39m [94mSELECT[0m [95mversion[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [95mcurrent_schema[0m[37m([0m[37m)[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"information_schema"[0m[37m.[0m[37m"tables"[0m [94mWHERE[0m [37m"table_schema"[0m [37m=[0m [37m'public'[0m [94mAND[0m [37m"table_name"[0m [37m=[0m [37m'migrations'[0m
+[90m[4mquery:[24m[39m [94mSELECT[0m [37m*[0m [94mFROM[0m [37m"migrations"[0m [37m"migrations"[0m [94mORDER BY[0m [37m"id"[0m [94mDESC[0m
+[4m1 migrations are already loaded in the database.[24m
+[4mCreateMediaSchema1786791535413 is the last executed migration. It was executed on Sat Aug 15 2026 17:58:55 GMT+0700 (Indochina Time).[24m
+[4mNow reverting it...[24m
+[90m[4mquery:[24m[39m [37mSTART[0m [37mTRANSACTION[0m
+[90m[4mquery:[24m[39m [94mDROP TABLE[0m [37m"media"[0m[37m.[0m[37m"assets"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mTYPE[0m [37m"media"[0m[37m.[0m[37m"assets_status_enum"[0m
+[90m[4mquery:[24m[39m [94mDROP[0m [37mSCHEMA[0m [94mIF[0m [94mEXISTS[0m [37m"media"[0m [94mCASCADE[0m
+[90m[4mquery:[24m[39m [94mDELETE[0m [94mFROM[0m [37m"migrations"[0m [94mWHERE[0m [37m"timestamp"[0m [37m=[0m [37m$[0m[32m1[0m [94mAND[0m [37m"name"[0m [37m=[0m [37m$[0m[32m2[0m [90m-- PARAMETERS: [1786791535413,"CreateMediaSchema1786791535413"][0m
+[4mMigration CreateMediaSchema1786791535413 has been reverted successfully.[24m
+[90m[4mquery:[24m[39m [94mCOMMIT[0m
+exit_code=0

@@ -1,0 +1,371 @@
+{
+  "baseUrl": "http://localhost:3100",
+  "capturedAt": "2026-12-09T10:07:14.961Z",
+  "checks": [
+    {
+      "viewport": "mobile-375",
+      "state": "idle",
+      "ok": true,
+      "overflow": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "ok": true
+      }
+    },
+    {
+      "viewport": "mobile-375",
+      "state": "not-found",
+      "status": 404,
+      "ok": true
+    },
+    {
+      "viewport": "mobile-375",
+      "reducedMotion": "no-preference",
+      "order": "payment",
+      "status": 200,
+      "progress": "65",
+      "stepperVisible": false,
+      "timelineVisible": true,
+      "overflow": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "ok": true
+      },
+      "pulseAnimationShown": true,
+      "ok": true,
+      "copyToastText": "Đã sao chép mã đơn",
+      "copyToast": true,
+      "clipboard": "LM240815A7F2",
+      "dialog": {
+        "focusInside": true,
+        "focusReturned": true,
+        "overflow": true
+      }
+    },
+    {
+      "viewport": "mobile-375",
+      "reducedMotion": "no-preference",
+      "order": "shipping",
+      "status": 200,
+      "progress": "80",
+      "stepperVisible": false,
+      "timelineVisible": true,
+      "overflow": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "ok": true
+      },
+      "pulseAnimationShown": true,
+      "ok": true,
+      "copyToastText": "Đã sao chép mã đơn",
+      "copyToast": true,
+      "clipboard": "LM240902B1C8",
+      "dialog": {
+        "focusInside": true,
+        "focusReturned": true,
+        "overflow": true
+      }
+    },
+    {
+      "viewport": "mobile-375",
+      "reducedMotion": "no-preference",
+      "order": "design",
+      "status": 200,
+      "progress": "50",
+      "stepperVisible": false,
+      "timelineVisible": true,
+      "overflow": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "ok": true
+      },
+      "pulseAnimationShown": true,
+      "ok": true,
+      "copyToastText": "Đã sao chép mã đơn",
+      "copyToast": true,
+      "clipboard": "LM240910D4E3",
+      "dialog": {
+        "focusInside": true,
+        "focusReturned": true,
+        "overflow": true
+      }
+    },
+    {
+      "viewport": "mobile-375",
+      "reducedMotion": "no-preference",
+      "order": "delivered",
+      "status": 200,
+      "progress": "100",
+      "stepperVisible": false,
+      "timelineVisible": true,
+      "overflow": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "ok": true
+      },
+      "pulseAnimationShown": false,
+      "ok": true,
+      "copyToastText": "Đã sao chép mã đơn",
+      "copyToast": true,
+      "clipboard": "LM240820C3K1",
+      "dialog": {
+        "focusInside": true,
+        "focusReturned": true,
+        "overflow": true
+      }
+    },
+    {
+      "viewport": "mobile-375",
+      "reducedMotion": "reduce",
+      "order": "payment",
+      "status": 200,
+      "progress": "65",
+      "stepperVisible": false,
+      "timelineVisible": true,
+      "overflow": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "ok": true
+      },
+      "pulseAnimationShown": false,
+      "ok": true
+    },
+    {
+      "viewport": "mobile-375",
+      "reducedMotion": "reduce",
+      "order": "shipping",
+      "status": 200,
+      "progress": "80",
+      "stepperVisible": false,
+      "timelineVisible": true,
+      "overflow": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "ok": true
+      },
+      "pulseAnimationShown": false,
+      "ok": true
+    },
+    {
+      "viewport": "mobile-375",
+      "reducedMotion": "reduce",
+      "order": "design",
+      "status": 200,
+      "progress": "50",
+      "stepperVisible": false,
+      "timelineVisible": true,
+      "overflow": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "ok": true
+      },
+      "pulseAnimationShown": false,
+      "ok": true
+    },
+    {
+      "viewport": "mobile-375",
+      "reducedMotion": "reduce",
+      "order": "delivered",
+      "status": 200,
+      "progress": "100",
+      "stepperVisible": false,
+      "timelineVisible": true,
+      "overflow": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "ok": true
+      },
+      "pulseAnimationShown": false,
+      "ok": true
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "idle",
+      "ok": true,
+      "overflow": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "ok": true
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "not-found",
+      "status": 404,
+      "ok": true
+    },
+    {
+      "viewport": "desktop-1440",
+      "reducedMotion": "no-preference",
+      "order": "payment",
+      "status": 200,
+      "progress": "65",
+      "stepperVisible": true,
+      "timelineVisible": false,
+      "overflow": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "ok": true
+      },
+      "pulseAnimationShown": true,
+      "ok": true,
+      "copyToastText": "Đã sao chép mã đơn",
+      "copyToast": true,
+      "clipboard": "LM240815A7F2",
+      "dialog": {
+        "focusInside": true,
+        "focusReturned": true,
+        "overflow": true
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "reducedMotion": "no-preference",
+      "order": "shipping",
+      "status": 200,
+      "progress": "80",
+      "stepperVisible": true,
+      "timelineVisible": false,
+      "overflow": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "ok": true
+      },
+      "pulseAnimationShown": true,
+      "ok": true,
+      "copyToastText": "Đã sao chép mã đơn",
+      "copyToast": true,
+      "clipboard": "LM240902B1C8",
+      "dialog": {
+        "focusInside": true,
+        "focusReturned": true,
+        "overflow": true
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "reducedMotion": "no-preference",
+      "order": "design",
+      "status": 200,
+      "progress": "50",
+      "stepperVisible": true,
+      "timelineVisible": false,
+      "overflow": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "ok": true
+      },
+      "pulseAnimationShown": true,
+      "ok": true,
+      "copyToastText": "Đã sao chép mã đơn",
+      "copyToast": true,
+      "clipboard": "LM240910D4E3",
+      "dialog": {
+        "focusInside": true,
+        "focusReturned": true,
+        "overflow": true
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "reducedMotion": "no-preference",
+      "order": "delivered",
+      "status": 200,
+      "progress": "100",
+      "stepperVisible": true,
+      "timelineVisible": false,
+      "overflow": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "ok": true
+      },
+      "pulseAnimationShown": false,
+      "ok": true,
+      "copyToastText": "Đã sao chép mã đơn",
+      "copyToast": true,
+      "clipboard": "LM240820C3K1",
+      "dialog": {
+        "focusInside": true,
+        "focusReturned": true,
+        "overflow": true
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "reducedMotion": "reduce",
+      "order": "payment",
+      "status": 200,
+      "progress": "65",
+      "stepperVisible": true,
+      "timelineVisible": false,
+      "overflow": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "ok": true
+      },
+      "pulseAnimationShown": false,
+      "ok": true
+    },
+    {
+      "viewport": "desktop-1440",
+      "reducedMotion": "reduce",
+      "order": "shipping",
+      "status": 200,
+      "progress": "80",
+      "stepperVisible": true,
+      "timelineVisible": false,
+      "overflow": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "ok": true
+      },
+      "pulseAnimationShown": false,
+      "ok": true
+    },
+    {
+      "viewport": "desktop-1440",
+      "reducedMotion": "reduce",
+      "order": "design",
+      "status": 200,
+      "progress": "50",
+      "stepperVisible": true,
+      "timelineVisible": false,
+      "overflow": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "ok": true
+      },
+      "pulseAnimationShown": false,
+      "ok": true
+    },
+    {
+      "viewport": "desktop-1440",
+      "reducedMotion": "reduce",
+      "order": "delivered",
+      "status": 200,
+      "progress": "100",
+      "stepperVisible": true,
+      "timelineVisible": false,
+      "overflow": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "ok": true
+      },
+      "pulseAnimationShown": false,
+      "ok": true
+    },
+    {
+      "viewport": "mobile-375",
+      "state": "faq",
+      "expanded": [
+        "false",
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "ok": true
+    }
+  ],
+  "passed": true
+}

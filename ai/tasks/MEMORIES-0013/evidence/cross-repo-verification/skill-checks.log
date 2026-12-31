@@ -1,0 +1,27 @@
+$ /Users/cmc/Documents/Memories/ai/skills/implement-nextjs-vertical-slice/scripts/check_frontend_security.py /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend
+Frontend credential-storage check PASSED
+
+$ /Users/cmc/Documents/Memories/ai/skills/migrate-prototype-nextjs-page/scripts/check_prototype_migration.py /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/frontend
+Prototype migration PASSED
+
+$ /Users/cmc/Documents/Memories/ai/skills/design-database-invariants/scripts/check_invariant_matrix.py /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/.ai/validation/database-invariants.json
+Database invariant matrix PASSED: 6 invariants
+
+$ /Users/cmc/Documents/Memories/ai/skills/verify-openapi-contract/scripts/check_openapi_contract.py /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/backend
+OpenAPI contract check PASSED: 6 operations
+
+$ /Users/cmc/Documents/Memories/ai/skills/implement-nestjs-vertical-slice/scripts/check_port_bindings.py /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/backend
+Port binding check PASSED: 34 injected Symbol tokens
+
+$ /Users/cmc/Documents/Memories/ai/skills/implement-nestjs-vertical-slice/scripts/check_module_wiring.py /Users/cmc/Documents/Memories/worktrees/MEMORIES-0013/backend
+Nest module wiring check PASSED: 43 use-case/controller classes
+
+$ /Users/cmc/Documents/Memories/ai/skills/decompose-implementation-task/scripts/validate_execution_plan.py /Users/cmc/Documents/Memories/ai/tasks/MEMORIES-0013/execution-plan.json
+Execution plan PASSED: 5 slices
+
+$ /Users/cmc/Documents/Memories/ai/skills/review-frontend-ui-fidelity/scripts/check_fidelity_matrix.py /Users/cmc/Documents/Memories/ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json --root /Users/cmc/Documents/Memories/ai/tasks/MEMORIES-0013/evidence
+Fidelity matrix PASSED (schema/completeness): 66 entries
+
+$ /Users/cmc/Documents/Memories/ai/skills/review-frontend-ui-fidelity/scripts/check_fidelity_matrix.py /Users/cmc/Documents/Memories/ai/tasks/MEMORIES-0013/evidence/fidelity-matrix.json --root /Users/cmc/Documents/Memories/ai/tasks/MEMORIES-0013/evidence --require-all-passed
+Fidelity matrix PASSED (acceptance (all-passed)): 66 entries
+

@@ -1,0 +1,12 @@
+375x812 idle score 0.018 ref { width: 375, height: 1111 } act { width: 375, height: 1135 }
+375x812 result-payment score 0 ref { width: 375, height: 5754 } act { width: 375, height: 5907 }
+375x812 result-shipping score 0.005 ref { width: 375, height: 3104 } act { width: 375, height: 3200 }
+375x812 result-design score 0 ref { width: 375, height: 4642 } act { width: 375, height: 4790 }
+375x812 result-delivered score 0 ref { width: 375, height: 3399 } act { width: 375, height: 3495 }
+1440x900 idle score 0.049 ref { width: 1320, height: 711 } act { width: 1420, height: 740 }
+1440x900 result-payment score 0.01 ref { width: 1440, height: 2294 } act { width: 1440, height: 2342 }
+1440x900 result-shipping score 0.06 ref { width: 1440, height: 1430 } act { width: 1440, height: 1431 }
+1440x900 result-design score 0.01 ref { width: 1440, height: 2281 } act { width: 1440, height: 2355 }
+1440x900 result-delivered score 0.036 ref { width: 1440, height: 1680 } act { width: 1440, height: 1686 }
+entries=10 failed=0
+rc=0

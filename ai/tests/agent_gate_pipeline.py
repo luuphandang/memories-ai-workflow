@@ -50,6 +50,23 @@ def main() -> None:
         dry_run = command(root, [str(ai), "task", "run", "TEST-1002", "--dry-run"], env)
         assert "never runs accept" in dry_run.stdout and (task_dir / "state.yaml").read_text(encoding="utf-8") == before_dry_run
 
+        # Dry-runs verify native wrapping and per-repo MCP wiring without starting
+        # Caveman/Serena or calling a real model. Custom fakes still run directly below.
+        env.update({
+            "AI_SERENA_MODE": "required", "SERENA_COMMAND": str(fake_claude),
+            "AI_CAVEMAN_MODE": "auto", "CAVEMAN_COMMAND": str(fake_codex),
+        })
+        command(root, [str(ai), "task", "prepare-context", "TEST-1002"], env)
+        native = command(root, [str(ai), "task", "implement", "TEST-1002", "--dry-run"],
+                         {**env, "CLAUDE_COMMAND": "claude"})
+        assert "wrap --workflow memories-test-1002-implement claude" in native.stdout
+        assert "Caveman: enabled" in native.stdout
+        runtime = root / "worktrees" / "TEST-1002" / ".ai"
+        mcp = json.loads((runtime / "input" / "codegraph-mcp.json").read_text())
+        server = mcp["mcpServers"]["serena_example_repo"]
+        Path(server["env"]["SERENA_HOME"]).resolve().relative_to((runtime / "serena").resolve())
+        assert not (root / "worktrees" / "TEST-1002" / "example-repo" / ".serena").exists()
+
         interrupted = command(root, [str(ai), "task", "implement", "TEST-1002"], {**env, "FAKE_CLAUDE_MODE": "quota"}, expected=1)
         state = yaml.safe_load((task_dir / "state.yaml").read_text())
         assert state["status"] == "interrupted" and state.get("claude_session_id") == "fake-claude-session", (
@@ -60,11 +77,30 @@ def main() -> None:
         assert "fix-request-review-001.md" in prompt
         state = yaml.safe_load((task_dir / "state.yaml").read_text())
         assert state["status"] == "awaiting_user_acceptance" and state["automation"]["attempts"] == 2
+        native = command(root, [str(ai), "task", "review", "TEST-1002", "--dry-run"],
+                         {**env, "CODEX_COMMAND": "codex"})
+        assert "wrap --workflow memories-test-1002-review codex exec" in native.stdout
+        assert "mcp_servers.serena_example_repo.env.SERENA_HOME=" in native.stdout
+        assert "--sandbox read-only" in native.stdout
+        assert "--output-schema" in native.stdout and "--output-last-message" in native.stdout
         command(root, [str(ai), "task", "accept", "TEST-1002", "--accepted-by", "fake-e2e"], env)
 
         metrics = command(root, [str(ai), "metrics", "TEST-1002"], env)
         data = json.loads(metrics.stdout)
         assert data["implement_attempts"] == 3 and data["review_attempts"] == 3 and data["resumed_attempts"] == 1
+        assert data["total_cost_usd"] is None  # reviewer transport reports no cost
+        assert data["coverage"]["total_cost_usd"] == {"known": 2, "total": 6}
+        manifests = list((runtime / "metrics" / "runs").glob("*.json"))
+        assert len(manifests) == 6
+        for event in data["events"]:
+            manifest = json.loads((runtime / "metrics" / "runs" / event["provenance_path"]).read_text())
+            assert manifest["run_id"] == event["run_id"]
+            assert manifest["prompt_sha256"] and manifest["runner_package_sha256"]
+            assert manifest["context_lock_sha256"] and manifest["repositories"]
+            assert manifest["cli"]["version_status"] == "unknown"  # custom fakes never probed
+            assert manifest["status"] != "started"
+            if event["agent"] == "claude":
+                assert manifest["model"]["observed"] == ["fixture-claude"]
 
         # A changed reference invalidates the aggregate skill hash, not only SKILL.md changes.
         reference = root / "ai" / "skills" / "decompose-implementation-task" / "references" / "scope-thresholds.md"

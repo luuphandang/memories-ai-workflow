@@ -1,0 +1,4 @@
+$ npm run db:seed
+npm notice run @memories/backend@0.1.0 db:seed
+npm notice run ts-node -r tsconfig-paths/register apps/cli/src/main.ts seed
+rc=0

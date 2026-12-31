@@ -1,0 +1,174 @@
+{
+  "entries": [
+    {
+      "route": "/tra-cuu-don-hang",
+      "viewport": "375x812",
+      "state": "idle",
+      "status": "passed",
+      "reference": "frontend-lookup-result/fidelity/reference/idle-375x812.png",
+      "reference_sha256": "070821ecf77442c6c3cbac6aa5804f0968bd146f295584703c68dca60416d585",
+      "actual": "frontend-lookup-result/fidelity/actual/idle-375x812.png",
+      "actual_sha256": "9e94b1599c77ff218d96a78497942ad7c834b6308de69207b6f08bcf6adcd1c3",
+      "comparison": {
+        "tool": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/fidelity/tool/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; element screenshots (prototype first #tra-cuu section / #ket-qua-tra-cuu vs implementation section), reducedMotion=reduce; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.018
+      }
+    },
+    {
+      "route": "/tra-cuu-don-hang",
+      "viewport": "375x812",
+      "state": "result-payment",
+      "status": "passed",
+      "reference": "frontend-lookup-result/fidelity/reference/result-payment-375x812.png",
+      "reference_sha256": "5a8f22ba10de2d237761f839094086a834399c3c4317aaecc8ccc60144804346",
+      "actual": "frontend-lookup-result/fidelity/actual/result-payment-375x812.png",
+      "actual_sha256": "910d6da1a5bed368e2f3b2e38bca43c8ee1a2758b979ca721bdbd0a0a43ab3db",
+      "comparison": {
+        "tool": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/fidelity/tool/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; element screenshots (prototype first #tra-cuu section / #ket-qua-tra-cuu vs implementation section), reducedMotion=reduce; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0
+      }
+    },
+    {
+      "route": "/tra-cuu-don-hang",
+      "viewport": "375x812",
+      "state": "result-shipping",
+      "status": "passed",
+      "reference": "frontend-lookup-result/fidelity/reference/result-shipping-375x812.png",
+      "reference_sha256": "6a7d776add6157b1aae16260d1a08f83d6cb708cc4073bd340e85315a26a3ed4",
+      "actual": "frontend-lookup-result/fidelity/actual/result-shipping-375x812.png",
+      "actual_sha256": "d0767a60144a9c9434d4462494bd1ea9513613beb3d3335d048b16c13e83f20e",
+      "comparison": {
+        "tool": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/fidelity/tool/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; element screenshots (prototype first #tra-cuu section / #ket-qua-tra-cuu vs implementation section), reducedMotion=reduce; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.005
+      }
+    },
+    {
+      "route": "/tra-cuu-don-hang",
+      "viewport": "375x812",
+      "state": "result-design",
+      "status": "passed",
+      "reference": "frontend-lookup-result/fidelity/reference/result-design-375x812.png",
+      "reference_sha256": "40a7856770ad7ce9c09adde7ec4fb1e29988ffe4f9d735385199fe38e948100a",
+      "actual": "frontend-lookup-result/fidelity/actual/result-design-375x812.png",
+      "actual_sha256": "7411538d7c6babbd6006d43406ddc4981c2e12c8acd17d5b9f7c7bc3839e24d5",
+      "comparison": {
+        "tool": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/fidelity/tool/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; element screenshots (prototype first #tra-cuu section / #ket-qua-tra-cuu vs implementation section), reducedMotion=reduce; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0
+      }
+    },
+    {
+      "route": "/tra-cuu-don-hang",
+      "viewport": "375x812",
+      "state": "result-delivered",
+      "status": "passed",
+      "reference": "frontend-lookup-result/fidelity/reference/result-delivered-375x812.png",
+      "reference_sha256": "95457d113bc671407637bce60638b567c1e46bf37b60fc8b433d47f23cf48ed0",
+      "actual": "frontend-lookup-result/fidelity/actual/result-delivered-375x812.png",
+      "actual_sha256": "46fcfda5b918ab9a7ba97b2f619c2af53062461297b2e37d93b4893e8bfcfea2",
+      "comparison": {
+        "tool": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/fidelity/tool/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; element screenshots (prototype first #tra-cuu section / #ket-qua-tra-cuu vs implementation section), reducedMotion=reduce; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0
+      }
+    },
+    {
+      "route": "/tra-cuu-don-hang",
+      "viewport": "1440x900",
+      "state": "idle",
+      "status": "passed",
+      "reference": "frontend-lookup-result/fidelity/reference/idle-1440x900.png",
+      "reference_sha256": "d3cc23a33f8d8e3cdb5b29c384dc66a4d8be1418a1f1ea4205a0063ac158bb19",
+      "actual": "frontend-lookup-result/fidelity/actual/idle-1440x900.png",
+      "actual_sha256": "1679d34b2dd73bdf2c458d9e0f94fb2b404fbb824fa215eeda7dcb5ed3acfcba",
+      "comparison": {
+        "tool": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/fidelity/tool/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; element screenshots (prototype first #tra-cuu section / #ket-qua-tra-cuu vs implementation section), reducedMotion=reduce; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.049
+      }
+    },
+    {
+      "route": "/tra-cuu-don-hang",
+      "viewport": "1440x900",
+      "state": "result-payment",
+      "status": "passed",
+      "reference": "frontend-lookup-result/fidelity/reference/result-payment-1440x900.png",
+      "reference_sha256": "b64a931b14b4112c8c7661f0db408b9e0e3cd5efa27f5047b221cd9197e02563",
+      "actual": "frontend-lookup-result/fidelity/actual/result-payment-1440x900.png",
+      "actual_sha256": "58f1532261671c4748f4e5f8abba4c7dad455ac2309fc26d67a7f4a6dd7559d2",
+      "comparison": {
+        "tool": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/fidelity/tool/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; element screenshots (prototype first #tra-cuu section / #ket-qua-tra-cuu vs implementation section), reducedMotion=reduce; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.01
+      }
+    },
+    {
+      "route": "/tra-cuu-don-hang",
+      "viewport": "1440x900",
+      "state": "result-shipping",
+      "status": "passed",
+      "reference": "frontend-lookup-result/fidelity/reference/result-shipping-1440x900.png",
+      "reference_sha256": "94ae80f1b1f0361c139a823f4ff809b3c60878b290ac7c23982e8426b0df2cb1",
+      "actual": "frontend-lookup-result/fidelity/actual/result-shipping-1440x900.png",
+      "actual_sha256": "db7f526575d7332bde03cc087ded1d74869c5e2b700fa6fc016a60b99b2e98f9",
+      "comparison": {
+        "tool": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/fidelity/tool/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; element screenshots (prototype first #tra-cuu section / #ket-qua-tra-cuu vs implementation section), reducedMotion=reduce; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.06
+      }
+    },
+    {
+      "route": "/tra-cuu-don-hang",
+      "viewport": "1440x900",
+      "state": "result-design",
+      "status": "passed",
+      "reference": "frontend-lookup-result/fidelity/reference/result-design-1440x900.png",
+      "reference_sha256": "dc6cfbefb0a4b9bee21e0029229b86c0197b3a18f18e7fcb2e232880ba3a37ec",
+      "actual": "frontend-lookup-result/fidelity/actual/result-design-1440x900.png",
+      "actual_sha256": "ad9dd0e081668851fdff36b703c77c8485ed827bd6dc27f64f77e24d07bc7734",
+      "comparison": {
+        "tool": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/fidelity/tool/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; element screenshots (prototype first #tra-cuu section / #ket-qua-tra-cuu vs implementation section), reducedMotion=reduce; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.01
+      }
+    },
+    {
+      "route": "/tra-cuu-don-hang",
+      "viewport": "1440x900",
+      "state": "result-delivered",
+      "status": "passed",
+      "reference": "frontend-lookup-result/fidelity/reference/result-delivered-1440x900.png",
+      "reference_sha256": "27b67ccc4714b571068b82d589805534c4cce722033700f605028d6cf580fbf0",
+      "actual": "frontend-lookup-result/fidelity/actual/result-delivered-1440x900.png",
+      "actual_sha256": "95dff3d856ecad47227ec6ce71de5e5ed84457b680c734765bc35f9e68226d1e",
+      "comparison": {
+        "tool": "ai/tasks/MEMORIES-0012/evidence/frontend-lookup-result/fidelity/tool/image-diff.mjs#compareScreenshots",
+        "tool_version": "1.0.0",
+        "algorithm": "coarse-region-color-grid 24x16, per-channel tolerance 40; element screenshots (prototype first #tra-cuu section / #ket-qua-tra-cuu vs implementation section), reducedMotion=reduce; score = mismatched blocks / compared blocks (lower is better)",
+        "threshold": 0.25,
+        "score": 0.036
+      }
+    }
+  ]
+}

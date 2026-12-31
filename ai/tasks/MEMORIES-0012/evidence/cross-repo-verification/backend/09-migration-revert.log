@@ -1,0 +1,23 @@
+$ npm run migration:revert
+npm notice run @memories/backend@0.1.0 migration:revert
+npm notice run typeorm-ts-node-commonjs migration:revert -d libs/platform/database/src/data-source.ts
+query: SELECT version()
+query: SELECT * FROM current_schema()
+query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = 'public' AND "table_name" = 'migrations'
+query: SELECT * FROM "migrations" "migrations" ORDER BY "id" DESC
+8 migrations are already loaded in the database.
+CreateOrdersSchema1796618131447 is the last executed migration. It was executed on Mon Dec 07 2026 11:35:31 GMT+0700 (Indochina Time).
+Now reverting it...
+query: START TRANSACTION
+query: DROP TABLE "orders"."order_shipment_events"
+query: DROP TABLE "orders"."order_payment_transactions"
+query: DROP TABLE "orders"."order_updates"
+query: DROP TABLE "orders"."order_photos"
+query: DROP TABLE "orders"."order_steps"
+query: DROP TABLE "orders"."order_item_attributes"
+query: DROP TABLE "orders"."order_items"
+query: DROP TABLE "orders"."orders"
+query: DROP SCHEMA IF EXISTS "orders" CASCADE
+query: DELETE FROM "migrations" WHERE "timestamp" = $1 AND "name" = $2 -- PARAMETERS: [1796618131447,"CreateOrdersSchema1796618131447"]
+Migration CreateOrdersSchema1796618131447 has been reverted successfully.
+query: COMMIT

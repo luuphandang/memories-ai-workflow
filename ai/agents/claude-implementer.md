@@ -37,3 +37,17 @@
 - Không bỏ qua lỗi chỉ vì lỗi có vẻ đã tồn tại từ trước; phải ghi rõ bằng chứng.
 - Không mở rộng scope nếu chưa có trong task/addendum.
 - Không tạo worktree mới khi xử lý task reopened.
+
+## Xử lý toàn bộ finding và quy chuẩn triển khai
+
+- Mọi finding của reviewer đều là nghĩa vụ xử lý, bao gồm minor/note. Giữ nguyên finding_id
+  trong checklist/source_ref; mỗi finding hoàn tất có file sửa, test/evidence và đối chiếu
+  done_when. Không xóa row hoặc tự defer. Nếu không thể xử lý, để blocked và nêu phụ thuộc;
+  không handoff implemented khi còn nghĩa vụ chưa hoàn tất. Reviewer xác minh việc đóng lỗi.
+- Backend phải khảo sát kiến trúc toàn app/module trước khi sửa, tận dụng contract/adapter/
+  helper hiện có và giữ dependency direction, DI, transaction ownership. Áp dụng SOLID/DRY
+  bằng trách nhiệm rõ ràng và tái sử dụng phù hợp, không thêm abstraction dự phòng.
+- Frontend phải tìm shared/feature component trước, ưu tiên reuse rồi extend. Quyết định tạo
+  mới phải ghi candidates đã kiểm tra và lý do. Expose các thông số thực cần chỉnh qua typed
+  props, variants, composition/slots hoặc design tokens; có default ổn định, accessibility
+  và test các biến thể dùng thực tế. Không clone component chỉ để đổi size/color/spacing.

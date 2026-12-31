@@ -1,0 +1,3 @@
+build-rest exit=0 (16s) :: npm run build --workspace=@memories/admin-web --workspace=packages/analytics --workspace=packages/api-client --workspace=packages/auth --workspace=packages/config --workspace=packages/design-system --workspace=packages/editor-core --workspace=packages/eslint-config --workspace=packages/forms --workspace=packages/i18n --workspace=packages/observability --workspace=packages/query --workspace=packages/seo --workspace=packages/types --workspace=packages/typescript-config --workspace=packages/ui --workspace=packages/utilities --workspace=packages/validation --if-present
+build-public-web exit=0 (20s) :: npm run build --workspace=@memories/public-web
+FAILED=0

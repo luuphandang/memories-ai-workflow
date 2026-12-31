@@ -1,0 +1,15 @@
+after revert-all: migrations=0 content_schema=0
+migration-run exit=0
+migration-revert exit=0
+Migration CreateContentSchema1798004757261 has been reverted successfully
+after revert: content_schema=0
+migration-run exit=0
+Migration CreateContentSchema1798004757261 has been executed successfully
+seed exit=0
+seed rerun exit=0
+counts: 13|6|8|13|20|8|3|4|8
+applied=8 pending=0
+test-e2e exit=0
+Test Suites: 22 passed, 22 total
+Tests:       196 passed, 196 total
+DONE

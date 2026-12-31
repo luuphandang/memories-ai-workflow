@@ -12,12 +12,14 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import sys
 
 AI_COMMON_PATH = Path(__file__).resolve().parents[1] / "bin" / "lib" / "ai_common.py"
+sys.path.insert(0, str(AI_COMMON_PATH.parents[1]))
 
 
 def load_ai_common():
-    spec = importlib.util.spec_from_file_location("ai_common_dirty_hash_test", AI_COMMON_PATH)
+    spec = importlib.util.spec_from_file_location("lib.ai_common_dirty_hash_test", AI_COMMON_PATH)
     module = importlib.util.module_from_spec(spec)
     assert spec.loader
     spec.loader.exec_module(module)

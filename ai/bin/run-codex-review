@@ -37,9 +37,16 @@ from lib.ai_common import (
     task_risk_level,
 )
 from lib.codegraph import codex_mcp_overrides, prompt_guidance
+from lib.serena import codex_mcp_overrides as serena_codex_mcp_overrides
+from lib.serena import prompt_guidance as serena_prompt_guidance
+from lib.caveman import wrap_agent_command
 from lib.integration import coordination_required
 from lib.lifecycle_checkpoint import verify_checkpoint
 from lib.registries import verify_task_coordination
+from lib.run_provenance import start_run, observe_output
+from lib.review_inventory import expected_inventory, inventory_errors
+from lib.review_obligations import latest_ledger, finding_errors, pending_findings, scope_errors
+from lib.browser_review import browser_preflight, write_browser_proof, browser_errors
 
 
 def timeout_output(exc: subprocess.TimeoutExpired) -> str:
@@ -89,6 +96,23 @@ def codex_stream_metadata(output: str) -> tuple[dict, str]:
 from lib.ai_common import task_transactional
 
 
+def reviewer_output_schema(schema: dict) -> dict:
+    """Project the stored review contract onto Codex's model-authored output."""
+    schema = json.loads(json.dumps(schema))
+    # Revision provenance belongs to the orchestrator, not the model. Its open
+    # repo-keyed mapping is also incompatible with strict structured output.
+    for name in ("reviewed_revisions", "browser_verification"):
+        schema["properties"].pop(name, None)
+        if name in schema["required"]:
+            schema["required"].remove(name)
+    prior = schema["properties"]["review_coverage"]["properties"]["prior_findings"]["items"]
+    prior["required"] = list(prior["properties"])
+    prior["properties"]["finding_id"]["description"] += (
+        " Use an empty string when the prior finding has no stable ID."
+    )
+    return schema
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Codex read-only review")
     parser.add_argument("task_id")
@@ -131,6 +155,7 @@ def main() -> None:
     validation = read_json(validation_path)
     context_lock = read_json(td / "context.lock.json")
     codegraph_guidance = prompt_guidance(ROOT, context_lock)
+    serena_guidance = serena_prompt_guidance(ROOT, context_lock)
     current_implementation_cycle = int(state.get("implementation_cycle", 1))
     current_change_cycle = int(state.get("change_cycle", 0))
     if implementation.get("implementation_cycle") != current_implementation_cycle or implementation.get("change_cycle") != current_change_cycle:
@@ -141,7 +166,7 @@ def main() -> None:
         raise SystemExit("Codex review requires a real, passing validation run; dry-run/planned validation is not sufficient")
     if validation.get("tier", "full") != "full":
         raise SystemExit("Codex review requires full validation; run validate-code --tier full")
-    # This workflow never commits mid-task, so HEAD alone would not detect a worktree edited
+    # HEAD alone would not detect a worktree edited
     # after validate-code ran; compare the same dirty-worktree fingerprint validate published.
     validated_by_repo = {item.get("repo"): item for item in validation.get("repositories", [])}
     stale_repos = []
@@ -255,7 +280,7 @@ def main() -> None:
     # hash per worktree, injected into review.json after Codex returns so a later
     # cycle/finalize can detect source drift instead of trusting a self-reported revision.
     # HEAD is kept for human-readable audit; dirty_snapshot_sha256 is what actually changes
-    # mid-task (see dirty_worktree_hash's docstring) and is what finalize/accept compare.
+    # or after local commits and is what finalize/accept compare.
     actual_revisions = {
         item["repo"]: {
             "head": git_value(ROOT / item["path"], ["rev-parse", "HEAD"]),
@@ -269,8 +294,7 @@ def main() -> None:
     # a finding from review_coverage.prior_findings and nothing would notice).
     review_history_dir = td / "review-history"
     prior_review_cycle = int(state.get("review_cycle", 0))
-    prior_ledger_path = review_history_dir / f"cycle-{prior_review_cycle:03d}.json"
-    prior_ledger = read_json(prior_ledger_path) if prior_review_cycle > 0 and prior_ledger_path.is_file() else None
+    prior_ledger = latest_ledger(td, state) if prior_review_cycle > 0 else {}
     prior_ledger_lines = (
         "\n".join(
             f"- {item['finding_id']}: [{item['severity']}] {item['title']} ({item['repo']}:{item['file']})"
@@ -301,13 +325,42 @@ def main() -> None:
         if review_mode == "delta" else
         "Complete all seven independent review passes (requirements, diff, architecture, behavior, tests, security, regression)."
     )
+    required_inventory = expected_inventory(args.task_id, task)
+    inventory_path = runtime / "input" / "review-inventory.json"
+    write_json(inventory_path, required_inventory)
     prompt = f"""Review the current implementation for Jira item {args.task_id}.
 
 Code intelligence:
 {codegraph_guidance}
+{serena_guidance}
 
 Current implementation cycle: {current_implementation_cycle}
 Current change cycle: {current_change_cycle}
+Required exact changed-file inventory: {inventory_path.relative_to(ROOT)}.
+In both full and delta mode, list every path in this inventory exactly once in
+review_coverage.changed_files, with reviewed status and concrete evidence. Delta narrows
+the review passes, not the deterministic changed-file inventory. Discuss unchanged direct
+dependencies in risk_areas/test_matrix rather than adding them to changed_files.
+Every finding, including minor and note, needs complete implementation_guidance and
+remains mandatory until independently verified resolved or not_applicable with evidence.
+Never omit an unresolved finding or close it merely because the implementer claims a fix.
+For changed backend code, record reviewed risk_areas named backend_architecture and
+backend_solid_dry. Trace the owning module and application-wide architecture, public
+contracts, dependency direction and DI. Assess SOLID/DRY against concrete behavior and
+existing abstractions; no speculative services/interfaces or unrelated rewrites.
+For changed frontend code, record frontend_component_reuse (reviewed) and
+frontend_component_api (reviewed, or not_applicable with a reason if no new API).
+Search current packages/ui, design-system and feature components first. Cite candidates,
+reuse/extension decisions and justification for each new component. New components expose
+the parameters consumers actually need through typed props, variants, slots or tokens,
+with compatible defaults and behavior tests; do not build a speculative universal API.
+For frontend changes, use playwright MCP to close the prior browser, open the task's local
+application, then click/type/use keyboard on that same opened browser and inspect the
+result with snapshot/screenshot. Do not switch tabs between the recorded open/action/check.
+Exercise required routes/states, keyboard and responsive flows with fake test data. Record
+expected/observed results in manual/e2e test_matrix cases. Screenshots, source analysis,
+implementer logs or a test script alone do not replace this reviewer's live browser session.
+If browser/app access is unavailable, return blocked and state the missing prerequisite.
 Configured blocking severities (review.fail_on): {fail_on_text}
 
 Read in precedence order:
@@ -339,14 +392,16 @@ Give every finding in `findings` a stable `finding_id` (e.g. "repo:file:severity
 
 Review baseline:
 {baseline_instruction}
-New findings outside an existing baseline must be explicitly attributable to code changed by
-the latest fix. If they instead require a broader input/behavior contract, report `blocked`
-as a requirement gap rather than silently moving the implementation goalposts.
+The baseline preserves the approved requirement contract; it does not forbid reporting a
+newly discovered defect in the task diff or its affected runtime dependencies. Report all
+such verified defects, even if an earlier review missed them. Do not invent new requirements
+or demand unrelated whole-project cleanup; a material requirement gap must be blocked.
 
 Review mode: {review_mode}.
 Evaluate only current-cycle validation. {review_pass_instruction}
-In delta mode, inventory every file affected by the latest correction and its direct dependencies;
-in full mode inventory every tracked and untracked implementation file.
+Use the exact orchestrator inventory for changed_files in both modes. In delta mode,
+assess correction impact and direct dependencies in the four required passes; record
+unchanged dependencies in risk_areas/test_matrix. Full mode completes all seven passes.
 Do not issue a partial defect list: aggregate findings only after coverage is complete.
 Before assessing existing tests, build test_matrix from both effective requirements and
 the complete diff/impact analysis. Include positive, negative, boundary, regression, and
@@ -355,10 +410,13 @@ its sources (use explicit labels such as "requirement: AC..." and "diff-impact: 
 target, level, scenario, expected result, status, and concrete evidence. Mark absent tests
 as missing. A full review must contain cases from both requirement and diff-impact sources;
 a delta review must contain diff-impact cases and corrected behavior/regression cases.
-For every finding whose severity is in review.fail_on, include implementation_guidance
+For every finding at every severity, include implementation_guidance
 with an actionable approach, affected code locations, tests to add/change, and objective
 done_when checks. Keep expected_fix as the concise outcome.
-Do not modify files. Return only JSON matching ai/schemas/review.schema.json. Include
+Do not modify files. Return only JSON matching the supplied output schema (the model-authored
+fields of ai/schemas/review.schema.json; reviewed_revisions and browser_verification are
+injected by the orchestrator).
+Use an empty finding_id for prior findings without a stable ID. Include
 applied_skills with the locked hash and completed checks for every required review
 skill, plus review_coverage with concrete evidence. Return blocked if any review pass,
 changed file, applicable risk area, or prior finding remains unverified. Return
@@ -370,11 +428,17 @@ type `append`, `replace`, or `create` plus complete canonical content with no pl
 approve proposal-only or empty-content entries; they cannot be deferred to human editing.
 """
     (runtime / "input" / "codex-review-prompt.md").write_text(prompt, encoding="utf-8")
+    output_schema_path = runtime / "input" / "codex-review-output.schema.json"
+    write_json(output_schema_path, reviewer_output_schema(read_json(AI_ROOT / "schemas" / "review.schema.json")))
 
     command = os.environ.get("CODEX_COMMAND", "codex")
+    if required_inventory.get("frontend") and not args.dry_run and not browser_preflight(command):
+        state["status"] = "blocked"
+        state["last_error"] = "Frontend review requires an enabled playwright MCP in the effective Codex configuration"
+        write_yaml(td / "state.yaml", state)
+        raise SystemExit(state["last_error"])
     timeout_seconds = env_timeout_seconds("CODEX_TIMEOUT_SECONDS", 1800)
-    cmd = [
-        command,
+    agent_arguments = [
         "exec",
         "--profile",
         "review",
@@ -388,16 +452,23 @@ approve proposal-only or empty-content entries; they cannot be deferred to human
         "-c",
         f"model_reasoning_effort={'medium' if review_mode == 'delta' else task_risk_level(task, context_lock)}",
         "--output-schema",
-        str(AI_ROOT / "schemas" / "review.schema.json"),
+        str(output_schema_path),
         "--output-last-message",
         str(review_path),
         prompt,
     ]
-    prompt_value = cmd.pop()
-    cmd.extend(codex_mcp_overrides(ROOT, context_lock))
-    cmd.append(prompt_value)
+    prompt_value = agent_arguments.pop()
+    agent_arguments.extend(codex_mcp_overrides(ROOT, context_lock))
+    agent_arguments.extend(serena_codex_mcp_overrides(ROOT, context_lock))
+    agent_arguments.append(prompt_value)
+    cmd, caveman_enabled = wrap_agent_command(
+        command, agent_arguments, agent="codex",
+        workflow=f"memories-{args.task_id.lower()}-review",
+        command_was_overridden="CODEX_COMMAND" in os.environ and command != "codex",
+    )
     if args.print_command or args.dry_run:
         print(" ".join(shlex.quote(value) for value in cmd))
+        print(f"Caveman: {'enabled' if caveman_enabled else 'disabled'}")
         print(f"Timeout: {timeout_seconds} seconds")
         if args.dry_run:
             return
@@ -413,11 +484,13 @@ approve proposal-only or empty-content entries; they cannot be deferred to human
     write_yaml(td / "state.yaml", state)
 
     log_path = runtime / "exchange" / "codex-session.log"
+    start_run(args.task_id, "review", "codex", command, prompt, context_lock, caveman_enabled=caveman_enabled)
     started_monotonic = time.monotonic()
     try:
         result = run(cmd, cwd=ROOT, timeout=timeout_seconds)
     except subprocess.TimeoutExpired as exc:
         partial_output = timeout_output(exc)
+        observe_output(partial_output)
         log_path.write_text(partial_output, encoding="utf-8")
         partial_usage, _ = codex_stream_metadata(partial_output)
         state = read_yaml(td / "state.yaml")
@@ -430,8 +503,11 @@ approve proposal-only or empty-content entries; they cannot be deferred to human
         write_yaml(td / "state.yaml", state)
         append_agent_metric(args.task_id, {"generated_at": now_iso(), "agent": "codex", "phase": "review", "attempt": state.get("review_cycle", 0), "implementation_cycle": int(state.get("implementation_cycle", 1)), "change_cycle": int(state.get("change_cycle", 0)), "status": "blocked", "duration_seconds": round(time.monotonic() - started_monotonic, 2), "resumed": False, "usage": partial_usage})
         raise SystemExit(state["last_error"])
+    except OSError as exc:
+        result = subprocess.CompletedProcess(cmd, 127, "Agent launch failed: " + type(exc).__name__)
 
     log_path.write_text(result.stdout, encoding="utf-8")
+    observe_output(result.stdout)
     state = read_yaml(td / "state.yaml")
     effective_returncode = result.returncode
     review: dict | None = None
@@ -444,6 +520,10 @@ approve proposal-only or empty-content entries; they cannot be deferred to human
             raw_review = json.loads(review_path.read_text(encoding="utf-8"))
             if isinstance(raw_review, dict):
                 raw_review["reviewed_revisions"] = actual_revisions
+                raw_review["browser_verification"] = write_browser_proof(args.task_id, int(state["review_cycle"]), result.stdout, actual_revisions)
+                if required_inventory.get("frontend") and raw_review["browser_verification"]["status"] != "verified":
+                    raw_review["verdict"] = "blocked"
+                    raw_review["summary"] = "Frontend review blocked: this invocation has no verified live browser open/action/observation. " + str(raw_review.get("summary", ""))
                 write_json(review_path, raw_review)
             validate_json(review_path, AI_ROOT / "schemas" / "review.schema.json")
             review = json.loads(review_path.read_text(encoding="utf-8"))
@@ -455,7 +535,18 @@ approve proposal-only or empty-content entries; they cannot be deferred to human
         coverage = review.get("review_coverage", {})
         required_passes = ({"diff", "behavior", "tests", "regression"} if review_mode == "delta" else {"requirements", "diff", "architecture", "behavior", "tests", "security", "regression"})
         completed_passes = set(coverage.get("review_passes", []))
-        incomplete_coverage = []
+        incomplete_coverage = inventory_errors(review, required_inventory)
+        incomplete_coverage += finding_errors(review, prior_ledger)
+        incomplete_coverage += scope_errors(review, required_inventory)
+        incomplete_coverage += browser_errors(args.task_id, state, review, required_inventory)
+        if required_inventory.get("frontend") and not any(case.get("test_level") in {"manual", "e2e"} and str(case.get("evidence", "")).strip() for case in review.get("test_matrix", [])):
+            incomplete_coverage.append("frontend test matrix lacks live browser scenario evidence")
+        current_revisions = {
+            item["repo"]: {"head": git_value(ROOT / item["path"], ["rev-parse", "HEAD"]), "dirty_snapshot_sha256": dirty_worktree_hash(ROOT / item["path"])}
+            for item in task.get("worktrees", [])
+        }
+        if current_revisions != actual_revisions:
+            incomplete_coverage.append("source changed while review was running; revalidate and review again")
         if not required_passes.issubset(completed_passes):
             missing_passes = sorted(required_passes - completed_passes)
             detail = ",".join(missing_passes) if missing_passes else "duplicate or unexpected pass entries"
@@ -511,7 +602,7 @@ approve proposal-only or empty-content entries; they cannot be deferred to human
             state["last_error"] = "Review output failed required-skill gate: missing=" + ",".join(missing_review_skills) + "; stale=" + ",".join(stale_review_skills)
             effective_returncode = 3
         verdict = review["verdict"]
-        blocking = [item for item in review.get("findings", []) if item.get("severity") in fail_on]
+        blocking = review.get("findings", [])
         if any(not item.get("implementation_guidance") for item in blocking):
             incomplete_coverage.append("one or more blocking findings lack implementation guidance")
         if skill_output_invalid:
@@ -567,14 +658,12 @@ approve proposal-only or empty-content entries; they cannot be deferred to human
     if review is not None:
         review_history_dir.mkdir(parents=True, exist_ok=True)
         current_review_cycle = int(state.get("review_cycle", 0))
-        ledger_findings = [
-            {key: item.get(key) for key in ("finding_id", "severity", "title", "repo", "file")}
-            for item in review.get("findings", [])
-            if item.get("severity") in fail_on
-        ]
+        ledger_findings = pending_findings(review, prior_ledger, verified=effective_returncode == 0 and review.get("verdict") != "blocked")
         write_json(review_history_dir / f"cycle-{current_review_cycle:03d}.json", {
             "task_id": args.task_id,
             "review_cycle": current_review_cycle,
+            "implementation_cycle": current_implementation_cycle,
+            "change_cycle": current_change_cycle,
             "reviewed_revisions": actual_revisions,
             "findings": ledger_findings,
         })

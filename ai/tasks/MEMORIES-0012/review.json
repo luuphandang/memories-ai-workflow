@@ -1,0 +1,980 @@
+{
+  "applied_skills": [
+    {
+      "name": "review-code-change",
+      "sha256": "38948020059ff71ae0e2b476ffce2eea7cb1929f81d0407ab4afb139ded27c72",
+      "checks_completed": [
+        "Đọc toàn bộ SKILL.md và tài liệu bắt buộc được tham chiếu.",
+        "Lập test_matrix độc lập từ yêu cầu hiệu lực và toàn bộ diff/impact.",
+        "Hoàn tất bảy pass: requirements, diff, architecture, behavior, tests, security, regression.",
+        "Đối chiếu inventory Git 84 tệp, validation cycle hiện tại và handoff."
+      ]
+    },
+    {
+      "name": "review-vertical-slice-completeness",
+      "sha256": "269ab7146d495a8c21e446592a9eae64c174aab74b86c11923e8b129b7ef6921",
+      "checks_completed": [
+        "Truy vết đầy đủ migration/seed/domain/repository/use case/controller/OpenAPI/client/mapping/UI/tests.",
+        "Chạy evidence-matrix builder; toàn bộ hàng AC có bằng chứng đạt.",
+        "Kiểm tra các nhánh positive, negative, boundary, security, transaction, compatibility và regression."
+      ]
+    },
+    {
+      "name": "review-frontend-ui-fidelity",
+      "sha256": "2a3c14f3509a74963117495d9a26605699bc064b3581739c87c53baec29c32f2",
+      "checks_completed": [
+        "Đối chiếu fidelity matrix 10 trạng thái desktop/mobile với artifact và ngưỡng sai khác.",
+        "Thực hiện phiên Playwright mới trên ứng dụng local: nhập liệu, click, keyboard, dialog, clipboard và responsive.",
+        "Xác minh trực tiếp viewport 375x812 không tràn ngang, timeline mobile và hành vi focus/Escape."
+      ]
+    }
+  ],
+  "task_id": "MEMORIES-0012",
+  "verdict": "pass",
+  "reviewed_repositories": [
+    "backend",
+    "frontend"
+  ],
+  "review_coverage": {
+    "review_passes": [
+      "requirements",
+      "diff",
+      "architecture",
+      "behavior",
+      "tests",
+      "security",
+      "regression"
+    ],
+    "changed_files": [
+      {
+        "repo": "backend",
+        "file": "apps/api/test/media-upload-flow.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra thay đổi cô lập cổng metrics và kết quả e2e hiện tại 24 suite/191 test đạt."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/openapi-contract.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra assertions cho route lookup, nullable enum và response không lộ dữ liệu; e2e đạt."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/order-lookup-rate-limit.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra giới hạn strict và phản hồi 429 trên route public; e2e đạt."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/order-lookup.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra lookup đúng/sai, normalization, privacy và SQL workload oracle; e2e đạt."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/api/test/orders-persistence-invariants.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra FK, uniqueness, rollback và replace-aggregate trên PostgreSQL; e2e đạt."
+      },
+      {
+        "repo": "backend",
+        "file": "apps/cli/src/commands/seed.command.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra đăng ký seed orders trong transaction/CLI hiện hữu."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/application/seed/demo-orders.seed-data.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra bốn scenario prototype, contact xác minh, steps, tiền, giao hàng và ảnh/cập nhật."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/application/use-cases/lookup-order.use-case.ts",
+        "status": "reviewed",
+        "evidence": "CodeGraph và Serena xác nhận probe cố định trước xác minh, hydrate chỉ sau match và 404 đồng nhất."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/application/use-cases/order-lookup.output.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra mapping public, che số điện thoại và loại bỏ dữ liệu riêng tư/ID nội bộ."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/application/use-cases/seed-demo-orders.use-case.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra upsert hội tụ và transaction qua UnitOfWork; unit test đạt."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/domain/order/order-lookup-credentials.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra kiểu credential tối thiểu cho probe bảo mật."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/domain/order/order-types.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra enum/value contracts và invariants của aggregate."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/domain/order/order.errors.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra lỗi order_not_found dùng chung cho các trường hợp không khớp."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/domain/order/order.repository.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra port gồm probe credential, hydrate và save; dependency hướng vào domain."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/domain/order/order.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra normalization/contact matching, current-step và payment/order invariants; unit test đạt."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/infrastructure/persistence/order-item-attribute/order-item-attribute.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra mapping bảng con, FK cascade và position."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/infrastructure/persistence/order-item/order-item.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra entity item, integer VND và quan hệ aggregate."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/infrastructure/persistence/order-payment-transaction/order-payment-transaction.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra transaction kind, numeric(14,0), occurredAt và FK."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/infrastructure/persistence/order-photo/order-photo.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra photo ordering, nullable URL và quan hệ cascade."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/infrastructure/persistence/order-shipment-event/order-shipment-event.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra shipment-event ordering và timestamp mapping."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/infrastructure/persistence/order-step/order-step.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra stage/CTA/completedAt và unique order-position."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/infrastructure/persistence/order-update/order-update.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra update ordering, message và timestamp."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/infrastructure/persistence/order/order.mapper.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra round-trip aggregate, safe-integer VND và child ordering; mapper tests đạt."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/infrastructure/persistence/order/order.orm-entity.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra order columns, normalized contacts, payment/shipment private storage và indexes."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/infrastructure/persistence/order/typeorm-order.repository.ts",
+        "status": "reviewed",
+        "evidence": "CodeGraph xác nhận fixed-shape credential query; source và SQL-workload e2e xác nhận miss/wrong-contact đều một query."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/orders.module.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra DI binding repository, entities, controller/use cases và seed export."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/presentation/http/lookup-order.dto.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra DTO validation code/contact và thông báo 400; unit test đạt."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/presentation/http/order-lookup-response.dto.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra public DTO, enum nullable, tiền/ngày và không có trường riêng tư."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/presentation/http/order-lookup.controller.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra POST public, strict throttler, Swagger và chuyển use-case output."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/src/public-api.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra exports cần thiết cho module composition và seed/tests."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/test/lookup-order.dto.spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra boundary validation của code, email và số điện thoại."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/test/lookup-order.use-case.spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra lookup đúng, 404 đồng nhất, dummy comparison và hydration ordering."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/test/order-fixture.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra fixture phản ánh aggregate hợp lệ và các trạng thái lookup."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/test/order-lookup-credentials.spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra cấu trúc credential probe tối thiểu."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/test/order-lookup.output.spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra mask/privacy và mapping response."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/test/order.mapper.spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra persistence round-trip, collection order và numeric conversion."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/test/order.spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra domain invariants, normalization và contact matching."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/modules/orders/test/seed-demo-orders.use-case.spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra seed hội tụ và transaction rollback."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/configuration/src/config/security.config.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra named strict throttler với default 60 giây/10 request."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/configuration/src/schemas/env.schema.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra validation biến môi trường strict throttler."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/context/test/runtime-context.service.spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra thay đổi compile-time expectation; toàn bộ unit suite đạt."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/database/src/migrations/1796618131447-CreateOrdersSchema.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra up/down, schema ownership, indexes, constraints, FK cascade và numeric(14,0); run-revert-run đạt."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/security/src/public-api.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra export decorator strict rate limit."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/security/src/security.module.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra đăng ký named throttler trong guard app-wide và skipIf theo metadata."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/security/src/strict-rate-limit.decorator.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra decorator opt-in và tên throttler khớp cấu hình."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/security/test/http-context-lifecycle.e2e-spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra regression của guard/context với cấu hình throttler mới; e2e đạt."
+      },
+      {
+        "repo": "backend",
+        "file": "libs/platform/security/test/strict-rate-limit.decorator.spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra metadata skip/default/strict của decorator."
+      },
+      {
+        "repo": "backend",
+        "file": "openapi-contracts.json",
+        "status": "reviewed",
+        "evidence": "Đã đối chiếu snapshot contract route lookup và nullable enum với OpenAPI xuất hiện tại."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/app/(commerce)/orders/lookup/page.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra permanentRedirect từ URL cũ sang /tra-cuu-don-hang."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/app/(marketing)/tra-cuu-don-hang/page.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra metadata/canonical, marketing layout và composition trang mới; live route tải đúng."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/app/sitemap.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra route canonical mới trong sitemap."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/icons.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra icons được tái sử dụng bởi lookup UI, không tạo API bất tương thích."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/demo-codes.ts",
+        "status": "reviewed",
+        "evidence": "Đã đối chiếu bốn mã demo với backend seed và điều kiện chỉ ngoài production."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/forgot-code-dialog.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra dialog quên mã, hướng dẫn trung thực và primitive Dialog dùng chung."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-dialog.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra wrapper typed trên @memories/ui Dialog, focus/close và PendingFeatureNotice."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-dialogs.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra sáu luồng dialog, form hỗ trợ readonly và thông báo tính năng chưa có backend."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-journey.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra progressbar, desktop stepper, mobile timeline và current-step semantics; live mobile đạt."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-lookup-faq.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra accordion FAQ; live keyboard Space mở/đóng đúng."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-lookup-form.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra typed props, validation, focus lỗi đầu tiên, pending guard/reset và demo controls; live đạt."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-lookup-guide.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra bốn bước hướng dẫn tĩnh và responsive composition."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-lookup-hero.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra hero/breadcrumb và copy theo prototype."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-lookup-section.tsx",
+        "status": "reviewed",
+        "evidence": "CodeGraph/Serena xác nhận mutation ownership, state branching, aria-live, reduced-motion scroll và dialog support."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-lookup-states.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra idle, not-found, rate-limit/general-error và retry/reset behavior."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-presentation.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra exhaustive enum label/tone và date/money presentation ownership."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-result-blocks.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra item/photos/updates/pending-action blocks và empty/nullable branches."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-result.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra header, journey, details/sidebar composition, copy toast và dialog state reset."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/components/order-lookup/order-sidebar.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra payment/shipping/support cards, masked contact và honest actions."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/api/map-order-lookup.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra DTO-to-view mapping, vi-VN/Asia-Ho_Chi_Minh dates, VND và nullable fields; tests đạt."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/nav.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra nav/footer trỏ route lookup canonical."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/queries/query-keys.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra key namespace không chứa contact người mua."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/queries/use-order-lookup.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra mutation thay vì cached query và phân loại ApiClientError."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/routes.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra PUBLIC_ROUTES.orderLookup canonical."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/lib/types/order-lookup.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra view-model types bao phủ API contract và UI consumers."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/test/map-order-lookup.spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra mapper dates, money, enums và nullability; frontend tests đạt."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/test/order-lookup-page.spec.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra route/form/state/retry/demo/FAQ và accessibility behavior."
+      },
+      {
+        "repo": "frontend",
+        "file": "apps/public-web/test/order-lookup-result.spec.tsx",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra bốn result scenarios, dialogs, clipboard, journey và nullable branches."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/api-client/src/generated/schema.d.ts",
+        "status": "reviewed",
+        "evidence": "Đã đối chiếu generated types với OpenAPI, gồm nullable enum/fields."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/api-client/src/index.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra export createOrderApi công khai."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/api-client/src/order-client.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra POST /orders/lookup, body typed và ApiClientError propagation; unit test đạt."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/api-client/src/routes.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra route constant /orders/lookup."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/api-client/test/order-client.spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra method/path/body, success và error contract."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/validation/src/index.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra export schema lookup."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/validation/src/order-lookup.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra normalization/validation code, email và số điện thoại theo yêu cầu."
+      },
+      {
+        "repo": "frontend",
+        "file": "packages/validation/test/order-lookup.spec.ts",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra positive, negative và boundary của schema; tests đạt."
+      }
+    ],
+    "risk_areas": [
+      {
+        "area": "backend_architecture",
+        "status": "reviewed",
+        "evidence": "CodeGraph truy vết Controller → LookupOrderUseCase → OrderRepository port → TypeOrmOrderRepository; OrdersModule sở hữu DI/entities, application không phụ thuộc infrastructure; dependency-cruiser đạt 535 modules/2066 dependencies."
+      },
+      {
+        "area": "backend_solid_dry",
+        "status": "reviewed",
+        "evidence": "Probe credential là một port method có trách nhiệm rõ ràng cho yêu cầu bảo mật; mapper/normalizers/UnitOfWork hiện hữu được tái sử dụng, không có service/interface suy đoán hay lặp nghiệp vụ đáng kể."
+      },
+      {
+        "area": "frontend_component_reuse",
+        "status": "reviewed",
+        "evidence": "Đã tìm trong packages/ui, design-system và feature components: tái sử dụng Button, Input, Dialog, ErrorState, layout/header và icon system; component mới chỉ chứa domain-specific lookup composition."
+      },
+      {
+        "area": "frontend_component_api",
+        "status": "reviewed",
+        "evidence": "Các API mới dùng typed props đúng nhu cầu consumer: pending/onSubmit/showDemoCodes, order view model, open/onOpenChange/orderCode; defaults tương thích và component tests bao phủ hành vi."
+      },
+      {
+        "area": "security_privacy",
+        "status": "reviewed",
+        "evidence": "404 đồng nhất, fixed-query workload, strict rate limit, mutation không cache contact và response chỉ có số điện thoại che/khu vực; security/e2e tests đạt."
+      },
+      {
+        "area": "migration_transaction",
+        "status": "reviewed",
+        "evidence": "Migration run-revert-run đạt; constraints/FK/cascade/unique/numeric được kiểm tra; repository save chạy trong UnitOfWork và rollback/invariant e2e đạt."
+      },
+      {
+        "area": "api_contract_compatibility",
+        "status": "reviewed",
+        "evidence": "OpenAPI export, contract e2e, generated schema, typed client và frontend mapper cùng khớp; nullable enum không dùng $ref gây mất nullable."
+      },
+      {
+        "area": "frontend_accessibility_responsive",
+        "status": "reviewed",
+        "evidence": "Playwright live xác minh alert/focus, aria-live/progressbar, dialog focus/Escape, FAQ keyboard, viewport 375x812 không tràn ngang; fidelity matrix desktop/mobile đạt."
+      },
+      {
+        "area": "regression_dependencies",
+        "status": "reviewed",
+        "evidence": "Đã kiểm tra business module composition, app-wide throttler/context, marketing layout/nav/sitemap, API provider và media test stabilization; toàn bộ lint/typecheck/unit/e2e/build đạt."
+      }
+    ],
+    "prior_findings": [
+      {
+        "source": "prior blocking-findings ledger",
+        "title": "Lookup vẫn làm lộ mã đơn tồn tại qua lượng truy vấn khác biệt",
+        "status": "resolved",
+        "evidence": "LookupOrderUseCase dùng findLookupCredentials một query cố định trước xác minh; unknown code và known code/wrong contact đều không hydrate aggregate. E2E ghi SQL qua 5 lần cho mỗi nhánh và xác nhận workload bằng nhau; negative-control chứng minh cách cũ phát sinh thêm child queries.",
+        "finding_id": "backend:libs/modules/orders/src/infrastructure/persistence/order/typeorm-order.repository.ts:major:lookup-timing-oracle"
+      }
+    ],
+    "completion_statement": true
+  },
+  "findings": [],
+  "test_matrix": [
+    {
+      "id": "TM-001",
+      "sources": [
+        "requirement: AC1 migration/schema",
+        "diff-impact: libs/platform/database/src/migrations/1796618131447-CreateOrdersSchema.ts"
+      ],
+      "target": "PostgreSQL orders schema",
+      "test_level": "integration",
+      "scenario": "Chạy migration, revert rồi chạy lại; kiểm tra schema/tables/indexes/FK/constraints.",
+      "expected_result": "Lifecycle thuận nghịch; toàn bộ cấu trúc orders được tạo lại đúng.",
+      "status": "passed",
+      "evidence": "Current-cycle validation migration:run, migration:revert, migration:run đều exit 0."
+    },
+    {
+      "id": "TM-002",
+      "sources": [
+        "requirement: AC1 seed bốn kịch bản",
+        "diff-impact: seed-demo-orders.use-case.ts và demo-orders.seed-data.ts"
+      ],
+      "target": "CLI seed và OrderRepository.save",
+      "test_level": "integration",
+      "scenario": "Seed database nhiều lần với bốn mã demo.",
+      "expected_result": "Bốn aggregate hợp lệ được upsert hội tụ, không nhân bản collections.",
+      "status": "passed",
+      "evidence": "Unit seed convergence và PostgreSQL e2e hiện tại đạt; dữ liệu live lookup khớp LM240815A7F2."
+    },
+    {
+      "id": "TM-003",
+      "sources": [
+        "requirement: AC1 persistence invariants",
+        "diff-impact: ORM entities và TypeOrmOrderRepository.save"
+      ],
+      "target": "Order persistence transaction",
+      "test_level": "integration",
+      "scenario": "Replace aggregate, vi phạm constraint và gây rollback.",
+      "expected_result": "Collections giữ thứ tự/unique, FK cascade đúng và rollback không để dữ liệu một phần.",
+      "status": "passed",
+      "evidence": "orders-persistence-invariants.e2e-spec.ts nằm trong 24 suite/191 e2e đạt."
+    },
+    {
+      "id": "TM-004",
+      "sources": [
+        "requirement: AC2 lookup đúng",
+        "diff-impact: LookupOrderUseCase/execute"
+      ],
+      "target": "POST /api/v1/orders/lookup",
+      "test_level": "e2e",
+      "scenario": "Lookup bằng mã lower-case có khoảng trắng và số điện thoại có dấu cách.",
+      "expected_result": "Input được chuẩn hóa và trả đúng đơn.",
+      "status": "passed",
+      "evidence": "Playwright live nhập ' lm240815a7f2 ' + '090 123 4567' và nhận #LM240815A7F2; e2e API đạt."
+    },
+    {
+      "id": "TM-005",
+      "sources": [
+        "requirement: AC2 invalid input",
+        "diff-impact: lookup-order.dto.ts và order-lookup validation schema"
+      ],
+      "target": "Backend/frontend validation",
+      "test_level": "unit",
+      "scenario": "Thiếu/sai code, email hoặc số điện thoại.",
+      "expected_result": "Frontend hiển thị thông báo đúng và backend trả 400 contract.",
+      "status": "passed",
+      "evidence": "Unit validation/DTO đạt; Playwright empty submit tạo hai alert và focus trường mã đầu tiên."
+    },
+    {
+      "id": "TM-006",
+      "sources": [
+        "requirement: AC2 không lộ sự tồn tại",
+        "diff-impact: findLookupCredentials và orderNotFoundError"
+      ],
+      "target": "Lookup negative paths",
+      "test_level": "e2e",
+      "scenario": "So sánh mã không tồn tại với mã tồn tại nhưng contact sai.",
+      "expected_result": "Cùng 404 order_not_found và cùng workload database.",
+      "status": "passed",
+      "evidence": "order-lookup.e2e-spec.ts xác nhận payload/status và một query cho cả hai nhánh."
+    },
+    {
+      "id": "TM-007",
+      "sources": [
+        "requirement: security chống timing oracle",
+        "diff-impact: TypeOrmOrderRepository.findLookupCredentials"
+      ],
+      "target": "Lookup SQL workload",
+      "test_level": "integration",
+      "scenario": "Ghi SQL qua nhiều lần unknown-code và wrong-contact, kèm negative control.",
+      "expected_result": "Hai nhánh sai có số/hình dạng query bằng nhau; control phát hiện cách hydrate cũ.",
+      "status": "passed",
+      "evidence": "E2E hiện tại chạy 5 lần mỗi nhánh và negative control cho thấy cách cũ thêm 7 child queries."
+    },
+    {
+      "id": "TM-008",
+      "sources": [
+        "requirement: AC2 rate limit",
+        "diff-impact: StrictRateLimit decorator/security config"
+      ],
+      "target": "Public lookup throttling",
+      "test_level": "e2e",
+      "scenario": "Gửi vượt STRICT_RATE_LIMIT_MAX_REQUESTS trong TTL.",
+      "expected_result": "Route lookup trả 429 trong khi metadata/named throttler hoạt động đúng.",
+      "status": "passed",
+      "evidence": "order-lookup-rate-limit e2e và strict-rate-limit unit đạt."
+    },
+    {
+      "id": "TM-009",
+      "sources": [
+        "requirement: AC2 privacy",
+        "diff-impact: toOrderLookupOutput và response DTO"
+      ],
+      "target": "Public response",
+      "test_level": "contract",
+      "scenario": "Kiểm tra output lookup cho đơn có đủ private persistence data.",
+      "expected_result": "Chỉ trả phone masked/khu vực; không email, full phone, street hoặc internal IDs.",
+      "status": "passed",
+      "evidence": "Output unit, OpenAPI contract và lookup e2e assertions đều đạt."
+    },
+    {
+      "id": "TM-010",
+      "sources": [
+        "requirement: AC2 typed contract",
+        "diff-impact: openapi-contracts.json, generated schema.d.ts, order-client.ts"
+      ],
+      "target": "Backend-to-frontend contract",
+      "test_level": "contract",
+      "scenario": "Export OpenAPI và gọi client với nullable enum/field.",
+      "expected_result": "Schema/client compile và bảo toàn nullability, method/path/body đúng.",
+      "status": "passed",
+      "evidence": "OpenAPI export, backend contract e2e, frontend typecheck và order-client tests đạt."
+    },
+    {
+      "id": "TM-011",
+      "sources": [
+        "requirement: AC3 route/form",
+        "diff-impact: marketing page, legacy redirect, nav/routes/sitemap"
+      ],
+      "target": "Public lookup navigation",
+      "test_level": "e2e",
+      "scenario": "Mở canonical route và kiểm tra URL cũ/nav/sitemap.",
+      "expected_result": "Trang ở /tra-cuu-don-hang; URL cũ redirect vĩnh viễn; navigation dùng canonical URL.",
+      "status": "passed",
+      "evidence": "Source/tests xác nhận redirect/nav/sitemap; Playwright mở local canonical route với title đúng."
+    },
+    {
+      "id": "TM-012",
+      "sources": [
+        "requirement: AC3 form UX",
+        "diff-impact: OrderLookupForm"
+      ],
+      "target": "Lookup form",
+      "test_level": "e2e",
+      "scenario": "Submit rỗng, nhập hợp lệ, submit pending và reset/thử lại.",
+      "expected_result": "Thông báo/focus đúng, không duplicate submit, loading/reset hoạt động.",
+      "status": "passed",
+      "evidence": "Component tests đạt; Playwright xác minh alerts, focus và submit hợp lệ."
+    },
+    {
+      "id": "TM-013",
+      "sources": [
+        "requirement: AC4 state machine",
+        "diff-impact: OrderLookupSection và order-lookup-states.tsx"
+      ],
+      "target": "Idle/not-found/error/rate-limit/result states",
+      "test_level": "unit",
+      "scenario": "Render từng outcome và retry/reset.",
+      "expected_result": "Mỗi trạng thái có copy/action đúng; retry dùng variables và not-found reset form.",
+      "status": "passed",
+      "evidence": "order-lookup-page.spec.tsx đạt; live session quan sát not-found rồi result thành công."
+    },
+    {
+      "id": "TM-014",
+      "sources": [
+        "requirement: AC5 journey",
+        "diff-impact: order-journey.tsx"
+      ],
+      "target": "Progress/step presentation",
+      "test_level": "e2e",
+      "scenario": "Render current step trên desktop và viewport 375x812.",
+      "expected_result": "Desktop dùng stepper, mobile dùng timeline, progress/current step đúng và không tràn ngang.",
+      "status": "passed",
+      "evidence": "Result tests và fidelity artifacts đạt; Playwright đo scrollWidth=375 bằng viewport và thấy timeline 'Đang sản xuất'."
+    },
+    {
+      "id": "TM-015",
+      "sources": [
+        "requirement: AC6 result details",
+        "diff-impact: order-result-blocks.tsx, order-sidebar.tsx"
+      ],
+      "target": "Four seeded result scenarios",
+      "test_level": "unit",
+      "scenario": "Production/balance due, shipping, design approval và delivered; gồm empty photos/tracking/nullable ETA.",
+      "expected_result": "Items, updates, payment, shipping, CTAs và nullable blocks hiển thị đúng.",
+      "status": "passed",
+      "evidence": "order-lookup-result.spec.tsx bao phủ bốn scenario; frontend test command đạt."
+    },
+    {
+      "id": "TM-016",
+      "sources": [
+        "requirement: AC7 six dialogs",
+        "diff-impact: order-dialog.tsx và order-dialogs.tsx"
+      ],
+      "target": "Lookup dialogs and future actions",
+      "test_level": "e2e",
+      "scenario": "Mở payment/support, tab/Escape, điền support form và submit tính năng chưa có backend.",
+      "expected_result": "Focus bị quản lý đúng, mã readonly, Escape trả focus và UI không giả thành công.",
+      "status": "passed",
+      "evidence": "Playwright xác minh payment dialog, focus trả nút Thanh toán, support code readonly và PendingFeatureNotice với mailto/tel; component tests bao phủ các dialog còn lại."
+    },
+    {
+      "id": "TM-017",
+      "sources": [
+        "requirement: AC7 clipboard",
+        "diff-impact: OrderResult copy action"
+      ],
+      "target": "Copy order code",
+      "test_level": "e2e",
+      "scenario": "Nhấn Sao chép mã đơn.",
+      "expected_result": "Clipboard action dùng mã canonical và toast xác nhận xuất hiện.",
+      "status": "passed",
+      "evidence": "Playwright quan sát toast/status 'Đã sao chép mã đơn LM240815A7F2'."
+    },
+    {
+      "id": "TM-018",
+      "sources": [
+        "requirement: AC8 guide/FAQ/CTA",
+        "diff-impact: order-lookup-guide.tsx và order-lookup-faq.tsx"
+      ],
+      "target": "Static lookup sections",
+      "test_level": "e2e",
+      "scenario": "Duyệt guide/FAQ và điều khiển accordion bằng keyboard.",
+      "expected_result": "Nội dung đầy đủ; accordion có expanded state và Space mở/đóng.",
+      "status": "passed",
+      "evidence": "Page tests đạt; Playwright mở FAQ rồi Space đóng, nội dung biến mất khỏi accessibility tree."
+    },
+    {
+      "id": "TM-019",
+      "sources": [
+        "requirement: AC9 UI fidelity",
+        "diff-impact: toàn bộ components/order-lookup"
+      ],
+      "target": "Prototype fidelity matrix",
+      "test_level": "manual",
+      "scenario": "So sánh idle + bốn result states ở desktop và mobile với prototype.",
+      "expected_result": "Mười trường hợp có artifact hợp lệ và diff score trong ngưỡng 0.25.",
+      "status": "passed",
+      "evidence": "Deterministic fidelity matrix có 10/10 passed, scores 0–0.06; reviewer kiểm tra live desktop/mobile."
+    },
+    {
+      "id": "TM-020",
+      "sources": [
+        "requirement: quality gates",
+        "diff-impact: complete backend/frontend inventory"
+      ],
+      "target": "Repository validation",
+      "test_level": "static",
+      "scenario": "Chạy lint, typecheck, unit, build, architecture, OpenAPI, migrations và e2e.",
+      "expected_result": "Tất cả required commands của cycle hiện tại đạt.",
+      "status": "passed",
+      "evidence": "Backend: 95/95 suites, 627 tests, 24/24 e2e suites, 191 tests; frontend lint/typecheck/test/build đều passed."
+    },
+    {
+      "id": "TM-021",
+      "sources": [
+        "diff-impact: app-wide SecurityModule/throttler",
+        "diff-impact: media-upload and runtime-context test changes"
+      ],
+      "target": "Unchanged global consumers",
+      "test_level": "integration",
+      "scenario": "Chạy auth/context/media và các route không opt-in strict limiter.",
+      "expected_result": "Không có regression context lifecycle, media flow hoặc throttling ngoài lookup.",
+      "status": "passed",
+      "evidence": "Full backend unit/e2e và architecture gates đạt, gồm http-context-lifecycle và media-upload-flow."
+    },
+    {
+      "id": "TM-022",
+      "sources": [
+        "diff-impact: useOrderLookup/query-keys",
+        "requirement: AC2 privacy"
+      ],
+      "target": "Frontend cache/privacy behavior",
+      "test_level": "static",
+      "scenario": "Kiểm tra contact có được đưa vào query key/cache hay URL không.",
+      "expected_result": "Lookup dùng mutation body; contact không nằm trong URL hoặc query key.",
+      "status": "passed",
+      "evidence": "CodeGraph/source xác nhận useMutation(createOrderApi.lookupOrder); query key chỉ có namespace, client POST body."
+    }
+  ],
+  "validation_assessment": {
+    "passed": true,
+    "missing": []
+  },
+  "acceptance_criteria": [
+    {
+      "criterion": "AC1 — Mô hình dữ liệu, migration và seed bốn kịch bản đơn hàng",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC2 — API lookup public, xác minh/chuẩn hóa, privacy, rate limit và typed contract",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC3 — Route canonical và biểu mẫu tra cứu",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC4 — Các trạng thái idle/not-found/error/result và retry/reset",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC5 — Progress, desktop stepper và mobile timeline",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC6 — Toàn bộ chi tiết kết quả cho bốn kịch bản",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC7 — Dialogs, hỗ trợ, clipboard và hành động chưa có backend trung thực",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC8 — Hướng dẫn, FAQ và CTA tĩnh",
+      "status": "passed"
+    },
+    {
+      "criterion": "AC9 — Fidelity, accessibility, responsive và reduced motion",
+      "status": "passed"
+    }
+  ],
+  "knowledge_updates": [
+    {
+      "target": "ai/repos/backend/api-rules.md",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/backend/database-rules.md",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/frontend/source-map.md",
+      "approved": true
+    },
+    {
+      "target": "ai/repos/backend/testing.md",
+      "approved": true
+    }
+  ],
+  "summary": "Full review hoàn tất với đủ bảy pass và toàn bộ 84 tệp inventory được kiểm tra. Không phát hiện finding còn hiệu lực; timing-oracle trước đó đã được sửa và retest bằng SQL-workload e2e. Validation hiện tại, kiến trúc, contract, bảo mật, migration và phiên Playwright desktop/mobile đều đạt; implementation sẵn sàng chờ người dùng chấp nhận.",
+  "implementation_cycle": 1,
+  "change_cycle": 0,
+  "reviewed_revisions": {
+    "backend": {
+      "head": "4a9f897b9919103fd7f8d456da3e928e4f105b6e",
+      "dirty_snapshot_sha256": "69192ad31ebeb3a55e50f99dfa7ae36d0cacc18da05f95abce0286e0213c5a6b"
+    },
+    "frontend": {
+      "head": "ce2be2bbff2715317b64558be3ce4600453212ea",
+      "dirty_snapshot_sha256": "0f6a7f2c5c913b50b4309c2e14e0569bd2d35765e2548d8777701dc1fbf97949"
+    }
+  },
+  "browser_verification": {
+    "status": "verified",
+    "review_cycle": 6,
+    "trace_path": "worktrees/MEMORIES-0012/.ai/exchange/codex-browser-review-006.json",
+    "trace_sha256": "25a780ecdfafb98836fee56bafb2cf93a092fb1bfea94a98ea9ce1c85ce60a39"
+  }
+}

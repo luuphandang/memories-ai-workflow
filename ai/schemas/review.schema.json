@@ -18,9 +18,38 @@
     "test_matrix"
   ],
   "properties": {
+    "browser_verification": {
+      "type": "object",
+      "description": "Orchestrator-injected proof from this reviewer invocation, not model-authored. Required by runtime for frontend changes.",
+      "required": [
+        "status",
+        "review_cycle",
+        "trace_path",
+        "trace_sha256"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "missing"
+          ]
+        },
+        "review_cycle": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "trace_path": {
+          "type": "string"
+        },
+        "trace_sha256": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "reviewed_revisions": {
       "type": "object",
-      "description": "repo -> {head, dirty_snapshot_sha256}, orchestrator-computed and injected before schema validation; not model-authored. dirty_snapshot_sha256 (see ai_common.dirty_worktree_hash) is the field that actually changes mid-task, since this workflow never commits until acceptance -- head alone would not detect a worktree edited after review.",
+      "description": "Orchestrator-computed HEAD and dirty-content fingerprint; local commits and uncommitted edits both invalidate evidence.",
       "additionalProperties": {
         "type": "object",
         "required": ["head", "dirty_snapshot_sha256"],

@@ -1,0 +1,7 @@
+check_openapi_contract rc=0
+check_port_bindings rc=0
+check_module_wiring rc=0
+check_invariant_matrix rc=0
+check_frontend_security rc=0
+check_prototype_migration rc=0
+validate_execution_plan rc=0

@@ -1,0 +1,5 @@
+$ npm run lint --workspace=@memories/public-web
+npm notice run @memories/public-web@0.1.0 lint
+npm notice run next lint --max-warnings 0
+✔ No ESLint warnings or errors
+exit_code=0

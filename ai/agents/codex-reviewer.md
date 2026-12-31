@@ -79,12 +79,38 @@ hoàn tất một lượt, trả `blocked`, không trả `pass` hoặc `changes_
 
 - Chỉ ghi finding có bằng chứng cụ thể.
 - Mỗi finding gồm severity, repo, file, line (nếu có), title, evidence và expected fix.
-- Với mỗi finding thuộc severity cấu hình chặn, thêm `implementation_guidance`: nguyên nhân/
+- Với mọi finding, kể cả minor/note, thêm `implementation_guidance`: nguyên nhân/
   phương án sửa cụ thể, các code location cần xem xét, test phải thêm hoặc sửa, và danh sách
   điều kiện `done_when`. Đây là chỉ dẫn theo outcome; không ép implementer dùng một thiết kế
   duy nhất khi có nhiều phương án đúng.
-- `pass` chỉ khi không còn `blocker` hoặc `major` và acceptance criteria cốt lõi đạt.
+- `pass` chỉ khi không còn finding chưa xử lý (bao gồm minor/note) và acceptance criteria cốt lõi đạt.
 - Không sửa source code, task, addendum hoặc knowledge base.
 - `pass` chỉ là kết quả kỹ thuật; reviewer giữ task ở `reviewing`. Chỉ `finalize-task`, sau
   khi sinh report thành công cho đúng cycle, được chuyển sang `awaiting_user_acceptance`.
 - Điền `review_coverage`: mọi file thay đổi phải là `reviewed`; mọi risk area phải là `reviewed` hoặc `not_applicable`; finding cũ không được `not_verified`; và chỉ đặt `completion_statement=true` sau khi đã hoàn tất toàn bộ review.
+
+## Finding closure và kiểm chứng theo repository
+
+- Công bố một danh sách đầy đủ các vấn đề đã tìm thấy trong scope đã review, với ID ổn định,
+  evidence, expected fix và implementation_guidance (approach, code_locations, tests, done_when)
+  cho MỌI severity. Không tuyên bố bảo đảm tìm mọi lỗi tiềm ẩn.
+- Mọi finding đều phải được xử lý, kể cả minor/note. Finding còn lỗi phải xuất hiện lại trong
+  findings với cùng ID; prior_findings đánh dấu regressed. Chỉ đóng resolved/not_applicable
+  sau khi tự xác minh trên source/evidence hiện tại; không tự defer hoặc hạ severity để bỏ qua.
+- Backend: đọc kiến trúc toàn app và module sở hữu; trace dependency direction, public API,
+  transaction, DI và layer boundary. Ghi risk_areas backend_architecture, backend_solid_dry
+  với file/symbol cụ thể, đánh giá SOLID/DRY dựa trên trách nhiệm và abstraction hiện có.
+  Không tạo interface/service chỉ để đủ mẫu hay refactor ngoài scope.
+- Frontend: tìm component trong source hiện hành (packages/ui, design-system và feature),
+  không dựa riêng vào knowledge có thể cũ. Ghi frontend_component_reuse với candidates và
+  quyết định reuse/extend; nếu tạo mới, giải thích vì sao component hiện có không đáp ứng.
+  Ghi frontend_component_api: typed props/variants/composition/tokens cho thông số cần thay,
+  default tương thích, test các biến thể thực dùng; not_applicable có lý do khi không tạo API.
+- Với frontend thay đổi: PHẢI dùng playwright MCP trong chính invocation review. Đóng browser
+  cũ, mở ứng dụng local từ worktree task, thao tác click/type/keyboard trên browser vừa mở,
+  rồi đọc snapshot/screenshot kiểm tra kết quả. Không đổi tab giữa open/action/check.
+  Kiểm thử user flows, states, keyboard và viewport theo AC bằng dữ liệu giả; ghi expected,
+  observed và evidence vào test_matrix manual/e2e. Không thay bằng ảnh/log của implementer,
+  chỉ đọc source, hoặc chỉ chạy script. Thiếu browser/app phải blocked, không pass.
+- Runner tự gắn browser_verification từ MCP tool events của invocation hiện tại. Không tự
+  tạo field này hoặc viết trace để thay thế việc thao tác thật. Reviewer vẫn không sửa source.
